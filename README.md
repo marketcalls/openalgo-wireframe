@@ -22,14 +22,14 @@ The design for OpenAlgo v3: a complete redesign of the [OpenAlgo](https://github
 | [docs/WORDS-BY-MARKET.md](docs/WORDS-BY-MARKET.md) | Which words each market and venue uses (Indian brokers, crypto exchanges) |
 | [docs/briefs/](docs/briefs) | One brief per family of pages: the routes, what each page shows, and what to draw |
 | [docs/recon/](docs/recon) | Notes on the current OpenAlgo frontend: pages, components, behaviour that must not change, theme and modes, and the frontend changes merged during the design |
+| [paper/](paper) | The Paper files, split into Desktop, Tablet and Phone, with their memory measured |
 | [paper/registry/](paper/registry) | The Paper components and boards each family produced, with their props and states |
 | [design-system/](design-system) | Palette, theme map, icon sets and placeholder imagery |
 
-Still to come, once the design is finished:
+Still to come:
 
 - a picture of every board, in all three looks and on all three devices;
-- the code of every Paper component;
-- the Paper files themselves, split into Desktop, Tablet and Phone.
+- the code of every Paper component, the design tokens as CSS, and a guide that maps each component to the app file it reskins, with one card per route.
 
 ## Licence
 
