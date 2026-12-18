@@ -1,0 +1,148 @@
+{
+  "components": [
+    {
+      "id": "CaS",
+      "name": "Button",
+      "purpose": "Text button in nine variants, five heights and six states. Primary is the ink fill, buy is blue, sell is orange, danger and danger-outline are loss.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; variant?: 'primary'|'secondary'|'outline'|'ghost'|'danger'|'danger-outline'|'buy'|'sell'|'link' = 'primary'; size?: 24|28|32|36|44 = 32; state?: 'default'|'hover'|'pressed'|'focus'|'disabled'|'loading' = 'default'; label?: string = 'Place order'; iconName?: string = '' (app Icon CaB name, coloured automatically); glyphName?: string = '' (engine Glyph Ca6 id); icon?: JSX slot (wins over both names, colour it yourself); stretch?: boolean = false (fills parent width)"
+    },
+    {
+      "id": "Ca1D",
+      "name": "IconButton",
+      "purpose": "Square ghost icon button. 'on' is a toggle that is on (accentSoft ground, accent glyph), 'active' is a pressed toolbar toggle or open menu trigger (pressed ground, text glyph).",
+      "props": "theme?; size?: 24|28|32|36|44 = 28 (glyph 16, 20 at 44); state?: 'default'|'hover'|'pressed'|'focus'|'disabled'|'on'|'active' = 'default'; glyphName?: string = 'indicators' (engine Glyph Ca6 id); iconName?: string = '' (app Icon CaB name, wins when set); icon?: JSX slot"
+    },
+    {
+      "id": "Ca1E",
+      "name": "Input",
+      "purpose": "Single-line input. Text is sans, number is mono and right-aligned with optional stepper, search carries the search glyph. Width 100% of its parent.",
+      "props": "theme?; kind?: 'text'|'number'|'search' = 'text'; size?: 28|32|36|44 = 32; state?: 'default'|'focus'|'error'|'disabled' = 'default'; value?: string = '' (empty shows placeholder); placeholder?: string = 'Enter value'; prefix?: string = '' (e.g. '₹'); suffix?: string = '' (e.g. '%'); stepper?: boolean = false (number only: stacked carets up to 36, minus and plus targets at 44); mono?: boolean = false (mono text for symbols and codes); onCanvas?: boolean = false (surface fill for toolbar bands); message?: string = '' (shown under the box in the error state)"
+    },
+    {
+      "id": "Ca1F",
+      "name": "Textarea",
+      "purpose": "Multi-line input with the same outline, fill and states as Input, a resize grip, 80px minimum. Width 100%.",
+      "props": "theme?; state?: 'default'|'focus'|'error'|'disabled' = 'default'; value?: string = '' (line breaks kept); placeholder?: string = 'Enter your message...'; rows?: number = 3; mono?: boolean = false; onCanvas?: boolean = false; message?: string = ''"
+    },
+    {
+      "id": "Ca1G",
+      "name": "SelectTrigger",
+      "purpose": "Select trigger: an input with a 16px chevron. Pair it with Menu for the open list. Width 100%.",
+      "props": "theme?; size?: 28|32|36|44 = 32; state?: 'default'|'open'|'focus'|'error'|'disabled' = 'default'; value?: string = ''; placeholder?: string = 'Select position'; mono?: boolean = false; onCanvas?: boolean = false; message?: string = ''"
+    },
+    {
+      "id": "Ca1H",
+      "name": "Menu",
+      "purpose": "Floating list on the overlay ground (1px line, radius 8, shadow). Rows are passed as data: items, section labels, separators, shortcuts, selected check, destructive and disabled rows.",
+      "props": "theme?; items?: { kind?: 'item'|'label'|'separator'; label?: string; icon?: string (app Icon name); glyph?: string (engine Glyph id); shortcut?: string; selected?: boolean; destructive?: boolean; disabled?: boolean; hover?: boolean; mono?: boolean }[] = the price scale menu; dense?: boolean = false (28 rows, 12px labels); width?: number = 240"
+    },
+    {
+      "id": "Ca1I",
+      "name": "Segmented",
+      "purpose": "One choice from a short fixed set. Raised track, the selected segment lifts to surface with a 1px line. No accent.",
+      "props": "theme?; options?: string[] = ['MIS','CNC','NRML']; selected?: number = 0; mono?: boolean = true (turn off for words); size?: 24|28|32|36|44 = 28; state?: 'default'|'focus'|'disabled' = 'default'; stretch?: boolean = false (equal segments filling the parent); onCanvas?: boolean = false (track surface, selected raised, for toolbar bands)"
+    },
+    {
+      "id": "Ca1J",
+      "name": "Tabs",
+      "purpose": "Underline tabs. Current tab in text colour with a 2px accent underline sitting on the band hairline, optional mono count pills.",
+      "props": "theme?; items?: { label: string; count?: string }[] = Orders 6, Positions 3, Trades 4, GTT 0; current?: number = 0; size?: 28|36|40 = 36 (28 uses 12px labels); focusIndex?: number = -1; hairline?: boolean = true (turn off when the parent band draws the line); stretch?: boolean = true"
+    },
+    {
+      "id": "Ca1K",
+      "name": "Switch",
+      "purpose": "28 x 16 switch with a 12 knob. Off is raised with an edge outline, on is the accent.",
+      "props": "theme?; checked?: boolean = false; state?: 'default'|'focus'|'disabled' = 'default'; label?: string = '' (optional label at the right)"
+    },
+    {
+      "id": "Ca1L",
+      "name": "Checkbox",
+      "purpose": "16px checkbox, radius 4. Checked is an accent fill with an onAccent check.",
+      "props": "theme?; checked?: boolean = false; state?: 'default'|'focus'|'disabled' = 'default'; label?: string = ''"
+    },
+    {
+      "id": "Ca1M",
+      "name": "Radio",
+      "purpose": "16px radio. Checked is an accent fill with an onAccent dot.",
+      "props": "theme?; checked?: boolean = false; state?: 'default'|'focus'|'disabled' = 'default'; label?: string = ''"
+    },
+    {
+      "id": "Ca1N",
+      "name": "Slider",
+      "purpose": "4px track with an accent fill and a 14px surface knob with an edge outline. Width 100% of its parent.",
+      "props": "theme?; value?: number = 40 (0 to 100, percent along the track); state?: 'default'|'focus'|'disabled' = 'default'"
+    },
+    {
+      "id": "Ca1O",
+      "name": "Field",
+      "purpose": "Label, control slot, then a hint or an error line. Width 100%.",
+      "props": "theme?; label?: string = 'Quantity'; labelStyle?: 'micro'|'calm' = 'micro' (uppercase micro label, or 14 / 500); hint?: string = ''; error?: string = '' (replaces the hint, in loss; also set the control's own state to 'error'); disabled?: boolean = false (dims label and helper); children?: JSX slot = a number Input; aside?: JSX slot (right end of the label row)"
+    },
+    {
+      "id": "Ca1Q",
+      "name": "ControlsButtonsSheet",
+      "purpose": "Specimen sheet: Button in every variant by height by state, leading icons, stretch pair, and IconButton by height by state with toolbar examples.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca1S",
+      "name": "ControlsInputsSheet",
+      "purpose": "Specimen sheet: Input kinds by state, heights, units, Field, Textarea states, SelectTrigger states, select with its menu open, menus with shortcuts, icons, destructive rows and a dense menu.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca1T",
+      "name": "ControlsSelectionSheet",
+      "purpose": "Specimen sheet: Segmented (MIS, CNC, NRML and MARKET, LIMIT, SL, SL-M), Tabs with counts, Switch, Checkbox, Radio and Slider in off, on, focus and disabled.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a9H",
+      "name": "Components / Controls, buttons / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9I",
+      "name": "Components / Controls, buttons / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9J",
+      "name": "Components / Controls, buttons / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9W",
+      "name": "Components / Controls, inputs and menus / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9X",
+      "name": "Components / Controls, inputs and menus / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9Y",
+      "name": "Components / Controls, inputs and menus / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9Z",
+      "name": "Components / Controls, selection / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "aA0",
+      "name": "Components / Controls, selection / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "aA1",
+      "name": "Components / Controls, selection / Analyzer",
+      "page": "Pa2"
+    }
+  ],
+  "notes": "USE: import by id, e.g. import Button from 'paper:components/CaS'. Every control takes theme and must be given the same theme as its parent. Input, Textarea, SelectTrigger, Slider and Field are width 100%: wrap them in a flex box of the width you want (a 64px box for the toolbar Qty input). Button, IconButton, Segmented, Switch, Checkbox, Radio hug their content (Button and Segmented have stretch). Focus is drawn with CSS outline (2px accent, 2px offset), which works in Paper; the Tabs focus ring is an inset 2px accent frame. Icon names passed through iconName, glyphName and Menu items are plain strings handed to Icon (CaB) and Glyph (Ca6): a typo draws their dashed placeholder square. The split into three sheets (buttons, inputs and menus, selection) was needed to stay under the height limit; board heights are about 2520, 2060 and 1650. DEVIATIONS FROM SPEC SECTION 4, all deliberate and worth a decision: (1) Menu row hover uses the pressed ground, not raised, because raised is darker than overlay in Live dark and the hover was invisible; a hovered destructive row uses lossSoft. (2) Dense menus (28 rows) use 12 / 500 labels to match terminal bands; the spec only fixes 14 for the 32 row. (3) The slider track is raised plus a 1px line outline, since raised alone almost disappears on surface in Live dark. (4) Hover and pressed on the filled buttons (primary, danger, buy, sell) are the fill at 88% and 76% opacity through color-mix(token N%, transparent), as there is no hover token; on a ground other than surface or canvas check the result. color-mix with 'in srgb' and two colours does not render in Paper. (5) Secondary hover and pressed share the pressed ground and differ only by border (line against lineStrong). (6) To honour 'exactly one focused control per group', the button and icon button matrices show the focus state once per variant, at the 32 row, instead of at every height; input kinds, toggles and select each show focus once per row. (7) Inner paddings are 1px under the scale value where a 1px border is present, so outer metrics land on the scale. (8) The 44 number input swaps the stacked carets for minus and plus targets, a touch decision of mine. SOURCE GAPS: the app has no ui/radio-group.tsx and no ui/slider.tsx, so Radio and Slider follow the spec only; the app's Tabs are a pill list, redrawn as underline tabs per spec. The source Input has no number stepper of its own; the order ticket builds minus and plus buttons around the price field, which the stepper replaces. COPY: specimen copy comes from the app source or from the spec, not all of it traced to one screen. Read in the source: (List name, Search symbols..., Enter your message..., Select position, Price Type, Market, Limit, SL-M, SL-L, Quantity, Price, Trigger Price, Lot size, Tick size, the price scale menu with Alt+L, Alt+P, Alt+1, Chart snapshot Alt+Shift+S, Delete selected Del, Enable Ngrok Tunnel, Also sign out all devices, Enable trailing stop-loss, the radio labels Price, Percentage, Indexed to 100, and the error texts). From the spec: the dock tabs with counts, the Books tab names, the profile menu. Not traced to a specific screen: the button labels Save, Refresh, Cancel, Close, Delete, Logout, Docs, Download, Copy, and the words Lots and Shares, which I inferred from the ticket's quantity mode code rather than read as literal labels. Two things are illustrative rather than app screens: the rupee amount specimen (prefix ₹ on 1,24,812.35) has no field label because I did not find a rupee-prefixed input in the source, and 'Lots' and 'Shares' are shown as a segmented although the ticket draws them as two small toggle buttons. NOT VERIFIED: the rupee sign may be rendering from a fallback face rather than Geist Mono; I did not check glyph coverage. Screenshot coverage: eight boards were viewed in full; the Analyzer buttons board was viewed only in its lower half (link variant, leading icons, icon buttons), its upper variant blocks were not looked at. After the last small edits (search placeholder, segmented cell widths) I re-checked only the Analyzer inputs board in full and the Live dark selection board's segmented region, not every look again. The specimen matrices necessarily repeat the primary button, so the 'one primary per section' rule applies to screens, not to these sheets. No tokens, Ca1 or Ca2 were changed; my scratch artboard was deleted."
+}

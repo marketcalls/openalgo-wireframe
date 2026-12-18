@@ -1,0 +1,223 @@
+{
+  "components": [
+    {
+      "id": "Cc95",
+      "name": "PageStrategyBuilder",
+      "purpose": "The /strategybuilder page on ToolsShell (Ca7J): page band, symbol band, three-column workspace (library 288, analysis 576, positions 336) on 1px hairlines, the What-If strip pinned under the chart, one primary (Execute), and every Builder dialog as the shell overlay. Desktop drawn; tablet and phone take the same parts later.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (only desktop drawn); market?: 'indian'|'crypto' = 'indian' (crypto: deltaexchange, CRYPTO / BTC, fresh Bull Call Spread 26DEC26, Save Strategy, no loaded tag); state?: 'payoff'|'empty'|'loading'|'refreshing'|'stale'|'greeks'|'pnl'|'chart'|'oi'|'closed'|'whatif'|'scrolled'|'template'|'template-error'|'edit'|'save'|'clear'|'execute'|'executed' = 'payoff'; fold?: number|null = 900"
+    },
+    {
+      "id": "Cc9A",
+      "name": "PageStrategyPortfolio",
+      "purpose": "The /strategybuilder/portfolio page on ToolsShell (Ca7J): page band (Back, description, feed pill), MyTrades / Simulation tabs with counts, summary band (Cumulative P&L Stat lg + INR, n strategies, Expand All / Collapse All), a local strategy table in DataTable anatomy with expandable leg tables on raised, loading, empty and the Delete strategy? dialog. No market branch (Portfolio has none in source).",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (only desktop drawn; body width 968 reserved for tablet); state?: 'default'|'simulation'|'loading'|'empty'|'delete' = 'default' (default = MyTrades after Expand All; simulation = Simulation tab collapsed; empty = Simulation with 0; delete = dialog over MyTrades with the first strategy open); fold?: number|null = 900"
+    },
+    {
+      "id": "Cc8S",
+      "name": "SbSymbolBand",
+      "purpose": "Symbol band, 72 high: Analyzing label, Exchange / Underlying / Expiry selects, Spot, Futures (+basis), ATM IV, DTE (days to expiry), Lot Size, feed status and Refresh.",
+      "props": "theme; market?: 'indian'|'crypto'; feed?: 'live'|'refreshing'|'stale'|'idle' = 'live'; loading?: boolean (figures --); width?: number = 1200"
+    },
+    {
+      "id": "Cc8U",
+      "name": "SbLibrary",
+      "purpose": "Left column: Strategy Library (sub line, search, Bullish / Bearish / Neutral, 28-high template rows with the source's mini payoff paths, list scrolls) over Add a Position (LTP, six fields, Add Buy +1x, resolved symbol).",
+      "props": "theme; market?: 'indian'|'crypto'; height?: number = 712 (708 Analyzer); search?: 'none'|'nomatch'; add?: 'ready'|'resolving'"
+    },
+    {
+      "id": "Cc92",
+      "name": "SbAnalysis",
+      "purpose": "Centre column: tab band (Payoff, Greeks, P&L, Strategy Chart, Multi Strike OI + Portfolio), the tab panel, and the What-If Simulator strip (132, 128 in Analyzer). Greeks columns widened so the position label (+1x 29DEC26 25800PE) is not cut; P&L closed row reads Current --, Exit 101.45, Closed tag.",
+      "props": "theme; market?: 'indian'|'crypto'; height?: number = 712; tab?: 'payoff'|'greeks'|'pnl'|'chart'|'oi'; whatif?: 'rest'|'moved'; scrolled?: boolean (payoff panel scrolled to the representative table); closed?: boolean (P&L tab, leg 2 closed)"
+    },
+    {
+      "id": "Cc8P",
+      "name": "SbPayoffPlot",
+      "purpose": "Local payoff plot: price on x, P&L on y; At Expiry (text, 2px) and T+0 (text2 dashed) computed live in the component (Black-76 from leg LTPs), profit and loss fills, 1 and 2 sigma bands, spot tag, sigma captions with the app's 7% clearance rule, axis titles, watermark.",
+      "props": "theme; market?: 'indian'|'crypto'; width?: number = 576; height?: number = 440; horizon?: 'now'|'shifted' (Spot +1.5%, +2d 6h)"
+    },
+    {
+      "id": "Cc8V",
+      "name": "SbPositions",
+      "purpose": "Right column: Positions header (n/n active, Reset), Select all, 48-high leg rows (index, checkbox, B/S side tag, 1x strike+type, expiry + moneyness tag, entry price, edit and remove always visible), Positional Greeks, metrics, Breakevens, action band (Save or Update Strategy, Execute). A closed leg stays active as in source: checkbox checked and disabled, text struck through, realised P&L in place of the price.",
+      "props": "theme; market?: 'indian'|'crypto'; height?: number = 712; saved?: boolean = true (Update Strategy); closed?: boolean; margin?: 'ready'|'calculating'"
+    },
+    {
+      "id": "Cc8Z",
+      "name": "SbSeriesTab",
+      "purpose": "Strategy Chart tab (toolbar, readout, legend toggles, DrawingRail + ChartCanvas line) and Multi Strike OI tab (readout, local OI lines, legend toggles).",
+      "props": "theme; market?: 'indian'|'crypto'; kind?: 'chart'|'oi'; width?: number = 576; height?: number = 540"
+    },
+    {
+      "id": "Cc94",
+      "name": "SbDialog",
+      "purpose": "Scrim layer (full 1440 x 900 frame) with one Builder dialog: TemplateDialog Bull Call Spread (market-aware legs), the same with a strike not in the loaded chain, Edit Position (source order: expiry, strike + option type selects, Buy/Sell radios, Lot Qty, entry, exit, contract line; footer Close | Modify | delete), Update Strategy / Save Strategy, Clear the current strategy?, Execute Basket Order (entry premiums as prices, no Product Type on CRYPTO), and the basket after sending (order ids, one Failed leg, Basket partial toast). All screenshot-checked.",
+      "props": "theme; market?: 'indian'|'crypto'; kind?: 'template'|'template-error'|'edit'|'save'|'clear'|'execute'|'executed'; width?: number = 1440; height?: number = 900"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "c1YB",
+      "name": "Strategy Builder / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YK",
+      "name": "Strategy Builder / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YM",
+      "name": "Strategy Builder / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YW",
+      "name": "Strategy Builder / desktop / Live dark / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YY",
+      "name": "Strategy Builder / desktop / Live light / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1Z0",
+      "name": "Strategy Builder / desktop / Analyzer / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1ZF",
+      "name": "Strategy Portfolio / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1ZH",
+      "name": "Strategy Portfolio / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1ZJ",
+      "name": "Strategy Portfolio / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1ZT",
+      "name": "Strategy Builder / desktop / Live dark / Empty",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1ZU",
+      "name": "Strategy Builder / desktop / Live light / Loading",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1ZV",
+      "name": "Strategy Builder / desktop / Analyzer / Refreshing",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1ZW",
+      "name": "Strategy Builder / desktop / Live dark / Stale",
+      "page": "Pa9"
+    },
+    {
+      "id": "c201",
+      "name": "Strategy Builder / desktop / Live light / Greeks",
+      "page": "Pa9"
+    },
+    {
+      "id": "c202",
+      "name": "Strategy Builder / desktop / Analyzer / P&L with closed leg",
+      "page": "Pa9"
+    },
+    {
+      "id": "c203",
+      "name": "Strategy Builder / desktop / Live dark / Strategy Chart",
+      "page": "Pa9"
+    },
+    {
+      "id": "c204",
+      "name": "Strategy Builder / desktop / Live light / Multi Strike OI",
+      "page": "Pa9"
+    },
+    {
+      "id": "c20Q",
+      "name": "Strategy Builder / desktop / Analyzer / What-If moved",
+      "page": "Pa9"
+    },
+    {
+      "id": "c20S",
+      "name": "Strategy Builder / desktop / Live dark / Payoff scrolled",
+      "page": "Pa9"
+    },
+    {
+      "id": "c20T",
+      "name": "Strategy Builder / desktop / Live light / Template",
+      "page": "Pa9"
+    },
+    {
+      "id": "c20U",
+      "name": "Strategy Builder / desktop / Analyzer / Template error",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1ZL",
+      "name": "Strategy Builder / desktop / Live dark / Edit Position",
+      "page": "Pa9"
+    },
+    {
+      "id": "c215",
+      "name": "Strategy Builder / desktop / Live light / Update Strategy",
+      "page": "Pa9"
+    },
+    {
+      "id": "c216",
+      "name": "Strategy Builder / desktop / Analyzer / Clear the current strategy?",
+      "page": "Pa9"
+    },
+    {
+      "id": "c217",
+      "name": "Strategy Builder / desktop / Live dark / Execute Basket Order",
+      "page": "Pa9"
+    },
+    {
+      "id": "c218",
+      "name": "Strategy Builder / desktop / Live light / Basket partial",
+      "page": "Pa9"
+    },
+    {
+      "id": "c21J",
+      "name": "Strategy Builder / desktop / Analyzer / Crypto broker / Save Strategy",
+      "page": "Pa9"
+    },
+    {
+      "id": "c21K",
+      "name": "Strategy Builder / desktop / Live dark / Crypto broker / Execute Basket Order",
+      "page": "Pa9"
+    },
+    {
+      "id": "c21L",
+      "name": "Strategy Portfolio / desktop / Live light / Simulation",
+      "page": "Pa9"
+    },
+    {
+      "id": "c21M",
+      "name": "Strategy Portfolio / desktop / Analyzer / Loading",
+      "page": "Pa9"
+    },
+    {
+      "id": "c21R",
+      "name": "Strategy Portfolio / desktop / Live dark / Empty",
+      "page": "Pa9"
+    },
+    {
+      "id": "c21S",
+      "name": "Strategy Portfolio / desktop / Live light / Delete strategy?",
+      "page": "Pa9"
+    }
+  ],
+  "notes": "STATUS: DESKTOP COMPLETE. Paper answered every call in this job: 0 timeouts (the earlier, frozen attempt had 8). Nothing was launched, quit or restarted. finish_working_on_nodes was called on all 32 artboards.\n\nLAYOUT ON Pa9 (\"Desktop · Tools\"); every board 1440 wide, padding 0, fit-content, 924 tall (900 frame + the 24 \"Fold 900\" band):\n- Row 1, top 120000, lefts 0 / 1560 / 3120: Strategy Builder Live dark (c1YB), Live light (c1YK), Analyzer (c1YM). Kept from the first attempt.\n- Row 2, top 121324: the same / Crypto broker (c1YW, c1YY, c1Z0). Kept.\n- Row 3, top 122648: Strategy Portfolio Live dark (c1ZF), Live light (c1ZH), Analyzer (c1ZJ). New. No crypto row: the Portfolio has no market branch.\n- States row, top 123972, lefts 0 to 34320 in steps of 1560, looks rotating dark / light / analyzer: Builder Empty, Loading, Refreshing, Stale, Greeks, P&L with closed leg, Strategy Chart, Multi Strike OI, What-If moved, Payoff scrolled, Template, Template error, Edit Position, Update Strategy, Clear the current strategy?, Execute Basket Order, Basket partial, Crypto Save Strategy, Crypto Execute Basket Order; then Portfolio Simulation, Loading, Empty, Delete strategy?. Bottom edge 124896, well under 175000.\n- No leftovers and no duplicates: the first attempt left only c1YB to c1Z0 and the 8 Sb components; Cc96 belongs to another family. PageStrategyPortfolio is new as Cc9A.\n\nCHECKS: every new board screenshot at scale 1 (or 0.8 whole-board), with regions at 1.2 to 2 for the Portfolio header and both tables, every dialog, the Greeks and P&L tables, and the positions column; Analyzer and crypto main boards re-checked after the part fixes.\n\nFIXED IN THIS JOB:\n- SbDialog (Cc94) rewritten to source: no margins; no invented \"Side\" helper; Option Type is a select; Buy / Sell are radios stacked above the Lot Qty block (source order); footer Close (left) | Modify | delete in loss; all Cancel buttons outline; execute prices are the legs' entry premiums (82.10 / 110.25 / 121.60 / 82.35), not LTPs; template legs follow the market; new kinds template-error and executed.\n- SbAnalysis (Cc92): Greeks position labels were cut off (\"+1x 29DEC26 258...\"); columns re-sized so they read in full. P&L tab: the Closed tag overlapped Entry; columns re-sized, and a closed leg's Current now reads -- as in source.\n- SbPositions (Cc8V): a closed leg's checkbox was drawn unchecked while the header said 4/4 active. In source closing a leg does not clear active, so it is now checked and disabled.\n\nDRAWN LOCALLY (not a library component):\n1. SbPayoffPlot. The whole payoff plot: no registry chart draws price against P&L.\n2. Symbol band: Futures and DTE are local cells in Stat's style (a Stat foot row needs 68 px and the band is 72); Spot, ATM IV and Lot Size use Stat (Ca26); the three selects sit side by side with 8 gaps.\n3. Strategy Library: template rows with a 40 x 16 glyph from the source's own preview paths (lib/strategyTemplates.ts payoffPath); the sub line \"9 templates · click to configure\" in the body (as SectionPanel meta it was cut at 288); scroll thumb.\n4. Add a Position: header LTP cluster, sub line, resolved-symbol line; the \"+1x\" chip drawn as label text because Button has no chip slot.\n5. Payoff summary: three local cells instead of StatStrip md (at 18 px \"25,832.60, 26,167.40\" overflows a 192 cell).\n6. The scenario sentence.\n7. Greeks tab: a local table (two-line headers; DataTable headers are one line).\n8. P&L tab: a local table (the Position cell carries a Closed tag) and the Live P&L header band.\n9. Strategy Chart tab: toolbar, readout and legend around ChartCanvas (Ca1) and DrawingRail (Ca3V).\n10. Multi Strike OI tab: a local SVG with OI lines and legend toggles.\n11. What-If cells around the library Slider (Ca1N).\n12. Positions leg rows built from Checkbox, Tag and IconButton.\n13. Dialog bodies inside Dialog (Ca15): template leg rows, the edit dialog's control-plus-helper stacks, the save dialog's watchlist cards (Icon briefcase / flask-conical, selected card raised with an accent border), the execute legs table with its result lines.\n14. The Builder empty canvas (EmptyState Ca17 + three Tags).\n15. Portfolio strategy table and the nested leg tables, in DataTable's anatomy (raised header, micro labels, 8 px cell padding, grid separators, 44 / 32 rows). DataTable cannot hold a cell with a muted suffix (\"75 (1×75)\"), an inline expiry, a struck-through ticker, tags or buttons.\n16. Delete icons in loss (Portfolio rows and the Edit Position footer): IconButton (Ca1D) has no danger tone, so a loss-coloured Icon goes in its icon slot.\n17. Portfolio loading line (Spinner CaZ + \"Loading…\") and the Delete strategy? body text with the bold name inside Dialog.\nLIBRARY LIMITS (not changed, read-only):\n- Input (Ca1E) stepper shows up / down chevrons at the right; the source Lot Qty stepper is minus / input / plus. Drawn with the library stepper.\n- Radio (Ca1M) fills with the accent; the source tints Buy emerald and Sell rose. The selected label is drawn in the buy hue, 600.\n- Rail (Ca25) has no market prop, so crypto boards still show Holdings and no Leverage (spec wants Holdings hidden and Leverage shown on crypto).\n- The light scrim from the theme map is faint behind dialogs on Live light boards.\n\nLABELS NOT CONFIRMED IN SOURCE:\n- Portfolio column headers \"Strategy\", \"Updated\", \"Legs\", \"Status\", \"P&L\" and the empty action column: the source strategy rows have no header. The leg-table headers (Ticker, Trade Type, Qty, Entry Price, Current Price, Exit Price, P&L, Status) are source.\n- Portfolio loading: the feed pill reads \"Connecting\" and both tab counts read 0 while the list loads (assumed from the streaming states and items.length).\n- Order ids in Basket partial (#25121700048221, #25121700048222, #25121700048224; crypto #4118220917) are invented sample data; which leg fails is a choice.\n- Strategy Chart: toolbar value \"5m\" (source default), the Indicators glyph, the readout words \"Entry Credit\" / \"Entry Debit\"; figures computed from leg prices.\n- Multi Strike OI: leg names \"NIFTY 29 DEC 25800 PUT\" from the brief; BTC names by the same pattern; OI series are illustrative shapes.\n- Icons: What-If Reset uses 'undo-2' (source RotateCcw, not in CaB); Add Buy uses 'plus' (source PlusCircle).\n- Days Forward max \"+12d 0.9h\" (NIFTY, source formatTime from 17 Dec 14:35 to 29 Dec 15:30 IST; the brief said \"+12d 1h\"); BTC \"+9d 2.9h\" assumes a 17:30 IST expiry.\n- Confirmed in source this job: Edit Position description and helpers, \"Lot Qty\", Save Strategy description and placeholder, \"Clear the current strategy?\" body and \"Clear strategy\", template error wording (\"The required CE contract at 26100 is not available in the loaded option chain.\"), \"Basket partial: {ok} ok, {failed} failed\", \"Product Type\", \"Price Type\", Use / Symbol / Lots / Price, the unsaved basket name \"BTC Bull Call Spread 26DEC26 (2L)\", \"Saved strategies across your two watchlists.\", \"No strategies in Simulation yet.\", \"Open Strategy Builder\", \"Delete strategy?\" and its body.\n\nDEPARTURES FROM TODAY'S LAYOUT:\nBuilder\n1. Three-column workspace at 1440 x 900 with payoff, legs, Greeks, library, Add a Position and What-If above the fold. Library rows 28 high (brief 32); Library 380 / Add a Position 332 (brief 400 / 312, which cut the resolved-symbol line).\n2. A \"Positional Greeks\" summary in the Positions column repeats the Greeks tab totals (needs its own test ids, never net-*). Owner to approve.\n3. What-If strip pinned under the chart.\n4. Payoff lines: At Expiry text 2px, T+0 text2 dashed (brief asked accent dashed; accent is kept for the current tab).\n5. Buy / sell hues only on B and S tags, Add Buy and the selected Buy label; CE, PE, moneyness neutral; ATM a warning tag.\n6. Futures and ATM IV lose their green and amber; the basis \"+68.55\" is text2 mono beside the value.\n7. Positions metrics in one KeyValueList column at density 28; Max Profit signed.\n8. Moneyness tag on the leg's second line beside the expiry.\n9. Analysis tab icons dropped; Portfolio is a secondary button on the tab band.\n10. No currency caption on the Builder's Total P&L (KeyValueList has no caption slot). Open: add a slot, or put INR / USD on the Positions header.\n11. Strategy Library count on a sub line under the header.\n12. \"Clear strategy\" uses the danger variant (source: the default AlertDialog action) because it wipes every leg.\n13. P&L closed row: the source's faint rose row tint dropped and the Closed tag neutral (source rose), so colour stays on money.\n14. Save dialog: the focused name field and the selected watchlist card both carry the accent. Open: drop the focus ring on the static board if the owner wants one accent per dialog.\n15. Basket partial toast sits top-right over the header's right edge (sonner default position not confirmed).\nPortfolio\n16. The h1 \"Strategy Portfolio\" moves into the shell title; Back, the description and the feed pill share one 48 band; the pill is sentence case \"Live\" (source uppercase badge).\n17. Tab icons (Briefcase / FlaskConical) dropped; counts kept.\n18. Strategy rows become a table with column headers; the source's second line \"Updated {date} · n legs · n long · n short\" splits into Updated and Legs columns, and the word \"Updated\" moves to the header.\n19. Status uses StatusPill: open = working, partial = unknown (hollow), closed = done; leg Open / Closed / Expired likewise (Expired = off, not drawn: no sample strategy has expired).\n20. View is a secondary button with the play icon (source primary): one primary per section, and a table of primaries would break that.\n21. Leg ticker carries its expiry inline to the right (source: below) to keep 32 rows; closed tickers struck through in text3 as source.\n22. Trade Type drawn as soft buy / sell Tags \"BUY\" / \"SELL\".\n23. The main board shows MyTrades after Expand All (source starts collapsed) so the leg table is visible; the Simulation state shows rows collapsed.\n\nBRIEF DATA CORRECTED (from source logic):\n- Representative payoff table: ±10% of spot with 6 candidates, so 6 rows (NIFTY 23,411.21 to 28,613.70; BTC 5 rows) and no \"n of m shown\" line.\n- T+0 uses implied vols solved from the leg LTPs, so T+0 at spot is exactly -37.50.\n- Library count is of the filtered direction (\"9 templates\" for Bullish; brief said 38); search filters within the direction.\n- Crypto Greeks (Black-76 from LTPs): 98000CE IV 15.34, 0.58 / -51.21 / 0.000164 / 60.91; 100000CE IV 15.71, -0.27 / 44.04 / -0.000134 / -51.15; totals 0.31 / -7.17 / 0.000030 / 9.76.\n- What-If moved: NIFTY spot 26,402.64, At Expiry -2,445.00, T+2d 6h -1,578.67; BTC 99,888.69, +1,097.19, +506.74.\n- Execute Basket Order prices are leg entry premiums (ExecuteBasketDialog uses leg.price), not LTPs.\n\nSOURCE COPY KEPT, PENDING THE OWNER (brief 4.2):\n- The em dash in the payoff title \"NIFTY — 29DEC26\" and in the exit helper \"Enter Exit Price — leg will be marked as closed\".\n- \"Paper / what-if scenarios\" on the Simulation card.\n- \"above\" in the empty-canvas helper (the library is now to the left).\n- The NIFTY placeholder \"e.g. NIFTY Bull Call Spread\" also shows on the crypto Save Strategy board.\n- No currency glyph on figures (spec, market rules).\n\nCRYPTO (Builder only):\n- deltaexchange, CRYPTO / BTC / 26DEC26; international grouping on every figure and axis; Lot Size 1; Lot Qty words as source (open question 4).\n- Execute Basket Order has no Product Type (Approved finding 4, open question 3).\n- Rail limitation above: Holdings still shows, Leverage missing.\n\nFOR TABLET AND PHONE (next designer): both page components already take device; Cc9A reserves a 968 body for tablet. Brief 1.6 / 2.6 describe the restack.\n\nPROGRESS (answer to: how much work is completed?)\ntools/progress.py at 17:44 IST, before this job is counted:\nOVERALL design in Paper     ██████████░░░░░░░░░░  47.5%   48 of 101 design jobs\nFoundations                 ████████████████████ 100.0%\nComponent library           ████████████████████ 100.0%\n/trading, first pass        ████████████████████ 100.0%   42 boards\n/trading, second pass       ███████████░░░░░░░░░  57.1%   4 of 7 jobs, 69 boards\nPage briefs (no Paper)      ████████████████████ 100.0%   21 of 21 families\nOther pages, desktop        ██████████░░░░░░░░░░  52.4%   11 of 21 families\nOther pages, tablet+phone   ██░░░░░░░░░░░░░░░░░░   9.5%   2 of 21 families\nOther pages, review         ░░░░░░░░░░░░░░░░░░░░   0.0%   0 of 21 families\nOnce this job is counted (it returns paper_down false with 32 artboards):\nOVERALL design in Paper     ██████████░░░░░░░░░░  48.5%   49 of 101 design jobs\nOther pages, desktop        ███████████░░░░░░░░░  57.1%   12 of 21 families\nThis family (strategy builder):\nDesktop boards              ████████████████████ 100.0%   32 of 32 placed and screenshot-checked\n  Builder + crypto rows     ████████████████████ 100.0%   6 of 6\n  Portfolio row             ████████████████████ 100.0%   3 of 3\n  States row                ████████████████████ 100.0%   23 of 23\nFamily, all four stages     ██████████░░░░░░░░░░  50.0%   brief and desktop done; tablet+phone and review to do\nchartink-platforms was also running at 17:44, so the overall figure may read one job higher when it lands.",
+  "paper_down": false,
+  "paper_timeouts": 0
+}

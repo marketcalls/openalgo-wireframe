@@ -1,0 +1,361 @@
+{
+ "components": [
+  {
+   "id": "CcBB",
+   "name": "AdminShell",
+   "purpose": "Desktop app frame for every Admin page: library Rail expanded with Admin current, a local top bar (breadcrumb 'Admin /' in text3, page title 18/600, Jump to with Kbd Ctrl K, AccountControls with broker and initial), the page body on surface (overflow hidden), StatusStrip, the Analyzer 4px hatch tape, the quiet dashed text3 fold line labelled 'Fold 900' at the right edge, and an overlay slot for scrims, dialogs and toasts. Copy of the AlertsShell / PythonShell pattern, built because AppShell Ca39 and TopBar have no broker, initial or breadcrumb prop. Phone delegates to AppShell.",
+   "props": "theme dark|light|analyzer; device desktop|tablet|phone; current='admin'; title='Admin Dashboard'; breadcrumb ('' on /admin, 'Admin' on sub-pages); broker='zerodha'; initial='T'; width (0 = device width); height (0 = viewport 900; tall pages pass their full height); fold number|null = 900; overlay slot; children slot"
+  },
+  {
+   "id": "CcBC",
+   "name": "AdminBand",
+   "purpose": "Page band under the top bar: the page's sub line or intro at left, page actions at right, on surface with a bottom hairline (dashed in Analyzer). Replaces today's h1 row (the title lives in the top bar).",
+   "props": "theme; device; height 56|64 = 56; textWidth (0 = flexible); children slot = description (default is the Freeze sub line, pass an empty div when the page has none); actions slot"
+  },
+  {
+   "id": "CaBH",
+   "name": "AdminTable",
+   "purpose": "Local table on DataTable Ca2Z's anatomy (raised header with micro labels, grid row separators, 0 8 cell padding, 24 left padding after a right-aligned column). Built because DataTable has no in-row edit state, no expandable row with a detail block, no multi-tag or sans-tag cells, no icon cell and no verbatim status pill. Used by Freeze, Holidays, Timings, Diagnostics probes and errors, Remote MCP audit.",
+   "props": "theme; columns {label, width?, align left|right}[]; rows {cells (string | {t: text|mono|tags|status|icon|chevron|actions|input|skeleton, v, tone, strong, size, items, label, raw, name, open, value, width, mono, state, kind})[], state default|hover|edit|open, detail {pairs {label,value}[], columns, code string[]}}[]; density 28|32|36 = 32; inset 12|16 = 16; header bool = true; skeleton n = 0; empty slot. status with raw true or tone warning draws a local dot pill with the label verbatim."
+  },
+  {
+   "id": "CaBJ",
+   "name": "AdminSummaryStrip",
+   "purpose": "40px summary strip at the foot of Freeze and Holidays: cells of micro label plus mono 14/500 value on a top hairline, each cell closed by a right hairline. Replaces today's three count cards. Local because StatStrip Ca30 is the taller stacked Stat layout.",
+   "props": "theme; device (phone = equal cells); items {label, value}[] = Total Symbols 215, NFO Symbols 214, Other Exchanges 1; loading bool (value skeletons)"
+  },
+  {
+   "id": "CaBK",
+   "name": "AdminTile",
+   "purpose": "Hub link tile: 28 raised icon tile with a text2 glyph, optional count Tag (neutral soft mono) at right, title 14/600 with an always-visible arrow, description 12/16 text2, footer 'Click to manage {title.toLowerCase()}'. Hover lays raised and turns the arrow ink; loading shows a skeleton for the count. snowflake and monitor-smartphone are drawn here as lucide SVG (missing from Icon CaB).",
+   "props": "theme; icon (Icon name, or snowflake | monitor-smartphone drawn locally); title; description; count ('' hides); loading bool; state default|hover; divide none|right|bottom|both = both; padding 12|16; height (0 hugs) = 172"
+  },
+  {
+   "id": "CaBZ",
+   "name": "AdminSettingRow",
+   "purpose": "Settings row (gap A6): columns layout puts label 280 (14/500), description 640 (12/16 text2) and the control side by side for full-width settings; stack layout puts label over description with the control at right for narrow panels. Used for Device sign-in switches and Advanced fields and the Remote MCP switches.",
+   "props": "theme; layout columns|stack = columns; label; description string (children win, for inline code); labelWidth = 280; descWidth = 640; padding 12|16; divide bool = true; disabled bool; children slot; control slot"
+  },
+  {
+   "id": "CaC0",
+   "name": "AdminMcpClient",
+   "purpose": "Remote MCP client row: name 14/600, verbatim lower-case status dot pill (warning pending, profit approved, text3 revoked), 'public client' outline Tag, client id mono 12 text3, Approve (secondary 28, circle-check) and Revoke (danger-outline 28, local lucide 'ban' SVG) at right (none when revoked), 'Sends the sign-in back to {hosts}', a two-column facts grid (Scopes requested, Created, Approved, Revoked, Last used; only those set), Redirect URIs, and the unknown-address InlineAlert warning on pending clients.",
+   "props": "theme; name; clientId; status pending|approved|revoked; publicClient bool; hosts; scopes; created; approved; revoked; lastUsed ('' hides each); redirects; warning bool; busy none|approve|revoke; padding 12|16; divide bool"
+  },
+  {
+   "id": "CaBL",
+   "name": "PageAdmin",
+   "purpose": "/admin hub: band 56 with the sub line; ten AdminTiles in a 5 x 2 grid on hairlines in source order (counts on the first three only: '215 entries', '31 holidays', '7 exchanges'); 'About Admin Settings' SectionPanel with the intro and three bullets.",
+   "props": "theme; device desktop|tablet|phone (desktop drawn); state default|hover|loading; hover (title of the hovered tile) = 'Diagnostics'; fold number|null = 900"
+  },
+  {
+   "id": "CaBO",
+   "name": "PageFreezeQty",
+   "purpose": "/admin/freeze: band 56 with Upload CSV (outline, upload) and Add Entry (primary, plus); 'Freeze Quantity List' panel with '{n} entries total' and the search input; AdminTable Exchange / Symbol / Freeze Qty (mono right, Indian grouping) / Actions (pencil, trash in loss); in-row edit (number input, save, x); summary strip at the foot; Add, Upload and Delete dialogs on a scrim; empty and loading.",
+   "props": "theme; device; state default|search|saved|add|upload|delete|empty|loading; fold"
+  },
+  {
+   "id": "CaBQ",
+   "name": "PageHolidays",
+   "purpose": "/admin/holidays: band 56 with Add Holiday; 'Holiday Calendar' panel with '{n} holidays in {year}' and a year stepper (chevrons and a mono year select); AdminTable Date / Day / Description / Type (sans tags: Trading Holiday neutral soft, Settlement Holiday neutral outline, Special Session info soft) / Closed Exchanges (outline mono tags, '-' when none) / Actions; summary strip; Add Holiday dialog as Trading Holiday (nine checkboxes, CRYPTO alone on row 3) or Special Session (exchange timing rows); Delete Holiday dialog; 2027 empty; loading.",
+   "props": "theme; device; state default|add|special|delete|empty|loading; fold"
+  },
+  {
+   "id": "CaBS",
+   "name": "PageMarketTimings",
+   "purpose": "/admin/timings: band 56; three panels of 400 on hairlines: Default Timings (AdminTable with pencil, in-row edit with two time inputs, save and x), Today's Timings for 2026-12-17 (nine rows incl. CRYPTO 00:00 - 23:59), Check Timings for Date (date input, secondary Check with search, 'Timings for {date}:' and rows, or the closed sentence); 'About Market Timings' in four columns.",
+   "props": "theme; device; state default (check 2026-11-08 Muhurat)|edit|saved|weekend (2026-12-19, CRYPTO only)|closed (2026-12-25)|loading; fold"
+  },
+  {
+   "id": "CaBX",
+   "name": "PageDiagnostics",
+   "purpose": "/admin/diagnostics, a tall page: band 64 with the help line and Refresh, Download .txt, Download .md (primary); mode strip (LIVE, or ANALYZE on a dashed accent plate in Analyzer, with the source sentence); 'Latency & Connectivity Probes' full width (Run checks secondary, Last run meta, status icons profit/loss); Web server (KeyValueList, optional InlineAlert note) 480 beside Errors 720 (stat tags, Grouped/Recent Segmented, level select, search, Apply, expandable rows); Host and Hardware; Runtime, Time, Build, Brokers; Configuration (two-column KeyValueList, secret presence and strength tags) beside Databases (library DataTable).",
+   "props": "theme; device; state default|note|grouped|grouped-open|expanded|crypto|strength|notrun|running|noerrors|loading; height (whole frame) = 1850 (main boards pass 1868, Analyzer 1872; state boards 900); fold"
+  },
+  {
+   "id": "CaC1",
+   "name": "PageRemoteMcp",
+   "purpose": "/admin/remote-mcp, a tall page: band 56 with Refresh and Kill switch (danger, triangle-alert; hidden when disabled); settings 440 (StatusPill plate, description, MCP URL box with Copy, Public HTTPS origin field, three switch rows, footer with Save changes primary) beside clients 760 (counts strip with a warning dot on Pending, Pending approvals with two AdminMcpClient rows incl. the unknown-address warning, Approved clients, Revoked clients (1)); 'MCP tool call audit' full width (FilterBar, 'Showing 7 of 7 entries', AdminTable with verbatim outcome pills and an expandable row). Disabled shape, restart banner and toast, Revoke and Kill switch dialogs.",
+   "props": "theme; device; state default|disabled|restart|dirty|approving|revoke|kill|audit-open|empty-pending; height (whole frame) = 1554 (main boards pass 1572, Analyzer 1576; audit-open 1640; dialog and viewport boards 900); fold"
+  },
+  {
+   "id": "CaC4",
+   "name": "PageDeviceSignIn",
+   "purpose": "/admin/device-sign-in: band 64 with the intro ('Connected devices' underlined link) and Refresh; Settings panel with the StatusPill plate (On done, Off off, Not ready failed), the description and the status line (loss for Not ready); AdminSettingRow rows 'Device sign-in' and 'Allow devices to trade'; Advanced toggle; Advanced open with the explainer, Trusted proxies (field error), Docker gateway InlineAlert warning with 'Use local,docker_gateway', Client IP header; refusal InlineAlert loss; footer with Discard and Save changes.",
+   "props": "theme; device; state off|on|dirty|saved|advanced|field-error|refused|notready|loading = off; height (0 = 900; the Advanced board passes 948); fold"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a2EJ",
+   "name": "Admin Dashboard / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "a2EV",
+   "name": "Admin Dashboard / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "a2EW",
+   "name": "Admin Dashboard / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "a2F1",
+   "name": "Freeze Quantities / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "a2F2",
+   "name": "Freeze Quantities / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "a2F3",
+   "name": "Freeze Quantities / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "a2FE",
+   "name": "Market Holidays / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "a2FF",
+   "name": "Market Holidays / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "a2FG",
+   "name": "Market Holidays / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "a2FT",
+   "name": "Market Timings / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "a2FU",
+   "name": "Market Timings / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "a2FV",
+   "name": "Market Timings / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "a2G5",
+   "name": "Diagnostics / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "a2HM",
+   "name": "Diagnostics / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "a2HO",
+   "name": "Diagnostics / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "a2J3",
+   "name": "Remote MCP / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "a2J6",
+   "name": "Remote MCP / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "a2J8",
+   "name": "Remote MCP / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JF",
+   "name": "Device sign-in / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JG",
+   "name": "Device sign-in / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JH",
+   "name": "Device sign-in / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JM",
+   "name": "Admin Dashboard / desktop / Live dark / hover",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JO",
+   "name": "Admin Dashboard / desktop / Live light / loading",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JP",
+   "name": "Freeze Quantities / desktop / Analyzer / search and edit",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JQ",
+   "name": "Freeze Quantities / desktop / Live dark / add dialog",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JT",
+   "name": "Freeze Quantities / desktop / Live light / upload dialog",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JU",
+   "name": "Freeze Quantities / desktop / Analyzer / delete dialog",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JV",
+   "name": "Freeze Quantities / desktop / Live dark / empty",
+   "page": "PaC"
+  },
+  {
+   "id": "a2JW",
+   "name": "Freeze Quantities / desktop / Live light / loading",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KB",
+   "name": "Market Holidays / desktop / Analyzer / add trading holiday",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KC",
+   "name": "Market Holidays / desktop / Live dark / add special session",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KD",
+   "name": "Market Holidays / desktop / Live light / delete dialog",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KE",
+   "name": "Market Holidays / desktop / Analyzer / 2027 empty",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KF",
+   "name": "Market Holidays / desktop / Live dark / loading",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KG",
+   "name": "Market Timings / desktop / Live light / edit",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KH",
+   "name": "Market Timings / desktop / Analyzer / weekend",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KI",
+   "name": "Market Timings / desktop / Live dark / closed",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KR",
+   "name": "Diagnostics / desktop / Live light / web server note",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KS",
+   "name": "Diagnostics / desktop / Analyzer / probes not run",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KT",
+   "name": "Diagnostics / desktop / Live dark / crypto broker probe failed",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KU",
+   "name": "Diagnostics / desktop / Live light / grouped expanded",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KV",
+   "name": "Diagnostics / desktop / Analyzer / recent expanded",
+   "page": "PaC"
+  },
+  {
+   "id": "a2KW",
+   "name": "Diagnostics / desktop / Live dark / secret strength",
+   "page": "PaC"
+  },
+  {
+   "id": "a2L3",
+   "name": "Remote MCP / desktop / Live light / disabled",
+   "page": "PaC"
+  },
+  {
+   "id": "a2L4",
+   "name": "Remote MCP / desktop / Analyzer / restart required",
+   "page": "PaC"
+  },
+  {
+   "id": "a2L5",
+   "name": "Remote MCP / desktop / Live dark / revoke dialog",
+   "page": "PaC"
+  },
+  {
+   "id": "a2L6",
+   "name": "Remote MCP / desktop / Live light / kill switch dialog",
+   "page": "PaC"
+  },
+  {
+   "id": "a2L7",
+   "name": "Remote MCP / desktop / Analyzer / audit expanded",
+   "page": "PaC"
+  },
+  {
+   "id": "a2L8",
+   "name": "Remote MCP / desktop / Live dark / empty pending",
+   "page": "PaC"
+  },
+  {
+   "id": "a2LP",
+   "name": "Device sign-in / desktop / Live light / on",
+   "page": "PaC"
+  },
+  {
+   "id": "a2LR",
+   "name": "Device sign-in / desktop / Analyzer / dirty",
+   "page": "PaC"
+  },
+  {
+   "id": "a2LT",
+   "name": "Device sign-in / desktop / Live dark / advanced",
+   "page": "PaC"
+  },
+  {
+   "id": "a2LU",
+   "name": "Device sign-in / desktop / Live light / field error",
+   "page": "PaC"
+  },
+  {
+   "id": "a2LV",
+   "name": "Device sign-in / desktop / Analyzer / not ready",
+   "page": "PaC"
+  }
+ ],
+ "notes": "PROGRESS / HOW MUCH WORK IS DONE (answer to: \"How much work is completed? can you display the amount of work done in % terms like a progress bar?\")\nThis job, Admin family desktop (/admin, /admin/freeze, /admin/holidays, /admin/timings, /admin/diagnostics, /admin/remote-mcp, /admin/device-sign-in):\n  Main rows, 3 looks each        ████████████████████ 100.0%   7 of 7 rows, 21 boards\n  State boards                   ████████████████████ 100.0%   33 of 33 boards (the brief's section 8 plan)\n  Boards checked by screenshot   ████████████████████ 100.0%   54 of 54\n  Admin family, all devices      ███████░░░░░░░░░░░░░  33.3%   desktop done; tablet, phone and review not started\nWhole redesign (tools/progress.py run at the end of this job: it read 53.5%, 54 of 101 jobs, with admin still 'working now'; the figures below count this job as finished, as the script will once this result is recorded):\n  OVERALL design in Paper        ███████████░░░░░░░░░  54.5%   55 of 101 design jobs\n  Foundations                    ████████████████████ 100.0%\n  Component library              ████████████████████ 100.0%\n  /trading, first pass           ████████████████████ 100.0%   42 boards\n  /trading, second pass          ███████████░░░░░░░░░  57.1%   4 of 7 jobs, 69 boards\n  Page briefs (no Paper)         ████████████████████ 100.0%   21 of 21 families\n  Other pages, desktop           █████████████████░░░  85.7%   18 of 21 families (admin now included)\n  Other pages, tablet+phone      ██░░░░░░░░░░░░░░░░░░   9.5%   2 of 21 families\n  Other pages, review            ░░░░░░░░░░░░░░░░░░░░   0.0%   0 of 21 families\nBoards drawn for the other pages: 831 before this job, about 885 with these 54. Code on the openalgov3 branch: not started (waits for the owner's go-ahead).\n\nWHERE: page PaC (Desktop · System). Rows at top 180000 (Admin Dashboard), 181300 (Freeze Quantities), 182600 (Market Holidays), 183900 (Market Timings), 185200 (Diagnostics, tall 1868/1868/1872), 187472 (Remote MCP, tall 1572/1572/1576), 189448 (Device sign-in); lefts 0, 1560, 3120 (Live dark, Live light, Analyzer). States row at top 190748, lefts 0 to 49920 in steps of 1560, looks rotating, each board named '<Page title> / desktop / <look> / <state>'. Every board is 1440 wide, padding 0, height fit-content; nothing at or above top 235000 and nothing above 180000 was touched. No crypto row: no admin page branches on the market; CRYPTO is data on Timings (Default 00:00 23:59, Today's, the Saturday check) and in the Holidays dialog (ninth checkbox).\n\nDRAWN LOCALLY INSTEAD OF WITH A LIBRARY COMPONENT (library components and tokens untouched):\n1. AdminShell CcBB: copy of the AlertsShell/PythonShell pattern; AppShell Ca39 and TopBar have no broker, initial or breadcrumb prop.\n2. AdminBand CcBC: the page band (no library band with a sub-line slot and actions).\n3. AdminTable CaBH instead of DataTable Ca2Z on Freeze, Holidays, Timings, Diagnostics probes and errors, and the Remote MCP audit: DataTable has no in-row edit, no expandable detail row, no multi-tag or sans-tag cell, no icon cell (gap A5). Databases on Diagnostics uses the library DataTable.\n4. AdminSummaryStrip CaBJ (Freeze, Holidays foot strip): StatStrip Ca30 is the taller stacked Stat layout.\n5. AdminTile CaBK (hub): no link-tile component (gap A2).\n6. Lucide SVGs drawn locally in the same stroke (viewBox 24, 16px, 1.95): snowflake (Freeze tile), monitor-smartphone (Device sign-in tile), ban (Revoke buttons). Gap A1: Icon CaB lacks them.\n7. Status dot pills drawn locally where the label must stay verbatim or needs the warning tone: client 'pending' / 'approved' / 'revoked' and audit 'success' / 'error' / 'bad_arguments'. StatusPill CaV has no warning tone (gap A3) and sentence-cases its label.\n8. Remote MCP counts strip (Stat anatomy plus a warning dot before Pending; Stat Ca26 has no dot slot).\n9. AdminMcpClient CaC0 client rows and AdminSettingRow CaBZ settings rows (gap A6).\n10. Diagnostics mode strip (LIVE mono 18, or ANALYZE on a dashed accent plate on accentSoft).\n11. Description lines under SectionPanel headers (SectionPanel has no description prop); the MCP URL box; the restart banner's command block and closing sentence under an InlineAlert (InlineAlert takes only title and text); the Docker warning's 'Use local,docker_gateway' button sits under the InlineAlert (no action slot).\n12. Scrims behind Dialog Ca15 (the Dialog draws none) and the toast lane under the top bar.\n13. Holidays year stepper composed from IconButton, SelectTrigger, IconButton; the Upload dialog's native file input drawn as an outline 'Choose file' button and a mono file name.\n\nLABELS AND DATA I COULD NOT CONFIRM, OR INVENTED SAMPLE DATA:\n- 'Choose file' is the browser's native file-input label, not source copy; the file name 'NFO_freeze_dec2026.csv' is invented.\n- Freeze 'saved' state toast 'Updated freeze qty for NIFTY: 1800' follows the server-message pattern but I did not confirm the exact server string (state exists in the component, not on a board).\n- Diagnostics: the 12 error rows, their modules and messages are invented but consistent with the stat tags (ERROR 9, WARNING 3, Last 24h 4, Last 1h 1) and with Grouped (4); the traceback lines, Logger, File, Request, fingerprint and first-seen values are invented; database modified times are invented (same day).\n- Remote MCP: client ids, dates, JTI '7f3c9a21e5b84d06', IP 192.0.2.24 and the 64-hex params hash are invented; locale dates drawn as en-IN toLocaleString.\n- Device sign-in Docker gateway drawn as 192.0.2.1, not the brief's 172.18.0.1, because the job's sample-data rule asks for 192.0.2.x addresses.\n- Holidays Special Session dialog rows show the 2026 Muhurat window (14:20 to 15:30, NFO 15:40) as typed values; the dialog's own defaults are 18:00 and 19:15 (brief section 9 item 4).\n- Hub '7 exchanges' is hard-coded in the source while the calendar has nine; drawn verbatim (open question 4). 'Click to manage remote mcp' is the source's toLowerCase() output, drawn verbatim.\n- Kill switch tooltip 'Revoke every active refresh token' is hover-only and not drawn.\n\nDEPARTURES FROM TODAY'S LAYOUT (for the owner to approve; brief section 10 numbers in brackets):\n- Breadcrumb 'Admin / <title>' in the top bar replaces the back arrows and Back buttons; title icons dropped [1].\n- Hub tiles neutral, arrow always visible, 5 x 2 grid on hairlines [2].\n- Freeze and Holidays counts moved from top cards to a summary strip at the foot [8]; Freeze Qty right-aligned mono with Indian grouping [7]; Delete confirmations use a danger button [6]; holiday type tones changed [5].\n- Timings in three panels side by side; the eight exchange hues dropped (neutral mono tags); About in four columns [9].\n- Diagnostics reordered [10], and one change against the brief's own plan: Probes run full width under the mode strip (so probe names and details do not truncate), then Web server 480 beside Errors 720, then Host and Hardware in two columns (long Platform and CPU values fit), then Runtime, Time, Build and Brokers in four, then Configuration beside Databases. Mode banner neutral, Analyze on the dashed accent plate [11]. Band buttons ordered Refresh, Download .txt, Download .md so the primary sits last (source order is Refresh, .md, .txt).\n- Remote MCP in two columns [17]; counts as a strip with a warning dot [15]; clients as hairline rows instead of cards; Approve secondary, Revoke danger-outline [16]; 'Showing 7 of 7 entries' moved into the audit panel header; Apply at the far right of the FilterBar; dialog title icons dropped (no icons inside text); restart banner at the top of the clients column.\n- Device sign-in rows in three columns; Advanced fields in the description column.\n- Loading drawn as skeletons in the loaded layout instead of a page spinner [18].\n- Em dashes drawn verbatim from source copy [12]: Diagnostics help line, mode sentences, probe description, '—' latency, 'NO — using default'; Remote MCP origin helper, audit description and both dialogs. Missing values keep '—' and '-' [13]. Protocol words kept verbatim [14].\n\nLIBRARY BEHAVIOUR NOTED (not changed): DataTable's status cell sentence-cases 'present' to 'Present' on the Databases table; StatusPill does the same (the admin labels passed to it are already sentence case). Switch 'on' and input focus rings take the accent colour. The fold label 'Fold 900' sits at the right edge and overlaps content on some boards (it is an annotation); on 'Device sign-in / desktop / Live dark / advanced' (948 tall) the footer straddles the fold and the label covers part of Save changes, the small scroll the brief allows. The toast lane overlaps the band's right-hand buttons on toast boards. The Grouped errors message column is narrow (about 176px at 720) and truncates, as the source does.\n\nNOT DONE: tablet and phone layouts (each page takes device, only desktop is drawn); review pass. Component states that exist but have no board: Freeze saved, Timings saved and loading, Diagnostics running, noerrors and loading, Remote MCP dirty and approving, Device sign-in saved, refused and loading. Paper: 8 timeouts earlier in this job (a write, get_node_info x2, get_jsx_component x4, one unexpected EOF) during an outage of about 30 minutes that ended when Paper came back; none after."
+}

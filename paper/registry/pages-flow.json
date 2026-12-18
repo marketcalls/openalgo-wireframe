@@ -1,0 +1,230 @@
+{
+  "components": [
+    {
+      "id": "Ca7V",
+      "name": "FlowShell",
+      "purpose": "Frame for /flow and /flow/shortcuts. It copies the BooksShell pattern, because AppShell and TopBar take no broker or initial props. Parts: Analyzer draft tape (4px accent hatch); library Rail (expanded 240 on desktop, 56 on tablet, current 'flow'); a local top bar 48 (optional breadcrumb in text3 14, a '/', then the 18/600 title; Jump to field with Kbd Ctrl+K; AccountControls navbar with broker 'zerodha' and initial 'T'); the page body on surface; library StatusStrip (full density when the main column is 1200 or wider); an overlay layer; the fold mark. On phone it hands the frame to AppShell (phone); this path has not been drawn or checked.",
+      "props": "theme: 'dark'|'light'|'analyzer' = 'dark'; device: 'desktop'|'tablet'|'phone' = 'desktop'; current = 'flow'; title = 'Flow Editor'; crumb = '' (parent page in text3); broker = 'zerodha'; initial = 'T'; height = 0 (0 = device viewport 900/1024/844); fold: number|null = 900; overlay slot; children slot (page body)"
+    },
+    {
+      "id": "Ca7W",
+      "name": "FlowWorkflowRow",
+      "purpose": "One row of the /flow list (brief L1 to L3). 56 high, full width, grid hairline below. Columns: state mark (24; active is an 8px text dot, inactive a hollow edge ring); name 14 (600 text when active, 500 text2 when not) over a one-line 12 text2 description; StatusPill 'Last: {status}' or 'No executions' (200); updated date in mono 12 text3 (120); kebab IconButton 28 ('Workflow actions').",
+      "props": "theme; name; description ('' hides it); active: boolean = true; last: 'completed'|'failed'|'running'|'pending'|'none' = 'completed' (tones: done, failed, working, working, off); updated = '17/12/2026'; state: 'default'|'hover'|'menu'|'focus' = 'default'; device: 'desktop'|'tablet'|'phone' (tablet narrows the columns; phone not drawn)"
+    },
+    {
+      "id": "Ca7X",
+      "name": "FlowWebhookDialog",
+      "purpose": "The Webhook Settings dialog from FlowIndex, inside the library Dialog at 672. Contents: description 'Configure webhook for \"{name}\"'; Enable Webhook row with its helper and a Switch; Authentication Method choice tiles (Secret in Payload / Secret in URL with their helpers); Webhook URL and Webhook URL (with symbol) with copy buttons and the symbol hint; Webhook Secret (masked, or revealed with the eye toggle) with copy and the auth-dependent hint; Webhook URL (with secret) in URL mode only; Example Usage block, copied verbatim from the source for each auth type; footer 'Regenerate URL & Secret' (refresh-cw). A loading prop draws the spinner body. Changed this run, every $id kept: the tile, URL row and copy button helpers now carry a key (they were called twice without one, so their shared ids collided and the second tile showed 'Regenerate URL & Secret' and a duplicate 'WEBHOOK URL (WITH SYMBOL)' label); the example block is named 'Code block, scrolls sideways' with padding 12 12 16 and a 420 x 4 horizontal scroll thumb, because the source <pre> scrolls (overflow-x-auto) rather than wrapping the POST line.",
+      "props": "theme; name = 'TradingView signals to order'; auth: 'payload'|'url' = 'payload'; reveal: boolean = false; enabled: boolean = true; loading: boolean = false; url; secret; maxBody = 680 (body height before it scrolls)"
+    },
+    {
+      "id": "Ca7Z",
+      "name": "PageFlowIndex",
+      "purpose": "Page for /flow (pages/flow/FlowIndex.tsx). FlowShell titled 'Flow Editor'. Page band 56: the sub line 'Create and manage your trading automations', then the Import (outline, upload) and New Workflow (primary, plus) buttons. Below it, the list of six sample workflows as FlowWorkflowRow. Overlays for each state: row menu (Edit, Webhook, Activate/Deactivate, separator, Delete destructive), Webhook Settings, Create New Workflow, Import Workflow with the JSON error, and a copy toast. Changed this run: the copy toast sits at the viewport top right (top 48 + tape + 12, right 16) instead of right 64, where it covered the dialog's close button.",
+      "props": "theme: 'dark'|'light'|'analyzer' = 'dark'; device: 'desktop'|'tablet'|'phone' = 'desktop' (only desktop drawn); state: 'list'|'menu'|'webhook'|'webhook-url'|'create'|'import-error'|'empty'|'error'|'loading' = 'list'; fold: number|null = 900"
+    },
+    {
+      "id": "Cc81",
+      "name": "FlowNode",
+      "purpose": "One node card on the Flow canvas (brief E5). Raised ground, 1px line border, radius 6, padding 11; selected adds an accent border and a 1px accent outline. Glyph tile 20 on pressed with a 14 glyph, title 14/500, subtitle 12 text3 (mono when it starts with '{{'). Rows 16 (label text2, value text, mono when flagged, '--' when missing), an optional centred line, soft mono Tags that wrap (buy blue, sell orange, neutral). Handles 14 with a 2px ring: input on top; outputs plain, condition (True filled, False hollow, labels centred at 25% and 75% on a 22 row) or none.",
+      "props": "theme; title; subtitle; icon; text; rows: [{label, value, mono}]; line; lineAlign; tags: [{label, tone: 'buy'|'sell'|'neutral'}]; input: boolean; outputs: 'plain'|'condition'|'none'; trueLabel = 'True'; falseLabel = 'False'; state: 'default'|'hover'|'selected'; width = 200; height"
+    },
+    {
+      "id": "Cc83",
+      "name": "FlowPalette",
+      "purpose": "The node palette at the left of the editor (NodePalette.tsx). Header 48 'Nodes' / 'Drag nodes to the canvas'; six tabs in 2 x 3 (Trigger, Action, Data, Stream, Logic, Util), 28 high with an accent underline on the current one; items 44 high: tile 24 radius 4 on raised with a 16 glyph, label 14/500, description 12 text2. Every tab carries its items with the source's labels and descriptions; gate tiles read AND, OR, NOT in mono.",
+      "props": "theme; tab: 'trigger'|'action'|'data'|'stream'|'logic'|'util' = 'trigger'; hover: item label or ''; width = 240; height"
+    },
+    {
+      "id": "Cc85",
+      "name": "FlowCanvas",
+      "purpose": "The React Flow canvas, drawn locally. Dot grid every 16 in lineStrong; smoothstep edges 2px text3 dashed 5 5, the selected edge in accent with a 24 '+' button; zoom controls (plus, minus, expand, lock-open IconButtons 28 in a surface frame, radius 8) at bottom left; MiniMap 200 x 140 at bottom right (mask at 0.6 canvas, viewport on surface, nodes lineStrong, the selected node accent). The insert state draws a local category menu (Actions, Logic, Data, Utility with chevrons, Logic pressed) beside a library Menu submenu (Time Condition, Position Check, Fund Check hovered, Price Check, Time Window). Three sample graphs, centred from their node bounds: straddle (Start Daily, Fund Check, Multi-Leg NIFTY straddle, Log WARN, Telegram), tradingview (Webhook, Place Order with {{webhook.*}} fields, Telegram) and crypto (Start Interval 5m, Get Quote, Price Condition, Place Order BTCUSDFUT, Telegram).",
+      "props": "theme; graph: 'straddle'|'tradingview'|'crypto' = 'straddle'; width; height; selected: node key or ''; edge: edge key or '' (e.g. 'fund-true'); insert: boolean; minimap: boolean = true"
+    },
+    {
+      "id": "Cc88",
+      "name": "FlowInspector",
+      "purpose": "The node configuration panel at the right of the editor, 320 wide. Header 48: node title 14/600, 'Configure node', trash-2 in loss and x. Controls 28 with Field micro labels; a braces IconButton 24 beside fields that take a {{variable}} ('on' for payload fields). Bodies: Multi-Leg Options (strategy, underlying, expiry, side as buy/sell buttons, lots, product, price type, Strategy Legs box, output variable); Schedule Trigger Daily (time, day presets and day toggles, the market-hours switch with Start 09:15 / End 15:15, Calendar and its hint) and Interval (repeat every 5 Minutes); Webhook Trigger (label, URL and masked secret with copy, InlineAlert 'Webhook enabled'); Place Order with payload fields; crypto Place Order with no Product field. A mono Node ID block ends each body.",
+      "props": "theme; node: 'multileg'|'schedule'|'schedule-interval'|'webhook'|'placeorder-payload'|'placeorder-crypto' = 'multileg'; height; width = 320"
+    },
+    {
+      "id": "Cc8B",
+      "name": "FlowLogDock",
+      "purpose": "The Execution Log, docked under the canvas (brief E4). Header 36: 'Execution Log', a StatusPill plate (Ready, Executing..., Running in background, Completed, Failed), a dashed board note 'Sample log lines' (not UI; moved into the header this run because at the bottom right it sat on the fold label), '{n} log entries', '{n} errors' (loss above 0) and close. Rows 24: time mono 64, level icon, message; error rows on lossSoft. Completed has 7 sample lines; Failed has 3 ending on 'Order rejected: insufficient margin'. Ready shows EmptyState 'No logs yet' / 'Click \"Run Now\" to execute the workflow'.",
+      "props": "theme; status: 'ready'|'executing'|'background'|'completed'|'failed' = 'completed'; width = 880; height = 208; sampleNote: boolean = true"
+    },
+    {
+      "id": "Cc8H",
+      "name": "PageFlowEditor",
+      "purpose": "Page for /flow/editor/:id (FlowEditor.tsx), in the terminal frame without the rail (brief E1), 1440 x 900. Band 40 on canvas: logo mark and 'openalgo', ghost Dashboard, back arrow, 'Flow Editor /' crumb, the borderless workflow name field 240, 'Unsaved' in warning when dirty, StatusPill 'Workflow active' (E3), then Save (disabled when clean), Run Now (E2), Deactivate, the actions kebab and AccountControls toolbar (zerodha, or deltaexchange for crypto). Body: FlowPalette 240, FlowCanvas with FlowLogDock 208 under it, FlowInspector 320. Overlays: toasts at the viewport top right ('Execution completed' / 'Execution failed'), the actions Menu 224 (Show Logs, Export Workflow, Replace from JSON, Keyboard Shortcuts), the Replace from JSON dialog 672 with its error. Page states (load error, invalid ID, loading) keep only the logo and an empty band. Analyzer adds the 4px hatch tape.",
+      "props": "theme: 'dark'|'light'|'analyzer' = 'dark'; device: 'desktop'|'tablet'|'phone' = 'desktop' (only desktop drawn; the others fall back to it); market: 'indian'|'crypto' = 'indian'; state: 'default'|'run'|'failed'|'insert'|'webhook'|'payload'|'replace'|'menu'|'load-error'|'invalid'|'loading'|'schedule' (crypto) = 'default'; fold: number|null = 900"
+    },
+    {
+      "id": "Cc8I",
+      "name": "PageFlowShortcuts",
+      "purpose": "Page for /flow/shortcuts (FlowKeyboardShortcuts.tsx). FlowShell titled 'Keyboard Shortcuts' with the crumb 'Flow Editor'. Page band 56 with a back IconButton 32 and the sub line. The shortcut sections are tiled three across on hairlines (SectionPanel, header 40, rows 44, no top border on the first row, a right hairline between columns), then the Tips band at full width. Real keys use Kbd; gestures and 'Run Now' are 12/500 text2 words joined by '+'.",
+      "props": "theme: 'dark'|'light'|'analyzer' = 'dark'; device: 'desktop'|'tablet'|'phone' = 'desktop' (only desktop drawn); fold: number|null = 900"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a1NF",
+      "name": "Flow Editor / desktop / Live dark",
+      "page": "PaA"
+    },
+    {
+      "id": "a1NH",
+      "name": "Flow Editor / desktop / Live light",
+      "page": "PaA"
+    },
+    {
+      "id": "a1NI",
+      "name": "Flow Editor / desktop / Analyzer",
+      "page": "PaA"
+    },
+    {
+      "id": "c1SG",
+      "name": "Keyboard Shortcuts / desktop / Live dark",
+      "page": "PaA"
+    },
+    {
+      "id": "c1SH",
+      "name": "Keyboard Shortcuts / desktop / Live light",
+      "page": "PaA"
+    },
+    {
+      "id": "c1SI",
+      "name": "Keyboard Shortcuts / desktop / Analyzer",
+      "page": "PaA"
+    },
+    {
+      "id": "c1PP",
+      "name": "Workflow / desktop / Live dark",
+      "page": "PaA"
+    },
+    {
+      "id": "c1R7",
+      "name": "Workflow / desktop / Live light",
+      "page": "PaA"
+    },
+    {
+      "id": "c1RA",
+      "name": "Workflow / desktop / Analyzer",
+      "page": "PaA"
+    },
+    {
+      "id": "c1SA",
+      "name": "Workflow / desktop / Live dark / Crypto broker",
+      "page": "PaA"
+    },
+    {
+      "id": "c1SB",
+      "name": "Workflow / desktop / Live light / Crypto broker",
+      "page": "PaA"
+    },
+    {
+      "id": "c1SC",
+      "name": "Workflow / desktop / Analyzer / Crypto broker",
+      "page": "PaA"
+    },
+    {
+      "id": "c1TC",
+      "name": "Flow Editor / desktop / Live dark / Row menu",
+      "page": "PaA"
+    },
+    {
+      "id": "c1TD",
+      "name": "Flow Editor / desktop / Live light / Webhook",
+      "page": "PaA"
+    },
+    {
+      "id": "c1TE",
+      "name": "Flow Editor / desktop / Analyzer / Webhook URL",
+      "page": "PaA"
+    },
+    {
+      "id": "c1TG",
+      "name": "Flow Editor / desktop / Live dark / Create",
+      "page": "PaA"
+    },
+    {
+      "id": "c1TK",
+      "name": "Flow Editor / desktop / Live light / Import error",
+      "page": "PaA"
+    },
+    {
+      "id": "c1TM",
+      "name": "Flow Editor / desktop / Analyzer / Empty",
+      "page": "PaA"
+    },
+    {
+      "id": "c1TO",
+      "name": "Flow Editor / desktop / Live dark / Error",
+      "page": "PaA"
+    },
+    {
+      "id": "c1TP",
+      "name": "Flow Editor / desktop / Live light / Loading",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VB",
+      "name": "Workflow / desktop / Analyzer / Run in Analyze",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VC",
+      "name": "Workflow / desktop / Live dark / Run failed",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VD",
+      "name": "Workflow / desktop / Live light / Load error",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VE",
+      "name": "Workflow / desktop / Live dark / Insert node",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VF",
+      "name": "Workflow / desktop / Live light / Webhook Trigger",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VG",
+      "name": "Workflow / desktop / Analyzer / Payload fields",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VH",
+      "name": "Workflow / desktop / Live dark / Replace from JSON",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VI",
+      "name": "Workflow / desktop / Live light / Actions menu",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VJ",
+      "name": "Workflow / desktop / Analyzer / Invalid ID",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VL",
+      "name": "Workflow / desktop / Live dark / Loading",
+      "page": "PaA"
+    },
+    {
+      "id": "c1VN",
+      "name": "Workflow / desktop / Live light / Crypto schedule",
+      "page": "PaA"
+    }
+  ],
+  "notes": "PROGRESS (how much is done, in %):\nWhole redesign       [#########-----------] 45%   45 of 101 design jobs once this Flow desktop job is counted (tools/progress.py read 44 of 101, 43.6%, while this job was still running)\nOther pages, desktop [########------------] 38%   8 of 21 families (Flow is the 8th)\nFlow family overall  [##########----------] 50%   brief done, desktop done; tablet+phone and review not started\nFlow desktop         [###################-] 97%   31 of 32 planned desktop boards (Custom legs not drawn)\n  /flow              [####################] 100%  11 boards: 3 looks + 8 states (row menu, webhook, webhook URL, create, import error, empty, error, loading)\n  /flow/shortcuts    [####################] 100%  3 boards: 3 looks\n  /flow/editor/:id   [###################-] 94%   17 of 18 boards: 3 looks, crypto row of 3, 11 states; Custom legs missing\nFlow tablet+phone    [--------------------] 0%    not drawn; components take device and fall back to desktop\nCode on the openalgov3 branch [--------------------] 0%  not started (waits for your go-ahead)\n\nWHAT WAS DONE THIS RUN (resumed after Paper froze in the first attempt): all Paper calls answered; paper_timeouts 0.\n- Rows on page PaA (Desktop, Automate): /flow at top 120000; /flow/shortcuts 121300; editor 122600; editor crypto 123900; /flow states 125200; editor states 126500. Lefts step 1560. Nothing above 120000 touched; nothing below 175000. The scratch board from the first attempt was deleted.\n- Every board was screenshot at scale 1 (or 0.5 for simple page states), with scale 2 regions on headers, the minimap, the dialog footers, the menu and the load-error block in all three looks.\n- Fixed after checks: the MiniMap mask rendered black in light and Analyzer (color-mix in an SVG fill; now a canvas rect at 0.6 opacity); True/False labels sat on the handles and condition nodes overflowed (new 22 label row, taller nodes, nodes moved down); a double hairline under the shortcut section headers; the webhook dialog's duplicated tile and label ($id collision from helpers without keys); the /flow copy toast over the dialog close button; the 'Sample log lines' note sitting on the fold label; the load-error note grouped with its buttons.\n\nLOCAL DRAWINGS (no library part fits; all read-only library parts were wrapped, never edited): the logo mark (ink square with an onInk diamond, as the Rail draws it); the node card; the palette; the whole canvas (dot grid, smoothstep edges, handles, '+' edge button, zoom controls frame, MiniMap); the insert category menu (the submenu is the library Menu); the day toggles; copy boxes and the masked secret field; the Strategy Legs box; the Node ID block; the file row ('Choose file' / 'No file chosen'); the fold mark; scroll thumbs in the webhook dialog; the shopping-cart and package-check glyphs, drawn from the Lucide paths because they are not in the curated icon set.\n\nLABELS NOT CONFIRMED FROM SOURCE (sample or native text): the execution log lines (the executor writes them; marked on the board with a dashed 'Sample log lines' note); the Telegram message 'TradingView order placed' and the other sample messages; workflow names, descriptions, dates, URLs and the secret; 'Choose file' / 'No file chosen' (the browser's own file input words); 'No user' as the Telegram subtitle when no user is set; 'BTC perpetual breakout' and its graph.\n\nDEPARTURES FROM TODAY'S LAYOUT (each from the brief unless said):\n- E1: the editor sits in the terminal frame without the rail, with a 40 band, as /trading does.\n- E2: Run Now moved into the band. E3: the active state is a StatusPill in the band. E4: the execution log is a dock under the canvas, 208 high with 24 rows (brief said 200 and 28; 24 fits the seven-line run without a scrollbar).\n- E5: node cards on raised, not surface. The canvas dots use lineStrong (the brief says the grid colour, which was too faint to read at 1x).\n- The actions kebab keeps the source list exactly: no separator and no '?' shortcut item (the brief suggested both).\n- Replace from JSON: Replace is drawn as danger (source: default primary) because it overwrites the graph; Cancel as secondary.\n- 'Unsaved' is shown in warning colour next to the name.\n- Toasts sit at the viewport top right, as the app's toaster does by default, so in the Analyze run they cover the inspector header while shown.\n- /flow/shortcuts: sections tiled three across instead of today's single column at max-w-3xl.\n- The Multi-Leg card reads 'This Week' (OptionsMultiOrderNode) while the inspector select reads 'Current Week' (lib/flow/constants.ts). Both are kept as the source has them; the brief uses Current Week for both, and the two should agree in the build.\n- The crypto Place Order has no Product picker (to be checked against the crypto product rules); product words follow the approved list (E10).\n- The crypto second state has 'Only during market hours' on with Calendar CRYPTO, per the brief's second-state line (brief 3.7.2 has it off in the default); its Start and End show the source defaults 09:15 / 15:15.\n- Editor board names use the page title 'Workflow' so they fit Paper's 50-character name limit.\n\nNOT DRAWN: the Custom legs board (Multi-Leg with custom legs in the inspector); tablet and phone for all three routes (brief 3.6.3 and 3.6.4); the review pass.\n",
+  "paper_down": false,
+  "paper_timeouts": 0
+}

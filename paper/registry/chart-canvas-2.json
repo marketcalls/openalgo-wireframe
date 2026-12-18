@@ -1,0 +1,142 @@
+{
+  "components": [
+    {
+      "id": "Ca1",
+      "name": "ChartCanvas",
+      "purpose": "CHANGED by this task (all $ids and the original 22 props with their defaults kept). The engine-drawn /trading canvas in tokens. Changes: Analyzer candles solid with a dotted grid (1 on 3 off); canvas text in the system sans (SF Pro) as the engine draws it; engine-fixed alert colours; engine corner glyph (branding); working order lines with idle, hover, drag and close states and several orders at once; the position line and pill by market; price alerts in every state (armed, paused, triggered, disabled, expired, channel upper and lower); price levels (previous close, day high and low, bid, ask) as line, tag or both; the on-canvas SELL, quantity and BUY panel muted or live; pre-open session shading; session clock; backtest marks; comparison symbol on a percent scale with legend clearance; crosshairBar to pin the crosshair; kind 'none', which hides the bars but keeps the series' last price line and tag, for the TPO and Session Volume Profile chart types; price axis ticks now follow the engine density (max(2, min(30, round(plotHeight/32))) with the nice ladder 1, 2, 2.5, 5, 10), replacing the old nice() and the compact tick rule.",
+      "props": "theme='dark'|'light'|'analyzer'; width=1016; height=560; kind='candles'|'line'|'area'|'none' (none added); bars=92; seed=11; last=1543.25; range=0.026; volume=true; averages=true; study='none'; crosshair=true; position=true; positionPrice=1531.4; positionQty='250'; positionPnl='+2,962.50'; order=true; orderPrice=1552; orderLabel='SELL LIMIT 250'; alert=false; alertPrice=1556.5; compact=false. Added (defaults show nothing new): market='indian'|'crypto'; currency (INR, USD on crypto); symbol (RELIANCE, BTCUSDFUT on crypto); legendClear=0; crosshairBar=-1; rsiLast=61.42; countdown='00:04:52'; orders=[] ({side,type,qty,price,trigger}); orderState='idle'|'hover'|'drag'|'close'; orderFrom=0; alerts=[] ({price,state,side,title}); priceLevels=[] ({kind,price,show:'line'|'tag'|'both'}); bid=0; ask=0; tradePanel=false; oneClick=false; tradeQty ('250', '2' on crypto); tradeScale=0.72; branding=true; brandingLabel=false; sessionShading='none'|'pre'; sessionClock=false; clock ('14:35:08', '09:05:08' on crypto); backtestMarkers=false; comparison=false; comparisonSymbol (NIFTY, ETHUSDFUT on crypto); comparisonLast (26012.45, 3642.35 on crypto)"
+    },
+    {
+      "id": "Ca63",
+      "name": "ChartTimeNavigator",
+      "purpose": "The engine's time navigator over a ChartCanvas: Zoom out, Zoom in, Reset view, Move left, Move right, 26px buttons centred in the plot 10px above the lowest pane's foot, with the hovered button brightened and its tooltip and key hint.",
+      "props": "theme='dark'; width=1016; height=560; hover='zoomIn'|'none'|'zoomOut'|'resetScale'|'panLeftBar'|'panRightBar'; visible=true; study='none'"
+    },
+    {
+      "id": "Ca66",
+      "name": "ChartReplayCanvas",
+      "purpose": "Bar replay on the canvas: picking a start (wash right of the cut across every pane, accent cut on the price pane, DOM pick bar 'Select a bar to replay from' with Cancel), loading ('Loading replay history'), and playing (series ends at the playhead, trade panel hidden, alert reads Paused, quiet Replay mark).",
+      "props": "theme='dark'; width=1016; height=560; state='pick'|'loading'|'playing'; cutBar=74; study='none'; pausedAlert=true"
+    },
+    {
+      "id": "Ca69",
+      "name": "ChartDrawingStates",
+      "purpose": "Drawing interaction states drawn on the canvas in the theme's drawing colour: selected and hover handles, magnet snap ring, eraser ring, Shift-click measure with its chip, Ctrl-drag selection box, Long and Short Position tools with their chips.",
+      "props": "theme='dark'; width=1016; height=560; state='selected'|'hover'|'magnet'|'eraser'|'measure'|'boxSelect'|'longPosition'|'shortPosition'"
+    },
+    {
+      "id": "Ca6C",
+      "name": "ChartProfileCanvas",
+      "purpose": "The profile chart types: Time Price Opportunity (letters per 30-minute period, value area, POC, VAH and VAL, initial balance bracket, split) and Session Volume Profile (24 rows, up and down volume, value area, POC), over ChartCanvas kind 'none', with the TPO session context menu (Split or Unsplit this session, Create price alert, six order rows with their enable rules).",
+      "props": "theme='dark'; width=1016; height=560; kind='tpo'|'svp'; split=false; menu=false"
+    },
+    {
+      "id": "Ca6G",
+      "name": "ChartCanvasSheetLines",
+      "purpose": "Specimen sheet 'Chart canvas, lines and levels': working order lines (idle, hover, drag, close), several orders with the position, and the position pill by market (RELIANCE, BTCUSDFUT, ETHUSDFUT).",
+      "props": "theme='dark'|'light'|'analyzer'"
+    },
+    {
+      "id": "Ca6J",
+      "name": "ChartCanvasSheetLevels",
+      "purpose": "Specimen sheet 'Chart canvas, lines and levels 2': price alerts in every state, price levels as line only, tag only and line and tag, and the on-canvas trade buttons with One-Click off and on.",
+      "props": "theme='dark'|'light'|'analyzer'"
+    },
+    {
+      "id": "Ca6K",
+      "name": "ChartCanvasSheetOverlays",
+      "purpose": "Specimen sheet 'Chart canvas, overlays': the time navigator on four buttons and bar replay picking, loading and playing.",
+      "props": "theme='dark'|'light'|'analyzer'"
+    },
+    {
+      "id": "Ca6L",
+      "name": "ChartCanvasSheetDrawings",
+      "purpose": "Specimen sheet 'Chart canvas, overlays 2': the eight drawing states and the grid by look (live solid, analyzer dotted).",
+      "props": "theme='dark'|'light'|'analyzer'"
+    },
+    {
+      "id": "Ca6M",
+      "name": "ChartCanvasSheetProfiles",
+      "purpose": "Specimen sheet 'Chart canvas, overlays 3': TPO, TPO with the session menu, TPO split with Unsplit, Session Volume Profile, and session details (pre-open shading, session clock, backtest marks, comparison).",
+      "props": "theme='dark'|'light'|'analyzer'"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a11D",
+      "name": "Components / Chart canvas, lines and levels / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a11P",
+      "name": "Components / Chart canvas, lines and levels / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a11Q",
+      "name": "Components / Chart canvas, lines and levels / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "a124",
+      "name": "Components / Chart canvas, lines and levels 2 / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a126",
+      "name": "Components / Chart canvas, lines and levels 2 / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a128",
+      "name": "Components / Chart canvas, lines and levels 2 / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "a12N",
+      "name": "Components / Chart canvas, overlays / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a12O",
+      "name": "Components / Chart canvas, overlays / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a12P",
+      "name": "Components / Chart canvas, overlays / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "a12W",
+      "name": "Components / Chart canvas, overlays 2 / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a12X",
+      "name": "Components / Chart canvas, overlays 2 / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a12Y",
+      "name": "Components / Chart canvas, overlays 2 / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "a135",
+      "name": "Components / Chart canvas, overlays 3 / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a136",
+      "name": "Components / Chart canvas, overlays 3 / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a137",
+      "name": "Components / Chart canvas, overlays 3 / Analyzer",
+      "page": "Pa2"
+    }
+  ],
+  "notes": "PLACEMENT: 5 boards x 3 looks on Pa2 at top 40000, lefts (b*3+t)*1560 from 0 to 21840; every board is Board (Ca2) holding its sheet, width 1440, height fit-content. 'Chart canvas, overlays' was split into three boards (overlays, overlays 2, overlays 3) and 'lines and levels' into two, to stay near 2600px; overlays 2 is about 2610px tall. All 15 boards were screenshot and reviewed in dark, light and analyzer. TradingDesktop (aQ7, Pa3) was screenshot after the last Ca1 edit and renders correctly. No Paper timeouts. FONTS: canvas text is SF Pro (SF Pro Text and system-ui are not installed in Paper); TPO letters are Menlo (the engine asks for ui-monospace, SFMono-Regular, Menlo; SF Mono is not installed). DOM parts (pick bar, profile menu, tooltips on the DOM side) use the app tokens --font-sans and --font-mono. DESIGN DECISIONS AND GAPS FOR THE APP: (1) the app hard-codes some chart colours (alert hex in alerts/visuals.ts, the TPO gradient #2962ff/#26a69a/#f0a020/#ef5350, POC #f0a020, VAH/VAL #8892a6, IB #c8853a, SVP #248fa0/#8e3b78 and VA #2cc5c5/#ce51b0, SVP POC #ffffff); the profiles are drawn here in tokens (gradient snapped to info, profit, warning, loss, as var() cannot interpolate) while alerts keep the engine's fixed colours. (2) The replay wash: ReplayShade defaults to rgba(12,14,20,0.62) with a #3b82f6 cut and the app passes no colours, so the wash is dark even in the light theme; the design uses surface at 0.62 and an accent cut, and the app should pass theme colours. (3) SVP default colours are opaque and drawn with zOrder top; the design shows rows outside the value area at 0.5. (4) The replay pick bar (DOM, bottom-3, centred) overlaps the crosshair time tag when the cut is mid-chart and covers the time axis labels; specimens use cutBar 18 at 617 wide to show it clear, but it is a real collision in the app. (5) /trading hides spent alert lines (triggered and expired); they are drawn only for the record and the caption says so. (6) In Tag only, bid and ask tags sit under the last price tag a tick away, so they read as hidden; that is engine behaviour. (7) The legend run 'Time Price Opportunity' / 'Session Volume Profile' the app adds is DOM legend and is not drawn on these canvases. (8) Only the current session's profile is drawn; earlier sessions' profiles are not. (9) Position tool chips use the background fill, so their plate is invisible against the chart; arrowheads of the measure tool are filled in the accent (engine behaviour) while the arrow lines take the up or down tint. (10) The profile menu is drawn locally because Ca1H Menu cannot colour rows; disabled rows are at 0.5 (design-system Menu) where the app uses opacity-40; the drawing rows of the chart context menu are omitted. NOTES FOR OTHER OWNERS: ChartPane (Ca2P) should pass crosshairBar=bars-1 (or its own bar) so the crosshair lands on a bar; the Ca4V RSI patch still reads 75.65 while the canvas rsiLast default is 61.42; a 'Chart pane, confirm and replay' sheet (Ca4F, with WorkspaceReplayBar Ca3P) already exists in the chart-pane lane, so the replay specimens here should be read alongside it and not duplicated; the canvas tradePanel is the engine's on-canvas SELL/qty/BUY panel and is not the DOM QuickEntry (Ca23). UNVERIFIED OR ILLUSTRATIVE: brightness() filter and clipPath rendering were only checked by eye in Paper; the RSI '14 close' parameters; 'Vol 1.10M' in the measure chip is illustrative; the countdown being hidden during replay and the wash showing during loading are assumed from code reading, not seen running; the spec day high 1,548.90 sits slightly below the generated sample bars' peak; position-tool Size (129) is computed from the drawn geometry, not from a real account; partial-width pills on phone and tablet were not drawn. UNCLEAR SOURCE LABELS: time navigator tooltips are drawn as 'Zoom out', 'Zoom in', 'Reset view', 'Move left', 'Move right' with key hints '-', '+', 'Home' and none for Move left/right, taken from the engine's tooltip strings and keymap; the replay prompt text 'Select a bar' / 'to replay from' / 'Cancel' and 'Loading replay history' are from ChartPane.tsx; the profile menu labels 'Split this session' / 'Unsplit this session', 'Create price alert at <price>' and '<Buy|Sell> <qty> Market|Limit @ <price>|Stop @ <price>' are from ChartPane.tsx near line 1932; the 'Replay' watermark wording on the price pane is a design choice, not an app string; alert titles follow alertsModel nameFrom ('<symbol> <condition lowercased> <value>', channel as 'X and Y'). Never touched: tokens, the app or chart repositories, any component other than Ca1 and the ones listed here."
+}

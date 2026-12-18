@@ -1,0 +1,205 @@
+{
+  "components": [
+    {
+      "id": "Ca7C",
+      "name": "PageScalping",
+      "purpose": "The /scalping page, one component for every device. Desktop 1440 is drawn here exactly as before (all $ids kept). device='tablet' hands off to ScalpTablet (CcC7) and device='phone' to ScalpPhone (CcC8); a fold left at the desktop default 900 becomes 768 on tablet and 844 on phone. Place this on every board.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'options' | 'hot' | 'sl-dialog' | 'sl-error' | 'equity' | 'equity-search' | 'futures' | 'loading' | 'error' | 'underlying-list' | 'strike-list' | 'product-list' | 'oneclick-off'; fold?: number | null (900 desktop; 768 / 844 when left at 900); annotations?: boolean }"
+    },
+    {
+      "id": "CcC7",
+      "name": "ScalpTablet",
+      "purpose": "New. Tablet landscape page, 1024 wide: rail collapsed to 56, main 968, columns call | underlying | put = 312 | 344 | 312 on 1px hairlines. Session band 53 (One-Click box, Exchange, Segment, Charts switch, timeframe without its label, latency, feed pill; controls 36). Legs: contract fields with labels above 36 controls (Call Strike 280; Underlying 178 + Expiry 120; Put Strike 280), then LegQuote md (Open on the title line). Settings: one row of labelled 36 fields (Qty stepper, Product Type 184, Order Type, SL and Target presets). Deck: Buy/Sell at 44 with the leg's Set/Edit SL (36) under them, Close All Positions / F6 (44) over Cancel All Orders / F7 (36) in the centre, keys strip. Optional feed banner and 192-high chart row. Books: ScalpBooks device='tablet'. Lists open as 36-row touch lists under their field; Set SL as a touch dialog centred in the 768 viewport on a scrim; toasts at top-right 64. Page grows below 768 when content needs it (charts on) and keeps a band under the books for the board note so it never covers a row.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; state?: 'options' | 'hot' | 'sl-dialog' | 'sl-error' | 'equity' | 'equity-search' | 'futures' | 'loading' | 'error' | 'underlying-list' | 'strike-list' | 'product-list' | 'oneclick-off'; fold?: number | null (768); annotations?: boolean }"
+    },
+    {
+      "id": "CcC8",
+      "name": "ScalpPhone",
+      "purpose": "New. Phone page, 390 wide. First screen (844): PhoneStatusBar, Analyzer tape, top bar with avatar 'T', a scroll window, a pinned order dock and PhoneBottomBar (Menu current). Window shows the session band (44 One-Click box, latency, feed pill), feed banner when not live, then three LegQuote sm rows (Underlying with Underlying + Expiry, Call with Call Strike, Put with Put Strike; 44 controls on the left, price right-aligned). The dock (201; 149 in single mode) holds Net Qty and MTM, Buy Call / Sell Call, Buy Put / Sell Put and Close All Positions / Cancel All Orders, all 44. Below the fold the page continues: Set/Edit SL row (44), settings (two- and three-column 44 fields, Qty stepper, SL and Target rows), Charts switch with a 44 timeframe segmented and full-width 200-high panes stacked, then ScalpBooks device='phone' (two-line list rows). Blocks are fixed height; a block cut by the dock peeks on the first screen and is drawn whole again after the 'Scrolled on' caption. Lists are bottom sheets with 44 rows (the underlying sheet has a search field), symbol search results are 52-high two-line rows under the field, Set SL is ScalpSetSLDialog form='sheet', toasts sit just above the dock.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; state?: 'options' | 'hot' | 'sl-dialog' | 'sl-error' | 'equity' | 'equity-search' | 'futures' | 'loading' | 'error' | 'underlying-list' | 'strike-list' | 'product-list' | 'oneclick-off'; fold?: number | null (844); annotations?: boolean }"
+    },
+    {
+      "id": "Ca70",
+      "name": "ScalpingShell",
+      "purpose": "Family frame. Desktop and tablet unchanged. Phone branch now draws its own frame instead of AppShell (whose PhoneTopBar shows 'R'): PhoneStatusBar 9:41, Analyzer tape, a local top bar copied from PhoneTopBar (44 menu button, 18/600 title, AccountControls touch with initial), page body, PhoneBottomBar (current maps to 'menu' unless the page is one of its four tabs). New 'below' slot draws the page after the 844 first screen; the overlay covers the first screen; the fold label sits at the left of the line on the phone.",
+      "props": "{ theme; device?: 'desktop' | 'tablet' | 'phone'; current; title; broker; initial; height?: number; fold?: number | null; overlay?: slot; below?: slot (phone); children: slot }"
+    },
+    {
+      "id": "Ca73",
+      "name": "LegQuote",
+      "purpose": "One leg's quote. lg (desktop) unchanged. New md (tablet, 112): title line with symbol and Open right-aligned, range bar, then the price line (24/32 with SignedValue 14). New sm (phone, about 112): title line of 20 with Open, a 44 control row (action slot on the left, price 18/28 over change 12 right-aligned), range bar last.",
+      "props": "{ theme; size?: 'lg' | 'md' | 'sm'; title; symbol; last; change; percent; open; low; high; openPct; ltpPct; empty?: boolean; action?: slot }"
+    },
+    {
+      "id": "Ca75",
+      "name": "ScalpChartPane",
+      "purpose": "Chart pane with legend. Desktop unchanged. When the O H L C line would reach the price scale (it measures the values in 12px mono against width - 68), the line splits into O H and L C, so the 312 and 342 tablet panes and the 390 phone underlying pane never collide with the price tag.",
+      "props": "{ theme; width; height; state?: 'chart' | 'loading' | 'waiting' | 'failed' | 'not-selected'; title; symbol; interval; exchange; open; high; low; close; volume; change; up; last; seed; range; stateText }"
+    },
+    {
+      "id": "Ca77",
+      "name": "ScalpBooks",
+      "purpose": "Positions / Order Book / Trade Book. New device prop. desktop: the DataTable path, unchanged. tablet: header 40 with Tabs 40 and a local touch table (12px mono, 32 header, 44 position rows and 36 order and trade rows, 36 row actions; Symbol through Action fit 968, Avg Price through Sell Qty scroll with a thumb). phone: Segmented 44 for the three books, PhoneListRow rows (P&L as value, side tag, Qty, Avg, LTP, SL / TP / TSL, 44 Edit and Close; orders with status pill, type tag and id; trades with average and id) and an EmptyState when empty.",
+      "props": "{ theme; device?: 'desktop' | 'tablet' | 'phone'; tab?: 'positions' | 'orders' | 'trades'; viewport?: number; netQty?: string; mtm?: string; positions?: array; orders?: array; trades?: array }"
+    },
+    {
+      "id": "Ca79",
+      "name": "ScalpSetSLDialog",
+      "purpose": "SL, Target and Trailing editor. New form prop. dialog: desktop, unchanged. touch: tablet dialog with 36 fields and buttons and a 36 trailing row. sheet: phone bottom sheet 390 wide (grab handle, wrapping 16/24 title, 44 close, 44 fields, 44 trailing row, three equal 44 buttons each in its own flex cell, 34 safe area with home indicator).",
+      "props": "{ theme; form?: 'dialog' | 'touch' | 'sheet'; symbol; entry; ltp; side; qty; stoploss; stoplossError; trailing; step; target; targetError; existing; width }"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "c2PJ",
+      "name": "Scalping Terminal / tablet / Live dark",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2RU",
+      "name": "Scalping Terminal / tablet / Live light",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2RV",
+      "name": "Scalping Terminal / tablet / Analyzer",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2S0",
+      "name": "Scalping Terminal / tablet / Live dark / One-Click on, charts on",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TO",
+      "name": "Scalping Terminal / tablet / Live light / Set SL dialog",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TP",
+      "name": "Scalping Terminal / tablet / Analyzer / Set SL dialog, error",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TQ",
+      "name": "Scalping Terminal / tablet / Live dark / Equity, Order Book tab",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TR",
+      "name": "Scalping Terminal / tablet / Live light / Equity, symbol search",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TS",
+      "name": "Scalping Terminal / tablet / Analyzer / Futures, empty books, polling",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TT",
+      "name": "Scalping Terminal / tablet / Live dark / Loading",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TU",
+      "name": "Scalping Terminal / tablet / Live light / Feed error",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TV",
+      "name": "Scalping Terminal / tablet / Analyzer / Underlying list",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TW",
+      "name": "Scalping Terminal / tablet / Live dark / Strike list",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TX",
+      "name": "Scalping Terminal / tablet / Live light / Product Type list",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2TY",
+      "name": "Scalping Terminal / tablet / Analyzer / One-Click off toast",
+      "page": "Pa4"
+    },
+    {
+      "id": "c2RH",
+      "name": "Scalping Terminal / phone / Live dark",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UB",
+      "name": "Scalping Terminal / phone / Live light",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UC",
+      "name": "Scalping Terminal / phone / Analyzer",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UF",
+      "name": "Scalping Terminal / phone / Live dark / One-Click on, charts on",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UG",
+      "name": "Scalping Terminal / phone / Live light / Set SL dialog",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UH",
+      "name": "Scalping Terminal / phone / Analyzer / Set SL dialog, error",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UI",
+      "name": "Scalping Terminal / phone / Live dark / Equity, Order Book tab",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UJ",
+      "name": "Scalping Terminal / phone / Live light / Equity, symbol search",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UK",
+      "name": "Scalping Terminal / phone / Analyzer / Futures, empty books, polling",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UL",
+      "name": "Scalping Terminal / phone / Live dark / Loading",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UM",
+      "name": "Scalping Terminal / phone / Live light / Feed error",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UN",
+      "name": "Scalping Terminal / phone / Analyzer / Underlying list",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UO",
+      "name": "Scalping Terminal / phone / Live dark / Strike list",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UP",
+      "name": "Scalping Terminal / phone / Live light / Product Type list",
+      "page": "Pa5"
+    },
+    {
+      "id": "c2UQ",
+      "name": "Scalping Terminal / phone / Analyzer / One-Click off toast",
+      "page": "Pa5"
+    }
+  ],
+  "notes": "Progress (the user's question): this job (Scalping terminal, /scalping, on tablet and phone) is 100% done [####################] 100%: 2 new page components (ScalpTablet, ScalpPhone), 6 family components extended in place (all $ids kept, desktop unchanged), 30 of 30 boards placed (tablet 3 + 12 states, phone 3 + 12 states), every board checked by screenshot, desktop boards checked unchanged after the edits. Page design overall, counted the way the earlier small-screen jobs did (19 page families, each drawn once for desktop and once for tablet and phone = 38 stages; the registry now holds all 19 desktop families and 4 small-screen ones: public site, sign-in, agent and this scalping job = 23): about 61% [############--------] 61%. Work other builders have started but not yet written to the registry is not counted, so the real figure may be higher.\n\nPaper: file 01M9ZQK67DPVAG0T5M81QT0ZKG, pages Tablet · Terminals (Pa4) and Mobile · Terminals (Pa5). Paper answered every call; 0 timeouts. get_basic_info was called once on Pa5 (and on Pa4 earlier in the job); never on Pa2. One slip to report: two write_jsx calls (Live light and Analyzer tablet boards) went out in parallel once; both succeeded and nothing else was affected; every other call was one at a time. Nothing under openalgo was edited or run; no library component, token, ChartCanvas (Ca1) or Board (Ca2) was changed.\n\nLayout on Pa4 (tablet, every board 1024 wide, padding 0, height fit-content, fold 768): Scalping Terminal row at top 20000, lefts 0 / 1144 / 2288 = Live dark / Live light / Analyzer (768 high). States row at top 21168 (400 below), 12 boards at lefts 0 to 12584 in 1144 steps, looks rotating dark / light / Analyzer exactly as on the desktop states row; boards are 768 to about 900 high (charts on and the board-note band make them taller), so the lowest ends near 22100.\nLayout on Pa5 (phone, every board 390 wide, padding 0, height fit-content, fold 844): route 0 at lefts 0 / 510 / 1020, top 20000 (about 1690 high: first screen plus the page scrolled on). No crypto row (brief section 4: scalping is Indian F&O and equity only). States row at top 22290 (600 below the tallest), 12 boards at lefts 0 to 5610 in 510 steps, same states and looks as tablet; one-screen states (Set SL sheet, the three lists, symbol search) are 844 plus their wording note.\n\nTablet decisions: same anatomy as desktop so a trader moving between them finds everything in place. One clear primary action: the four order buttons at 44 under their legs; Close All / Cancel All are danger-outline in the centre. Set SL buttons moved from the quote title line to the deck under each leg's buy and sell (the md title line holds symbol and Open). Timeframe label dropped (the 1m / 5m / 15m segmented speaks for itself). Every touch target at least 36. Books keep all 13 key columns in view; the 5 history columns scroll inside the table, not the page. The board note sits in its own band under the books.\nPhone decisions: the first screen answers 'what is the price and how do I trade it' without scrolling: session band, the three quotes with their contract pickers, and a pinned order dock with Net Qty, MTM and all six actions at 44. Everything else scrolls under the dock: SL buttons, settings, charts (stacked full width), books as two-line lists. Nothing scrolls sideways; every target at least 44. Lists and Set SL become bottom sheets; toasts sit just above the dock so they never cover the One-Click state.\n\nLibrary gaps (worked around locally, library untouched): PhoneTopBar (Ca32) has no initial prop and shows 'R', so ScalpingShell draws a local copy with 'T'; AppShell (Ca39) phone uses that top bar, so the shell no longer uses AppShell on the phone. DataTable (Ca2Z) row actions are always 24 high, so ScalpBooks draws a local touch table on tablet. Menu (Ca1H) rows are 28 or 32, not touch size, so lists are local 36-row (tablet) and 44-row sheet (phone) lists in the Menu style. Dialog (Ca15) has a small close button; the tablet Set SL dialog keeps it (proposal: a touch size for Dialog).\n\nWording: all desktop proposals carried over and marked on the boards (One-Click ON; One-Click is off. Turn it on to trade.; banners without em dashes; SL · Target · Trailing: {symbol}; {title}: not selected). Approved changes kept (MIS · Intraday, NRML · Overnight; volume in L). New proposals, marked on the phone boards and awaiting approval: on the phone Close All Positions and Cancel All Orders drop their key hints (/ F6, / F7) and the Keys line is not shown, because a phone has no function keys; toasts sit above the order dock on the phone. Sample identity is 'trader' / 'T' only."
+}

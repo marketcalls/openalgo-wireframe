@@ -1,0 +1,64 @@
+{
+  "components": [
+    {
+      "id": "CaCQ",
+      "name": "PagePlayground",
+      "purpose": "API Playground terminal frame at 1440x900: top band, sidebar with endpoint categories and key bar, URL bar, request and response panes, logout dialog, copied toast, WebSocket layout. Props: theme, device, market (indian|crypto), state (main|empty|loading|error|logout|copied|ws|ws-idle), fold.",
+      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; market: indian|crypto; state: main|empty|loading|error|logout|copied|ws|ws-idle; fold: number|null"
+    },
+    {
+      "id": "CaCO",
+      "name": "PageWebsocketTest",
+      "purpose": "WebSocket Console test page: stream band, stat strip, symbols panel with chips and bulk buttons, console (Parsed/Raw), two quote cards with depth ladder, Order Updates panel. Props: theme, device, market (indian|crypto), state (main|offline|depth20|depth30|depth50), fold.",
+      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; market: indian|crypto; state: main|offline|depth20|depth30|depth50; fold: number|null"
+    },
+    {
+      "id": "CaCM",
+      "name": "PageWebsocketOrder",
+      "purpose": "Order Stream page: stat strip, order updates table with six sample orders from spec section 7, console. Props: theme, device, state (main|connected|offline), fold.",
+      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; state: main|connected|offline; fold: number|null"
+    },
+    {
+      "id": "CaCK",
+      "name": "PageChartTest",
+      "purpose": "Chart Test page: four chart panes (RELIANCE, NIFTY, BANKNIFTY, HDFCBANK, 1m), each drawn with ChartCanvas, plus search, empty, loading, error and toast states. Props: theme, device, state (main|empty|search|loading|error|toast), fold.",
+      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; state: main|empty|search|loading|error|toast; fold: number|null"
+    }
+  ],
+  "artboards": [
+    {"id": "a35S", "name": "Playground / desktop / Live dark", "page": "PaC"},
+    {"id": "a35U", "name": "Playground / desktop / Live light", "page": "PaC"},
+    {"id": "a35W", "name": "Playground / desktop / Analyzer", "page": "PaC"},
+    {"id": "a35Y", "name": "Playground / desktop / Live dark / Crypto broker", "page": "PaC"},
+    {"id": "a360", "name": "Playground / desktop / Live light / Crypto broker", "page": "PaC"},
+    {"id": "a362", "name": "Playground / desktop / Analyzer / Crypto broker", "page": "PaC"},
+    {"id": "a374", "name": "Playground / desktop / Live dark / Empty, no key", "page": "PaC"},
+    {"id": "a377", "name": "Playground / desktop / Live dark / 400 Error", "page": "PaC"},
+    {"id": "a37A", "name": "Playground / desktop / Live dark / Confirm Logout", "page": "PaC"},
+    {"id": "a37E", "name": "Playground / desktop / Live dark / WebSocket, authenticated", "page": "PaC"},
+    {"id": "a37G", "name": "Playground / desktop / Live dark / WebSocket, idle", "page": "PaC"},
+    {"id": "a34I", "name": "WebSocket Test / desktop / Live dark", "page": "PaC"},
+    {"id": "a364", "name": "WebSocket Test / desktop / Live light", "page": "PaC"},
+    {"id": "a366", "name": "WebSocket Test / desktop / Analyzer", "page": "PaC"},
+    {"id": "a368", "name": "WebSocket Test / desktop / Live dark / Crypto broker", "page": "PaC"},
+    {"id": "a36A", "name": "WebSocket Test / desktop / Live light / Crypto broker", "page": "PaC"},
+    {"id": "a36C", "name": "WebSocket Test / desktop / Analyzer / Crypto broker", "page": "PaC"},
+    {"id": "a36Q", "name": "WebSocket Test / desktop / Live dark / DEPTH 20", "page": "PaC"},
+    {"id": "a36S", "name": "WebSocket Test / desktop / Live dark / DEPTH 30", "page": "PaC"},
+    {"id": "a36U", "name": "WebSocket Test / desktop / Live dark / DEPTH 50", "page": "PaC"},
+    {"id": "a36W", "name": "WebSocket Test / desktop / Live dark / Offline", "page": "PaC"},
+    {"id": "a33M", "name": "Order Stream / desktop / Live dark", "page": "PaC"},
+    {"id": "a33U", "name": "Order Stream / desktop / Live light", "page": "PaC"},
+    {"id": "a33W", "name": "Order Stream / desktop / Analyzer", "page": "PaC"},
+    {"id": "a36Y", "name": "Order Stream / desktop / Live dark / Offline", "page": "PaC"},
+    {"id": "a371", "name": "Order Stream / desktop / Live dark / Connected, not subscribed", "page": "PaC"},
+    {"id": "a334", "name": "Chart Test / desktop / Live dark", "page": "PaC"},
+    {"id": "a33I", "name": "Chart Test / desktop / Live light", "page": "PaC"},
+    {"id": "a33K", "name": "Chart Test / desktop / Analyzer", "page": "PaC"},
+    {"id": "a37I", "name": "Chart Test / desktop / Live dark / Empty", "page": "PaC"},
+    {"id": "a37K", "name": "Chart Test / desktop / Live dark / Search open", "page": "PaC"},
+    {"id": "a37M", "name": "Chart Test / desktop / Live dark / Pane history error", "page": "PaC"},
+    {"id": "a37O", "name": "Chart Test / desktop / Live dark / Already added toast", "page": "PaC"}
+  ],
+  "notes": "Developer pages job, desktop only (tablet and phone left for a later designer). Page PaC on Paper file 01M9ZQK67DPVAG0T5M81QT0ZKG. Lefts 0 / 1560 / 3120; row tops 240000 (Playground), 241300 (Playground crypto), 242600 (WebSocket Test), 243900 (WebSocket Test crypto), 245200 (Order Stream), 246500 (Chart Test), 247800 (states row 1: WebSocket Test DEPTH 20/30/50 and Offline plus Order Stream Offline/Connected, drawn at 0/1560/3120 and as further lefts), 249100 (states row 2), 250400 (states row 3), 251700 (states row 4), 253000 (states row 5). Every row is 1440 wide, height fit-content.\n\nScreenshot status: verified in Live dark and Analyzer for Chart Test, Order Stream, Playground (main, analyzer, crypto dark), WebSocket Test (dark main, crypto dark after the stat/OHLC nowrap fix), and the logout state. NOT screenshotted after last edits: all Live light boards, the WebSocket Test analyzer and crypto light/analyzer boards, Order Stream analyzer and light, Playground light and crypto light/analyzer, the depth 20/30/50 and offline states, and the states on rows 3 to 5 other than logout. Those should be checked by the owner or in a follow-up pass.\n\nLocal drawings (not from the library): Playground Code/JsonPane (monochrome), RequestTab, EndpointList, UrlBar, the Mark placeholder in the band, the Fold mark in PagePlayground, WebSocket quote cards, ModeToggle chips, depth ladder, symbol chips, stat strips (no dots in stat captions), the Order Updates header, the console rows.\n\nInvented or unconfirmed sample values: order ids (2601170034512 in the crypto response), response bodies for quotes and placeorder endpoints, the 'Rejected by broker' info text, WebSocket subscribe JSON, tick times, the crypto BTCUSDFUT and ETHUSDFUT prices and the crypto ladder values, the broker names (zerodha, deltaexchange). Session count '3 sessions' and '862 messages' are sample numbers.\n\nDepartures from current layout: analyzer mode uses a solid 4px accent tape instead of a hatch pattern (the library tape is solid in this build); stat strip and Order Updates header carry no status dot where the component has no slot; states are drawn on Live dark only; the DEPTH 30 board shows 'Market Depth (5/5)' as an honest fallback because the feed serves 5 levels, with a console warning line; the depth 50 and 20 boards show the requested level count in the header.\n\nWording: 'API Playground' in the page title, with the proposal to drop the '[WS-TEST]' tag. No em or en dashes in copy. Sentence case. 'Live', 'Analyze' and 'Sandbox' used where mode words appear; never 'paper trading' or 'arm'. Fake API key only: sample-api-key-not-real-0000000000000000. Username 'trader' initial 'T' (initial shown as T).\n\nOwner questions and proposals (P1 to P10) are listed in the brief sections 9 to 11; this pass did not re-read sections 9 to 11 in full, so those items need a check before sign-off.\n\nProcess notes: one Paper call was sent in parallel with another once (update_styles with write_jsx on the Chart Test Live light artboard); it did not fail. The Paper MCP server reported a connection failure once during the final pass; finish_working_on_nodes succeeded afterwards. paper_timeouts 0; paper_down false."
+}

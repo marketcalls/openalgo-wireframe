@@ -1,0 +1,435 @@
+{
+  "components": [
+    {
+      "id": "Cc8J",
+      "name": "ToolAutoToggle",
+      "purpose": "The Auto refresh toggle of GEX, IV Smile and Strike Profile. Off: 32 outline reading 'Auto: OFF'. On: accentSoft ground, accent text and a 40% accent outline reading 'Auto: ON' (brief 0.2: the accent marks what is on). Drawn locally because Button has no on state with accentSoft.",
+      "props": "theme?: 'dark'|'light'|'analyzer'; on?: boolean = false; disabled?: boolean = false (no expiry yet); size?: 28|32|36|44 = 32"
+    },
+    {
+      "id": "Cc8K",
+      "name": "SeriesLegendItem",
+      "purpose": "A chart legend entry: swatch plus 12 label. As a 28 toggle (straddle pages: pressed ground and 500 text when on; text3 with the swatch at 40% when off) or as a quiet key in a panel header (GEX OI Walls, IV Smile legend).",
+      "props": "theme?; label?: string = 'Straddle'; swatch?: 'line'|'thick'|'dashed'|'bar'|'split' = 'thick'; tone?: 'text'|'text2'|'text3'|'profit'|'loss'|'info'|'warning'|'accent' = 'text'; toggle?: boolean = true; on?: boolean = true"
+    },
+    {
+      "id": "Cc8L",
+      "name": "BoardNote",
+      "purpose": "A band under a board, outside the screen, that labels the decisions (D1 to D10) and findings (F1 to F4) the board draws, and on state boards what the state shows. A tag starting with F also reads 'Finding, not in the app' in warning. Placed under every Strike Profile, IV Smile, OI Profile and Arbitrage board and every state board of this job.",
+      "props": "theme?; title?: string; items?: {tag: string; text: string}[]; width?: number = 1440"
+    },
+    {
+      "id": "Cc8M",
+      "name": "ToolTable",
+      "purpose": "Family table in DataTable's anatomy with what DataTable lacks: info and warning tones, an inline suffix ('ATM', '(ATM)'), two-line cells (sub), freshness dots, neutral and outline tags, outline row buttons (Trade) and an empty row sentence. Used for the GEX Table, IV Near ATM and the Arbitrage Opportunities table.",
+      "props": "theme?; columns?: {label, width?, align?: 'left'|'right'}[]; rows?: (string | {v, tone?, mono?, strong?, sub?, suffix?, suffixTone?, dot?, tag?, tagVariant?, tagMono?, button?, disabled?})[][]; density?: 28|32|44 = 28; current?: number = 1; hover?: number = -1; footer?: cell[] = []; inset?: 12|16 = 16; empty?: string = ''; header?: boolean = true"
+    },
+    {
+      "id": "Cc8Q",
+      "name": "StraddlePlot",
+      "purpose": "The straddle engine pane drawn in the /trading chart-engine look. mode straddle: the Straddle line in text 2px (D1). mode pnl: the P&L baseline split at zero, profit above and loss below. Spot (text2 1px) and Synthetic Fut (text3 1px dashed) on a left scale that exists only while one is on (D10). Drawn locally because ChartCanvas colours the last-value tag by bar direction and has no left price scale. Crypto P&L noise lowered to 3 this run. Crypto P&L noise lowered to 3 this run.",
+      "props": "theme?; market?: 'indian'|'crypto' = 'indian'; mode?: 'straddle'|'pnl' = 'straddle'; width?: number = 1200; height?: number = 663; main?: boolean = true; spot?: boolean = false; synthetic?: boolean = false; crosshair?: boolean = false; empty?: boolean = false; branding?: boolean = true"
+    },
+    {
+      "id": "Cc8T",
+      "name": "PageStraddleChart",
+      "purpose": "/straddle Straddle Chart. ToolsShell frame, ToolControlBand with Exchange 96, Underlying 140, Expiry 140, Interval 88, Days 96 and Refresh; StatStrip readouts; a 40 legend band; StraddlePlot filling the rest. The loading veil uses color-mix(surface 60%, transparent) (fixed this run). State boards: series (Spot and Synthetic Fut on). The loading veil uses color-mix(surface 60%, transparent) (fixed this run). State boards: series (Spot and Synthetic Fut on).",
+      "props": "theme?; device?: 'desktop'|'tablet'|'phone' = 'desktop' (desktop drawn; tablet and phone owed); market?: 'indian'|'crypto' = 'indian'; state?: 'default'|'series'|'loading'|'picker'|'toast' = 'default'; fold?: number|null = 900"
+    },
+    {
+      "id": "Cc8W",
+      "name": "PageStraddlePnl",
+      "purpose": "/straddlepnl Straddle PnL Simulator. One local 48 control band (picker, Lot Size, Lots, Adj Points, Qty, Simulate primary), StatStrip summary, legend band, StraddlePlot pnl, Trade Log SectionPanel with DataTable density 32 and neutral Type tags (D2). The Running simulation... overlay uses color-mix(surface 60%, transparent) (fixed this run; the in-srgb form did not render). Desktop band Exchange select is 96. The Running simulation... overlay uses color-mix(surface 60%, transparent) (fixed this run; the in-srgb form did not render). Desktop band Exchange select is 96.",
+      "props": "theme?; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; state?: 'default'|'hover'|'simulating'|'empty'|'toast' = 'default'; fold?: number|null = 900"
+    },
+    {
+      "id": "Cc91",
+      "name": "PageVolSurface",
+      "purpose": "/volsurface Vol Surface. Local band (Exchange, Underlying, Strikes, four readouts inline, Load Surface primary); expiry chip row (selected = accentSoft); the placeholder surface image for the look with the axis titles and a local IV % colour bar.",
+      "props": "theme?; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; state?: 'default'|'hover'|'empty'|'select'|'loading'|'leaveout' = 'default'; fold?: number|null = 900"
+    },
+    {
+      "id": "Cc96",
+      "name": "ToolStatStrip",
+      "purpose": "StatStrip md that adds info and warning value tones for a quantity that is not money (D3: Net GEX, Skew). Normal cells render the library Stat (Ca26) anatomy.",
+      "props": "theme?; items?: {label, value, tone?: 'auto'|'text'|'profit'|'loss'|'info'|'warning'}[]"
+    },
+    {
+      "id": "Cc97",
+      "name": "GexBars",
+      "purpose": "The GEX Plotly bar charts drawn in tokens. kind oi: Call OI (lots) profitSoft/profit and Put OI (lots) lossSoft/loss bars (D1). kind net: Net GEX bars in info (0 or above) and warning (below) (D3). Dashed accent ATM line; optional x-unified hover band.",
+      "props": "theme?; market?: 'indian'|'crypto' = 'indian'; kind?: 'oi'|'net' = 'oi'; width?: number = 600; height?: number = 372; hover?: boolean = false"
+    },
+    {
+      "id": "Cc98",
+      "name": "PageGexDashboard",
+      "purpose": "/gex GEX Dashboard. ToolControlBand, ToolStatStrip, two 600 chart panels titled with the Plotly titles (D9), three top-5 panels, and the GEX Table (ToolTable, ATM current row, Total footer). Runs below the fold with the whole table. Crypto row drawn in the GEX Dashboard boards.",
+      "props": "theme?; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; state?: 'default'|'auto'|'loading'|'select'|'empty'|'toast' = 'default'; fold?: number|null = 900"
+    },
+    {
+      "id": "CbCB",
+      "name": "StrikeProfilePane",
+      "purpose": "One Strike Profile pane (GEX or DEX) drawn in tokens. Two 32 control rows (Data: Exposure GEX|DEX, View Table|Chart, Range ±2%|±5%|±10%|All; Table: Peaks All|Max|Off, Shade Global|Per expiry, copy IconButton), a 36 readouts row (NET GEX or NET DEX in info or warning with the near date, Flip, C wall, P wall), then either the heatmap table (raised 40 header with DTE and date per expiry, 84 Strike column, six expiry columns, 28 rows; positive cells tint info and negative tint warning in alpha steps color-mix(token 4..64%, transparent); peak cells solid with on-fill text; ATM row with dashed accent rules and a 2px accent rule; the window scrolled to centre ATM with a scrollbar thumb; raised Net footer) or the chart view (horizontal bars per strike, Spot and Flip lines, x title 'Net GEX, Rs crore, sum of 6 expiries'). mode norange shows 'No strikes in this range'; mode tooltip shows the cell title as a Popover 256 under the 26,100 peak. Drawn locally because DataTable has no heatmap cell.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; market?: 'indian'|'crypto' = 'indian' (crypto: BTC 103,000 to 93,500 step 500, ATM 98,500, ±5%, 1 to 9 DTE 18 to 26 Dec); metric?: 'gex'|'dex' = 'gex'; view?: 'table'|'chart' = 'table'; width?: number = 600; height?: number = 720; mode?: 'default'|'norange'|'tooltip' = 'default'"
+    },
+    {
+      "id": "CbCC",
+      "name": "PageStrikeProfile",
+      "purpose": "/strikeprofile Strike Profile. ToolsShell (breadcrumb Tools, initial T), ToolControlBand (Exchange 96, Underlying 160, Expiries SelectTrigger 176 reading '6 of 18 expiries' or '6 of 31 expiries', Panes Segmented 1|2, Auto toggle Cc8J in the end slot, Refresh primary), a 56 context band (info line: spot, As of 17 Dec 2026 14:35 IST, 6 of 6 expiries loaded; the units sentence), then two StrikeProfilePane (GEX and DEX) at 599 and 600. States: popover (Expiries Popover with Nearest 20 / Nearest 6 / Nearest, the expiry checklist, '20 selected', Apply), chart, norange, tooltip, loading ('Loading 6 expiries. Each expiry is one option chain, so this can take a few seconds.'), empty ('No strike profile loaded'), prompt ('Select an underlying and expiries to view the strike profile'), copied ('Table copied' toast) and copyerror ('Could not copy the table. Your browser blocked clipboard access.'). The fetch error toast 'Failed to fetch strike profile' is drawn in the empty state.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (desktop drawn; tablet and phone to be added on the same component); market?: 'indian'|'crypto' = 'indian' (indian: zerodha, NFO, NIFTY 26,012.45; crypto: deltaexchange, CRYPTO, BTC 98,412.50); state?: 'default'|'popover'|'chart'|'norange'|'tooltip'|'loading'|'empty'|'prompt'|'copied'|'copyerror' = 'default'; fold?: number|null = 900"
+    },
+    {
+      "id": "CbCE",
+      "name": "PageIvSmile",
+      "purpose": "/ivsmile IV Smile. ToolsShell, ToolControlBand (Exchange 96, Underlying 160, Expiry 160, Auto toggle, Refresh), ToolStatStrip (Spot, ATM, ATM IV, Skew (25d) in info, D3), a SectionPanel 800 'NIFTY 29DEC26 - IV Smile' with the Call IV (profit) and Put IV (loss) legend (D1) holding IvSmilePlot, and a SectionPanel 400 'IV Near ATM' with ToolTable (Strike, Call IV, Put IV, Diff (PE-CE) in info; ATM row current with '(ATM)'; the list scrolls, thumb drawn). States: auto (Auto: ON), hover (x unified label and mode bar), loading ('Loading IV Smile data...'), prompt ('Select an underlying and expiry to view IV Smile'), empty ('No IV data available'), toast ('Failed to fetch IV Smile data').",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (desktop drawn; tablet and phone to be added on the same component); market?: 'indian'|'crypto' = 'indian' (crypto: BTC 26-DEC-26, Spot 98,412.50, ATM 98,000, ATM IV 15.71%, Skew +2.26%); state?: 'default'|'auto'|'hover'|'loading'|'prompt'|'empty'|'toast' = 'default'; fold?: number|null = 900"
+    },
+    {
+      "id": "CbCF",
+      "name": "PageOiProfile",
+      "purpose": "/oiprofile OI Profile. ToolsShell, ToolControlBand (Exchange 96, Underlying 160, Expiry 160, Interval 88 '5m', Refresh; no Auto, as the source), ToolStatStrip (Spot, ATM, Lot Size, Futures, Interval, Candles), and a SectionPanel 'NIFTY 29DEC26 - Futures with OI Profile' with a CE / PE key holding OiProfileFigure. States: hover (bar label '26,100 CE / OI: 13,98,800' and mode bar), warning (the service's partial OI-change sentence as a warning toast), loading ('Loading OI Profile data...'), prompt (no expiry yet), empty ('No data available'), toast ('Failed to fetch OI Profile data').",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (desktop drawn; tablet and phone to be added on the same component); market?: 'indian'|'crypto' = 'indian' (crypto: BTC, BTCUSDFUT, Lot Size 1, 5m, 1,440 candles); state?: 'default'|'hover'|'warning'|'loading'|'prompt'|'empty'|'toast' = 'default'; fold?: number|null = 900"
+    },
+    {
+      "id": "CbCH",
+      "name": "PageArbitrage",
+      "purpose": "/arbitrage Arbitrage (Indian only: the service scans NFO, MCX, BFO and CDS futures, so there is no crypto row). ToolsShell; a 56 page band (the source subtitle, a local feed tag with a dot: 'Live' profit or 'REST fallback (after-hours)' warning, Refresh universe secondary or 'Loading…'); a 48 filter band (FILTERS, Exchange SelectTrigger 112, Pair type 144, Min spread % Input number 96, Underlying Input search 200, Switch 'Two-sided quotes only'); an Opportunities SectionPanel (meta '486 of 486 pairs · universe 2:35:08 pm') with ToolTable density 44 and 14 rows (#, Underlying with freshness dot, Exch tag, Type outline tag, Near and Far bid / ask with expiry sub, Net, Spread % profit or loss, Direction, Trade outline button, disabled when stale). Trade dialog 512 'NIFTY calendar spread' (Direction select, Lots, Price type LIMIT|MARKET, Product NRML; BUY and SELL legs with qty and limit price; Executable net and % of near mid; Cancel and Place spread order) over a canvas 72% scrim. States: dialog, market (MARKET price type, prices hidden), validation ('Enter valid limit prices for both legs' toast, far price Input in error), placed ('Spread order placed: 2/2 legs', plus ' (analyzer)' in Analyzer), rest (REST fallback), empty ('No pairs match the current filters (or no live quotes yet).'), error ('Failed to load arbitrage universe' in loss), loading ('Loading futures universe…').",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (desktop drawn; tablet and phone to be added on the same component); state?: 'default'|'dialog'|'market'|'validation'|'placed'|'rest'|'empty'|'error'|'loading' = 'default'; fold?: number|null = 900 (no market prop: Indian exchanges only)"
+    },
+    {
+      "id": "CaCN",
+      "name": "IvSmilePlot",
+      "purpose": "The IV Smile Plotly chart drawn in tokens: Call IV (profit) and Put IV (loss) 1.5px lines with small markers, dashed text2 Spot line labelled 'Spot 26,012.45', dotted accent ATM line, horizontal grid, y title 'Implied Volatility (%)' and x title 'Strike Price' set horizontally, mono 12 ticks. hover adds the x unified spike, ringed points, the hover label (strike, then Strike / Call IV and Strike / Put IV) and the mode bar (IconButtons). Sample curve: call(m) = a + b·m + q·m², m = (K − ATM)/1000.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; market?: 'indian'|'crypto' = 'indian' (indian: 24,750 to 27,250 step 50, y 7 to 14%; crypto: 92,000 to 104,500 step 500, y 15 to 20%); width?: number = 799; height?: number = 663; hover?: boolean = false"
+    },
+    {
+      "id": "CaCP",
+      "name": "OiProfileFigure",
+      "purpose": "The OI Profile Plotly figure drawn in tokens: three tiles on hairlines sharing one price scale (64 at the right, title 'Price / Strike'): 5m candles in profit and loss (48% of the width), the CE <-> PE OI butterfly (profitSoft right, lossSoft left, D1) and the CE <-> PE Change (D) butterfly at 60% opacity; dashed accent ATM line labelled 'ATM 26,000'; time ticks inside the candle tile; axis titles Time, CE <-> PE OI, CE <-> PE Change (D). hover fills the biggest CE OI bar solid and shows its label and the mode bar (kept left of the scale title).",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; market?: 'indian'|'crypto' = 'indian' (indian: NIFTY29DEC26FUT, 289 candles 14 to 17 Dec, chain 25,000 to 27,000 step 50; crypto: BTCUSDFUT, 1,440 candles 12 to 17 Dec, chain 88,000 to 108,000 step 500); width?: number = 1200; height?: number = 663; hover?: boolean = false"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "c1W9",
+      "name": "Straddle Chart / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WC",
+      "name": "Straddle Chart / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WD",
+      "name": "Straddle Chart / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WI",
+      "name": "Straddle Chart / desktop / Live dark / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WJ",
+      "name": "Straddle Chart / desktop / Live light / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WK",
+      "name": "Straddle Chart / desktop / Analyzer / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WR",
+      "name": "Straddle PnL Simulator / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WU",
+      "name": "Straddle PnL Simulator / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WV",
+      "name": "Straddle PnL Simulator / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WW",
+      "name": "Straddle PnL Simulator / desktop / Live dark / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WX",
+      "name": "Straddle PnL Simulator / desktop / Live light / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1WY",
+      "name": "Straddle PnL Simulator / desktop / Analyzer / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XB",
+      "name": "Vol Surface / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XE",
+      "name": "Vol Surface / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XF",
+      "name": "Vol Surface / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XK",
+      "name": "Vol Surface / desktop / Live dark / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XL",
+      "name": "Vol Surface / desktop / Live light / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XM",
+      "name": "Vol Surface / desktop / Analyzer / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YD",
+      "name": "GEX Dashboard / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YG",
+      "name": "GEX Dashboard / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YH",
+      "name": "GEX Dashboard / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YI",
+      "name": "GEX Dashboard / desktop / Live dark / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YJ",
+      "name": "GEX Dashboard / desktop / Live light / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YL",
+      "name": "GEX Dashboard / desktop / Analyzer / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "b31L",
+      "name": "Strike Profile / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "b31P",
+      "name": "Strike Profile / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "b31R",
+      "name": "Strike Profile / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "b31U",
+      "name": "IV Smile / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "b31Z",
+      "name": "IV Smile / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "b321",
+      "name": "IV Smile / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "b323",
+      "name": "OI Profile / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "b325",
+      "name": "OI Profile / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "b327",
+      "name": "OI Profile / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "b32B",
+      "name": "Arbitrage / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "b32D",
+      "name": "Arbitrage / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "a32J",
+      "name": "Arbitrage / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "a339",
+      "name": "Strike Profile / desktop / Live dark / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a33C",
+      "name": "Strike Profile / desktop / Live light / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a33F",
+      "name": "Strike Profile / desktop / Analyzer / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a343",
+      "name": "IV Smile / desktop / Live dark / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a34B",
+      "name": "IV Smile / desktop / Live light / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a34J",
+      "name": "IV Smile / desktop / Analyzer / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a36H",
+      "name": "OI Profile / desktop / Live dark / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a36K",
+      "name": "OI Profile / desktop / Live light / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a36N",
+      "name": "OI Profile / desktop / Analyzer / Crypto broker",
+      "page": "Pa9"
+    },
+    {
+      "id": "a38A",
+      "name": "Strike Profile / desktop / Live dark / Crypto broker / Expiries popover",
+      "page": "Pa9"
+    },
+    {
+      "id": "a38G",
+      "name": "Strike Profile / desktop / Live light / Chart view",
+      "page": "Pa9"
+    },
+    {
+      "id": "a38L",
+      "name": "Strike Profile / desktop / Analyzer / Cell title",
+      "page": "Pa9"
+    },
+    {
+      "id": "a38Q",
+      "name": "Strike Profile / desktop / Live dark / No strikes in range",
+      "page": "Pa9"
+    },
+    {
+      "id": "a38V",
+      "name": "Strike Profile / desktop / Live light / Table copied",
+      "page": "Pa9"
+    },
+    {
+      "id": "a390",
+      "name": "IV Smile / desktop / Live dark / Hover",
+      "page": "Pa9"
+    },
+    {
+      "id": "a397",
+      "name": "IV Smile / desktop / Live light / Loading",
+      "page": "Pa9"
+    },
+    {
+      "id": "a39F",
+      "name": "OI Profile / desktop / Live dark / Hover",
+      "page": "Pa9"
+    },
+    {
+      "id": "a39J",
+      "name": "OI Profile / desktop / Analyzer / Partial OI change",
+      "page": "Pa9"
+    },
+    {
+      "id": "a39M",
+      "name": "Arbitrage / desktop / Live dark / Trade dialog",
+      "page": "Pa9"
+    },
+    {
+      "id": "a39S",
+      "name": "Arbitrage / desktop / Analyzer / Spread order placed",
+      "page": "Pa9"
+    },
+    {
+      "id": "a39Y",
+      "name": "Arbitrage / desktop / Live light / Limit price missing",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3A1",
+      "name": "Arbitrage / desktop / Live dark / REST fallback",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3A4",
+      "name": "Arbitrage / desktop / Live light / No pairs match",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3A7",
+      "name": "Arbitrage / desktop / Analyzer / Universe error",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3ER",
+      "name": "Straddle Chart / desktop / Live dark / Spot and Synthetic Fut on",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3F2",
+      "name": "Straddle PnL Simulator / desktop / Live light / Simulating",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3FC",
+      "name": "Vol Surface / desktop / Live dark / Hover",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3FM",
+      "name": "GEX Dashboard / desktop / Analyzer / Auto on",
+      "page": "Pa9"
+    }
+  ],
+  "notes": "STATUS (third run, 18 Dec 2026, finished 00:41 IST): DESKTOP DONE for all eight routes. Every route has its three looks (Live dark, Live light, Analyzer) with a BoardNote band; every route except Arbitrage has a crypto broker row; a states row closes the family. paper_down false. Paper met 7 interruptions this run: 5 timed-out calls (23:46 to 00:09) and 2 server disconnects (about 00:11 and 00:31), each waited out (2-minute waits) inside the 30-minute window. Two options-b workflows ran at the same time (this one and session 6b0000c4, which drew CbCB/CbCC/CbCE/CbCF/CbCH and the Indian rows of Strike Profile, IV Smile, OI Profile and Arbitrage). This run kept those ids and boards and updated the five components in place (no duplicates), added the market prop and states, added the crypto rows and the BoardNotes, and re-laid the rows below. The earlier 'possible leftover' Arbitrage Analyzer board did not exist (checked in the second run).\n\nROWS ON PAGE Pa9 (top of each row; lefts 0 / 1560 / 3120): Straddle Chart 60000, crypto 61461; Straddle PnL Simulator 62894, crypto 64383; Vol Surface 65872, crypto 67305; GEX Dashboard 68738, crypto 70668; Strike Profile 72282, crypto 73764; IV Smile 75254, crypto 76743; OI Profile 78193, crypto 79683; Arbitrage 81173 (no crypto row: the service scans NFO, MCX, BFO and CDS futures only). States row 82682, 19 boards at lefts n*1560 from 0 to 28080: Strike Profile Expiries popover (crypto, Live dark), Chart view (Live light), Cell title (Analyzer), No strikes in range (Live dark), Table copied (Live light); IV Smile Hover (Live dark), Loading (Live light); OI Profile Hover (Live dark), Partial OI change warning (Analyzer); Arbitrage Trade dialog (Live dark), Spread order placed (Analyzer), Limit price missing (Live light), REST fallback (Live dark), No pairs match (Live light), Universe error (Analyzer); Straddle Chart Spot and Synthetic Fut on (Live dark); Straddle PnL Simulating (Live light); Vol Surface Hover (Live dark); GEX Dashboard Auto on (Analyzer). All boards 1440 wide, padding 0, height fit-content, rail 240, Fold 900 line. The lowest board bottom (GEX Auto on) is under 85000, far above the 115000 limit.\n\nFIXED THIS RUN (owed from earlier runs)\n- PageStraddleChart (Cc8T) and PageStraddlePnl (Cc8W): the loading / Running simulation veils now use color-mix(surface 60%, transparent); the in-srgb form did not render in Paper. Checked on the Simulating state board.\n- StraddlePlot (Cc8Q): crypto P&L noise lowered from 22 to 3; the curve is no longer jagged (checked on c1WW).\n- PageStraddlePnl desktop band: Exchange select is 96 and there is no marginLeft (already so in the current code; the 88 width remains only in the tablet picker band, which belongs to the tablet job).\n- OiProfileFigure (CaCP): the hover mode bar moved left so it no longer overlaps the 'Price / Strike' title; first time tick no longer collides; candle noise raised so candles read as candles.\n- Strike Profile Expiries trigger no longer truncates (the band was re-laid; the trigger text fits at 176).\n\nDRAWN LOCALLY INSTEAD OF A LIBRARY COMPONENT\n- StrikeProfilePane (CbCB): the whole heatmap table and chart view (DataTable has no heatmap cell): tints are color-mix(info|warning 4..64%, transparent), peaks solid with on-fill text, ATM row with dashed accent rules plus a 2px accent rule, a drawn scrollbar thumb, raised header and Net footer; the readouts row (micro label plus mono value pairs). Segmented, IconButton and Popover (cell title) are library components.\n- IvSmilePlot (CaCN): the Plotly smile as SVG in tokens (lines, markers, Spot and ATM lines, ticks, horizontal axis titles, hover spike and label); the mode bar uses IconButton.\n- OiProfileFigure (CaCP): the Plotly composite (candles, two butterflies, shared price scale, ATM line, hover label) as SVG and divs in tokens.\n- StraddlePlot (Cc8Q), GexBars (Cc97): engine and Plotly panes drawn in tokens (earlier runs).\n- PageArbitrage: the feed tag (outline box with a profit / warning dot) and the dialog scrim (color-mix(canvas 72%, transparent)); every control in the filter band and dialog is a library component (SelectTrigger, Input number / search, Switch, Segmented, Button, Tag, Dialog, Toast).\n- Toast placement: an absolutely placed Toast in the ToolsShell overlay at right 64, top 64 (+4 in Analyzer), not a toast stack component.\n- ToolAutoToggle (Cc8J), SeriesLegendItem (Cc8K), ToolTable (Cc8M), ToolStatStrip (Cc96), BoardNote (Cc8L): job-local helpers (reasons in each purpose).\n\nLABELS OR VALUES NOT CONFIRMED\n- All crypto sample data (BTC strikes, IVs, OI, GEX in crore, 1 to 9 DTE expiries 18 to 26 Dec, 6 of 31 expiries, BTCUSDFUT, 1,440 candles, Lot Size 1) is invented to be plausible; not checked against a live deltaexchange chain.\n- F2 wording on crypto: the page keeps 'Lot Size', 'Lots' and 'Qty' as the source does; the BoardNotes flag that WORDS-BY-MARKET prefers 'Contracts' / contract size (0.001 BTC) for the order ticket. Not changed on the page.\n- D4 Indian grouping: the design shows strikes and OI in Indian grouping (26,000; 13,98,800) where the source prints raw or Western grouping (26100; 1,398,800). This is an implementation change, labelled on the boards.\n- IV Smile: ATM IV 8.73% (Indian) and the ATM row 8.66 / 8.80 are adjusted sample values; Skew (25d) +5.72% and +2.26% are computed from the sample curve, not from the service; Diff (PE-CE) is a near-constant +0.16 in the sample.\n- Strike Profile: Flip 25,908, C wall 26,100, P wall 25,900 are the brief's values, the same in both panes; the cell title lines follow the source title text with D4 grouping; whether the app keeps the Net footer when no strike is in range is unconfirmed.\n- OI Profile: 61 of 82 in the partial OI-change sentence is sample data (the sentence itself matches services/oi_profile_service.py _oi_change_note); time tick labels follow the drawn candles, not the engine's tick times.\n- Arbitrage: the meta line form '486 of 486 pairs · universe 2:35:08 pm', the 14 sample pairs and their spreads; the Input error ring on the empty far price is a design addition (the source only toasts); feed-tag dot colours per feed state are a design choice.\n- Vol Surface: the surface is a placeholder image per look.\n\nDEPARTURES FROM TODAY'S LAYOUT (for review)\n- Strike Profile: each pane has two 32 control rows (Data: Exposure, View, Range; Table: Peaks, Shade, copy) plus a 36 readouts row, because the four labelled Segmented controls and Range do not fit 600 in one row; Panes 1|2 sits in the control band; Auto uses Cc8J; a 56 context band holds the info and units lines.\n- IV Smile: the IV Near ATM table sits beside the chart (800 + 400) instead of below; the table scrolls inside its panel.\n- Plotly figures (IV Smile, OI Profile, GEX, Vol Surface): titles move to panel headers (D9); axis titles are set horizontally; ticks in mono 12.\n- OI Profile: the price scale is one shared 64 column at the right of the figure.\n- Arbitrage: a page band and a filter band replace the source cards; the Opportunities table is density 44 and runs past the fold (scrolls); the subtitle truncates with an ellipsis when the wider 'REST fallback (after-hours)' tag shows; BUY / SELL leg tags use side colours (D1) instead of default / destructive badges.\n- Straddle Chart: the left price scale exists only while Spot or Synthetic Fut is on (D10).\n\nDECISIONS AND FINDINGS SHOWN (labelled in BoardNotes)\nD1 calls profit / puts loss, straddle in ink; D2 neutral Type tags in the Trade Log; D3 info / warning for the sign of non-money quantities (Net GEX, Net DEX, Skew, Diff, heatmap tints); D4 grouping by market; D5 Straddle PnL has no empty-state text in the source (owner to approve words); D8 '--' for missing figures; D9 Plotly titles to panel headers; D10 left scale only with Spot / Synthetic Fut. F1 crore units on the crypto Strike Profile; F2 lots words on crypto; F3 IST timestamps on a 24/7 market; F4 the 50-point Adj Points default for BTC.\n\nOTHER JOBS USING THESE COMPONENTS\n- The tablet job has placed PageStraddleChart, PageStraddlePnl and PageOiProfile on page 'Tablet · Tools' (boards such as a387, a389, a38C, a38H, a38Y, a391, a3AK). This run's component edits change only the overlay colour, the crypto P&L noise and the OI mode bar position there. Those boards are not listed here.\n\nSTILL OWED (not part of this desktop job)\n- Tablet and phone for all eight routes (device prop exists on every page component; only desktop is drawn by this job).\n- States not drawn as boards but available as props: Strike Profile popover in Indian, loading, empty, prompt, copyerror; IV Smile auto, prompt, empty, toast; OI Profile loading, prompt, empty, toast; Arbitrage market, loading; Straddle Chart picker, loading, toast; Straddle PnL hover, empty, toast; Vol Surface empty, select, loading, leaveout; GEX loading, select, empty, toast.\n- Owner picks: Auto ON / OFF style (Cc8J versus Switch), Straddle PnL empty words (D5), F1 to F4 wording on crypto.\n"
+}

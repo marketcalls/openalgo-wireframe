@@ -1,0 +1,345 @@
+{
+  "components": [
+    {
+      "id": "CaCI",
+      "name": "PageStrategyList",
+      "purpose": "Desktop page /strategy: AppShell (current strategy), PageHeader with the primary '+ New strategy', SectionPanel 'Saved strategies' with a local 10-column strategy table (two-line Name cell carrying the source's Tab column as its second line; widths Underlying 88, Realized 96, Unrealized 96, Total P&L 104, Updated 160 so '17 Dec 26, 13:48 IST' fits), loading, error and empty states, Delete dialog over a scrim, and state delete-disabled with the Tooltip 'Cannot delete while running' under the running row's disabled Delete. Desktop pages are one viewport tall, so the fold label sits in a 20px canvas band under the page (instance 920 high). Pushed this pass; draft of record registry/drafts/strategy-module/CaCI-PageStrategyList.draft.tsx. Tablet and phone branches unchanged apart from the root background (small job).",
+      "props": "theme?: 'dark'|'light'|'analyzer'; device?: 'desktop'|'tablet'|'phone'; state?: 'default'|'loading'|'error'|'empty'|'delete'|'delete-disabled'; fold?: number|null (900)"
+    },
+    {
+      "id": "CaCJ",
+      "name": "PageStrategyWizard",
+      "purpose": "Desktop page /strategy/new, and /strategy/:id/edit with editing=true: AppShell (Edit top bar reads 'Strategies / NIFTY iron condor / Edit'), PageHeader, two columns (400 setup: Strategy kind, Universe, Direction filter for signal, Index and Timings, and for batch the Scheduler with its description as body text; 800 legs and risk: Leg Builder with four batch legs or one signal leg, Overall Strategy Settings with Lock-Profit, and for signal the Scheduler), sticky footer (Cancel, Save and Continue or Save changes). Batch legs: Segment 104, Expiry 140 with the resolved date line '29-DEC-26' (or 'could not resolve' / 'not listed'), Lots 60, Position 64, Option Type 76, Strike mode 184, Strike offset 88; risk row Stop Loss 104, Trail X and Y 112. Signal leg laid out as SignalLegCard: Symbol and Exchange, then Segment, Expiry when futures, Side, Quantity with the LOTS / SHARES (UNITS) toggle and its hint. States: strike picker, webhook token, validation toast, and desktop-only partlot, expiryerror, nomatch, editloading, editfailed, editrunning. Heights: batch 1560, signal 1480, Edit route states 900 plus the 20px fold band. Pushed this pass; draft of record registry/drafts/strategy-module/CaCJ-PageStrategyWizard.draft.tsx.",
+      "props": "theme?: 'dark'|'light'|'analyzer'; device?: 'desktop'|'tablet'|'phone'; kind?: 'batch'|'signal'; editing?: boolean; state?: 'default'|'strike'|'token'|'validation'|'partlot'|'expiryerror'|'nomatch'|'editloading'|'editfailed'|'editrunning' (the last six desktop only); fold?: number|null (900)"
+    },
+    {
+      "id": "CaCL",
+      "name": "PageStrategyDetail",
+      "purpose": "Desktop page /strategy/:id: AppShell (page states title the top bar 'Strategy'); header band (universe, title, KILL SWITCH, state actions in Detail.tsx order, tags, meta with '· Current run: #N' only while running); Tabs of nine. Live: StatStrip Live P&L with Peak / Trough / Updated or Stopped row, polling hint, error tooltip; local 12-column legs table (two-line Trail cell, '(trail)' in warning, StatusPill open / closed / rejected, Close leg 24 with reason tooltips). Setup: description line above the KeyValueList setup, scheduler, Legs DataTable (batch or signal columns). Positions: description, 3 StatStrip tiles plus Cumulative realized behind a 2px rule, 10-column table (Exchange 88, Product 80, Source 144, Side 72, Net Qty 80, Unrealized 112, Realized (lifetime) 152). Orders and Trades: broker tables with two frozen columns and a sideways scrollbar at density 28, notices for no run / loading / broker unavailable / no orders, strategy audit cards. Events with severity tones. Risk: two KeyValueLists and the per-leg table. Webhook: URL, payloads (2x2 for signal, start body for batch), locked alert, Rotate token. History: performance StatStrips with captions, exit-reason chips, By mode cards, Trade summary, Leg detail (frozen, scrolls), Run history; EmptyState when empty. Dialogs Start run (local SANDBOX / LIVE picker, LIVE disabled with tooltip), kill, enable, stop, delete, token; toasts; page states Loading, Invalid strategy id, Failed to load strategy. One-viewport pages put the fold label in a 20px band under the page (instance 920); History stays 1704 in Analyzer with the label above the line. Pushed this pass; draft of record registry/drafts/strategy-module/CaCL-PageStrategyDetail.draft.tsx. Tablet and phone branches unchanged (small job).",
+      "props": "theme?: 'dark'|'light'|'analyzer'; device?: 'desktop'|'tablet'|'phone'; strategy?: 'nifty'|'reliance'; tab?: 0-8 (Live, Setup, Positions, Orders, Trades, Events, Risk, Webhook, History); state?: 'default'|'stopped'|'locked'|'polling'|'error'|'loading'|'failed'|'start'|'kill'|'enable'|'stop'|'delete'|'token' and, desktop only, 'sigstopped'|'editdisabled'|'rejected'|'norun'|'unavailable'|'ordersempty'|'ordersloading'|'brokerdown'|'historyempty'|'invalid'|'toasts'; fold?: number|null (900); height?: number (0 = auto: 900, History 1700, +4 in Analyzer when taller than 900)"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a32M",
+      "name": "Strategies / desktop / Live dark",
+      "page": "PaA"
+    },
+    {
+      "id": "a32O",
+      "name": "Strategies / desktop / Live light",
+      "page": "PaA"
+    },
+    {
+      "id": "a32Q",
+      "name": "Strategies / desktop / Analyzer",
+      "page": "PaA"
+    },
+    {
+      "id": "a32S",
+      "name": "New strategy / desktop / Live dark",
+      "page": "PaA"
+    },
+    {
+      "id": "a32U",
+      "name": "New strategy / desktop / Live light",
+      "page": "PaA"
+    },
+    {
+      "id": "a32W",
+      "name": "New strategy / desktop / Analyzer",
+      "page": "PaA"
+    },
+    {
+      "id": "a32Y",
+      "name": "New strategy / desktop / Live dark / Signal",
+      "page": "PaA"
+    },
+    {
+      "id": "a330",
+      "name": "New strategy / desktop / Live light / Signal",
+      "page": "PaA"
+    },
+    {
+      "id": "a333",
+      "name": "New strategy / desktop / Analyzer / Signal",
+      "page": "PaA"
+    },
+    {
+      "id": "a33N",
+      "name": "Strategy detail / desktop / Live dark / Live tab NIFTY",
+      "page": "PaA"
+    },
+    {
+      "id": "a33Q",
+      "name": "Strategy detail / desktop / Live light / Live tab NIFTY",
+      "page": "PaA"
+    },
+    {
+      "id": "a33S",
+      "name": "Strategy detail / desktop / Analyzer / Live tab NIFTY",
+      "page": "PaA"
+    },
+    {
+      "id": "a340",
+      "name": "Strategy detail / desktop / Live dark / Live tab RELIANCE",
+      "page": "PaA"
+    },
+    {
+      "id": "a344",
+      "name": "Strategy detail / desktop / Live light / Live tab RELIANCE",
+      "page": "PaA"
+    },
+    {
+      "id": "a346",
+      "name": "Strategy detail / desktop / Analyzer / Live tab RELIANCE",
+      "page": "PaA"
+    },
+    {
+      "id": "a34A",
+      "name": "Edit strategy / desktop / Live dark",
+      "page": "PaA"
+    },
+    {
+      "id": "a34D",
+      "name": "Edit strategy / desktop / Live light",
+      "page": "PaA"
+    },
+    {
+      "id": "a34H",
+      "name": "Edit strategy / desktop / Analyzer",
+      "page": "PaA"
+    },
+    {
+      "id": "a34O",
+      "name": "Strategy detail / desktop / Live dark / Setup tab",
+      "page": "PaA"
+    },
+    {
+      "id": "a34Q",
+      "name": "Strategy detail / desktop / Live light / Positions tab",
+      "page": "PaA"
+    },
+    {
+      "id": "a34S",
+      "name": "Strategy detail / desktop / Analyzer / Orders tab",
+      "page": "PaA"
+    },
+    {
+      "id": "a34U",
+      "name": "Strategy detail / desktop / Live dark / Trades tab",
+      "page": "PaA"
+    },
+    {
+      "id": "a34W",
+      "name": "Strategy detail / desktop / Live light / Events tab",
+      "page": "PaA"
+    },
+    {
+      "id": "a34Y",
+      "name": "Strategy detail / desktop / Analyzer / Risk tab",
+      "page": "PaA"
+    },
+    {
+      "id": "a350",
+      "name": "Strategy detail / desktop / Live dark / Webhook, signal, locked",
+      "page": "PaA"
+    },
+    {
+      "id": "a352",
+      "name": "Strategy detail / desktop / Live light / Webhook, batch",
+      "page": "PaA"
+    },
+    {
+      "id": "a354",
+      "name": "Strategy detail / desktop / Analyzer / History tab",
+      "page": "PaA"
+    },
+    {
+      "id": "a356",
+      "name": "Strategies / desktop / Live dark / Loading",
+      "page": "PaA"
+    },
+    {
+      "id": "a358",
+      "name": "Strategies / desktop / Live light / Error",
+      "page": "PaA"
+    },
+    {
+      "id": "a35A",
+      "name": "Strategies / desktop / Analyzer / Empty",
+      "page": "PaA"
+    },
+    {
+      "id": "a35C",
+      "name": "Strategies / desktop / Live dark / Delete this strategy dialog",
+      "page": "PaA"
+    },
+    {
+      "id": "a35E",
+      "name": "New strategy / desktop / Analyzer / Strike picker",
+      "page": "PaA"
+    },
+    {
+      "id": "a35G",
+      "name": "New strategy / desktop / Live dark / Token dialog",
+      "page": "PaA"
+    },
+    {
+      "id": "a35I",
+      "name": "New strategy / desktop / Live light / Validation toast",
+      "page": "PaA"
+    },
+    {
+      "id": "a35K",
+      "name": "Strategy detail / desktop / Analyzer / Start run dialog",
+      "page": "PaA"
+    },
+    {
+      "id": "a35M",
+      "name": "Strategy detail / desktop / Live dark / Activate kill switch",
+      "page": "PaA"
+    },
+    {
+      "id": "a35O",
+      "name": "Strategy detail / desktop / Live light / Stopped run",
+      "page": "PaA"
+    },
+    {
+      "id": "a35Q",
+      "name": "Strategy detail / desktop / Analyzer / Live polling",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KC",
+      "name": "Strategy detail / desktop / Live light / Enable LIVE dialog",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KE",
+      "name": "Strategy detail / desktop / Analyzer / Stop and close positions dialog",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KF",
+      "name": "Strategy detail / desktop / Live dark / Delete this strategy dialog",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KG",
+      "name": "Strategy detail / desktop / Live light / New webhook token dialog",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KH",
+      "name": "Strategy detail / desktop / Analyzer / Signal strategy stopped",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KI",
+      "name": "Strategy detail / desktop / Live dark / Live error",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KJ",
+      "name": "Strategy detail / desktop / Live light / Edit disabled while running",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KK",
+      "name": "Strategy detail / desktop / Analyzer / Leg rejected",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KL",
+      "name": "Strategy detail / desktop / Live dark / Leg rejected, Events tab",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KM",
+      "name": "Strategy detail / desktop / Live light / Orders, no run",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KN",
+      "name": "Strategy detail / desktop / Analyzer / Orders, broker unavailable",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KO",
+      "name": "Strategy detail / desktop / Live dark / Orders, broker reports no orders",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KP",
+      "name": "Strategy detail / desktop / Live light / Orders, loading broker orderbook",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KQ",
+      "name": "Strategy detail / desktop / Analyzer / Positions, broker did not answer",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KR",
+      "name": "Strategy detail / desktop / Live dark / History empty",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KS",
+      "name": "Strategy detail / desktop / Live light / Invalid strategy id",
+      "page": "PaA"
+    },
+    {
+      "id": "a3KT",
+      "name": "Strategy detail / desktop / Analyzer / Loading",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L1",
+      "name": "Strategy detail / desktop / Live dark / Failed to load strategy",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L2",
+      "name": "Strategy detail / desktop / Live light / Toasts",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L3",
+      "name": "Strategies / desktop / Live light / Delete disabled while running",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L4",
+      "name": "New strategy / desktop / Live dark / Signal leg part-lot warning",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L5",
+      "name": "New strategy / desktop / Live light / Expiry could not resolve",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L6",
+      "name": "New strategy / desktop / Analyzer / No underlying matches",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L7",
+      "name": "Edit strategy / desktop / Live light / Running, editing refused",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L8",
+      "name": "Edit strategy / desktop / Analyzer / Failed to load strategy",
+      "page": "PaA"
+    },
+    {
+      "id": "a3L9",
+      "name": "Edit strategy / desktop / Live dark / Loading strategy",
+      "page": "PaA"
+    }
+  ],
+  "notes": "COMPLETE. Desktop finishing pass for strategy-module on page PaA (Desktop · Automate). Every item the previous PARTIAL run left owed is done; 64 boards, all 1440 wide, padding 0, height fit-content, rail expanded, fold line at 900 labelled 'Fold 900'.\n\nDONE THIS PASS:\n1. Pushed CaCI, CaCJ and CaCL (drafts of record in registry/drafts/strategy-module/ match what is live). CaCL: Setup description moved above the setup list (no more 'Edit when s…'), Positions widths fixed, page-state top bar 'Strategy'. CaCI: Name underline removed, delete-disabled tooltip, Updated widened to 160, sample renamed. CaCJ: full theme map, desktop signal leg, expiry date line, new states, leg widths rebalanced so 'options', 'Direct strike' and the Option Type / Strike mode labels all fit.\n2. Fold band: one-viewport desktop pages (list, detail tabs and states, Edit route states) grow 20px with a canvas band; the dashed line sits at 900 and the label hangs under it, clear of the status strip. Taller pages (wizard 1480/1560, History 1704) keep the label above the line. Known: on History (a354) the label covers the right end of one Trade summary row; it is an annotation only.\n3. Filled the seven empty boards: a3L3 list delete-disabled, a3L4 signal part-lot, a3L5 expiry could not resolve, a3L6 no underlying matches, a3L7 Edit running refusal, a3L8 Edit failed to load, a3L9 Edit loading. All 64 boards set to fit-content, padding 0.\n4. Wizard height: the extra date line pushed the batch page past 1400, so desktop batch moves Scheduler under the setup column (its description becomes body text there) and the page is 1560; signal keeps Scheduler on the right and is 1480. Nothing clips.\n5. Re-laid PaA by the 400 rule from measured instance heights: Strategies top 0 (920); New strategy 1320 (1560); New strategy, signal 3280 (1480); Strategy detail Live NIFTY 5160 (920); Strategy detail Live RELIANCE 6480 (920); Edit strategy 7800 (1560); detail tabs row 9760 (nine boards, lefts 0 to 12480, tallest History 1704); states row last at 11864 (37 boards at lefts 0 to 56160 in steps of 1560, grouped list, new, edit, detail). Bottom edge 13424, inside 0 to 55000.\n6. Screenshot checks passed: a32M, a32Q, a32S (leg row zoomed), a3L3, a3L4, a3L5 (leg row zoomed), a3L6, a3L7, a3L8, a34D, a34H (top bar), a35E, a35C, a358, a33N, a34O, a34Q, a34S, a346, a354, a3KC, a3KJ, a3KP, a3KQ, a3KS, a3L2.\n7. finish_working_on_nodes called on all 64 board ids.\n\nSYNC: the orchestrator synced the repo; last-sync.txt reads f10bd1c9. recon/frontend-changes-2026-12-18-0700.md: main moved c3ebf297 to f10bd1c9 with CI-only commits and no frontend/src change; the sync before it (0c641bab to c3ebf297) touched only Telegram, the Agent engines and non-visual code. pages/strategy files are dated 16 Dec 21:03. No strategy board needed a change for the sync. Git was not run by this job.\n\nNO CRYPTO ROW: no strategy screen can reach a crypto instrument (universes are NSE/BSE index options, stock cash and F&O, and MCX), so there is no crypto variant.\n\nDUPLICATES: get_basic_info and get_node_info on PaA cut off at 100 children, so leftovers were probed by id range instead. Ids a300 to a3M7 were probed: no strategy-module duplicates or scratch boards found, none deleted. Ids with prefixes other than 'a3' were not probed.\n\nSCOPE: desktop only. Tablet and phone boards are the small job (pages-strategy-module-small.json); component pushes touched only desktop branches, apart from the root background (canvas) and alignItems on CaCI and CaCJ, which do not change small-board rendering. Edit uses PageStrategyWizard with editing=true; the Edit route's early returns are its states editloading, editfailed, editrunning.\n\nDRAWN LOCALLY (no library equivalent): list table with the two-line Name cell; Tile and Lbl in the wizard; LegBatch and the signal leg block; the LOTS / SHARES (UNITS) toggle; the underlying search dropdown; detail header band; Live legs table (two-line Trail cell, '(trail)' marker, per-row tooltips); frozen-column tables with a drawn scrollbar thumb for Orders, Trades and Leg detail; exit-reason chips; By mode cards; Start dialog SANDBOX / LIVE picker (Segmented has no per-option disabled state); webhook payload blocks; scrims; fold label and fold band.\n\nDEPARTURES FROM THE SOURCE, ON PURPOSE: the source's separate Tab column is folded into the Name cell as its second line. Missing values print '--' per the spec. Source em and en dashes in prose and labels are kept ('Last run — …', 'Trail SL — X (pts)', 'Mon–Fri'); source words 'paper-only', 'Sandbox trades are paper' and 'arm' are kept. Money is Indian-grouped with two decimals (source prints toFixed(2) without grouping). Sample 'BANKNIFTY short straddle' is shown as 'BANKNIFTY straddle' so it fits the Name column. Column widths changed as listed per component. Desktop batch wizard places Scheduler in the setup column (source is one stacked column; the two-column layout is the redesign's). Desktop Edit top bar title shortened to 'Edit' after the breadcrumb (page header keeps 'Edit \"NIFTY iron condor\"'). A 20px fold band sits under one-viewport pages. Exit reasons show '4 (133%)' and the History filter 'All (12) / Live (0) / Sandbox (12)' as the source computes them. RELIANCE trail drawn armed at 1,523.40. StatusPill capitalises labels and AppShell shows avatar 'R' and broker 'zerodha' with no user prop (library behaviour); sample user elsewhere is 'trader'.\n\nPAPER: paper_timeouts 0, paper_down false. Every call this pass answered."
+}

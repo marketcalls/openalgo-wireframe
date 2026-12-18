@@ -1,0 +1,381 @@
+{
+  "components": [
+    {
+      "id": "Ca6A",
+      "name": "BooksShell",
+      "purpose": "Updated in place (family frame). Desktop branch is unchanged, with every $id kept; a10M was screenshotted after this write and still renders as before. Tablet is now 1024 landscape (it was 768): optional Analyzer tape, Rail Ca25 collapsed to 56 plus a rail-edge filler with a right hairline, a local 48 top bar (page title, Jump to field 36 high with Ctrl K, AccountControls touch with the broker), the page body and StatusStrip compact. Phone: PhoneStatusBar (14:35), tape, a local 48 top bar (IconButton 44 menu, title 18/600, AccountControls touch with the initial), the body and PhoneBottomBar (dashboard, orderbook, positions or trading marked as themselves; any other route marks menu). The AppShell import was dropped. Tablet and phone grow from 768 or 844 when height is 0; a number fixes the frame for dialog and sheet boards. The overlay layer starts under the status bar and tape. The fold mark sits at the viewport with 'Fold n' under the line. Not changed in the finishing pass.",
+      "props": "theme: 'dark' | 'light' | 'analyzer'; device: 'desktop' | 'tablet' | 'phone' (1440 / 1024 / 390); current: string; title: string; broker: string; initial = 'T'; height = 0 (tablet and phone: 0 grows from 768 or 844, a number fixes it); fold: number | null; overlay?: JSX; children"
+    },
+    {
+      "id": "CaD3",
+      "name": "BooksATable",
+      "purpose": "New. Touch table for the books-a pages on tablet. DataTable Ca2Z fixes its row actions at 24, which misses the 36 tablet target. Header 32 on raised with micro labels and chevrons-up-down carets on sortable columns. Rows are 44 with 14px text and mono figures right-aligned; signed columns are coloured by sign. A left-aligned column after a number column gets 24 left padding, as in DataTable. Actions are 36 squares (the X has a loss/40% border and a loss glyph); labelled actions (Add buy, Exit sell) are 36 high with a tone/40% border. Group rows (raised, chevron, name, count pill, strong figures) and a raised footer with a right-aligned label. States: empty (Icon, title, helper, Button at 36), loading (skeleton rows) and error (ErrorState with action ''). Used by PagePositions and PageHoldings on tablet. Not changed in the finishing pass.",
+      "props": "theme; columns: {label, width?, align?: 'left'|'right'|'center', kind?: 'text'|'code'|'symbol'|'number'|'signed'|'tag'|'actions', sortable?}[]; rows: cells as DataTable (string, {v, tone}, {s, link}, {label}, actions [{label|icon, tone}], group row {group, count, open, span}); rowHeight = 44; touch = 36 | 44; inset = 12 | 16; current = -1; footer = {label, span, cells}; state = 'rows'|'empty'|'loading'|'error'; empty = {icon, title, helper, action}; error: string; loadingRows = 4"
+    },
+    {
+      "id": "CaD4",
+      "name": "BooksPhoneRow",
+      "purpose": "New. Phone book row for the books-a pages. PhoneListRow Ca52's metrics (padding 12, 20-high lines, gap 4) plus the chart-link candlestick glyph Ca52 lacks. Line 1: SymbolCell with neutral code tags, and the value on the right (mono 14/500, signed). Line 2: labelled figures (column header label in text3, mono figure, optional buy/sell tone), and the detail on the right (mono 12, signed). Optional line 3 holds right-aligned actions at 44. Other kinds: a 44 group row (raised, chevron, name, count pill, figures), a 44 raised footer row ('Total P&L:') and a skeleton row. Used by PagePositions and PageHoldings on phone. Not changed in the finishing pass.",
+      "props": "theme; kind = 'row'|'group'|'footer'|'skeleton'; symbol: string (symbol, group name or footer label); link = true; tags: string[]; count: string; value: string; detail: string; meta: {k?, t, tone?: 'text'|'muted'|'buy'|'sell'|'profit'|'loss'}[]; current = false; actions?: JSX"
+    },
+    {
+      "id": "Ca6B",
+      "name": "PagePositions",
+      "purpose": "Updated in place: tablet and phone branches were added and every desktop $id and value was kept. Tablet: the same band with buttons at 36, an active filters row of 52 with Clear All at 36, a 280 hero summary and BooksATable (Symbol flex, Exchange 88, Product 80 (Indian only), Qty 80, Avg Price 112 (128 crypto), LTP 112 (128 crypto), P&L 120, P&L % 96, Action 64 with a 36 X). Position Settings uses BooksBSheet CcC6 in dialog form (448, 36 radio rows and chips); Close All Positions? uses Dialog 400 with 36 buttons. Phone: the description, then a 44 row with the Live tag, 44 IconButtons for Settings (accent dot when filters are on), Refresh and Export, and Close All danger-outline at 44. The summary has the Total P&L hero (xl, INR or USD) over three md counts. The list uses BooksPhoneRow (line 1: symbol, exchange and product tags, P&L; line 2: Qty, Avg Price, LTP and P&L %; line 3: a 44 loss X). Group rows and a 'Total P&L:' footer follow. Position Settings is a BooksBSheet bottom sheet; Close All Positions? is a 358 dialog with 44 buttons. Dialog boards fix the shell to the viewport (768 or 844). Not changed in the finishing pass. The crypto Position Settings boards list NSE, BSE, NFO, BFO, MCX and CDS chips because Positions.tsx hard-codes those six exchange chips. They are kept as the source draws them.",
+      "props": "theme: 'dark'|'light'|'analyzer'; device: 'desktop'|'tablet'|'phone'; market: 'indian'|'crypto'; state: 'default'|'grouped'|'settings'|'close-all'|'empty'|'loading'|'error'|'stale'; fold = 900 (null hides)"
+    },
+    {
+      "id": "Ca6E",
+      "name": "PageDashboard",
+      "purpose": "Updated in place. Tablet and phone branches were added. Every desktop $id and value was kept, and the desktop still uses SectionPanel $id x and StatStrip xl at 24. a10R was screenshotted after the write and is unchanged. On tablet, the band is 56 high at a 12 inset. StatStrip uses lg at 12 padding, so the five funds start on the band's edge; the loading cells are padded 12 with a 32 value box. Quick Access is a local 40 header at the 12 inset, then a 3x2 grid of 136 tiles 323/323/322 wide (whole pixels, so three always fit the 968 body). On phone, the band stacks the description above the Master Contract pill. Funds: Available Balance xl on its own row, then Unrealized P&L / Realized P&L at md, then Collateral / Utilised Margin at md (tone auto; '--' on error; skeleton cells while loading). Quick Access is a list of 64 rows: a 40 icon tile, title 14/500, description 12, then chevron-right or external-link. Error adds the 'Failed to fetch margin data' InlineAlert under the funds. Broker Session Expired puts Reconnect Broker primary at 44 full width on phone and at 36 on tablet. Session Expired sizes 'Go to Login' at 44 on phone and 36 on tablet. The fold on phone falls in the Quick Access list, which the brief allows.",
+      "props": "theme: 'dark'|'light'|'analyzer'; device: 'desktop'|'tablet'|'phone'; state: 'default'|'loading'|'error'|'broker-expired'|'session-expired'; fold = 900 (tablet and phone mark their viewport; null hides)"
+    },
+    {
+      "id": "Ca6D",
+      "name": "PageHoldings",
+      "purpose": "Updated in place. Tablet and phone branches were added. Every desktop $id was kept except the obsolete local CNC/MIS Segmented patch ($id F/G), which was removed (see notes on a12D). The Exit ticket is now PlaceOrderDialog Ca2Y with product='CNC' on every device. On tablet, the band buttons are 36 and the summary hero is 280. BooksATable has columns Trading Symbol flex, Exchange 80, Quantity 88, Avg Price 112, LTP 112, Product 88, Profit and Loss 128, PnL % 80 and Actions 136 (Add buy, Exit sell, labelled at 36). Footer 'Total P&L:' +47,649.50 / +5.71%. Empty: wallet icon, 'No holdings found', 'Connect a broker to start tracking your portfolio.', no button. Error: 'Failed to fetch holdings', no button. The exit dialog is centred in the 768 viewport. On phone, the band shows the description, then a 44 row with the Live tag on the left and Refresh / Export outline at 44 on the right. The summary is a 2x2 grid at lg (Total Holding Value with INR caption | Total Investment Value; Total Profit and Loss | Total PnL Percentage). Each row is BooksPhoneRow without the chart link, with NSE and CNC tags, Quantity / Avg Price / LTP, the P&L value and PnL % detail, and Add / Exit labelled at 44 on line 3 (tone/40% border). A footer row closes the list. Exit opens OrderSheet Ca3A (sell, equity, MARKET, CNC) at the bottom of the 844 frame. Empty, loading and error mirror tablet.",
+      "props": "theme: 'dark'|'light'|'analyzer'; device: 'desktop'|'tablet'|'phone'; state: 'default'|'exit'|'empty'|'loading'|'error'|'stale'; fold = 900 (null hides). Hidden for crypto brokers, so there is no market prop."
+    },
+    {
+      "id": "Ca6H",
+      "name": "PagePnlTracker",
+      "purpose": "Updated in place. Tablet and phone branches were added. Every desktop $id and value was kept: chart W 1200, H body-56-109-40, SectionPanel $id ae. a11G was screenshotted after the write and is unchanged. On tablet, Screenshot (secondary) and Refresh (primary; 'Loading...' while loading) are 36 and the hero is 280. The panel head is a local 40 header at the 12 inset with the MTM PnL / Drawdown legend. The chart is W 968, H (692 or 688 in Analyzer)-56-101-40, with half-hourly times from 09:30. On phone, the band shows the description, then Screenshot and Refresh at 44 sharing the row equally. The summary is Current MTM xl with the +4.81% delta on its own row, then Max MTM / Min MTM / Max Drawdown at md in three cells; the drawdown cell is local, value 18/28 in warning. The chart is W 390 (X0 12, price scale 80), H (644 or 640)-97-194-40, with times at 10:00, 12:00 and 14:00. Loading centres the 'Loading PnL data...' card in the viewport and fixes the frame to 768 or 844. The error toast 'Failed to load PnL data. Please try again.' sits top right (64/64) on tablet, as on desktop, and centred at top 16 on phone. Empty shows 0.00, '--:--' and an empty chart frame.",
+      "props": "theme: 'dark'|'light'|'analyzer'; device: 'desktop'|'tablet'|'phone'; state: 'default'|'empty'|'loading'|'error'; fold = 900 (null hides). Only the currency changes for a crypto broker, so there is no market prop."
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a3N2",
+      "name": "Trading Dashboard / tablet / Live dark",
+      "page": "PaE"
+    },
+    {
+      "id": "a3OV",
+      "name": "Trading Dashboard / tablet / Live light",
+      "page": "PaE"
+    },
+    {
+      "id": "a3OX",
+      "name": "Trading Dashboard / tablet / Analyzer",
+      "page": "PaE"
+    },
+    {
+      "id": "a3MS",
+      "name": "Positions / tablet / Live dark",
+      "page": "PaE"
+    },
+    {
+      "id": "a3OZ",
+      "name": "Positions / tablet / Live light",
+      "page": "PaE"
+    },
+    {
+      "id": "a3P1",
+      "name": "Positions / tablet / Analyzer",
+      "page": "PaE"
+    },
+    {
+      "id": "a3P5",
+      "name": "Positions / tablet / Live dark / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PB",
+      "name": "Positions / tablet / Live light / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PD",
+      "name": "Positions / tablet / Analyzer / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "a3NV",
+      "name": "Investor Summary / tablet / Live dark",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PF",
+      "name": "Investor Summary / tablet / Live light",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PH",
+      "name": "Investor Summary / tablet / Analyzer",
+      "page": "PaE"
+    },
+    {
+      "id": "a3OJ",
+      "name": "PnL Tracker / tablet / Live dark",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PJ",
+      "name": "PnL Tracker / tablet / Live light",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PL",
+      "name": "PnL Tracker / tablet / Analyzer",
+      "page": "PaE"
+    },
+    {
+      "id": "a3ON",
+      "name": "Trading Dashboard / tablet / Live dark / Loading",
+      "page": "PaE"
+    },
+    {
+      "id": "a3OP",
+      "name": "Trading Dashboard / tablet / Live light / Error",
+      "page": "PaE"
+    },
+    {
+      "id": "a3OR",
+      "name": "Trading Dashboard / tablet / Analyzer / Broker session expired",
+      "page": "PaE"
+    },
+    {
+      "id": "a3OT",
+      "name": "Trading Dashboard / tablet / Live dark / Session expired",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PN",
+      "name": "Positions / tablet / Live dark / Position Settings",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PP",
+      "name": "Positions / tablet / Live light / Close All Positions",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PR",
+      "name": "Positions / tablet / Analyzer / Grouped by underlying",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PT",
+      "name": "Positions / tablet / Live dark / Empty, no match",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PV",
+      "name": "Positions / tablet / Live light / Loading",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PX",
+      "name": "Positions / tablet / Analyzer / Error",
+      "page": "PaE"
+    },
+    {
+      "id": "a3PZ",
+      "name": "Positions / tablet / Live dark / Stale data",
+      "page": "PaE"
+    },
+    {
+      "id": "a3Q1",
+      "name": "Positions / tablet / Live light / Crypto broker / Position Settings",
+      "page": "PaE"
+    },
+    {
+      "id": "a3Q3",
+      "name": "Investor Summary / tablet / Live dark / Exit order ticket",
+      "page": "PaE"
+    },
+    {
+      "id": "a3Q5",
+      "name": "Investor Summary / tablet / Live light / Empty",
+      "page": "PaE"
+    },
+    {
+      "id": "a3Q7",
+      "name": "Investor Summary / tablet / Analyzer / Error",
+      "page": "PaE"
+    },
+    {
+      "id": "a3Q9",
+      "name": "PnL Tracker / tablet / Live dark / Loading",
+      "page": "PaE"
+    },
+    {
+      "id": "a3QB",
+      "name": "PnL Tracker / tablet / Live light / Error toast",
+      "page": "PaE"
+    },
+    {
+      "id": "a3QD",
+      "name": "PnL Tracker / tablet / Analyzer / Empty, no trades yet",
+      "page": "PaE"
+    },
+    {
+      "id": "a3N7",
+      "name": "Trading Dashboard / phone / Live dark",
+      "page": "PaK"
+    },
+    {
+      "id": "a3QF",
+      "name": "Trading Dashboard / phone / Live light",
+      "page": "PaK"
+    },
+    {
+      "id": "a3QI",
+      "name": "Trading Dashboard / phone / Analyzer",
+      "page": "PaK"
+    },
+    {
+      "id": "a3MY",
+      "name": "Positions / phone / Live dark",
+      "page": "PaK"
+    },
+    {
+      "id": "a3QL",
+      "name": "Positions / phone / Live light",
+      "page": "PaK"
+    },
+    {
+      "id": "a3QX",
+      "name": "Positions / phone / Analyzer",
+      "page": "PaK"
+    },
+    {
+      "id": "a3NX",
+      "name": "Investor Summary / phone / Live dark",
+      "page": "PaK"
+    },
+    {
+      "id": "a3QZ",
+      "name": "Investor Summary / phone / Live light",
+      "page": "PaK"
+    },
+    {
+      "id": "a3R3",
+      "name": "Investor Summary / phone / Analyzer",
+      "page": "PaK"
+    },
+    {
+      "id": "a3OL",
+      "name": "PnL Tracker / phone / Live dark",
+      "page": "PaK"
+    },
+    {
+      "id": "a3R5",
+      "name": "PnL Tracker / phone / Live light",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RH",
+      "name": "PnL Tracker / phone / Analyzer",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RJ",
+      "name": "Positions / phone / Live dark / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RL",
+      "name": "Positions / phone / Live light / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RN",
+      "name": "Positions / phone / Analyzer / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RP",
+      "name": "Trading Dashboard / phone / Live dark / Loading",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RR",
+      "name": "Trading Dashboard / phone / Live light / Error",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RT",
+      "name": "Trading Dashboard / phone / Analyzer / Broker session expired",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RV",
+      "name": "Trading Dashboard / phone / Live dark / Session expired",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RX",
+      "name": "Positions / phone / Live dark / Position Settings",
+      "page": "PaK"
+    },
+    {
+      "id": "a3RZ",
+      "name": "Positions / phone / Live light / Close All Positions",
+      "page": "PaK"
+    },
+    {
+      "id": "a3S1",
+      "name": "Positions / phone / Analyzer / Grouped by underlying",
+      "page": "PaK"
+    },
+    {
+      "id": "a3S3",
+      "name": "Positions / phone / Live dark / Empty, no match",
+      "page": "PaK"
+    },
+    {
+      "id": "a3S5",
+      "name": "Positions / phone / Live light / Loading",
+      "page": "PaK"
+    },
+    {
+      "id": "a3S7",
+      "name": "Positions / phone / Analyzer / Error",
+      "page": "PaK"
+    },
+    {
+      "id": "a3S9",
+      "name": "Positions / phone / Live dark / Stale data",
+      "page": "PaK"
+    },
+    {
+      "id": "a3SB",
+      "name": "Positions / phone / Live light / Crypto broker / Position Settings",
+      "page": "PaK"
+    },
+    {
+      "id": "a3SD",
+      "name": "Investor Summary / phone / Live dark / Exit order ticket",
+      "page": "PaK"
+    },
+    {
+      "id": "a3SH",
+      "name": "Investor Summary / phone / Live light / Empty",
+      "page": "PaK"
+    },
+    {
+      "id": "a3SJ",
+      "name": "Investor Summary / phone / Analyzer / Error",
+      "page": "PaK"
+    },
+    {
+      "id": "a3SL",
+      "name": "PnL Tracker / phone / Live dark / Loading",
+      "page": "PaK"
+    },
+    {
+      "id": "a3SN",
+      "name": "PnL Tracker / phone / Live light / Error toast",
+      "page": "PaK"
+    },
+    {
+      "id": "a3SP",
+      "name": "PnL Tracker / phone / Analyzer / Empty, no trades yet",
+      "page": "PaK"
+    }
+  ],
+  "notes": "COMPLETE. books-a tablet and phone are finished: 66 boards (33 tablet on PaE, 33 phone on PaK), including the crypto Positions row and the 18-board states row on each page. Every board was screenshotted at least once, and fixes were made before boards were cloned. finish_working_on_nodes was called on all 66. Paper timeouts this pass: 0. paper_down: false. SYNC: tools/last-sync.txt is f10bd1c9 (main, synced 18 Dec 2026 07:02 IST; recon/frontend-changes-2026-12-18-0700.md). c3ebf297 to f10bd1c9 is 2 CI-only commits with no change under frontend/src. The c3ebf297 changes touched only Telegram (alerts family) and Agent engines (agent family), which are queued in tools/pending-updates.json. Dashboard.tsx, Positions.tsx, Holdings.tsx and PnLTracker.tsx are unchanged, so books-a needs no content change from the sync. GRID, TABLET (PaE, 1024 wide): looks at lefts 0 / 1144 / 2288. Rows at tops 0 (Trading Dashboard), 1168 (Positions), 2336 (Positions / Crypto broker), 3504 (Investor Summary) and 4672 (PnL Tracker); every row board is 768 high. The states row is at top 5840, lefts 0 to 19448 in steps of 1144, in the desktop order: Dashboard Loading, Error, Broker session expired, Session expired; Positions Position Settings, Close All Positions, Grouped by underlying, Empty no match, Loading, Error, Stale data, Crypto Position Settings; Investor Summary Exit order ticket, Empty, Error; PnL Loading, Error toast, Empty no trades yet. books-b's boards stay at top 60000 and above. A get_basic_info on PaE at the end showed exactly these 33 books-a boards, with no duplicates or leftovers. GRID, PHONE (PaK, 390 wide): route r at left r*1770 (Dashboard 0, Positions 1770, Investor Summary 3540, PnL Tracker 5310), looks at +0 / +510 / +1020, Indian boards at top 0. The tallest is Investor Summary at about 1236. The crypto Positions row is at top 1840 (lefts 1770 / 2280 / 2790). The states row is at top 3290, lefts 0 to 8670 in steps of 510, in the same order as tablet. Boards grow from 844 (fit-content); dialog, sheet and loading-overlay boards fix the frame at 844. DESKTOP: desktop rendering is unchanged except a12D, where a broken board was fixed. Screenshots after the writes confirm a10M, a10R, a11G, a11M and a11N match the desktop registry. a12D (Investor Summary / desktop / Live dark / Exit order ticket) had broken after PlaceOrderDialog Ca2Y gained its own Product row ('CNC · Delivery' / 'MIS · Intraday', MIS by default): the old local CNC/MIS Segmented patch at left 287, top 392 sat over the Price Type row's SL-M / SL-L end. The patch was removed and the ticket now passes product='CNC', which is how Holdings opens it. The a12D screenshot now shows CNC selected in the dialog's own Product row, with nothing on top. LOCAL PIECES (in the page components, not the library): the 12-inset panel headers for Quick Access and Intraday PnL Curve on tablet and phone; the phone Quick Access list rows; the phone fund and summary cells; the phone Holdings Add/Exit labelled buttons; the PnL Max Drawdown cell (warning value, as on desktop). LIBRARY GAPS (reported, not changed): (1) Rail Ca25 collapsed rows are 28 high, under the 36 tablet target, and Rail has no market prop, so the tablet rail on crypto boards still shows the Holdings entry the app hides for crypto. (2) SectionPanel Ca29 fixes its header inset at 16, so tablet and phone draw a local header at 12. (3) DataTable Ca2Z fixes row actions at 24, so tablet uses BooksATable CaD3. (4) The close X of PlaceOrderDialog Ca2Y in dialog form looks smaller than 36 on the tablet exit board. (5) BooksBSheet CcC6 (books-b's) is reused read-only for Position Settings. (6) The PnL error toast keeps the desktop top 64 / right 64 position on tablet and covers part of the band's buttons there, as the app's top-right toast would. PROCESS NOTE: in one earlier write of Ca6E, new phone and tablet elements were given hand-written $ids (L, M to ak). No overrides exist on those layers, so this has no effect; later writes kept them as they are.",
+  "paper_down": false,
+  "paper_timeouts": 0
+}

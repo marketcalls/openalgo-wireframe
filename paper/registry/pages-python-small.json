@@ -1,0 +1,600 @@
+{
+  "components": [
+    {
+      "id": "Ca7Q",
+      "name": "PythonShell",
+      "purpose": "App frame for every /python page. Desktop 1440 unchanged: Rail expanded 240, local top bar (breadcrumb, title, Jump to Ctrl K, AccountControls navbar), body, StatusStrip, Analyzer tape, dashed Fold line. Tablet 1024: Rail collapsed 56 (with a run-on column when the board grows), top bar title block 200, Jump to 36, AccountControls touch variant with broker, StatusStrip compact, viewport 768. Phone 390: PhoneStatusBar (14:35), Analyzer tape, local 48 top bar (menu IconButton 44, title 18/600, AccountControls touch with initial T, no broker or switches), then a 'Body and pinned' column (page body plus the optional pinned action bar, so the one-screen minimum includes the pinned footer), then PhoneBottomBar; chrome false swaps the bars for a 34 safe area with the home indicator. EDITED IN THIS JOB (phone branch only): body and pinned footer wrapped together (the crypto Edit Schedule board was 914 tall, now 844); the Fold label on a phone board that ends at the fold sits 30 above the line, in the home-indicator strip, clear of content (was -110 / -54); desktop and tablet offsets unchanged (-50).",
+      "props": "theme dark|light|analyzer; device desktop|tablet|phone; current='python'; title; breadcrumb; broker; initial='T'; width (0 = 1440 / 1024 / 390); height (0 = viewport 900 / 768 / 844; -1 grows with the body, never shorter than one screen, pinned footer included); fold number|null; chrome boolean; overlay node (whole frame); sheet node (over the page body only, bars and mode plate stay visible); pinned node (phone only, action bar above the bottom bar); children"
+    },
+    {
+      "id": "Ca7R",
+      "name": "PyStatusPill",
+      "purpose": "Strategy status words on one scale: Running (profit dot), Scheduled (info), Paused (warning dot), Manual Stop and Stopped (off), Error (loss), plus Saved, Unsaved Changes and the Live feed tag. Same on every device; not edited in this job.",
+      "props": "theme; status running|scheduled|paused|manually_stopped|stopped|error|saved|unsaved|live; plate boolean"
+    },
+    {
+      "id": "Ca7S",
+      "name": "PyCodeView",
+      "purpose": "Code and log viewer: monochrome Python syntax, log levels on tokens, gutter, current line, caret, scroll thumb, wrap. Used with wrap on phone (code and log lines wrap under the gutter). Not edited in this job.",
+      "props": "theme; mode python|log|plain; lines string[]; first; height (0 = natural); gutter; current; caret; size 12|14; ground surface|raised; thumb (-1 hides); thumbSize; wrap"
+    },
+    {
+      "id": "Ca7T",
+      "name": "PyRunAllDayRow",
+      "purpose": "Run 24/7 switch row for CRYPTO with the on and off helper texts from RunAllDaySwitch. touch gives the 44 row used on tablet and phone. Not edited in this job.",
+      "props": "theme; checked; touch"
+    },
+    {
+      "id": "Ca7U",
+      "name": "PyDayChips",
+      "purpose": "Seven day chips Monday to Sunday with a checkbox each; selected chips pressed with 500 text. size 36 on tablet, 44 on phone where the chips stretch three to a row. Not edited in this job.",
+      "props": "theme; days string[] (mon..sun); size 36|44; stretch; medium"
+    },
+    {
+      "id": "Ca7Y",
+      "name": "PagePythonStrategies",
+      "purpose": "/python index. Tablet: page band (description, Guide, Refresh, Add Strategy at 36), summary strip (Total, Running, Scheduled, Master Contract, Current IST), strategy table with the run controls (Stop / Start / Cancel, Schedule, View, Logs at 36) on a second line under each row and the row menu at the right, error band with Clear. Phone: band with the three actions at 44, Total / Running / Scheduled strip, Master Contract and Current IST rows, one block per strategy (name, file, status pill and message, schedule with the exchange tag, Last Started / Last Stopped, 44 action row with the menu); row menu as a bottom sheet over the body; Delete Strategy dialog and toasts over the frame. EDITED IN THIS JOB: on tablet the band spacer is dropped when not loading, so the description no longer truncates. Desktop unchanged.",
+      "props": "theme; device desktop|tablet|phone; market indian|crypto; state default|loading|empty|delete|menu|menu-running|not-ready|started|error; fold"
+    },
+    {
+      "id": "Cc80",
+      "name": "PagePythonNew",
+      "purpose": "/python/new Add Python Strategy. Tablet: Upload Strategy panel kept in two columns (requirement alert, Strategy Name, Python Script drop target, Exchange with the holiday note | Schedule with Start / Stop Time and Schedule Days, or Run 24/7 for CRYPTO), footer Cancel / Upload Strategy, Example Strategy Template disclosure band. Phone: one column (Upload Strategy then Schedule), day chips three to a row at 44, template band, Cancel / Upload Strategy pinned above the bottom bar. Not edited in this job.",
+      "props": "theme; device desktop|tablet|phone; market indian|crypto; state default|errors|template|uploading|run-off|same-time; fold"
+    },
+    {
+      "id": "Cc84",
+      "name": "PagePythonEdit",
+      "purpose": "/python/:id/edit Edit Strategy and View Strategy (state running). Tablet: one band (back, name and file, Start, View Logs, fullscreen, Export, Reset, Save), file info, Code Editor with the Unsaved Changes footer, Keyboard Shortcuts band. Phone: name and file, Start / Save at 44, View Logs / Export / Reset / fullscreen at 44, file info, Code Editor with wrapped lines, shortcuts in two columns; Export menu as a bottom sheet; fullscreen drops the bars (chrome false). Not edited in this job.",
+      "props": "theme; device desktop|tablet|phone; state unsaved|saved|running|export|fullscreen|toast|loading; fold"
+    },
+    {
+      "id": "Cc8D",
+      "name": "PagePythonLogs",
+      "purpose": "/python/:id/logs Strategy Logs. Tablet: band (back, strategy name, Auto-refresh, Refresh, Edit Code, Clear All), Log Files list 320 beside Log Content with Copy, Download and Live; the viewer shows the last 27 lines (1258 to 1284). Phone: name, Auto-refresh, Refresh, Edit Code / Clear All, a Log Files row with the current file that opens the Log Files sheet (state files), Log Content with Copy / Download and the last 10 lines, wrapped. EDITED IN THIS JOB: tail by device (phone 10, tablet 27, desktop all 36 from 1249) so the viewer ends on the newest line. Desktop unchanged.",
+      "props": "theme; device desktop|tablet|phone; state running|no-files|clear|copied|content-loading|loading|files (phone Log Files sheet); fold"
+    },
+    {
+      "id": "Cc8E",
+      "name": "PagePythonSchedule",
+      "purpose": "/python/:id/schedule Edit Schedule. Tablet: Schedule Settings with Exchange, Start Time (IST) and Stop Time (IST) across, the session hint as an info alert, Days to Run chips at 36 with Weekdays / Weekend / Every Day below, footer Cancel / Save Schedule; CRYPTO shows Run 24/7 instead of times and days; running state shows the refusal alert only. Phone: one column, times side by side, chips three to a row at 44, quick select row, Cancel / Save Schedule pinned above the bottom bar. Not edited in this job.",
+      "props": "theme; device desktop|tablet|phone; market indian|crypto; state default|run-off|running|loading|saved; fold"
+    },
+    {
+      "id": "Cc8G",
+      "name": "PagePythonGuide",
+      "purpose": "/python/guide Python Strategy Guide. REWRITTEN IN THIS JOB with tablet and phone branches; desktop unchanged. Tablet: two columns kept (copy column 448), 36 targets, SectionPanels without header meta (the meta becomes a Description line in the body), variable tables stacked (mono variable over the description), How It Works tiles stacked, Worked Examples with Scenario 112 and Exchange 144, FAQ rows 44. Phone: one column in source order (intro, Quick Start, How It Works, Environment Variables, Exchange-Aware Scheduling, Sample Strategy, FAQ, SDK Quick Reference, Directory Structure), plain sections with a heading and 12 meta, Copy buttons 44 at the top right of each code block, Sample code view 400, Supported Exchanges one per row, Worked Examples grouped by date (exchange over behaviour), FAQ rows 52, ghost 44 'Back to Python Strategies' band, long identifiers wrap anywhere.",
+      "props": "theme; device desktop|tablet|phone; market indian|crypto (Supported Exchanges list); state default|faq (item 3 open)|copied; height (desktop 3640; tablet and phone grow with the page); fold"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "c2YJ",
+      "name": "Python Strategies / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2YN",
+      "name": "Python Strategies / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2YP",
+      "name": "Python Strategies / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2YV",
+      "name": "Python Strategies / tablet / Live dark / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2YX",
+      "name": "Python Strategies / tablet / Live light / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2YZ",
+      "name": "Python Strategies / tablet / Analyzer / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2Z7",
+      "name": "Add Python Strategy / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2ZB",
+      "name": "Add Python Strategy / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2ZD",
+      "name": "Add Python Strategy / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2ZJ",
+      "name": "Add Python Strategy / tablet / Live dark / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2ZL",
+      "name": "Add Python Strategy / tablet / Live light / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2ZN",
+      "name": "Add Python Strategy / tablet / Analyzer / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c301",
+      "name": "Edit Strategy / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c305",
+      "name": "Edit Strategy / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c307",
+      "name": "Edit Strategy / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c30L",
+      "name": "Strategy Logs / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c30P",
+      "name": "Strategy Logs / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c30R",
+      "name": "Strategy Logs / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c30X",
+      "name": "Edit Schedule / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c311",
+      "name": "Edit Schedule / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c316",
+      "name": "Edit Schedule / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c31E",
+      "name": "Edit Schedule / tablet / Live dark / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c31H",
+      "name": "Edit Schedule / tablet / Live light / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c31J",
+      "name": "Edit Schedule / tablet / Analyzer / Crypto broker",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a48S",
+      "name": "Python Strategy Guide / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a48W",
+      "name": "Python Strategy Guide / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a48Y",
+      "name": "Python Strategy Guide / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a490",
+      "name": "View Strategy / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a492",
+      "name": "View Strategy / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a494",
+      "name": "View Strategy / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a49M",
+      "name": "Python Strategies / tablet / Live dark / Loading",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a49O",
+      "name": "Python Strategies / tablet / Live light / Empty",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a49Q",
+      "name": "Python Strategies / tablet / Analyzer / Delete Strategy dialog",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a49S",
+      "name": "Python Strategies / tablet / Live dark / Row menu",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a49U",
+      "name": "Python Strategies / tablet / Live light / Row menu, running",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a49W",
+      "name": "Python Strategies / tablet / Analyzer / Master Contract Not Ready",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a49Y",
+      "name": "Python Strategies / tablet / Live dark / Started toast",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a4A0",
+      "name": "Python Strategies / tablet / Live light / Load failed",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a4A2",
+      "name": "Add Python Strategy / tablet / Analyzer / Validation errors",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4A4",
+      "name": "Add Python Strategy / tablet / Live dark / Template open",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4A6",
+      "name": "Add Python Strategy / tablet / Live light / Crypto broker / Run 24/7 off",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4A8",
+      "name": "Add Python Strategy / tablet / Analyzer / Crypto broker / Same start and stop",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AA",
+      "name": "Edit Strategy / tablet / Live dark / Export menu",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AC",
+      "name": "Edit Strategy / tablet / Live light / Fullscreen",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AE",
+      "name": "Edit Strategy / tablet / Analyzer / Start refused toast",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AG",
+      "name": "Strategy Logs / tablet / Live dark / No log files",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AI",
+      "name": "Strategy Logs / tablet / Live light / Clear All Logs dialog",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AK",
+      "name": "Strategy Logs / tablet / Analyzer / Copied toast",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AM",
+      "name": "Edit Schedule / tablet / Live dark / Running blocked",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AO",
+      "name": "Edit Schedule / tablet / Live light / Loading",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AQ",
+      "name": "Edit Schedule / tablet / Analyzer / Crypto broker / Run 24/7 off",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "b4AS",
+      "name": "Python Strategy Guide / tablet / Live dark / Crypto broker / FAQ open",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "c2YL",
+      "name": "Python Strategies / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2YR",
+      "name": "Python Strategies / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2YT",
+      "name": "Python Strategies / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2Z9",
+      "name": "Add Python Strategy / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2ZF",
+      "name": "Add Python Strategy / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2ZH",
+      "name": "Add Python Strategy / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c303",
+      "name": "Edit Strategy / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c309",
+      "name": "Edit Strategy / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c30B",
+      "name": "Edit Strategy / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c30N",
+      "name": "Strategy Logs / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c30T",
+      "name": "Strategy Logs / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c30V",
+      "name": "Strategy Logs / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c30Z",
+      "name": "Edit Schedule / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c319",
+      "name": "Edit Schedule / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c31B",
+      "name": "Edit Schedule / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a48U",
+      "name": "Python Strategy Guide / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a496",
+      "name": "Python Strategy Guide / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a498",
+      "name": "Python Strategy Guide / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a49A",
+      "name": "View Strategy / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a49C",
+      "name": "View Strategy / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a49E",
+      "name": "View Strategy / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2Z1",
+      "name": "Python Strategies / phone / Live dark / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2Z3",
+      "name": "Python Strategies / phone / Live light / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2Z5",
+      "name": "Python Strategies / phone / Analyzer / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2ZP",
+      "name": "Add Python Strategy / phone / Live dark / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2ZR",
+      "name": "Add Python Strategy / phone / Live light / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "c2ZT",
+      "name": "Add Python Strategy / phone / Analyzer / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a49G",
+      "name": "Edit Schedule / phone / Live dark / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a49I",
+      "name": "Edit Schedule / phone / Live light / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a49K",
+      "name": "Edit Schedule / phone / Analyzer / Crypto broker",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4AU",
+      "name": "Python Strategies / phone / Live dark / Loading",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4AW",
+      "name": "Python Strategies / phone / Live light / Empty",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4AY",
+      "name": "Python Strategies / phone / Analyzer / Delete Strategy dialog",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4B0",
+      "name": "Python Strategies / phone / Live dark / Row menu",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4B2",
+      "name": "Python Strategies / phone / Live light / Row menu, running",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4B4",
+      "name": "Python Strategies / phone / Analyzer / Master Contract Not Ready",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4B6",
+      "name": "Python Strategies / phone / Live dark / Started toast",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4B8",
+      "name": "Python Strategies / phone / Live light / Load failed",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BA",
+      "name": "Add Python Strategy / phone / Analyzer / Validation errors",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BC",
+      "name": "Add Python Strategy / phone / Live dark / Template open",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BE",
+      "name": "Add Python Strategy / phone / Live light / Crypto broker / Run 24/7 off",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BG",
+      "name": "Add Python Strategy / phone / Analyzer / Crypto broker / Same start and stop",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BI",
+      "name": "Edit Strategy / phone / Live dark / Export menu",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BK",
+      "name": "Edit Strategy / phone / Live light / Fullscreen",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BM",
+      "name": "Edit Strategy / phone / Analyzer / Start refused toast",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BO",
+      "name": "Strategy Logs / phone / Live dark / No log files",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BQ",
+      "name": "Strategy Logs / phone / Live light / Clear All Logs dialog",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BS",
+      "name": "Strategy Logs / phone / Analyzer / Copied toast",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BU",
+      "name": "Edit Schedule / phone / Live dark / Running blocked",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BW",
+      "name": "Edit Schedule / phone / Live light / Loading",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4BY",
+      "name": "Edit Schedule / phone / Analyzer / Crypto broker / Run 24/7 off",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4C0",
+      "name": "Python Strategy Guide / phone / Live dark / Crypto broker / FAQ open",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "b4C2",
+      "name": "Strategy Logs / phone / Live light / Log Files sheet",
+      "page": "Mobile · Automate"
+    }
+  ],
+  "notes": "Python family, tablet (PaG, Tablet · Automate) and phone (PaM, Mobile · Automate). Finishing pass complete: 52 tablet boards and 53 phone boards (every one of the 52 desktop boards in the three looks on both devices, plus one phone-only Log Files sheet board). Paper: file 01M9ZQK67DPVAG0T5M81QT0ZKG; 6 timeouts (3 screenshots, 3 get_node_info), each followed by a 2-minute wait; Paper came back after about 14 minutes and answered every call after that. paper_down false.\n\nSYNC (the relayed request to update to the latest main): tools/last-sync.txt is at f10bd1c9; main c3ebf297 to f10bd1c9 is CI-only, and the earlier frontend changes since the python desktop job touched only Telegram and Agent. No change under frontend/src/pages/python-strategy, so nothing in this family needed redrawing for the sync. SchedulePythonStrategy.tsx re-read: a running strategy returns only the 'Cannot modify schedule while strategy is running. Please stop the strategy first.' alert, which the Running blocked boards show. Git was not run; nothing under openalgo was edited or run.\n\nCOMPONENT EDITS (in place, every $id kept, desktop rendering unchanged)\n1. PagePythonGuide Cc8G: tablet and phone branches written (see its purpose).\n2. PagePythonStrategies Ca7Y: tablet band spacer dropped when not loading, so the description is not cut.\n3. PagePythonLogs Cc8D: log tail by device (phone 10 lines, tablet 27, desktop 36 from 1249), so the viewer ends at line 1284.\n4. PythonShell Ca7Q, phone branch only: body and pinned footer in one column so the one-screen minimum includes the pinned footer (crypto Edit Schedule 914 -> 844); Fold label on a phone board that ends at the fold moved to 30 above the line, into the home-indicator strip (Edit Strategy fullscreen and the row-menu sheet no longer have the label over content).\nNot edited: Cc80, Cc84, Cc8E, Ca7R, Ca7S, Ca7T, Ca7U. No library component and no token changed.\n\nLANES\nTablet: every board 1024 wide, padding 0, fit-content, rail collapsed 56, fold 768, lefts 0 / 1144 / 2288 = Live dark / Live light / Analyzer. Rows (each 400 below the tallest board above): Python Strategies 60000 (about 916 high); crypto 61316; Add Python Strategy 62484 (824); crypto 63708; Edit Strategy 64932; Strategy Logs 66100; Edit Schedule 67268; crypto 68436; Python Strategy Guide 69604 (about 3810 high); View Strategy 73814; states row 74982, 22 boards at lefts 0 to 24024 in steps of 1144, looks rotating dark, light, Analyzer as on desktop. Tallest state board is the guide FAQ-open board (about 3900), so the page ends near 78900. Flow Editor c31D at 120000 and the strategy-module boards above 60000 untouched.\nPhone: every board 390 wide, padding 0, fit-content, fold 844, 44 targets, PhoneStatusBar plus local top bar and PhoneBottomBar. Route r at left r x 1770 with the looks at +0 / +510 / +1020: Python Strategies 0, Add Python Strategy 1770, Edit Strategy 3540, Strategy Logs 5310, Edit Schedule 7080, Python Strategy Guide 8850 (analyzer about 8496 high, the tallest), View Strategy 10620; all at top 60000. Crypto row at 69096 (600 below the 8496 guide) under its Indian route: Python Strategies, Add Python Strategy (about 1273, the tallest), Edit Schedule (844). States row at 70969 (600 below), 23 boards at lefts 0 to 11220 in steps of 510; the guide FAQ-open board is about 8600 high, so the page ends near 79600, under 115000. Other families' boards at top 0 untouched.\n\nCHECKS\nEvery board screenshot in all three looks (main rows at 0.5 plus regions; guide boards in regions top to bottom; each state board overview plus the dialog, menu, sheet or toast region). Re-checked after the component edits: tablet c2YJ / c2YN / c2YP band, crypto rows, Add, Edit, Logs (tail 1258 to 1284), Schedule; phone c2YR / c2YT, crypto rows, Add, Edit, Logs (ends 1284), Schedule; b4BK and b4B0 fold label. Desktop confirmed unchanged by screenshot after all edits: Python Strategies / desktop / Live dark a1ND and Python Strategy Guide / desktop / Live dark c1PE.\n\nACCEPTED, FOR THE OWNER\n1. Fold labels are annotations on the board: where the fold falls mid-page the small 'Fold n' label can sit over a line of content (tablet: beside the Upload Strategy footer and the Example Strategy Template band; phone: the Sunday chip on Edit Schedule, the 'Every Day' line on the crypto Run 24/7 off board, a status line on the crypto index). Same convention as desktop and the other families.\n2. Tablet Log Files list stays 320 like desktop (the brief suggests 240): file names in mono need the width at 1024.\n3. Phone-only extra board: Strategy Logs / phone / Live light / Log Files sheet (brief section 7: the file list becomes a sheet on phone).\n4. Phone crypto row sits at 69096, not straight under 60000 plus a short gap, because the phone guide is 8496 high.\n\nCARRIED FROM THE DESKTOP JOB (still true on tablet and phone)\nLocal drawings in place of library components: PythonShell top bar with breadcrumb; PyStatusPill (no warning tone or feed tag in StatusPill CaV); PyCodeView on the ScriptPanel code-area anatomy; summary strip cells, strategy table, error band, requirement alert, drop target, template band, file info, editor footer, shortcuts band, log file rows, time labels with clock icon, guide tiles, tables, code blocks, FAQ accordion; dialog scrims and toast layers around Dialog Ca15, Menu Ca1H and Toast Ca13; on phone, the local top bar (PhoneTopBar has no initial prop) and the sheet layer.\nLabels not confirmed in source: table headers Strategy / Status / Schedule / Last Started / Last Stopped; sample data beyond the brief (log lines 1249 to 1284, SBIN and Nifty code lines, Bank Nifty straddle as the no-files strategy, 842 lines, 41.06 KB); the index Load failed board; Export chevron not drawn; accessible names for icon-only fullscreen buttons; missing-timestamp dash not shown.\nDepartures from today's layout: index rows instead of cards on desktop and tablet (phone keeps one block per strategy); two-column Add Python Strategy on tablet; monochrome syntax on tokens; Unsaved Changes tag instead of the pulsing Save; Logs list with current rule and Live outline tag; Edit Schedule across the width; guide in two columns on tablet, one on phone; toasts top right under the top bar (phone: right 17, under the top bar). Sample user trader, avatar initial T.\n\nSLIPS\nTwice in this job Paper calls went out in parallel (one triple, one pair of screenshots); all succeeded and every call after that was made one at a time.",
+  "paper_down": false,
+  "paper_timeouts": 6
+}

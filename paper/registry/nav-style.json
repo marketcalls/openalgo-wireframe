@@ -1,0 +1,182 @@
+{
+  "components": [
+    {
+      "id": "CaCW",
+      "name": "NavStyleOption",
+      "purpose": "One choice in the Theme tab's Navigation section: a token-drawn miniature of the app in that navigation style (rail: 68 rail column with groups and the current item, 18 top bar; top: 20 bar with tabs, the second underlined, then a title row), then icon chip, label, one line of helper text and a radio. Side rail carries the Default tag. Analyzer draws the draft tape, dashed lines and the dashed mode plate in the miniature. Row layout is the phone list row (64x44 thumbnail).",
+      "props": "NavStyleOption({ theme?: 'dark'|'light'|'analyzer' = 'dark', kind?: 'rail'|'top' = 'rail', state?: 'default'|'hover'|'focus'|'selected' = 'default', layout?: 'card'|'row' = 'card', width?: number = 448 }); selected = 2px accent outline and filled radio, focus = 2px accent ring at 3px offset"
+    },
+    {
+      "id": "CaCX",
+      "name": "NavStyleSection",
+      "purpose": "The Theme tab's Navigation section: heading 'Navigation', description 'Choose where the menu sits', two NavStyleOption cards side by side (rows on phone), the rule line 'Applies on desktop and tablet. Phones keep the bottom bar.', and from 1200 wide a 'Where it applies' aside (Desktop: Your choice, Tablet: Your choice, Phone: Bottom bar, always). Analyzer adds 'Stays available in Analyze mode.' and is not dimmed, unlike the colour controls.",
+      "props": "NavStyleSection({ theme?, nav?: 'rail'|'top' = 'rail', device?: 'desktop'|'tablet'|'phone' = 'desktop', width?: number = 0 (0 = 1440 / 968 / 390) })"
+    },
+    {
+      "id": "Ca36",
+      "name": "ThemeTab (changed)",
+      "purpose": "Edited in place, every $id kept. Adds the Navigation section (NavStyleSection CaCX) between the Accent Color row and About Themes, and makes the tab fit any width so it can sit inside AppShell on desktop, tablet and phone. At width 1440 (the default) the existing layout is unchanged; the Foundations theme tab boards grew by the new section only.",
+      "props": "ThemeTab({ theme?, nav?: 'rail'|'top' = 'rail', device?: 'desktop'|'tablet'|'phone' = 'desktop', width?: number = 0 (0 = 1440 / 968 / 390), header?: boolean = true (false drops the 'Profile Settings' title when the shell already shows it) })"
+    },
+    {
+      "id": "CaCY",
+      "name": "TopNavBar",
+      "purpose": "The classic top navigation bar, 48 high on the canvas ground with a bottom hairline: logo mark placeholder (24 ink square with the rotated onInk mark) and the OpenAlgo wordmark, section tabs grouped exactly like Rail Ca25 (Dashboard, Books, Terminals, Tools, Automate, Data, System; single-page groups are plain links, the rest open a Menu Ca1H with the rail's icons and a check on the current page), Jump to field with Kbd Ctrl+K, optional UpdateBadge, AccountControls (navbar). Current tab: text colour plus a 2px accent rule on the bottom edge; open tab: pressed pill and chevron-up. Folding: wordmark hides below 1440, Jump to becomes a search IconButton below 1280, broker badge hides below 1024, then groups move under a 'More' tab from the right (System first, then Data, Automate) whose menu uses group labels.",
+      "props": "TopNavBar({ theme?, width?: number = 1440, current?: string (Rail keys) = 'dashboard', open?: 'none'|'books'|'terminals'|'automate'|'data'|'system'|'more' = 'none', hover?: string (page key), search?: 'default'|'focus'|'none' = 'default', update?: boolean = false, broker?: string = 'zerodha', initial?: string = 'R', overflow?: number = -1 (groups under More; -1 = from width) })"
+    },
+    {
+      "id": "CaCZ",
+      "name": "TopBarShell",
+      "purpose": "App frame for the top bar style: Analyzer draft tape, TopNavBar, a 40 title row on the surface (breadcrumb 14 text3 with '/', title 18/600), the page body (same body the rail shell wraps, full width), StatusStrip Ca2K. device 'phone' hands the frame to AppShell Ca39 phone, because phones keep the bottom bar in both styles.",
+      "props": "TopBarShell({ theme?, device?: 'desktop'|'tablet'|'phone' = 'desktop', width?: number = 0 (1440 / 1024 / 390), height?: number = 0 (900 / 768 / 844), current?, title?, breadcrumb?, update?, search?, broker?, initial?, open?, hover?, overflow?, overlay?: slot, children?: slot }); theme, broker and mode props match AppShell"
+    },
+    {
+      "id": "CaD0",
+      "name": "NavStyleBodyDashboard",
+      "purpose": "Shell-free copy of PageDashboard Ca6E's default body (page band with the master contract pill, funds StatStrip, Quick Access grid) so it can sit in TopBarShell. Keep in step with Ca6E.",
+      "props": "NavStyleBodyDashboard({ theme?, device?: 'desktop'|'tablet' = 'desktop', compact?: boolean = false (under 900 wide: figures lg, Quick Access two columns) })"
+    },
+    {
+      "id": "CaD1",
+      "name": "NavStyleBodyOrderBook",
+      "purpose": "Shell-free copy of PageOrderBook Ca6O's default body (Orders tab, Indian broker): page band and actions, Orders/GTT tabs, summary strip, orders table. Keep in step with Ca6O.",
+      "props": "NavStyleBodyOrderBook({ theme? })"
+    },
+    {
+      "id": "CaD2",
+      "name": "NavStyleBodyOptionChain",
+      "purpose": "Shell-free copy of PageOptionChain Ca7P's default body (NFO NIFTY, Price view): controls band, figures row, OptionChainTable Ca7M, status line. Keep in step with Ca7P.",
+      "props": "NavStyleBodyOptionChain({ theme? })"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a3MP",
+      "name": "Navigation style / Profile, Theme tab / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "a3MU",
+      "name": "Navigation style / Profile, Theme tab / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "a3MX",
+      "name": "Navigation style / Profile, Theme tab / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a3N4",
+      "name": "Navigation style / Profile, Theme tab / desktop / Live dark / Top bar selected",
+      "page": "PaC"
+    },
+    {
+      "id": "a3LS",
+      "name": "Navigation style / Dashboard in top bar / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "a3LV",
+      "name": "Navigation style / Dashboard in top bar / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "a3LY",
+      "name": "Navigation style / Dashboard in top bar / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a3M1",
+      "name": "Navigation style / Order Book in top bar / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "a3M4",
+      "name": "Navigation style / Order Book in top bar / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "a3M7",
+      "name": "Navigation style / Order Book in top bar / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a3MA",
+      "name": "Navigation style / Order Book in top bar / desktop / Live dark / Books menu open",
+      "page": "PaC"
+    },
+    {
+      "id": "a3MD",
+      "name": "Navigation style / Option Chain in top bar / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "a3MG",
+      "name": "Navigation style / Option Chain in top bar / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "a3MJ",
+      "name": "Navigation style / Option Chain in top bar / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a3MM",
+      "name": "Navigation style / Order Book in top bar / desktop 1280 / Live dark / tabs fit",
+      "page": "PaC"
+    },
+    {
+      "id": "a3NA",
+      "name": "Navigation style / Profile, Theme tab / tablet / Live dark",
+      "page": "PaI"
+    },
+    {
+      "id": "a3ND",
+      "name": "Navigation style / Profile, Theme tab / tablet / Live light",
+      "page": "PaI"
+    },
+    {
+      "id": "a3NG",
+      "name": "Navigation style / Profile, Theme tab / tablet / Analyzer",
+      "page": "PaI"
+    },
+    {
+      "id": "a3NJ",
+      "name": "Navigation style / Dashboard in top bar / tablet / Live dark",
+      "page": "PaI"
+    },
+    {
+      "id": "a3NM",
+      "name": "Navigation style / Dashboard in top bar / tablet / Live light",
+      "page": "PaI"
+    },
+    {
+      "id": "a3NP",
+      "name": "Navigation style / Dashboard in top bar / tablet / Analyzer",
+      "page": "PaI"
+    },
+    {
+      "id": "a3NS",
+      "name": "Navigation style / Dashboard in top bar / tablet 768 / Live dark / More open",
+      "page": "PaI"
+    },
+    {
+      "id": "a3NZ",
+      "name": "Navigation style / Profile, Theme tab / phone / Live dark",
+      "page": "PaO"
+    },
+    {
+      "id": "a3O7",
+      "name": "Navigation style / Profile, Theme tab / phone / Live light",
+      "page": "PaO"
+    },
+    {
+      "id": "a3OD",
+      "name": "Navigation style / Profile, Theme tab / phone / Analyzer",
+      "page": "PaO"
+    }
+  ],
+  "notes": "Owner request (18 Dec 2026): keep the current top navigation as a choice in the Theme tab, next to the rail, with the new rail as the default. Implementation note: the choice is a stored appearance preference next to the theme settings (key nav: 'rail' | 'top', default 'rail'), read by the app layout to render the rail shell (AppShell) or the top-bar shell (TopBarShell); default rail. Today the theme settings persist per browser in localStorage under 'openalgo-theme' (zustand persist, partialize mode, color, appMode); the simplest place is the same store and partialize list. Open question for the owner: should the navigation preference follow the account across browsers (server side) instead of per browser like the theme? Unlike setMode and setColor, which are blocked unless appMode is 'live', the navigation choice stays available in Analyze mode, so the section is not dimmed in the Analyzer look and says 'Stays available in Analyze mode.' Devices: the choice applies on desktop and tablet. Phones (below 768) keep the bottom bar and the menu sheet in both styles; the helper text says so and the phone Theme tab shows the rule first. Page bodies are the same in both styles: the top bar shell puts a 48 bar and a 40 title row over a full-width body, so a page loses 40 of height compared with the rail shell's 48 top bar and gains the rail's width. Top bar tabs are grouped exactly like Rail Ca25: Dashboard (link), Books, Terminals, Tools (link to the hub), Automate, Data, System. Dropdowns list the same pages and icons as the rail, with a check on the current page. Holdings and Leverage are listed as the rail lists them; both styles should hide them by broker capability in the same way. Folding rule used by TopNavBar (design estimates of tab widths, the app should measure): wordmark hides below 1440; Jump to becomes an icon below 1280; broker badge hides below 1024; groups then move under More from the right. On the boards: at 1280 with the update badge all seven tabs fit with about 60 to spare; at 1024 they fit (scratch check). At 768 (tablet portrait) Automate, Data and System move under More, drawn on the 768 board with More open. Option Chain in the top bar style: the chain is about 650 high, so in a 900 high window the status line falls below the fold and the chain scrolls, as it does with the rail in shorter windows. The body components CaD0, CaD1, CaD2 are copies of the default states of Ca6E, Ca6O and Ca7P, because those page components embed their own family shells. They must be kept in step or retired when the page components gain a shell-free body. Not changed and still owed by the account family: ProfileThemeSection CcAO and PageProfile CcAI (the account family's Theme tab body on PaC 120000 to 137375) need the same Navigation section; NavStyleSection CaCX can be dropped in between Accent Color and About Themes. AppShell Ca39 and the other library components were not edited. Lane check: get_children on root_node_PaC was truncated at 100 of 268 children (highest seen 183900), so PaC could not be fully confirmed empty at 300000 and below; PaI and PaO were confirmed empty there (their lowest boards end near 245840 and 241444). The Foundations theme tab boards aF5 to aF7 on Pa1 grew by the Navigation section to about 2230 high (ending near 11830); the next boards below (08 Imagery) start at 12800, so nothing overlaps. Copy: sentence case for new strings; the tab's existing source strings keep their title case. Paper stopped answering from about 02:09 to after 02:41 IST on 18 Dec 2026 (10 timeouts); the job was reported PARTIAL, then finished when Paper came back. Board layout: desktop PaC rows at top 300000 (Theme tab, Side rail selected, lefts 0 / 1560 / 3120; Top bar selected at 4680), 302700 (Dashboard), 304000 (Order Book, Books menu open at 4680), 305300 (Option Chain), 306600 (1280). Tablet PaI: Theme tab at 300000 (lefts 0 / 1144 / 2288, full length), top-bar Dashboard at 302400 (1024 x 768, same lefts) plus the 768 x 1024 More open board at 3432. Phone PaO at 300000 (lefts 0 / 510 / 1020): 390 x 844 screens scrolled to the Navigation section (offset wrapper and scroll thumb inside the AppShell phone body), with the bottom bar and Menu current. Desktop and tablet Theme tab boards are full length (AppShell height set to the content: 2000 desktop live, 2112 desktop Analyzer, 2056 tablet live, 2200 tablet Analyzer, 1728 for the top bar board) because the Analyzer notice makes that look taller. Tablet Theme tab at 968: the AccentTile Ca2O fragments are 296 wide, so their Orders / Positions / Trades strip reaches the tile edge. That is the library component as it is; not changed here. TopBarShell title row and the Dashboard copy use 16 side padding on tablet as well (Ca6E uses 12 there), so the title, band, figures and Quick Access line up. NavStyleBodyDashboard has a compact prop for widths under 900 (figures at size lg, Quick Access in two columns), used on the 768 board.",
+  "paper_down": false,
+  "paper_timeouts": 10
+}

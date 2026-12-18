@@ -1,0 +1,447 @@
+{
+ "components": [
+  {
+   "id": "CaD5",
+   "name": "ToolFigureScroll",
+   "purpose": "New. Figure strip for the option tools on small screens. Phone: cells in source order on one track that runs past the 390 frame and scrolls sideways; the cut cell at the edge and a 2 px thumb (lineStrong) show there is more. Values sit on one baseline at the foot of each cell. A lead cell is 32 wider with its value at 18/28 600 (Max Pain on the phone). parts draws a value in coloured runs (Total OI: CE | PE). Tablet: fit gives every cell its content width with no scroll, so long labels such as Strikes in range are never cut; size md matches the StatStrip md look (values 18, 73 high). Heights: sm 57 with the border, 65 with a lead, plus 18 when any cell has a caption.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; items?: {label: string; value: string; caption?: string; tone?: 'text'|'profit'|'loss'; lead?: boolean; width?: number; parts?: {text: string; tone?: 'text'|'profit'|'loss'|'muted'}[]}[]; cell?: number = 128 (px); width?: number = 390 (visible width, px); loading?: boolean = false; fit?: boolean = false (tablet, no scroll); size?: 'sm'|'md' = 'sm'"
+  },
+  {
+   "id": "Ca7J",
+   "name": "ToolsShell",
+   "purpose": "Family frame for the Tools hub and the six option tools (unchanged in this pass). Desktop unchanged. Tablet: 1024 wide, Rail Ca25 collapsed at 56, top bar title block 240, Jump to 36 high, AccountControls touch; body 968 x 692 (688 in Analyzer); StatusStrip compact; a frame taller than 768 draws the page scrolled on with a dashed fold line at 768. Phone: 390 wide, PhoneStatusBar Ca55, Analyzer tape, local 48 top bar (IconButton 44 menu, title 18/600, AccountControls touch), body window 643 (639 in Analyzer), PhoneBottomBar Ca33 with Menu current, overlay over the first screen, then a 24 fold note band and, when scroll is longer than the window, a Below the fold copy of the body offset by the window. Shared with the options-b and portfolio-tools families.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; current?: string = 'tools'; title?: string = 'Option Chain'; breadcrumb?: string = 'Tools' (not drawn on phone); broker?: string = 'zerodha'; initial?: string = 'T'; width?: number = 0; height?: number = 0 (0 = 900 / 768 / 844; tablet taller frame draws the page scrolled on); fold?: number|null = 900; scroll?: number = 0 (phone: full body height); overlay?: JSX; below?: JSX (phone: second copy of the body); children?: JSX"
+  },
+  {
+   "id": "Ca7K",
+   "name": "ToolTile",
+   "purpose": "One hub tile: raised monogram, title 14/600, arrow-right, registry description 12/16 text2, footer 'Click to open {title}'. padding 12 on tablet and phone (unchanged in this pass).",
+   "props": "theme?; title?: string = 'Option Chain'; description?: string; state?: 'default'|'hover' = 'default'; right?: boolean = false; bottom?: boolean = false; padding?: 12|16 = 16"
+  },
+  {
+   "id": "Ca7L",
+   "name": "PageTools",
+   "purpose": "/tools hub: PageHeader 'Tools' with the source sub line, then all 20 registry tools as ToolTiles. Desktop 4 x 5, unchanged. Tablet: 3 columns, tiles 152 high, frame grows past 768 with the fold line at 768. Phone: one tile per row, the list continues below the fold band through ToolsShell scroll/below (unchanged in this pass).",
+   "props": "theme?; device?: 'desktop'|'tablet'|'phone' = 'desktop'; state?: 'default'|'hover' = 'default'; hover?: string = 'Option Chain'; fold?: number|null = 900"
+  },
+  {
+   "id": "Ca7M",
+   "name": "OptionChainTable",
+   "purpose": "The option chain grid: CALLS | Strike | PUTS header rows, 21 strikes (ATM +-10) in Price (8 columns a side) or Greeks (6 a side), Indian (NIFTY, L) or crypto (BTC, K) data, OTM halves on raised, ATM strike ringed in accent, bid in buy and ask in sell, OI or Volume bars from the outer edge, hover B and S, tick flash, skeleton loading. Desktop meant to be unchanged: the defaults draw the same tree and styles (the desktop screenshot check on a1LI is owed). Tablet: pad 4, strike 72, colMin 56 in a 968 frame (Indian prices fit exactly; Greeks columns grow); crypto prices need colMin 68, so the table keeps 1160 and scrolls sideways inside the frame from the left, as the source's overflow-x-auto opens, with a 2 px thumb; hovered row B and S at 28. Phone (layout compact): OI and LTP a side (Greeks view: IV and Delta), rows 44, strike 88, OI or IV 66 wide, LTP or Delta mono 14; the rows scroll inside a window that opens centred on ATM with a thumb on the right; a tapped row (expand) opens a 60 band with B and S at 44 for each side.",
+   "props": "theme?; market?: 'indian'|'crypto' = 'indian'; view?: 'price'|'greeks' = 'price'; layout?: 'full'|'compact' = 'full'; bar?: 'oi'|'volume' = 'oi'; barStyle?: 'gradient'|'solid' = 'gradient'; hover?: number = -1; tick?: boolean = false; missing?: boolean = false; loading?: boolean = false; strikeWidth?: number = 80; rowHeight?: 28|32|44 = 28; pad?: number = 6 (px); colMin?: number = 0 (px); frame?: number = 0 (px); buttonSize?: 24|28 = 24; expand?: number = -1 (compact); window?: number = 0 (compact rows window, px)"
+  },
+  {
+   "id": "Ca7P",
+   "name": "PageOptionChain",
+   "purpose": "/optionchain page. Desktop unchanged. Tablet: controls band 52 at size 36 (Exchange 104, Underlying 120, Expiry 128, Strike count 120, Price/Greeks, Bar settings, Column settings, Reorder columns, Refresh 104), figures 88 with padding 12, the full table (see Ca7M), status line 32; the frame is 892 (896 in Analyzer) so the last rows and the status line sit under the fold at 768; overlays re-anchored (picker left 180, menus right 212 / 168, scrims 1024 x 768, toast right 24). Phone: controls 113 (row 1 Exchange 104 | Underlying | Expiry at 44; row 2 Price/Greeks 152, IconButton 44 ellipsis for the more menu, Refresh 96), figures in ToolFigureScroll (NIFTY Spot with Prev Close, ATM Strike with Expiry, PCR with Put/Call Ratio, Total OI as CE | PE with PCR), the compact chain in a window centred on ATM, a two-line status band 48 (Streaming 43 symbols, Bar: OI (gradient); Last Update: 14:35:08). Phone states: hover (ATM row opened with B and S at 44), underlying (picker with 44 rows), more (Menu: Strike Count 5 to 25 strikes, Bar Data, Bar Style), loading, error, toast.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; view?: 'price'|'greeks' = 'price'; state?: 'default'|'hover'|'underlying'|'bar-settings'|'column-settings'|'reorder'|'order'|'more'|'loading'|'error'|'toast' = 'default' ('order' Indian only, desktop and tablet; 'more' phone only); fold?: number|null = 900"
+  },
+  {
+   "id": "Cc82",
+   "name": "ToolPlot",
+   "purpose": "Local SVG plot shared by the five analytics tools (kinds oi, pain, greek, gamma). Desktop meant to be unchanged (new code paths only change narrow plots; the desktop screenshot check is owed). New orient 'rows' (oi and pain, phone): strikes down the left in rows of 20, bars growing right, 'Strike Price' title, a tag top right ('NIFTY ATM Strike 26,000' with a dash sample, or 'Max Pain 26,000'), dashed ATM line, x grid at 3 nice steps titled 'Open Interest' / 'Max-Pain (Crs.)' / 'Max-Pain (M)'; when the rows outrun the height they sit in a window centred on ATM or the hovered strike with a scroll thumb and a 'Tap label' box. Columns mode thins strike labels so they never collide (every label kept on desktop); greek time ticks thin to every other tick only below 60 px a tick (desktop keeps every tick).",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; kind?: 'oi'|'pain'|'greek'|'gamma' = 'oi'; market?: 'indian'|'crypto' = 'indian'; width?: number = 1200; height?: number = 600; around?: number = 0; metric?: 'iv'|'delta'|'theta'|'vega'|'gamma' = 'iv'; side?: 'ce'|'pe' = 'ce'; panel?: 'intraday'|'expiry' = 'intraday'; hover?: number = -1; legend?: boolean = true; orient?: 'columns'|'rows' = 'columns'"
+  },
+  {
+   "id": "Cc86",
+   "name": "ToolControlBand",
+   "purpose": "The shared control band of the six tool pages: SelectTriggers in source order, the page's own toggles, an optional End, and the one primary Refresh. Desktop band 48 with size 32, unchanged. size 36 gives a 52 band (tablet, Refresh 104) and 44 a 60 band; layout 'stacked' (phone, 113 with the border): row1 names the selects of the first row (default Underlying and Expiry in halves; with three, a select with phoneWidth keeps it and the others share the rest), the remaining selects (phoneWidth), toggles, End and Refresh 96 take row 2. Shared with options-b and portfolio-tools; their default row1 is unchanged.",
+   "props": "theme?; selects?: {label, value, placeholder, width, phoneWidth?, disabled?}[]; open?: string = ''; loading?: boolean = false; disabled?: boolean = false; padding?: 12|16 = 16; size?: 32|36|44 = 32; layout?: 'row'|'stacked' = 'row'; row1?: string[] = ['Underlying', 'Expiry']; children?: JSX; end?: JSX"
+  },
+  {
+   "id": "Cc87",
+   "name": "PageOITracker",
+   "purpose": "/oitracker. Desktop unchanged. Tablet: controls 52 at 36 (Exchange 104 so CRYPTO fits), StatStrip of 8, SectionPanel with the plot mode bar at 36, ToolPlot oi columns over all 47 strikes, toast right 24. Phone: stacked controls (row 2 Exchange 104 and Refresh), figures in ToolFigureScroll (cell 116), chart header 44 (title 14/600 and an IconButton 44 ellipsis for the mode bar), ToolPlot oi orient rows filling the first screen in a window centred on ATM; messages in EmptyState 342 wide; toast centred at 118.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; state?: 'default'|'hover'|'loading'|'empty'|'select'|'toast' = 'default'; fold?: number|null = 900"
+  },
+  {
+   "id": "Cc89",
+   "name": "PageOIRange",
+   "purpose": "/oirange. Desktop unchanged. Tablet: controls 52 at 36, range band 96 in two rows (Min Strike and Max Strike with 36 steppers and 112 inputs; then 5 / 10 / 15 / 20 / Show All and Reset at 36), figures in ToolFigureScroll fit md so 'Strikes in range' is never cut, chart with the mode bar at 36. Phone: row 1 Exchange 104, Underlying, Expiry; row 2 Switch 'Auto-refresh (1m)' and Refresh; range block 157 (Min and Max halves with 44 steppers, 'Strikes above & below ATM', 5 / 10 / 15 / 20 / Show All and Reset at 44), figures scroll sideways (cell 124), chart header 52 with 'Last updated: 17 Dec 2026, 14:35 IST' and the overflow 44, ToolPlot oi rows for all 21 strikes in range; the page runs past the first screen and continues below the fold.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; state?: 'default'|'auto'|'norange'|'loading'|'empty'|'select'|'toast' = 'default'; fold?: number|null = 900"
+  },
+  {
+   "id": "Cc8A",
+   "name": "PageMaxPain",
+   "purpose": "/maxpain. Desktop unchanged. Tablet: controls 52 at 36 (Exchange 104), the 7 library Stat cells, SectionPanel 'Max Pain' with the mode bar at 36. Phone: stacked controls, ToolFigureScroll with Max Pain moved first as the lead figure (a departure: the source has it sixth), chart header 44 'Max Pain' with the overflow 44, ToolPlot pain orient rows in a window centred on ATM, no legend.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; state?: 'default'|'hover'|'loading'|'empty'|'select'|'toast' = 'default'; fold?: number|null = 900"
+  },
+  {
+   "id": "Cc8C",
+   "name": "PageOptionGreeks",
+   "purpose": "/ivchart (Option Greeks). Desktop unchanged. Tablet: controls 52 at 36 (Exchange 104, Underlying 112, Expiry 128, Interval 80, Days 96), the metric band 40 holds only the Tabs, the info line (ATM Strike, LTP, CE symbol and IV, PE symbol and IV) gets its own 32 band (hidden without data), CE and PE panels side by side at 484 with header padding 12. Phone: stacked controls (row 1 Exchange 104, Underlying, Expiry; row 2 Interval 80, Days 96, Refresh 96), Tabs band 44 (Tabs has no 44 size, so the tabs stay 40 inside a 44 band), the info line in three lines (80), the CE panel (header 44 and plot) fills the first screen and the PE panel continues below the fold; toast centred at 118.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; metric?: 'iv'|'delta'|'theta'|'vega'|'gamma' = 'iv'; state?: 'default'|'nodata'|'loading'|'toast' = 'default'; fold?: number|null = 900"
+  },
+  {
+   "id": "Cc8F",
+   "name": "PageGammaDensity",
+   "purpose": "/gammadensity. Desktop unchanged. Tablet: lede 40, controls 52 at 36 (Exchange 104, Auto 104 at 36), the eight figures in one ToolFigureScroll fit md strip (captions '12.0d to expiry' and 'days' kept), Intraday and To Expiry side by side at 484, footnote band 64 so the whole page fits above the fold at 768. Phone: lede wraps at 12/16 (49), stacked controls (row 1 Underlying and Expiry, row 2 Exchange 104, 'Auto: OFF' 104 and Refresh 96), figures scroll sideways with captions (cell 124), Intraday (header 44 and ToolPlot gamma at 390) fills the first screen, To Expiry and the footnote continue below the fold; toast centred at 118.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian'; state?: 'default'|'auto'|'loading'|'empty'|'select'|'toast' = 'default'; fold?: number|null = 900"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "c30D",
+   "name": "Tools / tablet / Live dark",
+   "page": "PaF"
+  },
+  {
+   "id": "c30F",
+   "name": "Tools / tablet / Live light",
+   "page": "PaF"
+  },
+  {
+   "id": "c30H",
+   "name": "Tools / tablet / Analyzer",
+   "page": "PaF"
+  },
+  {
+   "id": "a3VD",
+   "name": "Option Chain / tablet / Live dark",
+   "page": "PaF"
+  },
+  {
+   "id": "a3VF",
+   "name": "Option Chain / tablet / Live light",
+   "page": "PaF"
+  },
+  {
+   "id": "a3VH",
+   "name": "Option Chain / tablet / Analyzer",
+   "page": "PaF"
+  },
+  {
+   "id": "a3VJ",
+   "name": "Option Chain / tablet / Live dark / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3VL",
+   "name": "Option Chain / tablet / Live light / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3VN",
+   "name": "Option Chain / tablet / Analyzer / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3U1",
+   "name": "Option Greeks / tablet / Live dark",
+   "page": "PaF"
+  },
+  {
+   "id": "a3U3",
+   "name": "Option Greeks / tablet / Live light",
+   "page": "PaF"
+  },
+  {
+   "id": "a3U5",
+   "name": "Option Greeks / tablet / Analyzer",
+   "page": "PaF"
+  },
+  {
+   "id": "a3U7",
+   "name": "Option Greeks / tablet / Live dark / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3U9",
+   "name": "Option Greeks / tablet / Live light / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3UB",
+   "name": "Option Greeks / tablet / Analyzer / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3QH",
+   "name": "OI Tracker / tablet / Live dark",
+   "page": "PaF"
+  },
+  {
+   "id": "a3QM",
+   "name": "OI Tracker / tablet / Live light",
+   "page": "PaF"
+  },
+  {
+   "id": "a3QO",
+   "name": "OI Tracker / tablet / Analyzer",
+   "page": "PaF"
+  },
+  {
+   "id": "a3QQ",
+   "name": "OI Tracker / tablet / Live dark / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3QS",
+   "name": "OI Tracker / tablet / Live light / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3QU",
+   "name": "OI Tracker / tablet / Analyzer / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3SE",
+   "name": "OI Range / tablet / Live dark",
+   "page": "PaF"
+  },
+  {
+   "id": "a3SR",
+   "name": "OI Range / tablet / Live light",
+   "page": "PaF"
+  },
+  {
+   "id": "a3ST",
+   "name": "OI Range / tablet / Analyzer",
+   "page": "PaF"
+  },
+  {
+   "id": "a3SV",
+   "name": "OI Range / tablet / Live dark / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3SX",
+   "name": "OI Range / tablet / Live light / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3SZ",
+   "name": "OI Range / tablet / Analyzer / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3TD",
+   "name": "Max Pain / tablet / Live dark",
+   "page": "PaF"
+  },
+  {
+   "id": "a3TF",
+   "name": "Max Pain / tablet / Live light",
+   "page": "PaF"
+  },
+  {
+   "id": "a3TH",
+   "name": "Max Pain / tablet / Analyzer",
+   "page": "PaF"
+  },
+  {
+   "id": "a3TJ",
+   "name": "Max Pain / tablet / Live dark / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3TL",
+   "name": "Max Pain / tablet / Live light / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3TN",
+   "name": "Max Pain / tablet / Analyzer / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3UP",
+   "name": "Gamma Density / tablet / Live dark",
+   "page": "PaF"
+  },
+  {
+   "id": "a3UR",
+   "name": "Gamma Density / tablet / Live light",
+   "page": "PaF"
+  },
+  {
+   "id": "a3UT",
+   "name": "Gamma Density / tablet / Analyzer",
+   "page": "PaF"
+  },
+  {
+   "id": "a3UV",
+   "name": "Gamma Density / tablet / Live dark / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3UX",
+   "name": "Gamma Density / tablet / Live light / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "a3UZ",
+   "name": "Gamma Density / tablet / Analyzer / Crypto broker",
+   "page": "PaF"
+  },
+  {
+   "id": "c30J",
+   "name": "Tools / phone / Live dark",
+   "page": "PaL"
+  },
+  {
+   "id": "c312",
+   "name": "Tools / phone / Live light",
+   "page": "PaL"
+  },
+  {
+   "id": "c315",
+   "name": "Tools / phone / Analyzer",
+   "page": "PaL"
+  },
+  {
+   "id": "a3UD",
+   "name": "Option Greeks / phone / Live dark",
+   "page": "PaL"
+  },
+  {
+   "id": "a3UF",
+   "name": "Option Greeks / phone / Live light",
+   "page": "PaL"
+  },
+  {
+   "id": "a3UH",
+   "name": "Option Greeks / phone / Analyzer",
+   "page": "PaL"
+  },
+  {
+   "id": "a3UJ",
+   "name": "Option Greeks / phone / Live dark / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3UL",
+   "name": "Option Greeks / phone / Live light / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3UN",
+   "name": "Option Greeks / phone / Analyzer / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3R1",
+   "name": "OI Tracker / phone / Live dark",
+   "page": "PaL"
+  },
+  {
+   "id": "a3R7",
+   "name": "OI Tracker / phone / Live light",
+   "page": "PaL"
+  },
+  {
+   "id": "a3R9",
+   "name": "OI Tracker / phone / Analyzer",
+   "page": "PaL"
+  },
+  {
+   "id": "a3RB",
+   "name": "OI Tracker / phone / Live dark / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3RD",
+   "name": "OI Tracker / phone / Live light / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3RF",
+   "name": "OI Tracker / phone / Analyzer / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3T1",
+   "name": "OI Range / phone / Live dark",
+   "page": "PaL"
+  },
+  {
+   "id": "a3T3",
+   "name": "OI Range / phone / Live light",
+   "page": "PaL"
+  },
+  {
+   "id": "a3T5",
+   "name": "OI Range / phone / Analyzer",
+   "page": "PaL"
+  },
+  {
+   "id": "a3T7",
+   "name": "OI Range / phone / Live dark / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3T9",
+   "name": "OI Range / phone / Live light / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3TB",
+   "name": "OI Range / phone / Analyzer / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3TP",
+   "name": "Max Pain / phone / Live dark",
+   "page": "PaL"
+  },
+  {
+   "id": "a3TR",
+   "name": "Max Pain / phone / Live light",
+   "page": "PaL"
+  },
+  {
+   "id": "a3TT",
+   "name": "Max Pain / phone / Analyzer",
+   "page": "PaL"
+  },
+  {
+   "id": "a3TV",
+   "name": "Max Pain / phone / Live dark / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3TX",
+   "name": "Max Pain / phone / Live light / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3TZ",
+   "name": "Max Pain / phone / Analyzer / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3V1",
+   "name": "Gamma Density / phone / Live dark",
+   "page": "PaL"
+  },
+  {
+   "id": "a3V3",
+   "name": "Gamma Density / phone / Live light",
+   "page": "PaL"
+  },
+  {
+   "id": "a3V5",
+   "name": "Gamma Density / phone / Analyzer",
+   "page": "PaL"
+  },
+  {
+   "id": "a3V7",
+   "name": "Gamma Density / phone / Live dark / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3V9",
+   "name": "Gamma Density / phone / Live light / Crypto broker",
+   "page": "PaL"
+  },
+  {
+   "id": "a3VB",
+   "name": "Gamma Density / phone / Analyzer / Crypto broker",
+   "page": "PaL"
+  }
+ ],
+ "notes": "PARTIAL. Paper stopped answering in this run (paper_down true). update_styles on the five Option Chain tablet copies timed out from about 02:15 UTC on 18 Dec 2026; I retried the same call after each 2 minute wait until 02:48 UTC (9 timeouts in all, over 30 minutes) and stopped as the rules say. No app was launched, quit or restarted; git was not run.\n\nOWED, in order:\n(1) Option Chain tablet copies a3VF, a3VH, a3VJ, a3VL, a3VN sit on PaF at top 0 (lefts 3392 to 7808, beside the Tools row) where duplicate_nodes put them, all still named 'Option Chain / tablet / Live dark' and drawing dark Indian. The timed-out moves may have landed, so check their positions first. Move them to (1144, 1624), (2288, 1624), (0, 2920), (1144, 2920), (2288, 2920); rename to Live light, Analyzer, Live dark / Crypto broker, Live light / Crypto broker, Analyzer / Crypto broker; update_props on their instances a3VG theme light, a3VI theme analyzer, a3VK market crypto, a3VM theme light + market crypto, a3VO theme analyzer + market crypto. Then screenshot a3VN (crypto prices scroll sideways from the left with a thumb).\n(2) Option Chain phone boards on PaL: lefts 1770 / 2280 / 2790, tops 0 (Indian) and 3237 (Crypto broker): create, write PageOptionChain Ca7P device phone, fit-content (about 868 with the fold band), screenshot, duplicate x5, move, rename, set props. The component branch is written and not yet screenshot.\n(3) States rows. PaF at top 16348, lefts in 1144 steps, Live dark tablet: Option Chain hover and Greeks view, OI Tracker hover, OI Range norange, Max Pain loading, Option Greeks loading, Gamma Density toast. PaL about 600 below the tallest crypto board (top about 4900), lefts in 510 steps: Option Chain hover (row opened with B and S 44), Greeks view, more menu, underlying; OI Tracker hover, Max Pain hover, Option Greeks nodata, Gamma Density loading, OI Range toast. Every state is already a prop value of the page components.\n(4) Screenshot checks still owed: a3QU (after the Exchange 104 fix), a3TP (after the baseline fix), c30F, c30H, c312, c315, and the desktop boards a1LI (Option Chain) and c1OH on Pa9 to confirm desktop is unchanged after the OptionChainTable Ca7M, PageOptionChain Ca7P, ToolPlot Cc82 and page edits.\n(5) finish_working_on_nodes with every board id in this registry.\n\nDONE AND CHECKED: tablet (PaF, lefts 0 / 1144 / 2288, Indian row then Crypto broker row): Option Chain Live dark a3VD at top 1624 (screenshot good: all 16 price columns fit at 56 with pad 4, fold at 768, last rows and status line below); Option Greeks at 4216 and 5408 (a3U1 and a3UB checked); OI Tracker at 6600 and 7792 (a3QH checked); OI Range at 8984 and 10176 (a3SE, a3SX checked); Max Pain at 11368 and 12560 (a3TD, a3TN checked); Gamma Density at 13752 and 15050 (a3UP, a3UZ checked, everything above the fold). Phone (PaL, route lefts Option Greeks 3540, OI Tracker 5310, OI Range 7080, Max Pain 8850, Gamma Density 10620; looks at +0 / +510 / +1020; Indian at top 0, Crypto broker at top 3237): a3UD, a3UN, a3R1, a3RF, a3T1, a3TB, a3V1, a3V9 checked. Tools hub boards from the earlier attempt are kept (c30D, c30F, c30H on PaF top 0; c30J, c312, c315 on PaL top 0). No duplicate boards of this job are known apart from the five copies in (1), which are the intended copies, only unplaced.\n\nFRONTEND SYNC (the owner's request): git is forbidden in this job, so I did not pull. recon/frontend-changes-2026-12-18-0700.md records main synced c3ebf297 to f10bd1c9 at 07:02 IST on 18 Dec 2026 with CI-only commits and no frontend/src change; the earlier sync to c3ebf297 touched only Telegram (alerts family) and the Agent engines (agent family). No file under frontend/src is newer than that recon note, and the options-a sources date from 16 Dec 21:03, so no options-a board needed a redraw. Source wording checked this run in frontend/src: OptionChain.tsx (STRIKE_COUNTS '5 strikes' to '25 strikes', placeholders, overflow-x-auto table), BarSettingsDropdown (Bar settings, Bar Data, Open Interest, Volume, Bar Style, Gradient, Solid), ColumnConfigDropdown (Column settings), ColumnReorderPanel (Reorder columns).\n\nDEPARTURES: phone charts for OI Tracker and Max Pain are drawn as rows (strikes down the left) in a window centred on ATM with a scroll thumb; OI Range phone shows all 21 rows and the page scrolls. The Option Chain phone shows OI and LTP a side (Greeks: IV and Delta) in rows of 44 inside a window that opens on ATM; tapping a row opens B and S at 44 (the touch form of the desktop hover buttons). Column settings and Reorder columns stay on desktop and tablet: the phone chain has fixed columns, so its more menu holds Strike Count, Bar Data and Bar Style. Tablet crypto prices need 68 a column, so the table scrolls sideways from the left (source overflow-x-auto); Indian prices and both Greeks views fit. Phone figure strips scroll sideways (ToolFigureScroll CaD5); the Total OI share bar is dropped on the phone (the CE | PE runs and PCR caption stay). Max Pain leads its phone strip. Phone mode bars move into an IconButton 44 ellipsis. Option Greeks phone keeps Tabs at 40 inside a 44 band (Tabs has no 44 size). Exchange is 104 on tablet and phone so CRYPTO fits. Tablet toasts sit at right 24, phone toasts centred at top 118.\n\nLIBRARY GAPS: Tabs Ca1J has no 44 size; StatStrip cuts long labels at narrow widths (ToolFigureScroll fit covers it); SelectTrigger needs about 97 for CRYPTO at 36 and 44; PhoneOrderTicket Ca53 has no symbol prop (RELIANCE-like content), so the Option Chain phone has no order-sheet state; AppShell and TopBar lack broker and initial props (ToolsShell draws its own).",
+ "paper_down": true,
+ "paper_timeouts": 9
+}

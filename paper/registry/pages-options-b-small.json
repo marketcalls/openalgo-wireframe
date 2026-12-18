@@ -1,0 +1,763 @@
+{
+  "components": [
+    {
+      "id": "Cc8T",
+      "name": "PageStraddleChart",
+      "purpose": "/straddle Straddle Chart (StraddleChart.tsx). Desktop unchanged. tablet: 968 body, controls and legend toggles at 36. phone: stacked 44 controls (Exchange, Underlying, Expiry; Interval, Days, Refresh), readouts as a 3-column grid, 44 legend toggles, the chart on the first screen; the picker state is a bottom sheet.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; device?: 'desktop' | 'tablet' | 'phone' = 'desktop'; market?: 'indian' | 'crypto' = 'indian'; state?: 'default' | 'series' | 'loading' | 'picker' | 'toast' = 'default'; fold?: number | null = 900 (900 becomes 768 on tablet and 844 on phone through ToolsShell)"
+    },
+    {
+      "id": "Cc8W",
+      "name": "PageStraddlePnl",
+      "purpose": "/straddlepnl Straddle PnL Simulator (CustomStraddle.tsx). Desktop unchanged. tablet: band split into two 52 rows at 36, chart 460, the full Trade Log below the fold (Time and Strike no longer truncate). phone: stacked 44 controls with labelled inputs (Lot Size, Lots, Adj Points, Qty), six readouts as a 3-column grid, chart on the first screen, the Trade Log below the fold as three-line rows with neutral type tags (D2). No empty-state text (D5).",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; device?: 'desktop' | 'tablet' | 'phone' = 'desktop'; market?: 'indian' | 'crypto' = 'indian'; state?: 'default' | 'hover' | 'simulating' | 'empty' | 'toast' = 'default'; fold?: number | null = 900 (900 becomes 768 on tablet and 844 on phone through ToolsShell)"
+    },
+    {
+      "id": "Cc91",
+      "name": "PageVolSurface",
+      "purpose": "/volsurface Vol Surface (VolSurface.tsx). Desktop unchanged. tablet: band 52 at 36, 36 chips in a 52 row that scrolls sideways, readouts in a 40 row, the surface with its IV % bar. phone: stacked 44 controls (Exchange, Underlying, Strikes; Load Surface), a 60 chip row of 44 chips (the one deliberate sideways scroll), readouts as a one-row grid, the surface at full bleed with a horizontal IV % bar and the mode bar behind a 44 ellipsis.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; device?: 'desktop' | 'tablet' | 'phone' = 'desktop'; market?: 'indian' | 'crypto' = 'indian'; state?: 'default' | 'hover' | 'empty' | 'select' | 'loading' | 'leaveout' = 'default'; fold?: number | null = 900 (900 becomes 768 on tablet and 844 on phone through ToolsShell)"
+    },
+    {
+      "id": "Cc98",
+      "name": "PageGexDashboard",
+      "purpose": "/gex GEX Dashboard (GEXDashboard.tsx). Desktop unchanged. tablet: controls and Auto at 36, the two charts side by side at 484 (396 high, fold on the GEX Table title), page runs on below the fold. phone: stacked 44 controls with Auto beside Refresh, six readouts as a 3-column grid, the two charts behind 44 tabs OI Walls / Net GEX Walls (D6), top lists and the GEX Table below the fold.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; device?: 'desktop' | 'tablet' | 'phone' = 'desktop'; market?: 'indian' | 'crypto' = 'indian'; state?: 'default' | 'auto' | 'loading' | 'select' | 'empty' | 'toast' = 'default'; fold?: number | null = 900 (900 becomes 768 on tablet and 844 on phone through ToolsShell)"
+    },
+    {
+      "id": "CbCC",
+      "name": "PageStrikeProfile",
+      "purpose": "/strikeprofile Strike Profile (StrikeProfile.tsx). Desktop unchanged. tablet: controls at 36, both panes stacked at 968 x 482 with pane controls at 36, Expiries popover widened to 296 so its three 36 quick picks fit. phone: two 44 control rows, info and units lines wrapped, each pane at full height with four 44 control rows and the six expiry columns fitted to 390 (nothing scrolls sideways); the Expiries popover becomes a ToolSheet; with no strikes in range the empty table area is the source 300 tall.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; device?: 'desktop' | 'tablet' | 'phone' = 'desktop'; market?: 'indian' | 'crypto' = 'indian'; state?: 'default' | 'popover' | 'chart' | 'norange' | 'tooltip' | 'loading' | 'empty' | 'prompt' | 'copied' | 'copyerror' = 'default'; fold?: number | null = 900 (900 becomes 768 on tablet and 844 on phone through ToolsShell)"
+    },
+    {
+      "id": "CbCE",
+      "name": "PageIvSmile",
+      "purpose": "/ivsmile IV Smile (IVSmile.tsx). Desktop unchanged (shell $id aw restored). tablet: controls at 36, the smile at 600 and IV Near ATM at 368 side by side filling the first screen. phone: stacked 44 controls with Auto beside Refresh, four readouts as a 2-column grid, the smile at 390 under a header with the Call IV / Put IV keys, IV Near ATM below the fold at full length.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; device?: 'desktop' | 'tablet' | 'phone' = 'desktop'; market?: 'indian' | 'crypto' = 'indian'; state?: 'default' | 'auto' | 'hover' | 'loading' | 'prompt' | 'empty' | 'toast' = 'default'; fold?: number | null = 900 (900 becomes 768 on tablet and 844 on phone through ToolsShell)"
+    },
+    {
+      "id": "CbCF",
+      "name": "PageOiProfile",
+      "purpose": "/oiprofile OI Profile (OIProfile.tsx). Desktop unchanged. tablet: controls at 36 (Exchange 104), Futures grow 2 in the strip, the figure at 968 with modeSize 36 filling the first screen. phone: stacked 44 controls, six readouts as a 4-column grid (Futures spans 2), 44 tabs Futures / CE <-> PE OI / CE <-> PE Change (D) (D7) over one sub-plot at 390 x 420 with the shared price scale at the right; toast at left 17, top 118.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; device?: 'desktop' | 'tablet' | 'phone' = 'desktop'; market?: 'indian' | 'crypto' = 'indian'; state?: 'default' | 'hover' | 'warning' | 'loading' | 'prompt' | 'empty' | 'toast' = 'default'; fold?: number | null = 900 (900 becomes 768 on tablet and 844 on phone through ToolsShell)"
+    },
+    {
+      "id": "CbCH",
+      "name": "PageArbitrage",
+      "purpose": "/arbitrage Arbitrage (Arbitrage.tsx). Desktop unchanged. tablet: page band 64 with the subtitle on two lines, Refresh universe at 36, filters on two rows at 36 (band 96), ToolTable at 12px with 36 Trade buttons (# 32, Underlying 104, Exch 56, Type 60, Near 196, Far 196, Net 68, Spread % 76, Direction 84 on two lines, Trade 80), about 10 rows above the fold; Trade dialog with 36 controls. phone: page band 124 (subtitle, feed tag, Refresh universe 44), Opportunities row with a 44 Filters button, pairs as 104 rows (dot, underlying, Type and Exch tags, Near and Far bid / ask with expiries, Net and Direction, Spread % over a 44 Trade button), the Filters panel and the Trade dialog as ToolSheets. tradeBody is shared by the tablet Dialog and the phone sheet. Indian only (NFO and MCX).",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; device?: 'desktop' | 'tablet' | 'phone' = 'desktop'; market?: 'indian' | 'crypto' = 'indian'; state?: 'default' | 'dialog' | 'market' | 'validation' | 'placed' | 'rest' | 'empty' | 'error' | 'loading' = 'default'; fold?: number | null = 900 (900 becomes 768 on tablet and 844 on phone through ToolsShell)"
+    },
+    {
+      "id": "Cc8Q",
+      "name": "StraddlePlot",
+      "purpose": "Job-local straddle / P&L chart used by PageStraddleChart and PageStraddlePnl; tablet and phone sizes added (axis tick thinning and label room follow width). Desktop rendering unchanged.",
+      "props": "theme; width; height; series and mode props as before (unchanged defaults); plot fits any width from 390 to 1200"
+    },
+    {
+      "id": "Cc97",
+      "name": "GexBars",
+      "purpose": "Job-local OI Walls / Net GEX Walls bar chart for the GEX Dashboard; strike labels thin out when bars get narrow (tablet 484, phone 390). Desktop unchanged.",
+      "props": "theme; width; height; kind (OI walls or Net GEX walls); market; hover and mode-bar props as before"
+    },
+    {
+      "id": "CbCB",
+      "name": "StrikeProfilePane",
+      "purpose": "Job-local Strike Profile pane (controls, readouts, strike by expiry heatmap or chart). size sets control height (24 desktop, 36 tablet with a 10 scroll gutter, 44 phone); below 500 wide the controls stack to four rows, readouts wrap to two lines, Strike narrows to 68 and the six expiry columns share the rest; fit grows the pane to every row. Phone-only $ids bK to bQ. Desktop unchanged.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer'; market?: 'indian' | 'crypto'; metric?: 'gex' | 'dex'; view?: 'table' | 'chart'; width?: number = 600; height?: number = 720; mode?: 'default' | 'norange' | 'tooltip'; size?: 24 | 36 | 44 = 24; fit?: boolean = false"
+    },
+    {
+      "id": "CaCN",
+      "name": "IvSmilePlot",
+      "purpose": "Job-local IV smile plot; modeSize sets the Plotly mode bar (24 desktop, 36 tablet, 44 phone = one ellipsis IconButton). Desktop unchanged.",
+      "props": "theme; market; width; height; hover; modeSize?: 24 | 36 | 44 = 24"
+    },
+    {
+      "id": "CaCP",
+      "name": "OiProfileFigure",
+      "purpose": "Job-local OI Profile figure (futures candles, CE <-> PE OI, CE <-> PE Change (D) on one price scale). tile draws one sub-plot full width with the shared price scale (scaleW 64) at the right (phone D7 tabs); modeSize 36 puts the five-button bar at top 0, 44 one ellipsis IconButton ($ids bh, bi). Below 1100 wide the time ticks thin to about 110 px and OI ticks keep every other one under 52 px. The ATM label shows only with the futures series (it covered PE bars on the butterfly tabs). Hover label clamped left of the price scale. Original $ids aw to bg kept; desktop unchanged.",
+      "props": "theme; market; width; height; hover; warning; tile?: 'all' | 'futures' | 'oi' | 'change' = 'all'; modeSize?: 24 | 36 | 44 = 24"
+    },
+    {
+      "id": "Cc96",
+      "name": "ToolStatStrip",
+      "purpose": "Job-local readout strip with info and warning tones (D3). columns 0 keeps the one-row strip (desktop and tablet, unchanged); 2 to 4 draws the phone grid (cells on hairlines, padding 8 12, micro label over mono 14/20). grow weights a cell in row mode, span widens a cell in the grid. The earlier draft file registry/drafts/options-b/Cc96-ToolStatStrip.draft.jsx is applied and superseded.",
+      "props": "theme; items?: { label, value, tone?: 'auto' | 'text' | 'profit' | 'loss' | 'info' | 'warning', grow?: number, span?: number }[]; columns?: number = 0"
+    },
+    {
+      "id": "Cc8M",
+      "name": "ToolTable",
+      "purpose": "Job-local data table for Trade Log, GEX Table, IV Near ATM and Arbitrage. Added text (0 follows density; 12 gives 12/16 cells) and buttonSize (24 | 36) for the tablet Arbitrage table, and a per-cell wrap option (whiteSpace normal at 12/16) for Direction. Desktop defaults unchanged.",
+      "props": "theme; columns; rows; density; inset; current row; footer; text?: 0 | 12 | 14 = 0; buttonSize?: 24 | 36 = 24; cell.wrap?: boolean"
+    },
+    {
+      "id": "Cc8K",
+      "name": "SeriesLegendItem",
+      "purpose": "Job-local legend toggle (Straddle, Spot, Synthetic Fut; P&L). Sizes 28 (desktop, default, unchanged), 36 tablet, 44 phone.",
+      "props": "theme; label; kind; on; size?: 28 | 36 | 44 = 28"
+    },
+    {
+      "id": "Cc8J",
+      "name": "ToolAutoToggle",
+      "purpose": "Job-local Auto: ON / Auto: OFF toggle for GEX, Strike Profile and IV Smile bands; used at 36 on tablet and 44 on phone. Unchanged in this pass.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer'; on?: boolean = false; disabled?: boolean = false; size?: 28 | 32 | 36 | 44 = 32"
+    },
+    {
+      "id": "Cc8L",
+      "name": "BoardNote",
+      "purpose": "Board note under every board (not part of the screen): title plus D1 to D10 decision rows and F1 to F4 finding rows (findings read Finding, not in the app). Below 600 wide (phone, 390) the title drops under the label and a finding wraps under its tag.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer'; title?: string; items?: { tag: string, text: string }[]; width?: number = 1440 (1024 tablet, 390 phone)"
+    },
+    {
+      "id": "CaD6",
+      "name": "ToolSheet",
+      "purpose": "New job-local phone bottom sheet for tool pages: scrim over the 390 x 844 screen, sheet with radius 12, grabber, 52 header with title and a 44 close, body padding 0 16 12, optional footer actions side by side at 44 (flex 1 each), 34 safe area. Used for the Strike Profile Expiries picker, the Straddle Chart underlying picker, the Arbitrage Filters panel and the Arbitrage Trade dialog.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer'; title?: string; closable?: boolean; actions?: { label, variant: 'primary' | 'secondary' | 'outline' | 'ghost', state? }[]; width?: number = 390; height?: number = 844; children (slot)"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a387",
+      "name": "Straddle Chart / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a389",
+      "name": "Straddle Chart / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a38C",
+      "name": "Straddle Chart / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a3WA",
+      "name": "Straddle Chart / tablet / Live dark / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3WD",
+      "name": "Straddle Chart / tablet / Live light / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3WG",
+      "name": "Straddle Chart / tablet / Analyzer / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a38H",
+      "name": "Straddle PnL Simulator / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a38Y",
+      "name": "Straddle PnL Simulator / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a391",
+      "name": "Straddle PnL Simulator / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a3X5",
+      "name": "Straddle PnL Simulator / tablet / Live dark / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3X8",
+      "name": "Straddle PnL Simulator / tablet / Live light / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3XB",
+      "name": "Straddle PnL Simulator / tablet / Analyzer / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a393",
+      "name": "Vol Surface / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a398",
+      "name": "Vol Surface / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a39A",
+      "name": "Vol Surface / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a3XN",
+      "name": "Vol Surface / tablet / Live dark / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3XQ",
+      "name": "Vol Surface / tablet / Live light / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3XT",
+      "name": "Vol Surface / tablet / Analyzer / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a39E",
+      "name": "GEX Dashboard / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a39P",
+      "name": "GEX Dashboard / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a39R",
+      "name": "GEX Dashboard / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a3YH",
+      "name": "GEX Dashboard / tablet / Live dark / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3YK",
+      "name": "GEX Dashboard / tablet / Live light / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3YN",
+      "name": "GEX Dashboard / tablet / Analyzer / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a39U",
+      "name": "Strike Profile / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a3A8",
+      "name": "Strike Profile / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a3AC",
+      "name": "Strike Profile / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZT",
+      "name": "Strike Profile / tablet / Live dark / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZW",
+      "name": "Strike Profile / tablet / Live light / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZZ",
+      "name": "Strike Profile / tablet / Analyzer / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3AE",
+      "name": "IV Smile / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a3AG",
+      "name": "IV Smile / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a3AI",
+      "name": "IV Smile / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a429",
+      "name": "IV Smile / tablet / Live dark / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a42C",
+      "name": "IV Smile / tablet / Live light / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a42F",
+      "name": "IV Smile / tablet / Analyzer / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3AK",
+      "name": "OI Profile / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a3AO",
+      "name": "OI Profile / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a3AR",
+      "name": "OI Profile / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a44G",
+      "name": "OI Profile / tablet / Live dark / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a44J",
+      "name": "OI Profile / tablet / Live light / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a44M",
+      "name": "OI Profile / tablet / Analyzer / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a454",
+      "name": "Arbitrage / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a457",
+      "name": "Arbitrage / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a45A",
+      "name": "Arbitrage / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a45M",
+      "name": "Strike Profile / tablet / Live dark / Crypto broker / Expiries popover",
+      "page": "PaF"
+    },
+    {
+      "id": "a45P",
+      "name": "Strike Profile / tablet / Live light / Chart view",
+      "page": "PaF"
+    },
+    {
+      "id": "a45S",
+      "name": "Strike Profile / tablet / Analyzer / Cell title",
+      "page": "PaF"
+    },
+    {
+      "id": "a45V",
+      "name": "Strike Profile / tablet / Live dark / No strikes in range",
+      "page": "PaF"
+    },
+    {
+      "id": "a45Y",
+      "name": "Strike Profile / tablet / Live light / Table copied",
+      "page": "PaF"
+    },
+    {
+      "id": "a461",
+      "name": "IV Smile / tablet / Live dark / Hover",
+      "page": "PaF"
+    },
+    {
+      "id": "a464",
+      "name": "IV Smile / tablet / Live light / Loading",
+      "page": "PaF"
+    },
+    {
+      "id": "a467",
+      "name": "OI Profile / tablet / Live dark / Hover",
+      "page": "PaF"
+    },
+    {
+      "id": "a46A",
+      "name": "OI Profile / tablet / Analyzer / Partial OI change",
+      "page": "PaF"
+    },
+    {
+      "id": "a46D",
+      "name": "Arbitrage / tablet / Live dark / Trade dialog",
+      "page": "PaF"
+    },
+    {
+      "id": "a46J",
+      "name": "Arbitrage / tablet / Analyzer / Spread order placed",
+      "page": "PaF"
+    },
+    {
+      "id": "a46M",
+      "name": "Arbitrage / tablet / Live light / Limit price missing",
+      "page": "PaF"
+    },
+    {
+      "id": "a46P",
+      "name": "Arbitrage / tablet / Live dark / REST fallback",
+      "page": "PaF"
+    },
+    {
+      "id": "a46S",
+      "name": "Arbitrage / tablet / Live light / No pairs match",
+      "page": "PaF"
+    },
+    {
+      "id": "a46V",
+      "name": "Arbitrage / tablet / Analyzer / Universe error",
+      "page": "PaF"
+    },
+    {
+      "id": "a46Y",
+      "name": "Straddle Chart / tablet / Live dark / Spot and Synthetic Fut on",
+      "page": "PaF"
+    },
+    {
+      "id": "a471",
+      "name": "Straddle PnL Simulator / tablet / Live light / Simulating",
+      "page": "PaF"
+    },
+    {
+      "id": "a474",
+      "name": "Vol Surface / tablet / Live dark / Hover",
+      "page": "PaF"
+    },
+    {
+      "id": "a477",
+      "name": "GEX Dashboard / tablet / Analyzer / Auto on",
+      "page": "PaF"
+    },
+    {
+      "id": "a3VP",
+      "name": "Straddle Chart / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a3VS",
+      "name": "Straddle Chart / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a3VV",
+      "name": "Straddle Chart / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a3VY",
+      "name": "Straddle Chart / phone / Live dark / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3W1",
+      "name": "Straddle Chart / phone / Live light / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3W4",
+      "name": "Straddle Chart / phone / Analyzer / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3WK",
+      "name": "Straddle PnL Simulator / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a3WQ",
+      "name": "Straddle PnL Simulator / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a3WT",
+      "name": "Straddle PnL Simulator / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a3WW",
+      "name": "Straddle PnL Simulator / phone / Live dark / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3WZ",
+      "name": "Straddle PnL Simulator / phone / Live light / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3X2",
+      "name": "Straddle PnL Simulator / phone / Analyzer / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3XE",
+      "name": "Vol Surface / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a3XX",
+      "name": "Vol Surface / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a3Y0",
+      "name": "Vol Surface / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a3Y3",
+      "name": "Vol Surface / phone / Live dark / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3Y6",
+      "name": "Vol Surface / phone / Live light / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3Y9",
+      "name": "Vol Surface / phone / Analyzer / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3YC",
+      "name": "GEX Dashboard / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a3YR",
+      "name": "GEX Dashboard / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a3YU",
+      "name": "GEX Dashboard / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a3YX",
+      "name": "GEX Dashboard / phone / Live dark / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3Z0",
+      "name": "GEX Dashboard / phone / Live light / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3Z3",
+      "name": "GEX Dashboard / phone / Analyzer / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3ZO",
+      "name": "Strike Profile / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a403",
+      "name": "Strike Profile / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a407",
+      "name": "Strike Profile / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a40E",
+      "name": "Strike Profile / phone / Live dark / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a40K",
+      "name": "Strike Profile / phone / Live light / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a40N",
+      "name": "Strike Profile / phone / Analyzer / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a42I",
+      "name": "IV Smile / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a42L",
+      "name": "IV Smile / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a42O",
+      "name": "IV Smile / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a42R",
+      "name": "IV Smile / phone / Live dark / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a42U",
+      "name": "IV Smile / phone / Live light / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a42X",
+      "name": "IV Smile / phone / Analyzer / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a43K",
+      "name": "OI Profile / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a44P",
+      "name": "OI Profile / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a44S",
+      "name": "OI Profile / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a44V",
+      "name": "OI Profile / phone / Live dark / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a44Y",
+      "name": "OI Profile / phone / Live light / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a451",
+      "name": "OI Profile / phone / Analyzer / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a45D",
+      "name": "Arbitrage / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a45G",
+      "name": "Arbitrage / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a45J",
+      "name": "Arbitrage / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a47A",
+      "name": "Strike Profile / phone / Live dark / Crypto broker / Expiries popover",
+      "page": "PaL"
+    },
+    {
+      "id": "a47D",
+      "name": "Strike Profile / phone / Live light / Chart view",
+      "page": "PaL"
+    },
+    {
+      "id": "a47G",
+      "name": "Strike Profile / phone / Analyzer / Cell title",
+      "page": "PaL"
+    },
+    {
+      "id": "a47J",
+      "name": "Strike Profile / phone / Live dark / No strikes in range",
+      "page": "PaL"
+    },
+    {
+      "id": "a47M",
+      "name": "Strike Profile / phone / Live light / Table copied",
+      "page": "PaL"
+    },
+    {
+      "id": "a47P",
+      "name": "IV Smile / phone / Live dark / Hover",
+      "page": "PaL"
+    },
+    {
+      "id": "a47S",
+      "name": "IV Smile / phone / Live light / Loading",
+      "page": "PaL"
+    },
+    {
+      "id": "a47V",
+      "name": "OI Profile / phone / Live dark / Hover",
+      "page": "PaL"
+    },
+    {
+      "id": "a47Y",
+      "name": "OI Profile / phone / Analyzer / Partial OI change",
+      "page": "PaL"
+    },
+    {
+      "id": "a46G",
+      "name": "Arbitrage / phone / Live dark / Trade dialog",
+      "page": "PaL"
+    },
+    {
+      "id": "a481",
+      "name": "Arbitrage / phone / Analyzer / Spread order placed",
+      "page": "PaL"
+    },
+    {
+      "id": "a484",
+      "name": "Arbitrage / phone / Live light / Limit price missing",
+      "page": "PaL"
+    },
+    {
+      "id": "a487",
+      "name": "Arbitrage / phone / Live dark / REST fallback",
+      "page": "PaL"
+    },
+    {
+      "id": "a48A",
+      "name": "Arbitrage / phone / Live light / No pairs match",
+      "page": "PaL"
+    },
+    {
+      "id": "a48D",
+      "name": "Arbitrage / phone / Analyzer / Universe error",
+      "page": "PaL"
+    },
+    {
+      "id": "a48G",
+      "name": "Straddle Chart / phone / Live dark / Spot and Synthetic Fut on",
+      "page": "PaL"
+    },
+    {
+      "id": "a48J",
+      "name": "Straddle PnL Simulator / phone / Live light / Simulating",
+      "page": "PaL"
+    },
+    {
+      "id": "a48M",
+      "name": "Vol Surface / phone / Live dark / Hover",
+      "page": "PaL"
+    },
+    {
+      "id": "a48P",
+      "name": "GEX Dashboard / phone / Analyzer / Auto on",
+      "page": "PaL"
+    }
+  ],
+  "notes": "Done. Paper answered throughout; 4 Paper timeouts (3 timeouts and 1 unexpected EOF around 09:33 to 09:47 IST), each followed by a 2 minute wait and a successful retry. paper_down false.\n\nFRONTEND SYNC (user request): main moved c3ebf297 -> f10bd1c9 at 07:02 IST and the change is CI-only; no file under frontend/src changed (recon/frontend-changes-2026-12-18-0700.md; tools/last-sync.txt reads f10bd1c9). The eight options-b sources (StraddleChart.tsx, CustomStraddle.tsx, VolSurface.tsx, GEXDashboard.tsx, StrikeProfile.tsx, IVSmile.tsx, OIProfile.tsx, Arbitrage.tsx) are dated 16 Dec 21:03 and tools/pending-updates.json has no options-b entry, so nothing needed redrawing for the sync. Git was not run here and nothing under the openalgo checkout was edited.\n\nCOVERAGE: 128 boards. Tablet (PaF, 1024, rail 56, fold 768): 8 routes x 3 looks, 7 crypto rows (all but Arbitrage), and a 19-board states row mirroring desktop states row 82682 on Pa9. Phone (PaL, 390, PhoneTopBar / PhoneBottomBar through ToolsShell, fold 844): the same 24 + 21 + 19. Every board is height fit-content with a BoardNote (Cc8L) underneath; every crypto board carries the F1 to F4 findings that apply, every state board a State note, D6 on the GEX phone boards and D7 on the OI Profile phone boards.\n\nLAYOUT (heights read from screenshots). Tablet lefts 0 / 1144 / 2288, each row 400 below the tallest board above: Straddle 60000 (929), Straddle crypto 61329 (901), PnL 62630 (1096), PnL crypto 64126 (1309), Vol 65835 (893), Vol crypto 67128 (893), GEX 68421 (1538), GEX crypto 70359 (1174), Strike 71933 (1281), Strike crypto 73614 (1309), IV 75323 (949), IV crypto 76672 (873), OI 77945 (949), OI crypto 79294 (929), Arbitrage 80623 (969), states row 81992 at i x 1144 (i 0 to 18), all well above 115000. Phone: route r at r x 1770 with looks at +0 / +510 / +1020; Indian at 60000 (tallest 2598, Strike Profile Analyzer), crypto at 63198 (600 below), states row at 66332 (600 below the tallest crypto board, 2534) at i x 510. Nothing above top 60000 and no other family's board was touched; no duplicates or scratch boards remain.\n\nCHECKS: every board screenshotted at least once across the job and fixed until clean; this pass re-shot the OI phone hover after the ATM-label fix and the phone No strikes state after the 300 fix. Desktop c1WR (Straddle PnL), c1YD (GEX), b32B (Arbitrage) and a38Q (Strike Profile, No strikes) render as before.\n\nFIXES THIS PASS: tablet Arbitrage # column to 32 so 10 does not truncate; tablet Strike Profile Expiries popover to 296 so the three 36 quick picks fit (desktop 256); OI phone ATM label dropped on the CE <-> PE OI and CE <-> PE Change (D) tabs (it covered PE bars); phone Strike Profile No strikes area set to the source h-[300px] instead of 21 empty rows (header and Net footer stay as on desktop); board-note texts corrected to match the drawings (a45R, a45X, a463, a470, a44I).\n\nDECISIONS: D6 GEX phone tabs OI Walls / Net GEX Walls (both are the source chart titles' names); D7 OI Profile phone tabs Futures / CE <-> PE OI / CE <-> PE Change (D) over one sub-plot with the shared price scale. The earlier suggestion to keep candles plus one butterfly side by side was not drawn; the brief's three tabs with Futures first were. Owner may still prefer the side-by-side variant.\n\nDEPARTURES FROM THE BRIEF (for review): Strike Profile phone heatmap is fitted to 390 rather than scrolling sideways; IV Smile tablet keeps the smile and IV Near ATM side by side (600 + 368) instead of stacked; Arbitrage tablet puts the filters on two rows, the table in 12px with Near / Far at 196 and Direction wrapped to two lines; Arbitrage phone meta reads 486 of 486 pairs without the universe time; the phone Trade sheet footer shows Cancel and Place spread order side by side; the phone empty state shows the Filters sheet open at Min spread % 2.5; OI phone ATM label only on the Futures tab.\n\nLIBRARY GAPS (read-only, not changed): ToolsShell Ca7J truncates long tablet titles (Straddle PnL Simul...); the ToolsShell fold label can sit over content; BooksBSheet always draws a footer (hence the job-local ToolSheet CaD6); Switch has no size prop (phone rows pad it to 44); PhoneListRow cannot draw the Arbitrage freshness dot or outline tags, so the Arbitrage phone rows are custom; Tabs stops at 40 so the 44 phone tabs are drawn locally.\n\nPAPER LESSONS: a $id that appears twice in one component source (for example in the desktop and phone branches) is renamed by Paper on save, which once moved desktop ids on CbCC, CbCE and CbCB; every new branch now uses unique $ids and every body drawn twice (children and below) is built by build(p) with keys prefixed '' and 'b-'. get_node_info returns null heights for fit-content boards on an inactive page, so heights were read from screenshots.\n\nUNVERIFIED: whether Cc8T, Cc8W and Cc91 kept every desktop $id after their phone branches were added (their desktop boards render unchanged, but per-layer overrides on desktop instances were not inspected).\n\nNot changed: tokens, library components, other families' boards, desktop rendering.",
+  "paper_timeouts": 4,
+  "paper_down": false
+}

@@ -1,0 +1,12 @@
+{
+  "model": "google/nano-banana-3 (fal)",
+  "note": "Placeholder imagery for visuals that are not drawn from tokens. 1344x756 PNG each. Use as https URLs inside Paper components.",
+  "images": [
+    {"key": "vol-surface-dark", "look": "dark", "subject": "3D implied volatility surface", "url": "https://v3b.fal.media/files/b/0ab6b3c4/nC8YZ2jd7Vnc5smqh2rNG_8ox38xMX.png"},
+    {"key": "vol-surface-light", "look": "light", "subject": "3D implied volatility surface", "url": "https://v3b.fal.media/files/b/0ab6b3c4/4J6gFv14fbFPE_K9tBUKP_22x8x0K2.png"},
+    {"key": "vol-surface-analyzer", "look": "analyzer", "subject": "3D implied volatility surface, blueprint", "url": "https://v3b.fal.media/files/b/0ab6b3c4/W-2Lqrve9p5nT5tY03gKo_PLCtViN9.png"},
+    {"key": "payoff-dark", "look": "dark", "subject": "iron condor payoff diagram", "url": "https://v3b.fal.media/files/b/0ab6b3c4/VgLFeqpMx2rLJXo5z_VQM_Wi1u88XM.png"},
+    {"key": "payoff-light", "look": "light", "subject": "iron condor payoff diagram", "url": "https://v3b.fal.media/files/b/0ab6b3c4/XkgR8IJ1ugo4tPEYmgslt_5Qyg6ApL.png"},
+    {"key": "payoff-analyzer", "look": "analyzer", "subject": "iron condor payoff diagram, blueprint", "url": "https://v3b.fal.media/files/b/0ab6b3c4/GoHSqpDmDFZZBsCDrzMaX_3F4fidDG.png"}
+  ]
+}

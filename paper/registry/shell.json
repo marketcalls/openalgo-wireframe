@@ -1,0 +1,223 @@
+{
+  "components": [
+    {
+      "id": "Ca25",
+      "name": "Rail",
+      "purpose": "App navigation rail, canvas ground with a right hairline. Seven groups (Home, Books, Terminals, Tools, Automate, Data, System) hold every destination with labels unchanged; foot has the Collapse toggle. Expanded 240 (icon and label under group labels), collapsed 56 (icons, tooltips). Row 28, radius 6; current = pressed ground, 500 text, 2px accent rule on the rail edge.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; state?: 'collapsed'|'expanded' = 'expanded'; current?: string (page key: dashboard, positions, orderbook, tradebook, holdings, pnl-tracker, action-center, trading, scalping, agent, tools, strategy, python, flow, platforms, alerts, historify, search, master-contract, logs, sandbox, apikey, devices, leverage, admin, profile, docs); hover?: string (key); focus?: string (key); height?: number = 0 (natural; shorter clips the list and shows the scroll thumb)"
+    },
+    {
+      "id": "Ca2I",
+      "name": "TopBar",
+      "purpose": "48 high app top bar, canvas ground, bottom hairline: fixed-width title block (optional breadcrumb), Jump to field (280, Ctrl K), optional update badge, then AccountControls fixed at the right.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; title?: string; breadcrumb?: string (parent pages separated by ' / ', empty on top-level pages); titleWidth?: number = 320 (240 on tablet); search?: 'default'|'focus'|'none'; update?: 'none'|'icon'|'full'|'open'; showBroker?: boolean = true (hidden below 1024); menuOpen?: boolean"
+    },
+    {
+      "id": "Ca1Y",
+      "name": "AccountControls",
+      "purpose": "Broker badge, mode plate (LIVE / ANALYZE), mode switch, theme toggle, profile avatar. One component in two places: the app top bar (navbar, 32) and the end of the chart terminal band (toolbar, 28); touch variant has 44 targets for phones. Theme toggle disabled in Analyze.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; variant?: 'navbar'|'toolbar'|'touch' = 'navbar'; broker?: string = 'zerodha' (id exactly as stored); initial?: string = 'R'; showBroker?: boolean; showPlate?: boolean; showSwitches?: boolean; switching?: boolean (mode request in flight: spinner, disabled); menuOpen?: boolean (accent ring on the avatar)"
+    },
+    {
+      "id": "Ca2Q",
+      "name": "ProfileMenu",
+      "purpose": "Avatar menu, 224 wide via Menu: Profile, API Key, Connected devices, Docs, separator, Logout (destructive; opens the Confirm Logout dialog). Every other old profile entry moved to the rail.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; hover?: 'none'|'Profile'|'API Key'|'Connected devices'|'Docs'|'Logout' = 'none'"
+    },
+    {
+      "id": "Ca2R",
+      "name": "CommandPalette",
+      "purpose": "Jump to: overlay listing every page and all 20 tools whose name contains the query, grouped as in the rail, with match highlight, key hints (Up / Down / Enter, Esc) and a result count; empty state for no match.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; query?: string = 'str'; active?: number = 0 (highlighted result across groups); maxRows?: number = 9; width?: number = 560"
+    },
+    {
+      "id": "Ca2K",
+      "name": "StatusStrip",
+      "purpose": "28 high strip at the foot of the main column, mono 12. Absorbs the old footer: connection dot, broker, session count, 'Open Source Algo Platform for Everyone', www.openalgo.in, GitHub, Discord, X, YouTube, version, Copyright 2026.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; density?: 'full'|'compact' = 'full' (full from main column 1200; compact drops the tagline and copyright); connected?: boolean = true; broker?: string = 'zerodha'; sessions?: number = 3 (0 hides); version?: string = '2.0.4.2' (empty hides)"
+    },
+    {
+      "id": "Ca2C",
+      "name": "UpdateBadge",
+      "purpose": "Shown only when a newer release exists. Label 'v2.0.4.3 available' from 1536, glyph alone 768 to 1535, 'Update' on phones; open draws today's popover restyled (OpenAlgo {v} is available, What is new, How to update, Release notes, Upgrade guide, Not now).",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; label?: 'full'|'icon'|'short' = 'full'; size?: 28|32|44 = 32; open?: boolean; version?: string = '2.0.4.3'; current?: string = '2.0.4.2'; name?: string; published?: string = '12 Dec 2026'; install?: string = 'Git checkout'; highlights?: string[]; steps?: { text: string; commands: string[] }[]"
+    },
+    {
+      "id": "Ca32",
+      "name": "PhoneTopBar",
+      "purpose": "Phone top bar 48: menu button (becomes close when the menu sheet is open), page title, optional Update badge, mode plate and avatar; every target 44.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; title?: string; menuOpen?: boolean; profileOpen?: boolean; update?: boolean = false"
+    },
+    {
+      "id": "Ca33",
+      "name": "PhoneBottomBar",
+      "purpose": "Phone bottom bar 56 plus the 34 safe area, five items: Dashboard, Orderbook, Positions, Trading, Menu. Menu is current while the sheet is open or the page is not one of the four.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; current?: 'dashboard'|'orderbook'|'positions'|'trading'|'menu'|'none' = 'dashboard'; safeArea?: boolean = true"
+    },
+    {
+      "id": "Ca34",
+      "name": "PhoneMenuSheet",
+      "purpose": "Phone menu sheet over the page body: top rows 'Switch to Analyze mode' / 'Switch to Live mode' (with broker tag) and 'Switch to light mode' / 'Switch to dark mode' (disabled in Analyze), then the seven rail groups in two columns, 44 rows.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; current?: string (same keys as Rail); broker?: string = 'zerodha'; height?: number = 0 (natural; shorter clips and shows the scroll thumb)"
+    },
+    {
+      "id": "Ca2S",
+      "name": "PageHeader",
+      "purpose": "Optional first band of a page body on the surface ground with a bottom hairline: title 24 over a 14 sub line (or a compact 48 band), page actions at the right, only those the page has today, at most one primary.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; title?: string = 'Tools'; sub?: string (empty hides); size?: 'default'|'compact' = 'default'; padding?: 12|16 = 16; actions?: JSX slot (empty draws none)"
+    },
+    {
+      "id": "Ca39",
+      "name": "AppShell",
+      "purpose": "The whole frame with a body slot. desktop: rail + top bar 48 + page body + status strip 28; tablet: same with the rail held at 56; phone: status bar 62, top bar, body, bottom bar, optional menu sheet. Analyzer adds the 4px hatched draft tape across the top. The body takes every pixel that is left: no max-width container.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; rail?: 'expanded'|'collapsed' = 'expanded' (desktop only); width?: number = 0 (device size 1440 / 768 / 390); height?: number = 0 (900 / 1024 / 844); current?: string (rail key); title?: string; breadcrumb?: string; update?: boolean; search?: 'default'|'focus'|'none'; phoneMenu?: boolean; children?: JSX slot (page body on the surface ground; tile panels on hairlines)"
+    },
+    {
+      "id": "Ca3T",
+      "name": "ShellSheet",
+      "purpose": "Specimen sheet Components / Shell in three parts, placed inside Board (Ca2) at width 1440. navigation: rail in two widths and its states, Jump to, profile menu, update badge. bars: top bar, account controls, status strip, page header. shell: phone top bar, bottom bar, phone shell, menu sheet, desktop app shell.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; part?: 'navigation'|'bars'|'shell' = 'navigation'"
+    },
+    {
+      "id": "Ca49",
+      "name": "NavMapSheet",
+      "purpose": "Foundations / 06 navigation map, inside Board width 1728: at a glance figures (today 10 tabs, 16 profile entries, 20 tools, 4 phone items; v3 7 groups, 27 rail entries, 5 profile entries, 5 phone items), the three flat lists today with each entry's v3 place, the seven groups table, and where the rest goes.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca4D",
+      "name": "LayoutFrameSheet",
+      "purpose": "Foundations / 06 frame, inside Board width 1728. desktop: full width before and after (Order Book at 1440 x 900, half size: today's centred 1248 column with 96 empty each side vs v3 body 1200 edge to edge, with figures), then the 1440 frame with the rail expanded and region sizes called out. compact: 1280 with the rail collapsed, tablet 768 x 1024 and phone 390 x 844, region sizes called out.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; part?: 'desktop'|'compact' = 'desktop'"
+    },
+    {
+      "id": "Ca4G",
+      "name": "PageTemplatesSheet",
+      "purpose": "Foundations / 06 page templates as structure diagrams inside the real shell at 1440 x 900, with width call-outs and region labels. blotter: Order Book (filter band 56 with Filters, Refresh, Export, Cancel All; one full-width table; summary strip 40) and GEX Dashboard (controls column 280, chart area, data tables on hairlines). settings: Profile Settings (section list 240, form, context help 320) and the six template rules.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; part?: 'blotter'|'settings' = 'blotter'"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "aG7",
+      "name": "Components / Shell, navigation / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "aGQ",
+      "name": "Components / Shell, navigation / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "aGR",
+      "name": "Components / Shell, navigation / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "aGS",
+      "name": "Components / Shell, bars / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "aGT",
+      "name": "Components / Shell, bars / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "aGU",
+      "name": "Components / Shell, bars / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "aM3",
+      "name": "Components / Shell, phone and app shell / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "aM4",
+      "name": "Components / Shell, phone and app shell / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "aM5",
+      "name": "Components / Shell, phone and app shell / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "aIS",
+      "name": "Foundations / 06 Layout and navigation, map / Live dark",
+      "page": "Pa1"
+    },
+    {
+      "id": "aL7",
+      "name": "Foundations / 06 Layout and navigation, map / Live light",
+      "page": "Pa1"
+    },
+    {
+      "id": "aL8",
+      "name": "Foundations / 06 Layout and navigation, map / Analyzer",
+      "page": "Pa1"
+    },
+    {
+      "id": "aJR",
+      "name": "Foundations / 06 Layout and navigation, frame desktop / Live dark",
+      "page": "Pa1"
+    },
+    {
+      "id": "aLB",
+      "name": "Foundations / 06 Layout and navigation, frame desktop / Live light",
+      "page": "Pa1"
+    },
+    {
+      "id": "aLC",
+      "name": "Foundations / 06 Layout and navigation, frame desktop / Analyzer",
+      "page": "Pa1"
+    },
+    {
+      "id": "aJS",
+      "name": "Foundations / 06 Layout and navigation, frame collapsed, tablet and phone / Live dark",
+      "page": "Pa1"
+    },
+    {
+      "id": "aLD",
+      "name": "Foundations / 06 Layout and navigation, frame collapsed, tablet and phone / Live light",
+      "page": "Pa1"
+    },
+    {
+      "id": "aLE",
+      "name": "Foundations / 06 Layout and navigation, frame collapsed, tablet and phone / Analyzer",
+      "page": "Pa1"
+    },
+    {
+      "id": "aKW",
+      "name": "Foundations / 06 Layout and navigation, templates blotter and analysis / Live dark",
+      "page": "Pa1"
+    },
+    {
+      "id": "aLF",
+      "name": "Foundations / 06 Layout and navigation, templates blotter and analysis / Live light",
+      "page": "Pa1"
+    },
+    {
+      "id": "aLG",
+      "name": "Foundations / 06 Layout and navigation, templates blotter and analysis / Analyzer",
+      "page": "Pa1"
+    },
+    {
+      "id": "aKX",
+      "name": "Foundations / 06 Layout and navigation, templates settings / Live dark",
+      "page": "Pa1"
+    },
+    {
+      "id": "aLH",
+      "name": "Foundations / 06 Layout and navigation, templates settings / Live light",
+      "page": "Pa1"
+    },
+    {
+      "id": "aLI",
+      "name": "Foundations / 06 Layout and navigation, templates settings / Analyzer",
+      "page": "Pa1"
+    }
+  ],
+  "notes": "USE: import Rail from 'paper:components/Ca25', TopBar Ca2I, AccountControls Ca1Y, ProfileMenu Ca2Q, CommandPalette Ca2R, StatusStrip Ca2K, UpdateBadge Ca2C, PhoneTopBar Ca32, PhoneBottomBar Ca33, PhoneMenuSheet Ca34, PageHeader Ca2S, AppShell Ca39. For a full page, place AppShell and put the page body in its children slot; the body sits on the surface ground and should tile its own panels on hairlines (16 inside panels on desktop, 12 on tablet and phone). The chart terminal reuses AccountControls variant toolbar. LAYOUT: Pa2 lane top 9600, boards 1440 wide at lefts 0 to 12480 (step 1560), nine boards. Pa1 lane top 6400, boards 1728 wide at lefts 0 to 25872 (step 1848), fifteen boards. All artboards fit-content; tallest is about 2450. FULL WIDTH: the frame board opens with a before and after drawn from the source: today Layout wraps every page in Tailwind container mx-auto px-4, so at 1440 the page is a 1248 column with 96 empty each side (1504 with 208 each side at 1920); v3 has no cap, the body is 1200 at 1440 with the rail expanded, 1384 collapsed, 1680 / 1864 at 1920. Note v3 at 1440 expanded is 48 narrower than today's column; the gain is that nothing sits in empty margins and the stacked title, tabs, toolbar and cards collapse into one filter band. The today vertical figures (first table row near 457, about 9 rows above a 900 fold) are estimates from the source spacing classes, not measured in a browser; v3 19 rows is arithmetic from the spec sizes (900 - 48 - 56 - 32 - 40 - 28 = 696 / 36). DECISIONS AND DEVIATIONS: (1) Phone bottom bar keeps the app's existing label 'Orderbook', not the spec's 'Orders'. (2) On phones the mode switch and theme toggle move from the top bar into the top rows of the menu sheet ('Switch to Analyze mode' / 'Switch to Live mode', 'Switch to light mode' / 'Switch to dark mode'), so the 44 targets fit; the top bar keeps the mode plate and avatar. (3) Command palette, 'Jump to', 'Collapse', key hints and 'No pages match' are new copy the spec's shell requires; everything else keeps existing labels. (4) Update popover highlights and steps are sample data; the popover labels are today's. (5) Status strip carries the whole old footer, community links included. (6) Holdings uses the briefcase icon; Filters uses sliders-horizontal because the app's Settings2 icon is not in the curated set. (7) The profile menu shrinks to five entries; Leverage only shows with leverage config and Holdings is hidden for crypto brokers, as noted on the map. (8) PageHeader draws no actions unless given; at most one primary. (9) The ShellSheet was split into three parts to keep each board under about 2600. NOT DONE OR NOT VERIFIED: The app was not run (by rule), so no numbers were measured in a live browser. Board (Ca2), owned by someone else, still draws its Analyzer draft tape with an svg pattern that does not render in Paper, so the tape at the top of every Analyzer board is missing; AppShell's own tape uses a path and does render. Phone safe area and status bar are drawn at iPhone sizes (62 and 34) without checking other devices. Light and Analyzer boards were reviewed at half scale only; fine text was checked at full scale on the Live dark boards. No scratch artboards were left behind."
+}

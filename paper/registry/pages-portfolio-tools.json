@@ -1,0 +1,363 @@
+{
+  "components": [
+    {
+      "id": "Cc8R",
+      "name": "PagePortfolioBacktester",
+      "purpose": "/portfolio-backtester page in ToolsShell: header, settings row (Benchmark, Rebalancing, Analysis Period), Portfolio Holdings rows with the run band (Data source, Risk-free rate (%), Total, Tearsheet, Analyze Portfolio), Transaction costs column, error band at the bottom. Phone puts Add Stock and Distribute Equally under the holdings title.",
+      "props": "theme dark|light|analyzer; device desktop|tablet|phone; state filled|default|search|busy|error (filled = the 5-holding basket the reports use, default = source defaults); fold number|null (900); height px (0 fits; phone 844)"
+    },
+    {
+      "id": "Cc90",
+      "name": "PagePortfolioBacktesterResults",
+      "purpose": "/portfolio-backtester/results (Backtest Report): header with Tearsheet and Back to Builder, 8-stat headline strip above the tabs, 15 tabs clipped with fade and scroll buttons, tab bodies for Overview, Cumulative Returns, Itemised P&L, Correlation, Drawdown, Returns, Compare, Health; data-warning and empty states.",
+      "props": "theme; device; state overview|cumulative|pnl|correlation|drawdown|returns|compare|health|warning|empty; fold; height px (0 fits; no instance passes a height now)"
+    },
+    {
+      "id": "Cc99",
+      "name": "PageSipBacktester",
+      "purpose": "/sip-backtester page in ToolsShell: header, settings row (Benchmark, SIP Schedule, Analysis Period), Systematic Investment Plan panel with outlay line and run band, Transaction costs column, error band.",
+      "props": "theme; device; state default|weekly|busy|error; fold; height px (0 fits)"
+    },
+    {
+      "id": "CbCD",
+      "name": "PageSipBacktesterResults",
+      "purpose": "/sip-backtester/results (SIP results): header ICICIBANK NSE with Change, the plan sentence and its follow-ups, two HeadlineStrips (5 + 4 INR stats), tabs Overview, Starting in a crisis, Comparisons, Detail; Value chart (ResultChart sip), Year by year, Month by month, crisis table, date-of-month chips, start-month heatmap, every-window table, lumpsum and NIFTY comparisons, frequency table, charges, the 60-row installment table; warning, loss and empty states. The loss state has its own chart, year rows and month grid.",
+      "props": "theme dark|light|analyzer; device desktop; state overview|crisis|comparisons|detail|warning|loss|empty; fold number|null (900); height px (0 = fitted default per state; no instance passes a height now)"
+    },
+    {
+      "id": "CbCG",
+      "name": "PagePortfolioAnalyzer",
+      "purpose": "/portfolio-analyzer page in ToolsShell: header with Lookback (days), Data source and Analyse Holdings; account strip (Worth Today, Invested, Total P&L, Health, Effective Bets); risk strip (CAGR, Volatility, Sharpe, Max Drawdown, Value at Risk); No cost basis and Not analysed notes; Holdings table (exchange and product under the symbol, percent under P&L); Asset Returns beside Asset Correlation Matrix; Health Breakdown (six pillars, 3 x 2); crisis strip and In Past Crises; basis line; history error; error state.",
+      "props": "theme dark|light|analyzer; device desktop; state main|default|before|busy|nocost|unanalysed|history|error (main = lookback 1095 with crises; default and before = lookback 365); fold number|null (900); height px (0 fits)"
+    },
+    {
+      "id": "CaCR",
+      "name": "PageSectorRotation",
+      "purpose": "/sector-rotation page in ToolsShell: PortfolioToolHeader, then the control row (Benchmark, Timeframe as Segmented, Tail as a Slider, Data source, the as-of line), the relative rotation map drawn locally (735 x 459, four quadrant tints, dashed centre lines, RS-Ratio and RS-Momentum axis titles, neutral trails with quadrant-coloured heads, focused trail in accent, zoom buttons), the Ranking column (440: checkbox, Symbol, Quadrant Tag, RS, Mom., Days or Weeks, remove IconButton), Not on the map list, methodology link and disclaimer, Methodology dialog, saved and save-failed toasts.",
+      "props": "theme dark|light|analyzer; device desktop; state default|focus|hidden|weekly|custom|loading|empty|nokey|error|methodology|saved|savefail; fold number|null (900); height px (0 fits)"
+    },
+    {
+      "id": "Cc8N",
+      "name": "PortfolioToolHeader",
+      "purpose": "Local page header for the family: title (sans, or mono symbol plus text3 exchange), sub line that wraps to two lines, actions slot.",
+      "props": "theme; title; symbol bool; exchange; sub; subWidth px; padding 12|16; actions slot"
+    },
+    {
+      "id": "Cc8O",
+      "name": "PortfolioCostsPanel",
+      "purpose": "Transaction costs block shared by both builders (ChargeControls): help, Exchange NSE|BSE, Brokerage mode and rows, statutory charge rows with their sub-words.",
+      "props": "theme; exchange NSE|BSE; brokerage flat|percent; divide; padding"
+    },
+    {
+      "id": "Cc93",
+      "name": "HeadlineStrip",
+      "purpose": "Stat strip whose cells size to their content (wraps Stat Ca26), so long labels and captions are not cut; optional INR unit cell.",
+      "props": "theme; items {label,value,caption,tone}[]; size md|lg; padding 12|16; unit"
+    },
+    {
+      "id": "Cc8X",
+      "name": "ResultChart",
+      "purpose": "Local result charts in the ChartCanvas grammar: cumulative value (portfolio ink, benchmark text3 dashed, crosshair readout), drawdown (loss over lossSoft), compare (five rules, monochrome dash patterns), eoy bars with average-year line, sip (Value profit, Invested text3 stepped, benchmark SIP ink dotted; gain or losing plan).",
+      "props": "theme; kind cumulative|drawdown|compare|eoy|sip; width px; height px; crosshair month index or -1; crossDate; benchmark; outcome gain|loss (sip only)"
+    },
+    {
+      "id": "Cc8Y",
+      "name": "ReturnsHeatmap",
+      "purpose": "Local heatmap: monthly returns grid (profit/loss strength by size), the SIP start-date grid, and the Analyzer correlation matrix (shared diverging scale).",
+      "props": "theme; rows [label, values[]][] (null shows a blank cell); columns; rowWidth px; cell px; decimals; diverge profit|info; signed"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "c1W3",
+      "name": "Portfolio Backtester / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1W5",
+      "name": "Portfolio Backtester / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1W6",
+      "name": "Portfolio Backtester / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1X9",
+      "name": "Backtest Report / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XP",
+      "name": "Backtest Report / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XS",
+      "name": "Backtest Report / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YT",
+      "name": "SIP Backtester / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YX",
+      "name": "SIP Backtester / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1YZ",
+      "name": "SIP Backtester / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "b31N",
+      "name": "SIP Results / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "b31T",
+      "name": "SIP Results / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "b31W",
+      "name": "SIP Results / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "b329",
+      "name": "Portfolio Analyzer / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "a32F",
+      "name": "Portfolio Analyzer / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "a32H",
+      "name": "Portfolio Analyzer / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3B8",
+      "name": "Sector Rotation / desktop / Live dark",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3C0",
+      "name": "Sector Rotation / desktop / Live light",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3C2",
+      "name": "Sector Rotation / desktop / Analyzer",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3D9",
+      "name": "Portfolio Backtester / desktop / Live dark / Source defaults",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DB",
+      "name": "Portfolio Backtester / desktop / Live light / Symbol search open",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DD",
+      "name": "Portfolio Backtester / desktop / Analyzer / Analysing",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DF",
+      "name": "Portfolio Backtester / desktop / Live dark / Error",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XT",
+      "name": "Backtest Report / desktop / Live dark / Cumulative Returns",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DH",
+      "name": "Backtest Report / desktop / Live light / Itemised P&L",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DJ",
+      "name": "Backtest Report / desktop / Analyzer / Correlation",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XU",
+      "name": "Backtest Report / desktop / Live dark / Drawdown",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XX",
+      "name": "Backtest Report / desktop / Live dark / Returns",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XY",
+      "name": "Backtest Report / desktop / Live dark / Compare",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1XZ",
+      "name": "Backtest Report / desktop / Live dark / Health",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1Y0",
+      "name": "Backtest Report / desktop / Live dark / Data warning",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1Y1",
+      "name": "Backtest Report / desktop / Live dark / Empty",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1Z3",
+      "name": "SIP Backtester / desktop / Live dark / Weekly",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DL",
+      "name": "SIP Backtester / desktop / Live light / Running",
+      "page": "Pa9"
+    },
+    {
+      "id": "c1Z4",
+      "name": "SIP Backtester / desktop / Live dark / Error",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DN",
+      "name": "SIP Results / desktop / Live dark / Crisis tab",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DP",
+      "name": "SIP Results / desktop / Live light / Comparisons tab",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DR",
+      "name": "SIP Results / desktop / Analyzer / Detail tab",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DT",
+      "name": "SIP Results / desktop / Live dark / Data warning",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DV",
+      "name": "SIP Results / desktop / Live light / Losing plan",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DX",
+      "name": "SIP Results / desktop / Analyzer / Empty",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3DZ",
+      "name": "Portfolio Analyzer / desktop / Live dark / Lookback 365",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3E1",
+      "name": "Portfolio Analyzer / desktop / Live light / Before a run",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3E3",
+      "name": "Portfolio Analyzer / desktop / Analyzer / Analysing",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3E5",
+      "name": "Portfolio Analyzer / desktop / Live dark / No cost basis",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3E7",
+      "name": "Portfolio Analyzer / desktop / Live light / Not analysed",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3E9",
+      "name": "Portfolio Analyzer / desktop / Analyzer / History unavailable",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3EB",
+      "name": "Portfolio Analyzer / desktop / Live dark / No broker session",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3C4",
+      "name": "Sector Rotation / desktop / Live dark / Focused trail",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3C6",
+      "name": "Sector Rotation / desktop / Live light / Hidden rows",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3C8",
+      "name": "Sector Rotation / desktop / Analyzer / Weekly",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3CA",
+      "name": "Sector Rotation / desktop / Live dark / Customised, Not on the map",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3CC",
+      "name": "Sector Rotation / desktop / Live light / Loading",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3CE",
+      "name": "Sector Rotation / desktop / Analyzer / Empty map",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3CG",
+      "name": "Sector Rotation / desktop / Live dark / No API key",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3CI",
+      "name": "Sector Rotation / desktop / Live light / Error",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3CK",
+      "name": "Sector Rotation / desktop / Analyzer / Methodology dialog",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3CM",
+      "name": "Sector Rotation / desktop / Live dark / Toast saved",
+      "page": "Pa9"
+    },
+    {
+      "id": "a3CO",
+      "name": "Sector Rotation / desktop / Live light / Toast save failed",
+      "page": "Pa9"
+    }
+  ],
+  "notes": "STATUS: complete. Desktop pass for the portfolio-tools family is done: 18 main boards (6 routes x Live dark, Live light, Analyzer) and a states row of 40 boards, all on Pa9 (Desktop · Tools), all screenshot-checked. paper_down false, paper_timeouts 0 in this session.\n\nSYNC (18 Dec): OpenAlgo main was synced 0c641bab -> c3ebf297 (recon/frontend-changes-2026-12-18.md). Only the Telegram (alerts family) and Agent engines (agent family) screens changed. None of this family's sources changed: PortfolioBacktester.tsx 438, PortfolioBacktesterResults.tsx 1564, SipBacktester.tsx 348, SipBacktesterResults.tsx 710, PortfolioAnalyzer.tsx 529, SectorRotation.tsx 956 lines, all dated 16 Dec, matching the brief. No board needed a redraw for the sync.\n\nLANE GRID ON Pa9 (all boards 1440 wide, padding 0, fit-content height, fold line at 900; lefts 0 / 1560 / 3120; each row 400 below the tallest board above):\n- Row 1, top 180000: Portfolio Backtester c1W3 / c1W5 / c1W6 (instances c1W4 / c1W7 / c1W8), heights 981 / 981 / 985.\n- Row 2, top 181385: Backtest Report, Overview c1X9 / c1XP / c1XS (c1XA / c1Y2 / c1Y3), 900 / 900 / 904.\n- Row 3, top 182689: SIP Backtester c1YT / c1YX / c1YZ (c1ZA / c1ZB / c1ZC), 1042 / 1042 / 1046.\n- Row 4, top 184135: SIP Results, Overview b31N / b31T / b31W (b31O / b31V / b31Y), 1244 / 1244 / 1248 (the explicit 1290 was cleared this session).\n- Row 5, top 185783 (moved from 185825): Portfolio Analyzer, main b329 / a32F / a32H (b32A / a32G / a32I), about 1967 / 1967 / 1971.\n- Row 6, top 188154 (moved from 188200): Sector Rotation a3B8 / a3C0 / a3C2 (a3B9 / a3C1 / a3C3), about 920 / 920 / 924.\n- States row, top 189478 (moved from 189500), lefts 0 to 60840 in steps of 1560, in route order: Portfolio Backtester a3D9, a3DB, a3DD, a3DF; Backtest Report c1XT, a3DH, a3DJ, c1XU, c1XX, c1XY, c1XZ, c1Y0, c1Y1; SIP Backtester c1Z3, a3DL, c1Z4; SIP Results a3DN, a3DP, a3DR, a3DT, a3DV, a3DX; Portfolio Analyzer a3DZ, a3E1, a3E3, a3E5, a3E7, a3E9, a3EB; Sector Rotation a3C4, a3C6, a3C8, a3CA, a3CC, a3CE, a3CG, a3CI, a3CK, a3CM, a3CO. Each board holds one page instance whose id is the board id plus one (a3D9 -> a3DA, c1XT -> c1Y4 ... c1Y1 -> c1YA, c1Z3 -> c1ZD).\n- No duplicate, leftover or scratch boards of this family were found on Pa9; nothing was deleted. No crypto rows (brief 0.6: none of the six pages branches on market).\n\nFIXES IN THIS FINISHING PASS:\n- SIP Results Losing plan (a3DV): the chart, Year by year and Month by month still showed the winning plan (Value tag 8,46,300, every year in gain). CbCD now passes the loss outcome to ResultChart and has loss year rows (2026: 6,00,000 invested, 5,61,880 value, -38,120) and a loss month grid, so the board agrees with its sentence and stats.\n- ResultChart Cc8X: new prop outcome (gain|loss) for kind sip; the first year label at the left edge of the SIP value chart was cut to \"22\", now it reads \"2022\" (left aligned at the edge). Other chart kinds unchanged.\n- Portfolio Analyzer Before a run (a3E1): Lookback shows the source default 365 (was 1095).\n- Explicit heights cleared so boards fit: SIP Results b31O, b31V, b31Y; Portfolio Analyzer b32A, a32G, a32I; Backtest Report states c1Y4 to c1YA.\n- Cc8R: the parallel run's last write (18:56Z) had dropped the small-device job's phone change (Add Stock and Distribute Equally under the holdings title). It is re-applied, keeping the Tearsheet label fix (the button reads \"Tearsheet\"; the source shows no busy label). Phone board a37Q (page PaL) re-checked; desktop boards unchanged.\n- Rows 5, 6 and the states row moved up to stay 400 below the row above after row 4 got shorter.\n\nSCREENSHOT CHECKS (all pass): every main board and every state board above. Minor items left as they are (shell behaviour, not page content): the shell's \"Fold 900\" label sits over one correlation cell on the Portfolio Analyzer boards, over the Remove button in \"Not on the map\" on a3CA, and next to the charge chips on a3DP; at 900 high the rail is cut after Connected devices (the rail scrolls).\n\nDRAWN LOCALLY INSTEAD OF A LIBRARY COMPONENT (library untouched, tokens untouched, Ca1 and Ca2 untouched):\n- PortfolioToolHeader Cc8N instead of PageHeader Ca2S: Ca2S cuts the sub to one line; both builder subs need two lines, and the SIP results title is a mono symbol plus an exchange. Used on all six pages, Sector Rotation included.\n- PortfolioCostsPanel Cc8O: the Transaction costs block (ChargeControls), built from SectionPanel, Segmented and Input.\n- HeadlineStrip Cc93 instead of StatStrip Ca30 (cells size to content; Ca30 cut 8-item strips).\n- ResultChart Cc8X: ChartCanvas Ca1 is a price chart; value, percent and drawdown axes are drawn locally in the same grammar.\n- ReturnsHeatmap Cc8Y: monthly returns, the SIP start-date grid and the Analyzer correlation matrix.\n- Portfolio Analyzer: Holdings and Asset Returns are local flex tables, because DataTable Ca2Z cells cannot hold two lines (exchange and product under the symbol, percent under P&L, as the source prints them). In Past Crises bars are local divs on a zero line (no registry component for the crisis chart).\n- SIP results: the crisis table and the installment table are local flex tables (two-line cells); the date-of-month chips are local; the empty state is local text plus a primary Button (EmptyState Ca17 draws a secondary button).\n- Backtest Report: a local wrapper clips Tabs Ca1J and adds a surface fade and an IconButton chevron pair.\n- Sector Rotation: the rotation map is drawn locally in SVG (no chart component for a scatter with trails); the Methodology dialog is drawn locally (560 wide) instead of Dialog Ca15; the zoom reset uses the \"undo-2\" icon because the icon set has no RotateCcw.\n\nDEPARTURES FROM TODAY'S LAYOUT (for the owner, all from brief section 8):\n- Backtest Report: the 8 Overview stats sit in a strip above the tabs on every tab (departure 1, Q2); the 15 tabs are clipped with a fade and scroll buttons.\n- SIP results: the nine stats split into two strips (5 and 4); the sentence band and strips sit above the tabs on every tab.\n- Portfolio Analyzer: the risk strip sits directly under the account strip, above the holdings (today it sits below them); Asset Returns and the Correlation matrix sit side by side; the error sits under the header (departure 4); the correlation uses the shared diverging scale (departure 5).\n- Builders keep today's layout: actions, Data source and Risk-free rate stay in the run band under the rows and errors stay at the bottom. Departures 2, 3 and 4 were not taken on the builders (owner can choose).\n- Sector Rotation: Option B trails (neutral trails, quadrant-coloured heads, focused trail in accent; departure 7, Q5); Ranking remove always visible (departure 8); Timeframe drawn as Segmented (departure 13); the no-API-key note is an InlineAlert tone info; the map carries no tick values (the source has none).\n- Numbers: signed returns, \"--\" for a missing value (the Analyzer source prints \"-\"), INR as a caption with no rupee sign on figures (Q1); prose keeps the rupee sign. The source's own \"--\" is kept in the Benchmark helper and the Analyzer basis line (brief 0.5 keep list).\n\nINVENTED OR UNCONFIRMED DATA (labels are all from the source; these are sample values):\n- Sector Rotation: trail geometry; the Customised board's RELIANCE at RS 99.8 / Mom. 101.4; the Weekly board reuses the daily values (only the Weeks column and the Timeframe change).\n- SIP results: the monthly return grids (winning and losing plan), the start-date grid, the date-of-month XIRR values, the frequency rows beyond the brief's sample, the losing plan's figures (XIRR -1.32%, value 5,61,880, max drawdown -31.40%, year-end values), the data-warning value (\"('2023-06-14', -0.5012)\" is the real printed shape of the engine's split-artifact warning, the date and move are invented).\n- Portfolio Analyzer: Health pillar comments and scores (from the brief); the unanalysed symbol SGBMAY29. Known gap: the source also lists a skipped holding as a row in the Holdings table (\"They are listed below\"); a3E7 still shows only the five priced holdings and \"5 holdings\", because the engine prices only NSE and BSE and no sample gives a real unpriced exchange. Owner to choose the holding and its exchange.\n- The SIP results Every window table shows two holding periods (1 and 3 years), as the brief's sample; the source lists more as history allows.\n- No new unconfirmed labels.\n\nPAPER: 0 timeouts in this session; paper_down false. Only the lowercase paper server was used; no app was launched, quit or restarted; nothing under openalgo was edited."
+}

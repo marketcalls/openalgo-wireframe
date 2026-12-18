@@ -1,0 +1,436 @@
+{
+ "components": [
+  {
+   "id": "Cc9T",
+   "name": "AlertsShell",
+   "purpose": "Desktop app frame for every Alerts-family page (/alerts, /slack, /discord, /telegram and its three sub-pages, /whatsapp): library Rail expanded with Alerts current, a local top bar (breadcrumb in text3, page title, Jump to with Ctrl K, AccountControls with broker and initial), the body slot, StatusStrip, the Analyzer hatch tape, the dashed Fold line labelled 'Fold 900', and an overlay slot for toasts and dialog scrims. Copy of the PythonShell pattern; built because AppShell Ca39 and TopBar have no broker or initial prop. Phone delegates to AppShell.",
+   "props": "theme dark|light|analyzer; device desktop|tablet|phone; current='alerts'; title='Alerts'; breadcrumb (' / ' separated, '' for none); broker='zerodha'; initial='T'; width (0 = device width); height (0 = viewport 900, 768 or 844); fold number|null (default 900); overlay node (absolute layer the full board); children"
+  },
+  {
+   "id": "Cc9V",
+   "name": "AlertsPageBand",
+   "purpose": "Local page band under the top bar: optional lead (back link or back IconButton), the description block in text2, actions at the right, bottom hairline (dashed in Analyzer). Pages pass a themed description.",
+   "props": "theme; device; stack boolean (lead above the description); lead node; children (description); actions node"
+  },
+  {
+   "id": "Cc9W",
+   "name": "AlertChannelCell",
+   "purpose": "One channel on /alerts: name 16/600, status Tag (Ready profit, Not ready warning, Needs setup warning, Off neutral, sans), Switch named 'Send alerts to {Channel}', the server's detail sentence, Send test (secondary 32, send icon) and a local setup link with a trailing arrow-right.",
+   "props": "theme; device; channel; status ready|not-ready|needs-setup|off; on boolean; switchState default|disabled; detail; test default|disabled|loading; setupLabel; divide boolean"
+  },
+  {
+   "id": "Cc9X",
+   "name": "AlertRoutingGrid",
+   "purpose": "The /alerts routing table drawn locally on DataTable metrics: header 32 on raised ('Events' plus one 104-wide centred column per channel), one row per server event group (label 14/500 over description 12/16 text2) with a centred Checkbox per channel named '{Group} on {Channel}'; a saving channel's whole column is disabled. Phone layout is a two-line row (prepared, not checked).",
+   "props": "theme; device; channels string[]; groups {label, description}[] (defaults are the eight groups of services/alerts/categories.py); ticks boolean[group][channel] (default = brief 1.7); locked number (-1 none); colWidth=104"
+  },
+  {
+   "id": "CcA0",
+   "name": "AlertsStepList",
+   "purpose": "Ordered step list: Geist Mono 12 text3 numerals in a 24 gutter, 14/20 text, `code` drawn as mono chips on raised (radius 4), **word** drawn in 600. Used by the Slack/Discord steps and the Telegram Quick Steps.",
+   "props": "theme; steps string[]; tone text|text2; gap=8"
+  },
+  {
+   "id": "CcA2",
+   "name": "TelegramCommandBars",
+   "purpose": "Command usage rows with a neutral share bar (raised/pressed track, text2 fill, no accent). variant table = Popular Commands (Command, Count, Percentage headers, rows 36, 96 bar, percent to one decimal); variant list = Bot Analytics rows 32 (mono Tag, 128 bar, count right in 48). Share = count / list total, as the source.",
+   "props": "theme; device; variant table|list; rows {command, count}[]; barWidth (0 = 96 table, 128 list)"
+  },
+  {
+   "id": "CcA6",
+   "name": "TelegramUserTable",
+   "purpose": "Local user tables. users = /telegram/users (Telegram User two-line mono cell with 'ID: n', OpenAlgo Account Tag or 'Not linked', Notifications On/Off Tag, Joined and Last Active mono 12, Actions: send IconButton and trash-2 IconButton in loss), rows 44. activity = Bot Analytics User Activity (User, OpenAlgo Account or --, Status Active/Inactive, Joined, Last Active), rows 36. Empty row sentence; optional 'View all {n} users' footer.",
+   "props": "theme; device; variant users|activity; rows {name, id, account, on, joined, last}[]; empty string; moreLabel string"
+  },
+  {
+   "id": "Cc9Z",
+   "name": "PageAlerts",
+   "purpose": "/alerts page: band with the two-line description; channels column 400 (Telegram, WhatsApp, Slack, Discord in server order) beside the routing SectionPanel 800 'Which events each channel hears about' with its description strip and AlertRoutingGrid.",
+   "props": "theme; device (desktop drawn; tablet/phone blocks prepared, unchecked); state default|fresh|not-ready|saving|test-sent|save-failed|loading|error; fold number|null"
+  },
+  {
+   "id": "CcA1",
+   "name": "PageWebhookChannel",
+   "purpose": "/slack and /discord (one page, WebhookChannelSetup.tsx): stacked band (back link 'All alert channels', description with the underlined 'Alerts page' link); Status column 400 (On/Off Tag in the header, detail, Send test and Remove webhook danger-outline when saved); webhook panel 800 ('Replace the webhook' / 'Add a webhook', 'How to get one:', the provider's four steps, Webhook URL field, Save webhook primary disabled while blank, shield-check note). Remove confirm as Dialog 400 over the scrim; invalid URL as an error toast. Secrets: the field is empty after saving; typing shows 44 masked bullets only.",
+   "props": "theme; device; channel slack|discord (default slack); state saved|not-saved|typing|remove|invalid-url|loading|error; fold"
+  },
+  {
+   "id": "CcA4",
+   "name": "PageTelegram",
+   "purpose": "/telegram: band (description; Start Bot primary with power, Stop Bot danger with a local power-off icon, Configuration secondary; while the bot is connecting, reconnecting or under flood control both Start Bot and Stop Bot show, Stop Bot then danger-outline; Stop Bot hidden while stopping); bot strip (hero cell 400: bot mark, '@trader_alerts_bot' or 'Bot Not Configured' with the status Tag on the same row, then the connection line from connectionLine() under it, wrapping; Tag Online profit, Offline neutral, Reconnecting or Stopping warning; StatStrip Total Users, Active Users, Commands (7d), Rate Limit/min); left column 400 (Configuration, Users, Analytics link rows, Test Message with Send Test, Your Telegram Link); right column 800 (Broadcast Message with Textarea and Send Broadcast; Popular Commands (Last 7 Days) table). Confirm Broadcast dialog; failed sentence plus toast.",
+   "props": "theme; device; state running|stopped|not-configured|confirm|loading|failed|connecting|reconnecting|flood-control|token-rejected|stopping; retryIn seconds (0 = sample: 12 reconnecting, 38 flood-control); fold"
+  },
+  {
+   "id": "CcA5",
+   "name": "PageTelegramConfig",
+   "purpose": "/telegram/config: band (back IconButton, description); Bot Token panel (InlineAlert profit 'Token is configured', field 'Update Token (optional)' or 'Bot Token' with an eye IconButton laid over the input, hint) beside Settings (Broadcast Messages switch, Rate Limit number input 120 with hint); action band (View Documentation secondary with book-open; Save Configuration primary); Quick Setup Guide 480 (InlineAlert info, 'Quick Steps:' and five steps with code chips) beside Bot Commands Available 720 (the static mono block in two columns on raised). The token is never drawn: typing shows 46 masked bullets.",
+   "props": "theme; device; state saved|fresh|typing|saved-toast|loading; fold"
+  },
+  {
+   "id": "CcA7",
+   "name": "PageTelegramUsers",
+   "purpose": "/telegram/users: band (back IconButton, description); StatStrip Total Users, Notifications On, Linked Accounts, Commands (30d); User List SectionPanel ('{n} users total') with a 384 search Input and TelegramUserTable users. Send Message Dialog 512 (closable, Field 'Message' with Textarea rows 4 and the n/4096 counter) and Unlink User? Dialog 400 (danger Unlink).",
+   "props": "theme; device; state default|send|unlink|no-match|empty|loading; fold"
+  },
+  {
+   "id": "CcA8",
+   "name": "PageTelegramAnalytics",
+   "purpose": "/telegram/analytics: band (back IconButton, description); StatStrip Total Users, Active Users, Commands (7d), Commands (30d); Last 7 Days and Last 30 Days panels side by side (meta 'Most used: /x (n times)' or 'No commands recorded'; TelegramCommandBars list or the empty sentence); User Activity panel with TelegramUserTable activity.",
+   "props": "theme; device; state default|empty|failed|loading; fold"
+  },
+  {
+   "id": "CcAA",
+   "name": "PageWhatsApp",
+   "purpose": "/whatsapp: band (description with the three commands as inline mono chips). Paired: Status 400 (Connected Tag, 'Device paired (owner: trader)', Disconnect danger with power) beside 'Send a one-off message' 800 (description, mono phone Input with the source placeholder, Textarea 'Message' rows 3, Send primary). Not paired: one full-width Status panel (Not paired Tag): left 400 'No device linked yet', the logged-out InlineAlert, the pair row 'Pair this device' with Start pairing (local refresh-ccw icon) or 'Pairing…' loading, the failure InlineAlert; right, while waiting for a scan, a local white QR plate (placeholder pattern), the instruction and the pair code box.",
+   "props": "theme; device; state paired|pairing|logged-out|failed|idle; fold"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "c23L",
+   "name": "Alerts / desktop / Live dark",
+   "page": "PaA"
+  },
+  {
+   "id": "c24D",
+   "name": "Alerts / desktop / Live light",
+   "page": "PaA"
+  },
+  {
+   "id": "c24E",
+   "name": "Alerts / desktop / Analyzer",
+   "page": "PaA"
+  },
+  {
+   "id": "c23N",
+   "name": "Slack alerts / desktop / Live dark",
+   "page": "PaA"
+  },
+  {
+   "id": "c24H",
+   "name": "Slack alerts / desktop / Live light",
+   "page": "PaA"
+  },
+  {
+   "id": "c24I",
+   "name": "Slack alerts / desktop / Analyzer",
+   "page": "PaA"
+  },
+  {
+   "id": "c23R",
+   "name": "Telegram Bot / desktop / Live dark",
+   "page": "PaA"
+  },
+  {
+   "id": "c24J",
+   "name": "Telegram Bot / desktop / Live light",
+   "page": "PaA"
+  },
+  {
+   "id": "c24K",
+   "name": "Telegram Bot / desktop / Analyzer",
+   "page": "PaA"
+  },
+  {
+   "id": "c23T",
+   "name": "Bot Configuration / desktop / Live dark",
+   "page": "PaA"
+  },
+  {
+   "id": "c24P",
+   "name": "Bot Configuration / desktop / Live light",
+   "page": "PaA"
+  },
+  {
+   "id": "c24Q",
+   "name": "Bot Configuration / desktop / Analyzer",
+   "page": "PaA"
+  },
+  {
+   "id": "c23V",
+   "name": "Telegram Users / desktop / Live dark",
+   "page": "PaA"
+  },
+  {
+   "id": "c24R",
+   "name": "Telegram Users / desktop / Live light",
+   "page": "PaA"
+  },
+  {
+   "id": "c24S",
+   "name": "Telegram Users / desktop / Analyzer",
+   "page": "PaA"
+  },
+  {
+   "id": "c241",
+   "name": "Bot Analytics / desktop / Live dark",
+   "page": "PaA"
+  },
+  {
+   "id": "c24T",
+   "name": "Bot Analytics / desktop / Live light",
+   "page": "PaA"
+  },
+  {
+   "id": "c24U",
+   "name": "Bot Analytics / desktop / Analyzer",
+   "page": "PaA"
+  },
+  {
+   "id": "c249",
+   "name": "WhatsApp Bot / desktop / Live dark",
+   "page": "PaA"
+  },
+  {
+   "id": "c251",
+   "name": "WhatsApp Bot / desktop / Live light",
+   "page": "PaA"
+  },
+  {
+   "id": "c252",
+   "name": "WhatsApp Bot / desktop / Analyzer",
+   "page": "PaA"
+  },
+  {
+   "id": "c24A",
+   "name": "WhatsApp Bot / desktop / Live dark / Pairing",
+   "page": "PaA"
+  },
+  {
+   "id": "c253",
+   "name": "WhatsApp Bot / desktop / Live light / Pairing",
+   "page": "PaA"
+  },
+  {
+   "id": "c254",
+   "name": "WhatsApp Bot / desktop / Analyzer / Pairing",
+   "page": "PaA"
+  },
+  {
+   "id": "c25D",
+   "name": "Alerts / desktop / Live dark / Loading",
+   "page": "PaA"
+  },
+  {
+   "id": "c25E",
+   "name": "Alerts / desktop / Live light / Error",
+   "page": "PaA"
+  },
+  {
+   "id": "c25F",
+   "name": "Alerts / desktop / Analyzer / Fresh install",
+   "page": "PaA"
+  },
+  {
+   "id": "c25G",
+   "name": "Alerts / desktop / Live dark / Not ready",
+   "page": "PaA"
+  },
+  {
+   "id": "c25H",
+   "name": "Alerts / desktop / Live light / Saving",
+   "page": "PaA"
+  },
+  {
+   "id": "c25I",
+   "name": "Alerts / desktop / Analyzer / Test sent",
+   "page": "PaA"
+  },
+  {
+   "id": "c25J",
+   "name": "Alerts / desktop / Live dark / Save failed",
+   "page": "PaA"
+  },
+  {
+   "id": "c25K",
+   "name": "Slack alerts / desktop / Live light / Not saved",
+   "page": "PaA"
+  },
+  {
+   "id": "c25T",
+   "name": "Slack alerts / desktop / Analyzer / Typing",
+   "page": "PaA"
+  },
+  {
+   "id": "c25U",
+   "name": "Slack alerts / desktop / Live dark / Remove dialog",
+   "page": "PaA"
+  },
+  {
+   "id": "c25V",
+   "name": "Slack alerts / desktop / Live light / Invalid URL",
+   "page": "PaA"
+  },
+  {
+   "id": "c25W",
+   "name": "Slack alerts / desktop / Analyzer / Loading",
+   "page": "PaA"
+  },
+  {
+   "id": "c25X",
+   "name": "Slack alerts / desktop / Live dark / Error",
+   "page": "PaA"
+  },
+  {
+   "id": "c25Y",
+   "name": "Telegram Bot / desktop / Analyzer / Not configured",
+   "page": "PaA"
+  },
+  {
+   "id": "c25Z",
+   "name": "Telegram Bot / desktop / Live light / Stopped",
+   "page": "PaA"
+  },
+  {
+   "id": "c260",
+   "name": "Telegram Bot / desktop / Live dark / Confirm",
+   "page": "PaA"
+  },
+  {
+   "id": "c269",
+   "name": "Telegram Bot / desktop / Live light / Loading",
+   "page": "PaA"
+  },
+  {
+   "id": "c26A",
+   "name": "Telegram Bot / desktop / Analyzer / Failed",
+   "page": "PaA"
+  },
+  {
+   "id": "c26B",
+   "name": "Bot Configuration / desktop / Live dark / Fresh",
+   "page": "PaA"
+  },
+  {
+   "id": "c26C",
+   "name": "Bot Configuration / desktop / Live light / Typing",
+   "page": "PaA"
+  },
+  {
+   "id": "c26D",
+   "name": "Bot Configuration / desktop / Analyzer / Saved",
+   "page": "PaA"
+  },
+  {
+   "id": "c26E",
+   "name": "Telegram Users / desktop / Live dark / Send dialog",
+   "page": "PaA"
+  },
+  {
+   "id": "c26F",
+   "name": "Telegram Users / desktop / Live light / Unlink",
+   "page": "PaA"
+  },
+  {
+   "id": "c26G",
+   "name": "Telegram Users / desktop / Analyzer / No matches",
+   "page": "PaA"
+  },
+  {
+   "id": "c26P",
+   "name": "Telegram Users / desktop / Live dark / No users",
+   "page": "PaA"
+  },
+  {
+   "id": "c26Q",
+   "name": "Bot Analytics / desktop / Live light / Empty",
+   "page": "PaA"
+  },
+  {
+   "id": "c26R",
+   "name": "Bot Analytics / desktop / Analyzer / Failed",
+   "page": "PaA"
+  },
+  {
+   "id": "c26S",
+   "name": "WhatsApp Bot / desktop / Live dark / Logged out",
+   "page": "PaA"
+  },
+  {
+   "id": "c26T",
+   "name": "WhatsApp Bot / desktop / Live light / Pair failed",
+   "page": "PaA"
+  },
+  {
+   "id": "c26U",
+   "name": "WhatsApp Bot / desktop / Analyzer / Idle",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JC",
+   "name": "Telegram Bot / desktop / Live dark / Connecting",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JE",
+   "name": "Telegram Bot / desktop / Live light / Connecting",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JG",
+   "name": "Telegram Bot / desktop / Analyzer / Connecting",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JI",
+   "name": "Telegram Bot / desktop / Live dark / Reconnecting",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JK",
+   "name": "Telegram Bot / desktop / Live light / Reconnecting",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JM",
+   "name": "Telegram Bot / desktop / Analyzer / Reconnecting",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JO",
+   "name": "Telegram Bot / desktop / Live dark / Flood control",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JQ",
+   "name": "Telegram Bot / desktop / Live light / Flood control",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JS",
+   "name": "Telegram Bot / desktop / Analyzer / Flood control",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JU",
+   "name": "Telegram Bot / desktop / Live dark / Token rejected",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JW",
+   "name": "Telegram Bot / desktop / Live light / Token rejected",
+   "page": "PaA"
+  },
+  {
+   "id": "a3JY",
+   "name": "Telegram Bot / desktop / Analyzer / Token rejected",
+   "page": "PaA"
+  },
+  {
+   "id": "a3K0",
+   "name": "Telegram Bot / desktop / Live dark / Stopping",
+   "page": "PaA"
+  },
+  {
+   "id": "a3K2",
+   "name": "Telegram Bot / desktop / Live light / Stopping",
+   "page": "PaA"
+  },
+  {
+   "id": "a3K4",
+   "name": "Telegram Bot / desktop / Analyzer / Stopping",
+   "page": "PaA"
+  }
+ ],
+ "notes": "FINISHING PASS, 18 Dec 2026 (frontend synced to c3ebf297)\nDesktop for this family is complete: 69 boards on PaA (Desktop, Automate), all 1440 wide, padding 0, height fit-content (each renders 900 high: every page fits the viewport).\n- Main rows (24 boards, kept from the earlier run): Live dark at left 0, Live light at 1560, Analyzer at 3120; tops 240000 Alerts, 241300 Slack alerts, 242600 Telegram Bot, 243900 Bot Configuration, 245200 Telegram Users, 246500 Bot Analytics, 247800 WhatsApp Bot (paired), 249100 WhatsApp Bot (pairing).\n- States row (30 boards, kept): top 250400, lefts 0 to 45240 in steps of 1560, looks rotating.\n- NEW Telegram connection states row (15 boards): top 251700 (400 below the states row's bottom at 251300), lefts 0 to 21840 in steps of 1560, three looks per state in order Live dark, Live light, Analyzer: Connecting (0, 1560, 3120), Reconnecting with 'Next attempt in 12 s' (4680, 6240, 7800), Flood control with 38 s (9360, 10920, 12480), Token rejected (14040, 15600, 17160), Stopping (18720, 20280, 21840). Bottom of the family 252600; nothing drawn below it, nothing above 240000 touched.\nNo duplicates or leftovers: this was the first pass since the frontend change (the job started 01:45 IST, pending-updates since 01:10), the 15 boards were created once each and moved straight onto the lane. No crypto rows: none of these pages branches on the market (brief 0.4; TelegramIndex.tsx still has no isCrypto or broker_type).\n\nTHE TELEGRAM CONNECTION STATES (source: pages/telegram/TelegramIndex.tsx, types/telegram.ts, services/telegram_bot_reconnect.py describe_connection, services/telegram_bot_service.py)\n- Status line, verbatim from connectionLine(): 'Connecting to Telegram...'; 'Reconnecting to Telegram. Next attempt in 12 s; Start Bot tries now.'; 'Telegram asked the bot to wait. Next attempt in 38 s.'; 'Telegram did not accept the bot token. Copy it again from BotFather, save it under Configuration, then press Start Bot.'; 'Stopping the bot...'. The three-dot '...' is the source's (not an ellipsis character).\n- Badge: Reconnecting (connecting, retrying, flood control) and Stopping are a warning soft Tag (source: amber outline badge); token rejected shows Offline (neutral), as the source does (it is not a settling state).\n- Buttons, from the source conditions: Start Bot shows whenever is_running is false (true in all five states: the server sets is_running only once polling); Stop Bot shows when running or settling and is hidden while stopping. So Connecting, Reconnecting and Flood control show Start Bot, Stop Bot and Configuration; Token rejected and Stopping show Start Bot and Configuration. Send Test and Send Broadcast are disabled in all five (they need is_running), as on the Stopped board. Bot mark is the grey (raised, text3) mark, as the source's not-running grey.\n- Sample: same bot, users and commands as the running board (3 users, 2 active, 60 commands, rate 10), because these states keep the configured bot's data.\n- Stopping drawn as the case the page's 2 s re-read actually shows: Stop pressed while the bot was reconnecting (is_running false, so Start Bot stays). A stop of a running bot shows only Configuration while it lasts (is_running stays true until the thread joins); that variant is not drawn, and the page does not re-read in that case anyway.\n- No toasts on these boards. The server's own answers to Start Bot in these states exist (BOT_RECONNECTING_MESSAGE, flood_control_answer, TOKEN_REJECTED_MESSAGE, BOT_BUSY_MESSAGE in telegram_bot_service.py) and would appear through the existing toast lane; they are not drawn.\n\nCOMPONENT CHANGE (PageTelegram CcA4, mine; every $id kept, no overrides dropped)\n- New state values connecting, reconnecting, flood-control, token-rejected, stopping and a retryIn prop (seconds; 0 = sample 12 or 38).\n- Hero cell refined for every state, so the 8 existing Telegram Bot boards changed slightly; four of them were re-checked by screenshot (running dark, not configured Analyzer, stopped light, confirm dark), the other four (running light and Analyzer, loading, failed) share the same code path or have no hero: the status Tag now sits at the right end of the name row and the connection line runs the full text width under it, top-aligned with the StatStrip labels. Before, the Tag was centred in the cell and the line had 212 px; the long connection sentences need about 316 px (2 to 3 lines instead of 4). The Tag keeps its place (right edge of the cell) in every state.\n- Non-breaking spaces bind 'Start Bot' and '12 s' / '38 s' inside the line so it never breaks inside the button name or the countdown (typographic only; the words are the source's).\n\nDEPARTURES FOR THE REVIEWER (new in this pass)\n- Stop Bot is danger-outline (not solid danger) while Start Bot shows beside it (connecting, reconnecting, flood control), so the band keeps one strong action: Start Bot, which the source's own sentence names as 'tries now'. Solid danger stays when Stop Bot is alone (running).\n- The token-rejected line is drawn in loss (source: muted CardDescription), because it is the one place the page says what failed and what to do; the badge stays the source's neutral Offline.\n- Reconnecting / Stopping badge is a soft warning Tag, not the source's amber outline badge, to match every other status Tag in the family (brief 0.3 rule 4).\n\nLOCAL DRAWINGS (nothing in the library was edited; library parts are wrapped)\n1. AlertsShell Cc9T: the family frame (copy of the PythonShell pattern) because AppShell Ca39 and TopBar cannot show broker 'zerodha' and initial 'T'. Local top bar, Analyzer tape, fold line and overlay layer.\n2. AlertsPageBand Cc9V: the page band.\n3. AlertChannelCell Cc9W: channel cell, including the setup link (label plus trailing arrow-right), because Button has no trailing-icon slot.\n4. AlertRoutingGrid Cc9X: the routing table (DataTable Ca2Z has no checkbox cell and no two-line row head).\n5. AlertsStepList CcA0: ordered steps with mono numerals and inline code chips.\n6. TelegramCommandBars CcA2: Popular Commands table and the analytics list with neutral bars (Progress has no neutral tone; accent is not for data).\n7. TelegramUserTable CcA6: users and activity tables (DataTable tag cells are always mono and it has no two-line cell; Notifications/Status tags need sans).\n8. Telegram link list rows (Configuration, Users, Analytics, Test Message), the bot hero cell and 'Your Telegram Link' body inside PageTelegram.\n9. power-off icon (Stop Bot) and refresh-ccw icon (Start pairing): drawn as SVG from the lucide paths at stroke 1.95, because Icon CaB lacks both names.\n10. Slack/Discord back link 'All alert channels' drawn as a 14/500 text2 text link with arrow-left (as the source does), not the brief's ghost Button 28: the ghost button's inner padding pushed its arrow 10 px off the band's text edge.\n11. WhatsApp QR plate: a placeholder module pattern (not a real code) on a white plate, the only literal colours in the family (#FFFFFF plate, #000000 modules), because the source draws the QR on bg-white in every theme and there is no always-white token. Pair code box and pair row are local.\n12. Commands block on /telegram/config (raised ground, mono 12/20, '#' headings text3).\n13. Dialog scrims (c.scrim from the theme map) and toast lanes (top 64, 68 in Analyzer, right 16) through the shell's overlay slot; Dialog Ca15 draws no scrim of its own.\n\nDEPARTURES FROM TODAY'S LAYOUT (all from brief section 10 unless marked)\n- Full-width frame: today /alerts is a 992 column, /slack and /discord 736, /whatsapp 720; the four Telegram pages are cards in one column. v3 uses the 1200 body with columns on hairlines (400 + 800, 600 + 600, 480 + 720).\n- /alerts: channel cards become a 400 column of cells beside the routing panel; the routing table keeps its rows = groups, columns = channels.\n- /slack: Status first (as source) in a 400 column; 'Remove webhook' becomes danger-outline (today a quiet ghost) and the confirm's Remove is danger (today default style); steps stay above the field.\n- /telegram: the four figure cards become one StatStrip; the four link cards become a list of 56 rows; Broadcast sits beside the links instead of under Popular Commands (Popular Commands moved under Broadcast in the right column); bars are neutral, not primary.\n- /telegram/config: View Documentation and Save Configuration sit in one action band under the two form panels (source position and order kept); the commands block is two columns.\n- /telegram/users and /analytics: figure cards become StatStrips; dates are mono; missing Last Active prints '--' (source prints '-'); analytics icon tiles dropped.\n- /whatsapp: Status and Send side by side; while pairing, the QR sits to the right of the pair row instead of under it.\n- Error state of /alerts keeps the page band above the InlineAlert (brief 1.6 says 'under the band'; the source drops the header on error). Mine, following the brief.\n- Breadcrumbs added in the top bar ('Alerts', 'Alerts / Telegram Bot'): today nothing in the navbar marks where the trader is (brief 0.3).\n- Notifications and Status tags are profit/neutral soft tags with no bell icons (Tag has no icon slot).\n\nUNCONFIRMED OR NOT-FROM-SOURCE LABELS\n- Every visible label was read in the source this session (AlertsIndex.tsx, WebhookChannelSetup.tsx, TelegramIndex.tsx, TelegramConfig.tsx, TelegramUsers.tsx, TelegramAnalytics.tsx, WhatsAppIndex.tsx, services/alerts/categories.py and channels/*.py, blueprints/alert_channels.py, whatsapp_bot_service.py). Not from source: 'Fold 900' (annotation), the breadcrumb words (reuse existing page titles), and sample data (@trader_alerts_bot, @trader_desk, @trader_mobile, 'Desk', IDs 100000001-3, dates, counts, the broadcast and direct messages, pair code K7QM-2XPA, the QR pattern).\n- 'Saving' board: the source disables a saving column but does not dim the header label; the 50% header label is mine.\n- Three source strings break the spec's punctuation and are drawn verbatim for the owner: the QR instruction with '→' arrows, 'Pairing…' with an ellipsis character, and 'Pairing timed out — please try again' with an em dash.\n- Words to flag (WORDS-BY-MARKET rule 1): the Bot Commands Available block is static Indian-market text for every broker (/quote RELIANCE - Get NSE quote, /quote NIFTY NSE_INDEX, the /chart RELIANCE examples, /holdings). Drawn verbatim. The WhatsApp placeholder 'E.164 digits, e.g. 919876543210' uses the Indian country code as a format example; kept.\n\nOPEN QUESTIONS FOR THE OWNER\n- WhatsApp Disconnect asks with window.confirm today; a Dialog 400 'Disconnect WhatsApp?' is proposed in the brief but NOT drawn until approved.\n- Telegram sub-navigation tabs (Telegram Bot, Configuration, Users, Analytics) would remove the back-and-forth; not drawn unless approved (brief 10.7).\n- Discord: same page (PageWebhookChannel channel='discord' switches label, placeholder, steps and URL prefix); no Discord board drawn, as instructed.\n\nLIBRARY GAPS FOUND (for library-fixes)\nAppShell Ca39 and TopBar lack broker and initial props; DataTable Ca2Z lacks checkbox, two-line and bar cells and always draws tags in mono; Progress has no neutral tone; Input Ca1E has no trailing slot (the eye button is laid over it); Button CaS has no trailing icon (View Documentation's external-link icon is dropped, and the setup links are local); Icon CaB lacks power-off and refresh-ccw; IconButton Ca1D has no tone, so the loss trash icon goes through its icon slot; Dialog Ca15 draws no scrim; Tag CaT has no icon slot.\n\nCHECKS AND SAFETY\nSecrets are never drawn: webhook and token fields are empty after saving; typing boards show masked bullets only (44 for the webhook, 46 for the token); the token-rejected boards show no token. No real names, emails, keys, tokens, IPs or numbers; user is 'trader', initial 'T'. No tokens changed; no library component edited (only my own PageTelegram CcA4); the OpenAlgo source was only read; no app, server, browser or git was run.\nThis pass: get_basic_info called once on PaA; no get_tree_summary or get_children on any page (one depth-1 summary of my own board c25Z); find_nodes not used; Paper calls one at a time. All 15 new boards checked at scale 1 or 0.5 in their look, with scale-2 regions on the hero cell and band (Reconnecting dark, Flood control Analyzer, Token rejected dark) and the band buttons (Reconnecting dark); four existing Telegram Bot boards re-checked after the hero change. Paper timeouts: 0.\nSTILL OWED FOR THIS FAMILY (other jobs, not this desktop job): tablet and phone boards for all eight routes, including the five Telegram connection states (the component takes device and is built in blocks; the hero cell already wraps its line, so it restacks), and the family review.\n"
+}

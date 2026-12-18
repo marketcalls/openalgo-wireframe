@@ -1,0 +1,439 @@
+{
+ "components": [
+  {
+   "id": "Ca7J",
+   "name": "ToolsShell",
+   "purpose": "Family frame for the Tools hub and the six option tools: Analyzer draft tape, library Rail (Ca25) expanded on Tools, a local top bar (crumb 'Tools /' plus title, Jump to field with Kbd, AccountControls Ca1Y with broker and initial), the page body on surface, StatusStrip (Ca2K), an overlay layer and the fold mark. Desktop body is 1200 x 824 (820 in Analyzer). When the fold is the frame's own bottom, the 'Fold 900' label sits in a 24 high note band under the frame, so boards are 924 tall.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (tablet 1024 x 768 rail collapsed; phone hands off to AppShell Ca39); current?: string = 'tools'; title?: string = 'Option Chain'; breadcrumb?: string = 'Tools' ('' hides it); broker?: string = 'zerodha'; initial?: string = 'T'; width?: number = 0 (0 = device width); height?: number = 0 (0 = device viewport); fold?: number|null = 900; overlay?: JSX slot; children?: JSX slot (page body)"
+  },
+  {
+   "id": "Ca7K",
+   "name": "ToolTile",
+   "purpose": "One hub tile: raised monogram, title 14/600, arrow-right, registry description 12/16 text2, footer 'Click to open {title}'. Tiles share hairlines with their neighbours.",
+   "props": "theme?; title?: string = 'Option Chain'; description?: string; state?: 'default'|'hover' = 'default'; right?: boolean = false; bottom?: boolean = false; padding?: 12|16 = 16"
+  },
+  {
+   "id": "Ca7L",
+   "name": "PageTools",
+   "purpose": "/tools hub: PageHeader (Ca2S) 'Tools' with the source sub line, then all 20 registry tools (lib/tools.ts order and wording) as a 4 x 5 grid of ToolTiles on hairlines, all above the fold.",
+   "props": "theme?; device?: 'desktop'|'tablet'|'phone' = 'desktop' (columns 4 / 3 / 1, drawn: desktop); state?: 'default'|'hover' = 'default'; hover?: string = 'Option Chain'; fold?: number|null = 900"
+  },
+  {
+   "id": "Ca7M",
+   "name": "OptionChainTable",
+   "purpose": "The option chain grid: CALLS | Strike | PUTS header rows, 21 strikes (ATM +-10) in Price (8 columns a side) or Greeks (6 a side) mode, Indian (NIFTY, L) or crypto (BTC, K) sample data. OTM halves on raised, ATM strike ringed in accent, bid in buy and ask in sell, OI or Volume bars from the outer edge in profitSoft/lossSoft, hover B and S buttons, LTP tick flash, skeleton loading.",
+   "props": "theme?; market?: 'indian'|'crypto' = 'indian'; view?: 'price'|'greeks' = 'price'; bar?: 'oi'|'volume' = 'oi'; barStyle?: 'gradient'|'solid' = 'gradient'; hover?: number = -1 (row 0 to 20); tick?: boolean = false; missing?: boolean = false; loading?: boolean = false; strikeWidth?: number = 80; rowHeight?: 28|32|44 = 28"
+  },
+  {
+   "id": "Ca7P",
+   "name": "PageOptionChain",
+   "purpose": "/optionchain: control band (Exchange, Underlying, Expiry, Strike Count, Price/Greeks Segmented, Bar settings, Column settings, Reorder columns, primary Refresh), figures strip (Spot, ATM Strike, PCR in text, Total OI with Progress), OptionChainTable, status line (Wifi in text2, StatusPill 'Streaming 43 symbols' with plate, 'Bar: OI (gradient)', 'Last Update: 14:35:08'). States: hover with B/S and a tick, underlying popover, bar settings menu, column settings menu, Reorder Columns dialog, order ticket (PlaceOrderDialog Ca2Y, Indian only), loading (no status line), error, toast.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (drawn: desktop; the frame passes device to ToolsShell); market?: 'indian'|'crypto' = 'indian' (crypto: CRYPTO / BTC / 26-DEC-26, deltaexchange, international grouping and K/M/B); view?: 'price'|'greeks' = 'price'; state?: 'default'|'hover'|'underlying'|'bar-settings'|'column-settings'|'reorder'|'order'|'loading'|'error'|'toast' = 'default' ('order' draws only when market is indian); fold?: number|null = 900"
+  },
+  {
+   "id": "Cc82",
+   "name": "ToolPlot",
+   "purpose": "Local SVG plot shared by the five analytics tools. kind 'oi': CE (profit) and PE (loss) open interest bars by strike with a dashed ATM line and Tag 'NIFTY ATM Strike 26,000', horizontal ticks, legend 'Call Options OI (lots)' / 'Put Options OI (lots)'. kind 'pain': total pain bars in text3 with the max pain strike in ink and a Tag 'Max Pain 26,000'. kind 'greek': one option's Greek over the day in the chart-engine look (price scale at right, time scale, dotted last-value line and a filled last-value tag in the side tone). kind 'gamma': density (Gamma x OI) line with dots in ink, convexity zone curve, 1 sigma band and a dashed Spot line, legend 'Convexity Zone' / 'Density (Gamma x OI)'. Hover draws an ink label ('Strike 26,000', 'CE OI: ...', 'PE OI: ...' or 'MaxPain: 736.73 Crs.') and dims the other strikes. Y titles ('Open Interest', 'Max-Pain (Crs.)', 'Max-Pain (M)') sit horizontally at the top left. Analyzer grids are dotted.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; kind?: 'oi'|'pain'|'greek'|'gamma' = 'oi'; market?: 'indian'|'crypto' = 'indian'; width?: number = 1200 (px); height?: number = 600 (px); around?: number = 0 (strikes each side of ATM, 0 = all 47); metric?: 'iv'|'delta'|'theta'|'vega'|'gamma' = 'iv' (kind greek); side?: 'ce'|'pe' = 'ce' (kind greek); panel?: 'intraday'|'expiry' = 'intraday' (kind gamma); hover?: number = -1 (index within the shown strikes); legend?: boolean = true"
+  },
+  {
+   "id": "Cc86",
+   "name": "ToolControlBand",
+   "purpose": "The shared 48 high control band of the six tool pages: SelectTriggers (size 32) at the left in source order, the page's own toggles from children, and the one primary Refresh (ink, 104 wide, 'Loading...' and disabled while loading) at the far right. An optional open select draws pressed.",
+   "props": "theme?; selects?: {label, value, placeholder?, width?, disabled?}[] (Exchange, Underlying, Expiry first); open?: number = -1 (index of the select drawn open); loading?: boolean = false; disabled?: boolean = false (Refresh); padding?: 12|16 = 16; children?: JSX slot (page toggles after the selects); end?: JSX slot (before Refresh)"
+  },
+  {
+   "id": "Cc87",
+   "name": "PageOITracker",
+   "purpose": "/oitracker: control band (Exchange, Underlying, Expiry, Refresh), StatStrip of 8 figures (Spot, Futures, Lot Size, PCR (OI), PCR (Vol), ATM, Total CE OI, Total PE OI), SectionPanel '{underlying} {expiry} - current' with a plot mode bar, ToolPlot oi over all 47 strikes. Crypto totals print 56.1K / 48.5K.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (drawn: desktop; the frame passes device to ToolsShell); market?: 'indian'|'crypto' = 'indian' (crypto: CRYPTO / BTC / 26-DEC-26, deltaexchange, international grouping and K/M/B); state?: 'default'|'hover'|'loading'|'empty'|'select'|'toast' = 'default' (loading 'Loading OI data...'; empty 'No OI data available'; select 'Select an underlying and expiry to view OI data' with Expiry empty; toast 'Failed to fetch OI data'); fold?: number|null = 900"
+  },
+  {
+   "id": "Cc89",
+   "name": "PageOIRange",
+   "purpose": "/oirange: control band with Switch 'Auto-refresh (1m)'; range band (Min Strike and Max Strike number inputs with minus/plus steppers, 'Strikes above & below ATM' 5 / 10 / 15 / 20 / Show All, ghost Reset); StatStrip (Spot, Futures, Lot Size, ATM, Strikes in range, PCR (range), Total CE OI, Total PE OI); SectionPanel 'NIFTY 29DEC26 (25,500 - 26,500)' with 'Last updated: ... IST' and the mode bar; ToolPlot oi at around 10. Range controls disable without data; Auto-refresh disables without an expiry.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (drawn: desktop; the frame passes device to ToolsShell); market?: 'indian'|'crypto' = 'indian' (crypto: CRYPTO / BTC / 26-DEC-26, deltaexchange, international grouping and K/M/B); state?: 'default'|'auto'|'norange'|'loading'|'empty'|'select'|'toast' = 'default' (auto: switch on, 14:36; norange: min/max outside the chain, 'No strikes in the selected range', figures 0 and '-'); fold?: number|null = 900"
+  },
+  {
+   "id": "Cc8A",
+   "name": "PageMaxPain",
+   "purpose": "/maxpain: control band, a figure strip of library Stat cells (Spot, Futures, Lot Size, PCR (OI), PCR (Vol), Max Pain at lg, ATM), SectionPanel 'Max Pain' with the mode bar, ToolPlot pain (no legend). Crypto values in M.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (drawn: desktop; the frame passes device to ToolsShell); market?: 'indian'|'crypto' = 'indian' (crypto: CRYPTO / BTC / 26-DEC-26, deltaexchange, international grouping and K/M/B); state?: 'default'|'hover'|'loading'|'empty'|'select'|'toast' = 'default' (loading 'Calculating Max Pain...'; empty 'No data available for Max Pain calculation'; select 'Select an underlying and expiry to view Max Pain'; toast 'Failed to calculate Max Pain'); fold?: number|null = 900"
+  },
+  {
+   "id": "Cc8C",
+   "name": "PageOptionGreeks",
+   "purpose": "/ivchart (Option Greeks): control band (Exchange, Underlying, Expiry, Interval '5m', Days '1 Day'), a 40 high band with Tabs IV / Delta / Theta / Vega / Gamma and the info line (ATM Strike, LTP, CE symbol and IV, PE symbol and IV), then two side-by-side panels: header '{symbol} {Greek}' in the side tone with the latest value in mono, and a ToolPlot greek.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (drawn: desktop; the frame passes device to ToolsShell); market?: 'indian'|'crypto' = 'indian' (crypto: CRYPTO / BTC / 26-DEC-26, deltaexchange, international grouping and K/M/B); metric?: 'iv'|'delta'|'theta'|'vega'|'gamma' = 'iv'; state?: 'default'|'nodata'|'loading'|'toast' = 'default' (nodata: titles 'CE IV' / 'PE IV' with '--', no info line, no plots; toast 'Failed to load data'); fold?: number|null = 900"
+  },
+  {
+   "id": "Cc8F",
+   "name": "PageGammaDensity",
+   "purpose": "/gammadensity: lede band (Tag SNAPSHOT soft or LIVE solid, only with data, plus the sub line), control band with 'Auto: OFF' / 'Auto: ON', StatStrip of 8 (Spot, ATM IV, Sigma Move with '{dte}d to expiry', 1 sigma Low / High, 2 sigma Lower / Upper Tail, DTE with 'days'), two SectionPanels 'Intraday' / '1-day hedging pressure' and 'To Expiry' / 'Terminal pin / gravity' each with a ToolPlot gamma, and the source footnote with 'Last updated: ... IST.'",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop' (drawn: desktop; the frame passes device to ToolsShell); market?: 'indian'|'crypto' = 'indian' (crypto: CRYPTO / BTC / 26-DEC-26, deltaexchange, international grouping and K/M/B); state?: 'default'|'auto'|'loading'|'empty'|'select'|'toast' = 'default' (loading 'Loading...' per panel; empty 'No gamma data available'; select 'Select an underlying and expiry' with Auto disabled; toast 'Failed to fetch gamma density'); fold?: number|null = 900"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a1KA",
+   "name": "Tools / desktop / Live dark",
+   "page": "Pa9"
+  },
+  {
+   "id": "a1KC",
+   "name": "Tools / desktop / Live light",
+   "page": "Pa9"
+  },
+  {
+   "id": "a1KD",
+   "name": "Tools / desktop / Analyzer",
+   "page": "Pa9"
+  },
+  {
+   "id": "a1LI",
+   "name": "Option Chain / desktop / Live dark",
+   "page": "Pa9"
+  },
+  {
+   "id": "a1LJ",
+   "name": "Option Chain / desktop / Live light",
+   "page": "Pa9"
+  },
+  {
+   "id": "a1LK",
+   "name": "Option Chain / desktop / Analyzer",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1S1",
+   "name": "Option Chain / desktop / Live dark / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1S2",
+   "name": "Option Chain / desktop / Live light / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1S3",
+   "name": "Option Chain / desktop / Analyzer / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PA",
+   "name": "Option Greeks / desktop / Live dark",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1RR",
+   "name": "Option Greeks / desktop / Live light",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1RS",
+   "name": "Option Greeks / desktop / Analyzer",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1RY",
+   "name": "Option Greeks / desktop / Live dark / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1RZ",
+   "name": "Option Greeks / desktop / Live light / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1S0",
+   "name": "Option Greeks / desktop / Analyzer / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1OH",
+   "name": "OI Tracker / desktop / Live dark",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PG",
+   "name": "OI Tracker / desktop / Live light",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PH",
+   "name": "OI Tracker / desktop / Analyzer",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PK",
+   "name": "OI Tracker / desktop / Live dark / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PL",
+   "name": "OI Tracker / desktop / Live light / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PM",
+   "name": "OI Tracker / desktop / Analyzer / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1OO",
+   "name": "OI Range / desktop / Live dark",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PN",
+   "name": "OI Range / desktop / Live light",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PO",
+   "name": "OI Range / desktop / Analyzer",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PY",
+   "name": "OI Range / desktop / Live dark / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1Q0",
+   "name": "OI Range / desktop / Live light / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1Q2",
+   "name": "OI Range / desktop / Analyzer / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1OQ",
+   "name": "Max Pain / desktop / Live dark",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1Q4",
+   "name": "Max Pain / desktop / Live light",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1Q5",
+   "name": "Max Pain / desktop / Analyzer",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1R3",
+   "name": "Max Pain / desktop / Live dark / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1R4",
+   "name": "Max Pain / desktop / Live light / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1R5",
+   "name": "Max Pain / desktop / Analyzer / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1PC",
+   "name": "Gamma Density / desktop / Live dark",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1R8",
+   "name": "Gamma Density / desktop / Live light",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1RB",
+   "name": "Gamma Density / desktop / Analyzer",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1RO",
+   "name": "Gamma Density / desktop / Live dark / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1RP",
+   "name": "Gamma Density / desktop / Live light / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1RQ",
+   "name": "Gamma Density / desktop / Analyzer / Crypto broker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1SP",
+   "name": "Option Chain / desktop / Live dark / Greeks view",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1SR",
+   "name": "Option Chain / desktop / Live dark / Crypto broker / Greeks view",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1ST",
+   "name": "Option Chain / desktop / Live dark / Hover",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1SV",
+   "name": "Option Chain / desktop / Live dark / Underlying picker",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1SX",
+   "name": "Option Chain / desktop / Live dark / Bar settings",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1SY",
+   "name": "Option Chain / desktop / Live dark / Column settings",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1TF",
+   "name": "Option Chain / desktop / Live dark / Reorder Columns",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1TH",
+   "name": "Option Chain / desktop / Live dark / Order ticket",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1TI",
+   "name": "Option Chain / desktop / Live dark / Loading",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1TJ",
+   "name": "Option Chain / desktop / Live dark / Error",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1TL",
+   "name": "Option Chain / desktop / Live dark / Toast",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1TN",
+   "name": "Option Greeks / desktop / Live dark / Delta",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1U4",
+   "name": "Option Greeks / desktop / Live dark / Gamma",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1U5",
+   "name": "Option Greeks / desktop / Live dark / No data",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1U6",
+   "name": "Option Greeks / desktop / Live dark / Loading",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1U7",
+   "name": "Option Greeks / desktop / Live dark / Toast",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1U8",
+   "name": "OI Tracker / desktop / Live dark / Hover",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1U9",
+   "name": "OI Tracker / desktop / Live dark / Select expiry",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UG",
+   "name": "OI Tracker / desktop / Live dark / Loading",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UH",
+   "name": "OI Tracker / desktop / Live dark / No data",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UI",
+   "name": "OI Tracker / desktop / Live dark / Toast",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UJ",
+   "name": "OI Range / desktop / Live dark / Auto-refresh on",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UK",
+   "name": "OI Range / desktop / Live dark / No strikes in range",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UL",
+   "name": "OI Range / desktop / Live dark / Select expiry",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1US",
+   "name": "Max Pain / desktop / Live dark / Hover",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UT",
+   "name": "Max Pain / desktop / Live dark / Calculating",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UU",
+   "name": "Max Pain / desktop / Live dark / No data",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UV",
+   "name": "Max Pain / desktop / Live dark / Toast",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UW",
+   "name": "Gamma Density / desktop / Live dark / Auto on",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1UX",
+   "name": "Gamma Density / desktop / Live dark / Loading",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1VK",
+   "name": "Gamma Density / desktop / Live dark / No data",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1VM",
+   "name": "Gamma Density / desktop / Live dark / Select expiry",
+   "page": "Pa9"
+  },
+  {
+   "id": "c1VO",
+   "name": "Gamma Density / desktop / Live dark / Toast",
+   "page": "Pa9"
+  }
+ ],
+ "notes": "PROGRESS (answer to \"How much work is completed?\"). Counted on 17 Dec 2026 from the Paper file and tools/progress.py.\n- This job, options-a on desktop (Tools hub, Option Chain, Option Greeks, OI Tracker, OI Range, Max Pain, Gamma Density)\n  [####################] 100%  72 of 72 boards drawn and screenshot-checked; 12 of 12 components\n    Tools hub ............ [####################] 100%   3 boards (3 looks)\n    Option Chain ......... [####################] 100%  17 boards (3 looks, 3 crypto, 11 states)\n    Option Greeks ........ [####################] 100%  11 boards (3 looks, 3 crypto, 5 states)\n    OI Tracker ........... [####################] 100%  11 boards (3 looks, 3 crypto, 5 states)\n    OI Range ............. [####################] 100%   9 boards (3 looks, 3 crypto, 3 states)\n    Max Pain ............. [####################] 100%  10 boards (3 looks, 3 crypto, 4 states)\n    Gamma Density ........ [####################] 100%  11 boards (3 looks, 3 crypto, 5 states)\n- options-a on all devices\n  [#######.............]  33%  desktop done; tablet and phone not started (every page component already takes device)\n- Page families with a finished desktop stage\n  [########............]  38%  8 of 21 counting this job (progress.py showed 7 of 21 before it reported)\n- Whole redesign in Paper (tools/progress.py)\n  [#########...........]  45%  45 of 101 design jobs counting this job (43.6% before it reported)\n  Foundations 100%, component library 100%, /trading first pass 100%, /trading second pass 57%, page briefs 100%,\n  other pages tablet and phone 10% (2 of 21), review 0%. Code on the openalgov3 branch: 0%, waits for the owner's go-ahead.\n\nWHERE (Pa9 \"Desktop · Tools\"; every board 1440 wide, padding 0, fit-content, rail expanded, dashed Fold 900 line; boards are 924 tall with the fold note band, rows step 1324; lefts 0 / 1560 / 3120 = Live dark / Live light / Analyzer)\n- Tools 0; Option Chain 1324; Option Chain / Crypto broker 2648; Option Greeks 3972; crypto 5296; OI Tracker 6620; crypto 7944; OI Range 9268; crypto 10592; Max Pain 11916; crypto 13240; Gamma Density 14564; crypto 15888.\n- States row A at 17212 (Live dark, lefts 0 to 23400 step 1560): Option Chain Greeks view, crypto Greeks view, Hover, Underlying picker, Bar settings, Column settings, Reorder Columns, Order ticket, Loading, Error, Toast; Option Greeks Delta, Gamma, No data, Loading, Toast.\n- States row B at 18536 (Live dark, lefts 0 to 24960): OI Tracker Hover, Select expiry, Loading, No data, Toast; OI Range Auto-refresh on, No strikes in range, Select expiry; Max Pain Hover, Calculating, No data, Toast; Gamma Density Auto on, Loading, No data, Select expiry, Toast.\n- Not placed as boards (drawn by the components, same words as a placed board): OI Range loading / empty / toast (same texts as OI Tracker), Max Pain select, light and Analyzer states.\n- Nothing above top 0 or below 55000 was touched. Pa9 holds exactly these 72 boards.\n\nPAPER\n- 0 timeouts in this run; paper_down false. get_basic_info was called twice, on Pa9 only (start, and at the end to confirm 72 boards and no leftovers). Nothing on Pa2 was read; library components were read one at a time with get_jsx_component.\n- First attempt cleanup: its 6 boards were kept and the Option Chain row moved from top 1300 to 1324. ToolPlot never landed during the freeze (the old guess \"Ca7Q\" is PythonShell, another lane); it was written fresh as Cc82. No duplicates or leftovers remain. finish_working_on_nodes was called on all 72 boards.\n- Paper bug worth knowing: component instances built in a helper or map without a React key share one $id and render with the wrong props (OI Range drew the Max Strike value in both inputs). Give every repeated instance a key.\n- CSS rotate does not render text in Paper, so plot y titles are horizontal.\n\nCHECKS\n- All 72 boards screenshot after their last component change (scale 1 or 0.5), plus close-up regions: scale 2 for the Option Greeks metric band and the Gamma toast and figure strip; scale 1 for the Option Chain status line (light), OI Range range band (Analyzer), Max Pain hover label, OI Tracker hover, picker and menu regions.\n- Fixed during checks: OI Range Min and Max inputs (key bug); crypto Greeks first time label clipped and line too smooth; crypto totals printed as plain integers (now K); rotated y titles invisible; number rounding in fixed(); Max Pain hover label now sits near its bar.\n\nDRAWN LOCALLY INSTEAD OF A LIBRARY COMPONENT\n1. ToolsShell top bar (copy of the BooksShell layout): AppShell Ca39 and TopBar Ca2I take no broker or initial. Rail, AccountControls, StatusStrip, Icon and Kbd are library.\n2. ToolTile: the library has no link tile.\n3. OptionChainTable: OptionChainPanel Ca38 cannot show 8 columns a side, bars, B/S hover, Greeks mode or crypto data.\n4. Option Chain figures: PCR and Total OI cells (Stat has no warning tone or pair value); loading skeleton blocks.\n5. Option Chain status line row (library Icon, StatusPill with plate, text).\n6. Underlying picker body inside Popover Ca16 (local search row and left-check rows); Reorder Columns dialog body inside Dialog Ca15.\n7. Scrims, overlay placement and toast position (top 64, right 64, as books-a); the toast itself is library Toast Ca13.\n8. ToolPlot Cc82: every chart is local SVG. ChartCanvas Ca1 has no bar series, series colour or value formatter (G3). Annotations use library Tag. Hover labels are local ink boxes inside the plot.\n9. ToolControlBand Cc86 (the brief allows a local band; FilterBar Ca31 is shaped for search) with library SelectTrigger, Button, Switch.\n10. Plot mode bars: local rows of library IconButton 24 (download, search, plus, minus, house).\n11. OI Range Min / Max steppers: local outline boxes with library Icon around library Input (number).\n12. Max Pain figure strip: a local row of library Stat cells, because StatStrip cannot make one cell larger (Max Pain at lg).\n13. Option Greeks panel headers (title in the side tone, latest value in mono 18): SectionPanel titles cannot take a tone.\n14. Gamma Density lede band and footnote band.\n\nUNCONFIRMED LABELS AND VALUES\n- Option Chain: \"10 strikes\" option format; \"Streaming 43 symbols\" count; \"Last Update: 14:35:08\" (toLocaleTimeString follows the device locale); \"Expiry: 29DEC26\" format from the API; \"Failed to fetch option chain\" is the hook fallback; underlying list sample; crypto chain values are sample (Greeks by Black-76 at 9.1 days); crypto Greeks gamma rounds to 0.0001 / 0.0002 at 4 decimals.\n- Order ticket: PlaceOrderDialog Ca2Y is fixed to NIFTY29DEC2626000CE, title \"Place order\" not \"Place Order - BUY {symbol}\"; it has no symbol prop, so the crypto order state is not drawn.\n- \"Last updated: 17 Dec 2026, 14:35 IST\": exact formatDateTimeIst output not confirmed.\n- OI Range panel title \"NIFTY 29DEC26 (25,500 - 26,500)\": strike grouping in the title assumed.\n- Option Greeks: interval \"5m\" and \"1 Day\" come from the fallback list and default; the latest Greek values and all plot data are sample (Indian IV 8.59%, crypto 15.56%).\n- Max Pain, OI and Gamma figures are sample (NIFTY spot 26,012.45, Max Pain 26,000; BTC spot 98,412.50, Max Pain 98,000).\n- Gamma Density: the uppercase micro label turns sigma into capital Sigma (\"1Σ LOW\"); the source's uppercase class does the same. Owner check.\n- Mode bar icon set mirrors a default Plotly bar; the exact set depends on each page's Plotly config.\n\nDEPARTURES FROM TODAY'S LAYOUT (all skin)\n1. Full-width bands on hairlines replace cards and the centred page; the heading moves into the top bar.\n2. Breadcrumb \"Tools /\" kept on the six tool pages (spec section 5 top bar: breadcrumb for sub-pages). The brief's G2 \"title only\" was about Ca6A; the source has no crumb. Owner check; ToolsShell breadcrumb '' removes it.\n3. Controls at 32, not the brief's 28, on all seven pages (one ToolControlBand). Owner check; a small change in Cc86 and Ca7P.\n4. Refresh is ink on every page (outline today on five).\n5. Grouped figures (\"26,000\", \"1040L | 978L\"); the source prints ATM unformatted.\n6. Option Chain: bar style gradient drawn as a lighter flat fill (F13); skeleton loading; the error card replaces the page as in source; PCR in text, not yellow or green (G6); Greeks view placed in the states row.\n7. Tools hub: neutral tiles replace one Tailwind colour per tool.\n8. Crypto boards: international grouping and K/M/B (Approved findings 2 and 3), \"Max-Pain (M)\" (F6), and keep the source's \"IST\" (F3).\n9. OI tick labels horizontal (source angles them -45). Plot y titles horizontal at the top left (rotation does not render).\n10. Max Pain: trace name as panel title, no legend (F14); bars text3 with the max pain bar in ink.\n11. Gamma Density: em dashes replaced by colons (F15); LIVE / SNAPSHOT is a neutral Tag (F9); sigma tails in ink, not red and green (colour for money only).\n12. Option Greeks: the info line sits on the tab band (source: above the charts); latest values mono 18 ink (source: muted text-sm); line plots drawn in the chart-engine look with a last-value tag.\n13. Hover dims the other strikes.\n\nLIBRARY GAPS TO RAISE\n- AppShell and TopBar need broker and initial props; Ca6A has no breadcrumb (G2).\n- Rail has no market prop, so crypto boards still list Holdings.\n- Stat needs a warning tone (G6); StatStrip cannot size one cell larger.\n- SectionPanel title cannot take a tone.\n- ChartCanvas needs bar series, series colour and a value formatter (G3).\n- PlaceOrderDialog needs a symbol prop and the source title.\n- Menu checks sit at the right (shadcn puts them left); accepted as skin.\n\nSAFETY\n- Nothing under openalgo was edited or run; no app, dev server, browser or git.\n- No library component or token was changed; only my own components and boards on Pa9 were touched.\n- Only the lowercase paper server was used. Sample identity is trader / T; no real names, emails, keys or IPs."
+}

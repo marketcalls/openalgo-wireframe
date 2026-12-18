@@ -1,0 +1,448 @@
+{
+ "components": [
+  {
+   "id": "CcA9",
+   "name": "AccountShell",
+   "purpose": "Family frame for /profile, /apikey, /devices, /leverage: Rail Ca25 (expanded at desktop, held at 56 on tablet), local top bar with Jump to and AccountControls Ca1Y (broker badge and initial), StatusStrip Ca2K, draft tape on Analyzer, quiet dashed Fold line, overlay layer. Simulates the rail scrolled to its end when the frame is shorter than the rail (so System items such as Profile and Leverage show at 900). broker '' draws no badge and a local status strip without a broker (pre-broker). Phone hands off to AppShell Ca39.",
+   "props": "theme: 'dark'|'light'|'analyzer'; device: 'desktop'|'tablet'|'phone' = 'desktop'; current: Rail key ('profile'|'apikey'|'devices'|'leverage'); title; breadcrumb; phoneTitle; broker = 'zerodha' ('' before a broker login); initial = 'T'; width = 0 (device width); height = 0 (device viewport; long pages pass their full height); fold: number|null = 900; overlay: JSX; children: JSX"
+  },
+  {
+   "id": "CcAB",
+   "name": "AccountGlyph",
+   "purpose": "Local lucide glyphs missing from the curated Icon CaB set, at the Icon stroke: folder-check, tv, monitor-smartphone, file-exclamation-point, rotate-ccw, volume-x.",
+   "props": "name: 'folder-check'|'tv'|'monitor-smartphone'|'file-exclamation-point'|'rotate-ccw'|'volume-x'; size = 16; color"
+  },
+  {
+   "id": "CcAC",
+   "name": "SettingsSectionList",
+   "purpose": "Profile's 240 section list (settings template): back IconButton, lead line, seven rows Account, Broker, Alerts, System, Theme, SMTP, TOTP with icons; current row pressed with a 2px accent rule.",
+   "props": "theme; current: 'account'|'broker'|'alerts'|'system'|'theme'|'smtp'|'totp'; hover: string"
+  },
+  {
+   "id": "CcAD",
+   "name": "SettingRow",
+   "purpose": "Title 14/500 with a 12/16 text2 description at the left, a control at the right, grid separator. Used by Alerts, TOTP.",
+   "props": "theme; title; description; strong: boolean; size: 'default'|'touch'; disabled: boolean; last: boolean; icon: JSX slot; children: control slot (default Switch Ca1K)"
+  },
+  {
+   "id": "CcAE",
+   "name": "KeyBar",
+   "purpose": "Raised bar for a secret: key glyph, mono value (masked or full, or an empty sentence in text3), end slot for eye or copy IconButtons. Can wrap (break anywhere) so a key is never cut in the middle.",
+   "props": "theme; value: string (masked API key by default); empty: boolean; textSize: 12|14; wrap: boolean; icon: boolean; height = 44; end: JSX slot (default IconButton 32 eye)"
+  },
+  {
+   "id": "CcAF",
+   "name": "PasswordChecklist",
+   "purpose": "Profile's five password rules with Profile's own labels ('8+ chars', 'A-Z', 'a-z', '0-9', 'Special (@#$%^&*)'): circle-check in profit when met, x in text3 when not. Replaces PasswordRequirements Ca5D whose labels are Setup's.",
+   "props": "theme; met: boolean[5]; columns: 1|2"
+  },
+  {
+   "id": "CcAH",
+   "name": "ProfileAccountTab",
+   "purpose": "Account tab body: Change Password (three fields, match line, Strength block with Progress Ca11 and PasswordChecklist, primary Change Password) beside a 320 Account Information aside (Username disabled, Account Type tag).",
+   "props": "theme; state: 'empty'|'mismatch'|'match'|'changing'; layout: 'split'|'stack'; username = 'trader'; size: 36|44"
+  },
+  {
+   "id": "CcAI",
+   "name": "PageProfile",
+   "purpose": "/profile page: AccountShell + SettingsSectionList + the open tab body, toasts and the Restart Required dialog as overlays. Frame height per state is measured (tab body + 76), so every board shows the whole page.",
+   "props": "theme; device: 'desktop'|'tablet'|'phone' = 'desktop' (desktop drawn); state: 'account'|'account-mismatch'|'account-changed'|'broker'|'broker-pre'|'broker-changed'|'broker-restart'|'broker-error'|'alerts'|'alerts-power'|'alerts-off'|'system'|'system-issues'|'system-loading'|'system-unchecked'|'theme'|'smtp'|'smtp-debug'|'totp'|'totp-on'|'totp-missing'|'loading' = 'account'; fold: number|null = 900"
+  },
+  {
+   "id": "CcAJ",
+   "name": "SettingsLead",
+   "purpose": "The source's intro Alerts (Broker API Credentials, Toast Notification Settings, File Permissions Monitor, TOTP Authentication) drawn as a quiet lead band: title 14/600 and one line 14/20 text2 on surface, bottom hairline.",
+   "props": "theme; title; text; padding: 12|16; end: JSX slot"
+  },
+  {
+   "id": "CcAK",
+   "name": "ProfileBrokerTab",
+   "purpose": "Broker tab body, structure fixed by the standing rule: lead, Brokers (Logged in, Configured brokers, Select Broker and Broker Configuration), Server Status (three Running pills with addresses), Server Configuration (Enable Ngrok Tunnel, Host Server URL, WebSocket URL, Save Ngrok Settings).",
+   "props": "theme; state: 'default'|'changed'|'saving'|'error'; layout: 'wide'|'narrow'; loggedIn = 'Zerodha' ('' shows No broker logged in); configured: string[]; size: 36|44"
+  },
+  {
+   "id": "CcAL",
+   "name": "ProfileAlertsTab",
+   "purpose": "Alerts tab body: Master Controls, Display Settings, Actions with Current Configuration, Tips for Power Users in the left column; the four category panels in the right; Understanding Notification Categories full width below.",
+   "props": "theme; state: 'default'|'power'|'off'; layout: 'wide'|'narrow'; size: 36|44"
+  },
+  {
+   "id": "CcAM",
+   "name": "PermissionRow",
+   "purpose": "One file permission check: status icon, mono path with Sensitive and Directory tags, description, Expected and Actual modes (mono, rwx in text3); an issue band with the chmod fix on lossSoft, or a warning band on warningSoft. Rows tint only when something is wrong.",
+   "props": "theme; status: 'ok'|'wrong'|'missing'; path; description; sensitive; directory; expected; expectedRwx; actual ('' hides it); actualRwx; issue; fix; warning; layout: 'row'|'stacked'; last"
+  },
+  {
+   "id": "CcAN",
+   "name": "ProfileSystemTab",
+   "purpose": "System tab body: lead, System Status band (All OK or Issues Found, Platform, Refresh, Fix Issues), Permission Details with the 14 checks of blueprints/system_permissions.py, Understanding Permissions.",
+   "props": "theme; state: 'default'|'issues'|'fixing'|'loading'|'unchecked'; layout: 'wide'|'stacked'; platform = 'Linux'"
+  },
+  {
+   "id": "CcAO",
+   "name": "ProfileThemeSection",
+   "purpose": "Theme tab body at any content width, composed from ThemeModeTile Ca1U and AccentTile Ca2O with Ca36's copy and states: Current Theme with swatches and Reset, Theme Mode tiles, Accent Color tiles with the accent proposal note, About Themes; Analyzer locks the tab with Theme Changes Disabled.",
+   "props": "theme (dark selects Dark, light selects Light, analyzer locks); width = 960; columns: 1|2|3"
+  },
+  {
+   "id": "CcAP",
+   "name": "ProfileSmtpTab",
+   "purpose": "SMTP tab body: SMTP Configuration form (fields in pairs on desktop), Use TLS/SSL, Save SMTP Settings; Test Configuration with Send Test and Debug and the Debug result; Gmail Configuration Tips in a 320 aside.",
+   "props": "theme; state: 'default'|'debug'|'saving'; layout: 'split'|'stack'; size: 36|44"
+  },
+  {
+   "id": "CcAR",
+   "name": "QrTile",
+   "purpose": "192 QR placeholder on a white tile (light tokens in every look, scanners need dark on light): three finder squares, timing lines and a seeded random module field. Never a scannable secret.",
+   "props": "size = 192; seed = 7"
+  },
+  {
+   "id": "CcAS",
+   "name": "ProfileTotpTab",
+   "purpose": "TOTP tab body: lead, 2FA Enforcement (Enable 2FA, Apply 2FA to with three purposes, Confirm with TOTP code using CodeEntry Ca5F, Last TOTP verification), About TOTP Authentication, and the Your TOTP QR Code aside (QrTile, Manual Entry KeyBar with copy, Setup Instructions) or TOTP Not Available.",
+   "props": "theme; state: 'off'|'on'|'missing'|'loading'; layout: 'split'|'stack'; secret = random sample; size: 36|44"
+  },
+  {
+   "id": "CcB4",
+   "name": "PageApiKey",
+   "purpose": "/apikey page: left 800 column with API Key Management (KeyBar, primary Copy, Regenerate) and Order Execution Mode (Segmented Auto Mode / Semi-Auto with captions, current-mode line drawn locally), right 400 API Playground; Regenerate dialog with devices; toasts.",
+   "props": "theme; device = 'desktop' (desktop drawn); state: 'default'|'revealed'|'nokey'|'semi'|'dialog'|'loading'|'toasts' = 'default'; fold: number|null = 900"
+  },
+  {
+   "id": "CcB5",
+   "name": "DeviceRow",
+   "purpose": "Connected devices row. Active: identity 360 (smartphone or tv glyph, curly-quoted name, New tag, client, one Tag per permission), history sentences with mono addresses, outline Sign out. Ended: 56 high at 60% opacity with the reason and date, text stepped up to text and text2.",
+   "props": "theme; kind: 'active'|'ended'; name; client: 'OpenAlgo Mobile'|'OpenAlgo TV'; isNew; scopes: string[]; lines: string[]; reason; date; layout: 'row'|'stacked'; size: 28|44; last"
+  },
+  {
+   "id": "CcB7",
+   "name": "PageDevices",
+   "purpose": "/devices page: page band with the description and danger-outline Sign out all devices, alerts strip (sign-in off, no API key, trading off, error), Signed in panel with DeviceRows or the empty state, Signed out in the last 30 days, the two sign-out dialogs and the toast.",
+   "props": "theme; device = 'desktop' (desktop drawn); state: 'default'|'empty'|'signin-off'|'trading-off'|'error'|'loading'|'signout'|'signout-all'|'toast' = 'default'; broker = 'zerodha' ('' before a broker login); fold: number|null = 900"
+  },
+  {
+   "id": "CcBA",
+   "name": "PageLeverage",
+   "purpose": "/leverage page, crypto brokers only: one Leverage Configuration panel with the description and a Default Leverage row (label column 320, SelectTrigger 256, Set or Retry); Menu Ca1H open list; toasts.",
+   "props": "theme; device = 'desktop' (desktop drawn); market: 'crypto' (the only market this page exists for); state: 'default'|'modified'|'menu'|'saving'|'saved'|'error'|'loading' = 'default'; broker = 'deltaexchange'; fold: number|null = 900"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "c25B",
+   "name": "Profile Settings / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "c29Q",
+   "name": "Profile Settings / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "c29R",
+   "name": "Profile Settings / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AE",
+   "name": "Profile Settings / desktop / Live dark / Broker",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AF",
+   "name": "Profile Settings / desktop / Live light / Broker",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AG",
+   "name": "Profile Settings / desktop / Analyzer / Broker",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AH",
+   "name": "Profile Settings / desktop / Live dark / Alerts",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AI",
+   "name": "Profile Settings / desktop / Live light / Alerts",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AJ",
+   "name": "Profile Settings / desktop / Analyzer / Alerts",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AV",
+   "name": "Profile Settings / desktop / Live dark / System",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AW",
+   "name": "Profile Settings / desktop / Live light / System",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AX",
+   "name": "Profile Settings / desktop / Analyzer / System",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AY",
+   "name": "Profile Settings / desktop / Live dark / Theme",
+   "page": "PaC"
+  },
+  {
+   "id": "c2AZ",
+   "name": "Profile Settings / desktop / Live light / Theme",
+   "page": "PaC"
+  },
+  {
+   "id": "c2B0",
+   "name": "Profile Settings / desktop / Analyzer / Theme",
+   "page": "PaC"
+  },
+  {
+   "id": "c2B8",
+   "name": "Profile Settings / desktop / Live dark / SMTP",
+   "page": "PaC"
+  },
+  {
+   "id": "c2B9",
+   "name": "Profile Settings / desktop / Live light / SMTP",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BA",
+   "name": "Profile Settings / desktop / Analyzer / SMTP",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BB",
+   "name": "Profile Settings / desktop / Live dark / TOTP",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BC",
+   "name": "Profile Settings / desktop / Live light / TOTP",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BD",
+   "name": "Profile Settings / desktop / Analyzer / TOTP",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BO",
+   "name": "API Key / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BP",
+   "name": "API Key / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BQ",
+   "name": "API Key / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BW",
+   "name": "Connected devices / desktop / Live dark",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BX",
+   "name": "Connected devices / desktop / Live light",
+   "page": "PaC"
+  },
+  {
+   "id": "c2BY",
+   "name": "Connected devices / desktop / Analyzer",
+   "page": "PaC"
+  },
+  {
+   "id": "c2C4",
+   "name": "Leverage / desktop / Live dark / Crypto broker",
+   "page": "PaC"
+  },
+  {
+   "id": "c2C5",
+   "name": "Leverage / desktop / Live light / Crypto broker",
+   "page": "PaC"
+  },
+  {
+   "id": "c2C6",
+   "name": "Leverage / desktop / Analyzer / Crypto broker",
+   "page": "PaC"
+  },
+  {
+   "id": "c2CL",
+   "name": "Profile Settings / desktop / Live dark / Loading",
+   "page": "PaC"
+  },
+  {
+   "id": "c2CN",
+   "name": "Profile Settings / desktop / Live light / Password mismatch",
+   "page": "PaC"
+  },
+  {
+   "id": "c2CP",
+   "name": "Profile Settings / desktop / Analyzer / Password changed",
+   "page": "PaC"
+  },
+  {
+   "id": "c2CQ",
+   "name": "Profile Settings / desktop / Live dark / Broker, before a broker login",
+   "page": "PaC"
+  },
+  {
+   "id": "c2CR",
+   "name": "Profile Settings / desktop / Live light / Ngrok changed",
+   "page": "PaC"
+  },
+  {
+   "id": "c2CS",
+   "name": "Profile Settings / desktop / Analyzer / Restart Required",
+   "page": "PaC"
+  },
+  {
+   "id": "a2CZ",
+   "name": "Profile Settings / desktop / Live dark / Alerts, power user with test toast",
+   "page": "PaC"
+  },
+  {
+   "id": "a2D1",
+   "name": "Profile Settings / desktop / Live light / Alerts, toasts off",
+   "page": "PaC"
+  },
+  {
+   "id": "a2D3",
+   "name": "Profile Settings / desktop / Analyzer / System, checking permissions",
+   "page": "PaC"
+  },
+  {
+   "id": "a2D5",
+   "name": "Profile Settings / desktop / Live dark / System, issues found",
+   "page": "PaC"
+  },
+  {
+   "id": "a2D7",
+   "name": "Profile Settings / desktop / Live light / SMTP debug result",
+   "page": "PaC"
+  },
+  {
+   "id": "a2D9",
+   "name": "Profile Settings / desktop / Analyzer / 2FA on, confirm with code",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DB",
+   "name": "Profile Settings / desktop / Live dark / TOTP Not Available",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DD",
+   "name": "API Key / desktop / Live light / No API key yet",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DF",
+   "name": "API Key / desktop / Analyzer / Key shown",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DH",
+   "name": "API Key / desktop / Live dark / Semi-Auto mode",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DJ",
+   "name": "API Key / desktop / Live light / Regenerate API Key?",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DL",
+   "name": "API Key / desktop / Analyzer / Loading",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DN",
+   "name": "API Key / desktop / Live dark / Toasts",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DP",
+   "name": "Connected devices / desktop / Live light / No devices",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DR",
+   "name": "Connected devices / desktop / Analyzer / Device sign-in off",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DT",
+   "name": "Connected devices / desktop / Live dark / Trading off for devices",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DV",
+   "name": "Connected devices / desktop / Live light / Load error",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DX",
+   "name": "Connected devices / desktop / Analyzer / Loading",
+   "page": "PaC"
+  },
+  {
+   "id": "a2DZ",
+   "name": "Connected devices / desktop / Live dark / Sign out one device",
+   "page": "PaC"
+  },
+  {
+   "id": "a2E1",
+   "name": "Connected devices / desktop / Live light / Sign out all devices",
+   "page": "PaC"
+  },
+  {
+   "id": "a2E3",
+   "name": "Connected devices / desktop / Analyzer / Signed out toast",
+   "page": "PaC"
+  },
+  {
+   "id": "a2E5",
+   "name": "Leverage / desktop / Live dark / Crypto broker / Changed, not set",
+   "page": "PaC"
+  },
+  {
+   "id": "a2E7",
+   "name": "Leverage / desktop / Live light / Crypto broker / Menu open",
+   "page": "PaC"
+  },
+  {
+   "id": "a2EA",
+   "name": "Leverage / desktop / Analyzer / Crypto broker / Saving",
+   "page": "PaC"
+  },
+  {
+   "id": "a2ED",
+   "name": "Leverage / desktop / Live dark / Crypto broker / Saved",
+   "page": "PaC"
+  },
+  {
+   "id": "a2EF",
+   "name": "Leverage / desktop / Live light / Crypto broker / Read failed",
+   "page": "PaC"
+  },
+  {
+   "id": "a2EH",
+   "name": "Leverage / desktop / Analyzer / Crypto broker / Loading",
+   "page": "PaC"
+  }
+ ],
+ "notes": "PROGRESS (answer to the question 'How much work is completed?'; counted from the boards on PaC now)\nAccount and settings family, this job (desktop 1440):\n- Profile (/profile, 7 tabs) ...... 21 main + 13 state boards [##########] 100%\n- API Key (/apikey) ............... 3 main + 6 state boards   [##########] 100%\n- Connected devices (/devices) .... 3 main + 8 state boards   [##########] 100%\n- Leverage (/leverage, crypto) .... 3 main + 6 state boards   [##########] 100%\n- Main rows (3 looks x 10 rows): 30 of 30 [##########] 100%\n- States row: 33 of 33 [##########] 100%\n- Screenshot review: 63 of 63 boards at scale 0.5, plus scale 2 regions on 10 of them [##########] 100%\n- Registry written: [##########] 100%\n- This job overall: [##########] 100%\nAccount family across all devices:\n- Desktop: done [##########] 100%\n- Tablet: not drawn [..........] 0%. Every page component already takes device; AccountShell holds the rail at 56 on tablet.\n- Phone: not drawn [..........] 0%. AccountShell hands phone to AppShell Ca39.\n- Account family, all three devices: about [###.......] 33%\nWhole redesign: I cannot give one honest percent. The pages-*.json files differ a lot in size and the code stage has not started.\n\nLAYOUT\n- Page PaC, boards 1440 wide, padding 0, height fit-content, rail expanded, lefts 0, 1560 and 3120, 400 between rows.\n- Main rows: Profile Account 120000, Broker 121437, Alerts 122846, System 125031, Theme 126583, SMTP 128538, TOTP 129947, API Key 131384, Connected devices 132821, Leverage (Crypto broker) 134258.\n- One states row at 135695, 33 boards at lefts 0 to 49920 in 1560 steps, looks rotating Live dark, Live light, Analyzer. The tallest state board (Alerts, 1680) ends near 137375, far above 175000. Nothing above top 120000 was touched.\n- Leverage has only a Crypto broker row: the page exists only for brokers with leverage_config (today deltaexchange). Profile, API Key and Devices have no market difference, so no crypto row.\n- Every Live dark main board, except System, carries a BoardNote (Cc8L) under the page with its departures.\n- The rail is drawn scrolled to its end when the frame is shorter than the rail, so Profile, API Key, Connected devices and Leverage show as current at 900.\n\nLOCAL DRAWS (not library)\n- AccountShell CcA9 instead of BooksShell Ca6A / AppShell Ca39: those have no 1024 width, no broker or initial prop, and no pre-broker frame.\n- AccountGlyph CcAB: folder-check, tv, monitor-smartphone, file-exclamation-point, rotate-ccw, volume-x are not in Icon CaB.\n- SettingsSectionList CcAC (Profile tabs drawn as a 240 section list), SettingRow CcAD, SettingsLead CcAJ, KeyBar CcAE, PasswordChecklist CcAF (PasswordRequirements Ca5D has Setup's fixed labels), PermissionRow CcAM, QrTile CcAR, DeviceRow CcB5.\n- Inside pages: the System Status band; the Strength block; the SMTP Debug result block; the theme accent proposal note; the TOTP 'Confirm with TOTP code' box; the API Key current-mode line (needs a bold run and an underlined Action Center link); the device alerts with links (Admin -> Device sign-in, API Key page), because InlineAlert Ca14 takes plain text only; the Devices empty state, because EmptyState Ca17 takes curated icons only; every skeleton layout; the Leverage Default Leverage row.\n\nLIBRARY GAPS FOUND (for library-fixes)\n- Ca6A, Ca39 and TopBar Ca2I take no broker or initial.\n- Rail Ca25 has no market prop, so Holdings still shows on the crypto Leverage boards.\n- PasswordRequirements Ca5D has fixed Setup labels.\n- Dialog Ca15 titles take no icon (Restart Required has a warning icon in the source).\n- InlineAlert Ca14 is plain text only (no bold runs or links).\n- EmptyState Ca17 takes curated icon names only.\n- ThemeTab Ca36 adds a third 'Analyze mode' tile that the source does not have.\n- Menu Ca1H, Toast Ca13, SelectTrigger Ca1G, Segmented Ca1I, Switch Ca1K, Button CaS, SectionPanel Ca29, Field Ca1O, Input Ca1E, CodeEntry Ca5F, Skeleton Ca10, Progress Ca11, Tag CaT, StatusPill CaV, Checkbox Ca1L, IconButton Ca1D, BoardNote Cc8L were used read-only.\n\nDEPARTURES FROM TODAY'S LAYOUT\nFrame and Profile\n- The Profile tabs become a 240 section list beside the tab body. The h1 moves into the top bar title on all four routes.\n- Account: Change Password sits beside a 320 Account Information aside; today the two cards stack with Account Information first.\n- Broker: the API Credentials alert is drawn as a lead band. Status pills hug their labels.\n- Alerts: two columns (controls left, the four categories right); Tips for Power Users get their own panel; today the cards stack in one column with Tips inside Understanding Notification Categories.\n- System: rows show the fix inline (issue band on lossSoft with 'Fix: chmod 600 .env'; warning band on warningSoft). The 'Click on items...' copy is kept verbatim although rows no longer need a click.\n- Theme: swatch names are visible (tooltips today); the Analyzer lock is an info InlineAlert, not destructive; three accents (Magenta, Violet, Ink) per the accent proposal, with a note mapping today's eight onto three.\n- SMTP: fields in pairs (Server+Port, Username+Password, From+HELO; today only Server and Port share a row); Gmail tips move to a 320 aside; Test Configuration becomes its own panel (today inside the SMTP card).\n- TOTP: About moves after 2FA Enforcement (today the About alert opens the card); the QR is a placeholder tile, never a scannable secret.\n- Restart Required: drawn on Dialog Ca15 without the title icon.\nAPI Key\n- Order Execution Mode becomes its own panel; Segmented has no green or yellow fills and drops the mode icons.\n- Copy is the one primary; Regenerate is outline. The Regenerate confirm button is danger (flag for the owner).\n- API Playground: no gradient tile; feature ticks in text2.\nConnected devices\n- 'Sign out all devices' is danger-outline, disabled when nothing is listed.\n- Permissions are Tags; the 'May use:' prefix is not drawn visibly.\n- Ended rows keep 60% opacity with their text stepped up to text and text2 so they stay readable.\nLeverage\n- One full-width 'Leverage Configuration' panel with one settings row (label column 320, select 256, Set); today a centred max-w-2xl card with a Gauge icon in primary beside the title and the select at 250. The gauge icon moves to the description line in text2.\n- Set keeps today's behaviour: enabled except while saving, primary when the choice differs from the saved value, secondary when it matches; disabled with a spinner while saving; Retry (danger-outline, refresh-cw) with the select disabled when the read failed.\n- Loading draws skeletons in place of the select and Set; today a centred spinner (min height 400) replaces the whole card.\n- The numeric options (1x to 50x) are set in mono; 'Default (Broker Setting)' stays in sans.\n\nLABELS I COULD NOT CONFIRM\n- 'Magenta' accent name: from the accent proposal, not the source.\n- The four Current Theme swatch labels (Primary, Secondary, Accent, Muted) are tooltip titles in the source, drawn visible here.\n- 'Analyze mode' tile copy comes from ThemeTab Ca36, not the source.\n- The ngrok save toast 'Settings updated successfully. Updated: NGROK_ALLOW, HOST_SERVER, WEBSOCKET_URL' assumes the frontend sends all three fields.\n- 'Signed out 3 devices and replaced the signing key.' : the count is sample data.\n- TOTP proposal wording P1 'Choose where 2FA is required. Default is off. When on, pick which purposes.' replaces a sentence with an em dash; it is a proposal, not source text.\n- Confirmed in source this job: 'Failed to fetch leverage setting', 'Leverage set to 20x' (blueprints/leverage.py label), 'Could not reach OpenAlgo. Check the connection and try again.' (api/devices.ts), 'No devices are signed in.'\n\nWORDING\n- 'Delta Exchange' in the Leverage description and hint is source wording kept verbatim; the venue name is a slot for a later crypto venue.\n- 'Special (@#$%^&*)' and the Permission Details copy are kept verbatim.\n- No em or en dashes, no emoji; new copy is sentence case.\n\nSAMPLE DATA\n- User 'trader', initial T, trader@example.com, broker zerodha (deltaexchange on Leverage).\n- The API key and TOTP secret are the random samples from the brief.\n- IPs: 192.168.1.24 and 192.168.1.37 for 'your local network' as the brief sets; 203.0.113.45 and 198.51.100.17 (documentation ranges) for 'the internet'.\n- Device names are generic: 'Android phone', 'Living room TV', 'Travel phone', 'Old tablet', 'Office TV'.\n\nPAPER\n- 10 calls timed out (7 parallel create_artboard calls, then 3 retries); Paper answered again after about 8 minutes of waiting. None of the timed-out creates made a board. After that, boards were created one at a time.\n- create_artboard ignores position, so every board was moved with update_styles right after it was made.\n- get_basic_info was called twice, only on PaC."
+}

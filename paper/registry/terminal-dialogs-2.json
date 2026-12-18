@@ -1,0 +1,205 @@
+{
+ "components": [
+  {
+   "id": "Ca56",
+   "name": "AlertEditorDialog",
+   "purpose": "Create alert / Edit alert dialog, 448 wide, for the symbol on the chart: Condition (source, Crossing, value), Trigger (Only once / Every time, Intrabar touch / On bar close) with its help line, Expiration (Expires + date and time) with help, Alert name and message with the placeholder help, Active as soon as it is saved, When it fires (Sound, Desktop notification, Telegram, WhatsApp, Slack, Discord) with help, Cancel and Create or Save. error: value left empty, 'Enter a price to watch' above the footer.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; mode?: 'create'|'edit'='create'; state?: 'default'|'error'='default'; symbol?='RELIANCE'; zone?='Asia/Kolkata'"
+  },
+  {
+   "id": "Ca57",
+   "name": "PlotStylePopover",
+   "purpose": "Plot appearance popover from a study's Style tab, 248 wide: the source colour palette (the source hex values as data), custom colour, Opacity slider with percent, Thickness 1 to 4, Line style solid / dashed / dotted.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; opacity?=100; thickness?=2; lineStyle?: 'solid'|'dashed'|'dotted'='solid'; selected?=''"
+  },
+  {
+   "id": "Ca58",
+   "name": "IndicatorSettingsDialog",
+   "purpose": "Study settings dialog, 340 wide, titled with the study name, Inputs and Style tabs. ema: Length, Source, Color, Timeframe with help; computeOn adds Compute on (Chart bars) with help. rsi: Length, Source, Color, Overbought, Oversold, Background; error 'The lowest allowed is 1'. anchored: the engine docs' custom study Anchored growth with Pick buttons. Style tab: plot row, popover opens PlotStylePopover. Footer: Defaults menu, Cancel, Ok.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; study?: 'ema'|'rsi'|'anchored'='ema'; tab?: 'inputs'|'style'='inputs'; computeOn?=false; state?: 'default'|'error'='default'; popover?=false"
+  },
+  {
+   "id": "Ca5C",
+   "name": "IndicatorPickState",
+   "purpose": "The chart while a study's time or price input is being picked: banner 'Click the chart to pick the price|time for <label>' with Cancel, dotted grid, crosshair, price tag 1,528.00 and time axis pill Thu 17 Dec '26 09:30.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; kind?: 'price'|'time'='price'; label?='Anchor price'; width?=480"
+  },
+  {
+   "id": "Ca5H",
+   "name": "BoxChartSettingsDialog",
+   "purpose": "Renko settings and Point & Figure settings, 380 wide: Colors (Body and Borders with checkboxes, or Boxes X/O), Brick or Box size presets, Size and Measured as (Absolute, Percent, ATR, Percent of ATR) with ATR length, Construction (Reversal for P&F, Prices Close only / High and low), Reset to defaults, Cancel, Ok. error: 'Enter a number above 0' under Size.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; type?: 'renko'|'point-figure'='renko'; mode?: 'fixed'|'percent'|'atr'|'atrPercent'='fixed'; state?: 'default'|'changed'|'error'='default'"
+  },
+  {
+   "id": "Ca5L",
+   "name": "ChartDataDialog",
+   "purpose": "Download chart data, 320 wide, no close button: source line (exchange:symbol, interval), Bars (All loaded bars / Bars on screen), Studies by study name, Comparison closes (n) only while comparing, Cancel and Download CSV. choice: Bars on screen and one study unticked. error: 'No bars are on screen to export', with 'No studies on this chart' when studies is empty.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; state?: 'default'|'choice'|'error'='default'; source?='NSE:RELIANCE, 5m'; studies?: string[]=['EMA','EMA','RSI']; comparisons?=2"
+  },
+  {
+   "id": "Ca5N",
+   "name": "DrawingTextDialog",
+   "purpose": "The text dialog of a text drawing, 320 wide, titled with the tool: colour, font size, B and I, the text box, then the rows the tool has (Text: Background, Border, Text wrap; Note: Background, Border; Callout: font row and note only; Table: the column and row help above the note). Cancel, Ok.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; tool?: 'text'|'note'|'callout'|'table'='text'"
+  },
+  {
+   "id": "Ca5O",
+   "name": "GoToDialog",
+   "purpose": "The engine's Go to dialog, 340 wide, in our type and colours: Date / Range modes, date and time inputs (time only on intraday charts), the zone hint line, the status line (Loading history, Enter a valid date, The end must not be before the start), Go in ink (dimmed while loading).",
+   "props": "theme?: 'dark'|'light'|'analyzer'; mode?: 'date'|'range'='date'; intraday?=true; state?: 'default'|'loading'|'invalid'|'order'='default'; zone?='Asia/Kolkata'"
+  },
+  {
+   "id": "Ca5Q",
+   "name": "TimezoneMenu",
+   "purpose": "The engine's timezone menu from the bottom bar clock, 280 wide: Find a zone (Input Ca1E), the first 15 zones of the settings list with their 17 Dec offsets, the chart zone with an accent dot, a hovered row, a scrollbar; scrolled shows the end of the list, the All zones heading and the first runtime zones; a query filters.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; current?='Asia/Kolkata'; query?=''; hover?=''; scrolled?=false"
+  },
+  {
+   "id": "Ca5R",
+   "name": "ModifyGttDialog",
+   "purpose": "Modify GTT dialog, 600 wide, Dialog anatomy: title with a Single / OCO tag, instrument card (symbol, exchange, Trigger ID), order card (side tag, 'LIMIT · CNC', Quantity), Trigger Price and Limit Price for Single, Stoploss Trigger / Stoploss Limit / Target Trigger / Target Limit for OCO; Cancel and Save, busy: Cancel disabled and Save loading.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; type?: 'single'|'oco'='single'; state?: 'default'|'busy'='default'; symbol?='RELIANCE'; exchange?='NSE'; triggerId?='268431907'"
+  },
+  {
+   "id": "Ca61",
+   "name": "TerminalDialogsSheetAlertsDataText",
+   "purpose": "Specimen sheet: Alert editor (create, edit, error), Download chart data (default, choice, nothing to export), Drawing text (text, note, callout, table).",
+   "props": "theme?: 'dark'|'light'|'analyzer'"
+  },
+  {
+   "id": "Ca62",
+   "name": "TerminalDialogsSheetStudies",
+   "purpose": "Specimen sheet: Study settings (EMA, EMA with Compute on, RSI error), Pick on the chart (Anchored growth, picking price, picking time), Plot appearance (RSI Style tab with popover, three popover states).",
+   "props": "theme?: 'dark'|'light'|'analyzer'"
+  },
+  {
+   "id": "Ca64",
+   "name": "TerminalDialogsSheetChartTabs",
+   "purpose": "Specimen sheet: chart settings Readout (Open interest disabled with its reason), Axes, Appearance, Trading and Volume tabs.",
+   "props": "theme?: 'dark'|'light'|'analyzer'"
+  },
+  {
+   "id": "Ca65",
+   "name": "TerminalDialogsSheetPriceTypes",
+   "purpose": "Specimen sheet: the chart settings Price tab for line, area, baseline, bars, Kagi, Renko, Point and figure, TPO and session volume profile.",
+   "props": "theme?: 'dark'|'light'|'analyzer'"
+  },
+  {
+   "id": "Ca67",
+   "name": "TerminalDialogsSheetBoxGoTo",
+   "purpose": "Specimen sheet: Renko settings (default, ATR changed, percent error), Point & Figure settings (fixed, percent changed), the gear tooltip, Go to (date intraday, daily, invalid, range loading, To before From).",
+   "props": "theme?: 'dark'|'light'|'analyzer'; zone?='Asia/Kolkata'"
+  },
+  {
+   "id": "Ca68",
+   "name": "TerminalDialogsSheetZoneGtt",
+   "purpose": "Specimen sheet: the bottom bar clock with its tooltip and the timezone menu (top with hover, scrolled to All zones, filtered), the GTT book with four sample rows, Modify GTT Single and OCO, Save busy, the Cancel GTT? confirm, and the no-GTT broker state.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; zone?='Asia/Kolkata'; offset?='UTC+5:30'; time?='11:40:12'; venue?='deltaexchange'"
+  },
+  {
+   "id": "Ca4I",
+   "name": "ChartSettingsDialog (edited)",
+   "purpose": "Existing component extended in place, every $id and the props theme and state kept with their defaults. Adds every tab (Price, Readout, Axes, Appearance, Trading, and the app's Volume) and the Price tab for every chart type, the Body checkbox (engine 2.7.5 bodyVisible), a scrolling tab strip with an edge fade, help lines, the Open interest row disabled with its reason as a tooltip, and the long profile tabs clipped at 560 with a scrollbar.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; state?: 'default'|'changed'='default'; tab?: 'price'|'readout'|'axes'|'appearance'|'trading'|'volume'='price'; chartType?: 'candles'|'bars'|'line'|'area'|'baseline'|'kagi'|'renko'|'point-figure'|'tpo'|'svp'='candles'; reason?=false; zone?='Asia/Kolkata'"
+  },
+  {
+   "id": "Ca2F",
+   "name": "DockGttTable (edited)",
+   "purpose": "Existing component extended in place, every $id and the header prop kept. rows draws the GTT book (Trigger ID, Type tag, Symbol, Exchange tag, Trigger Prices, Last Price, Legs with side tag, qty @ price, type and product and the placed order, StatusPill by status, Created, Expires, Modify and Cancel only while active or disabled). Empty rows keep 'No GTT orders'; message replaces that text with the server's reason. Export is disabled with no rows.",
+   "props": "theme?: 'dark'|'light'|'analyzer'; header?=true; rows?: {id,type:'Single'|'OCO',symbol,exchange,prices,last,legs:{side,qty,price,priceType,product,order?}[],status,created,expires}[]=[]; message?=''"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "aYL",
+   "name": "Components / Terminal dialogs, alerts, chart data and text / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "aYH",
+   "name": "Components / Terminal dialogs, alerts, chart data and text / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "aYJ",
+   "name": "Components / Terminal dialogs, alerts, chart data and text / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZ0",
+   "name": "Components / Terminal dialogs, study settings / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZ2",
+   "name": "Components / Terminal dialogs, study settings / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZ3",
+   "name": "Components / Terminal dialogs, study settings / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZD",
+   "name": "Components / Terminal dialogs, chart settings tabs / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZE",
+   "name": "Components / Terminal dialogs, chart settings tabs / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZF",
+   "name": "Components / Terminal dialogs, chart settings tabs / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZG",
+   "name": "Components / Terminal dialogs, chart settings price types / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZH",
+   "name": "Components / Terminal dialogs, chart settings price types / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZI",
+   "name": "Components / Terminal dialogs, chart settings price types / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZY",
+   "name": "Components / Terminal dialogs, box charts and Go to / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "aZZ",
+   "name": "Components / Terminal dialogs, box charts and Go to / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a100",
+   "name": "Components / Terminal dialogs, box charts and Go to / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a107",
+   "name": "Components / Terminal dialogs, timezone and GTT / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a108",
+   "name": "Components / Terminal dialogs, timezone and GTT / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a109",
+   "name": "Components / Terminal dialogs, timezone and GTT / Analyzer",
+   "page": "Pa2"
+  }
+ ],
+ "notes": "HOW MUCH MORE TIME (the owner's question, answered as of 11:25 IST, 17 Dec 2026). This lane (the /trading dialogs) is finished. The other lane in this /trading second pass (chart-canvas-2) was still running. Every remaining page is drawn by a separate run (scratchpad all-pages.js). It covers 21 page families, and each family takes three agent runs: desktop, then tablet and phone, then a review. That is 63 runs. Two are done (public site and sign-in, about 25 minutes each). Two are running (books-a, books-b). That leaves 59 still waiting. The run allows 2 agents at a time for its first 8 starts, then 3. At about 25 minutes a run, the remaining 61 runs (59 waiting plus the 2 running) need about 8 to 9 hours. If a run takes 20 to 35 minutes, the range is about 7 to 12 hours. So all pages should be drawn and reviewed by roughly 19:00 to 23:30 IST today, as long as Paper Desktop stays up and responsive and no run fails. This is an estimate from the run's code and the times its files were written. It is not a measurement. Tablet and phone runs draw two devices each and may take longer than the desktop runs. The owner's own review and approval come after that, and only then the code.\n\nWHERE: Paper file 01M9ZQK67DPVAG0T5M81QT0ZKG, page Pa2 (Components), lane top 46000, six boards x three looks at left = (b*3+t)*1720 from 0 to 29240. Every sheet is a Board (Ca2) holding one Terminal dialogs sheet component. Boards: b0 alerts, chart data and drawing text; b1 study settings; b2 chart settings, the other tabs; b3 chart settings, the Price tab by chart type; b4 Renko and Point and figure settings, Go to; b5 timezone menu and GTT. The first plan of four sheets ran past 2600px and was split into six.\n\nEDITS TO EXISTING COMPONENTS (allowed by the task):\n- Ca4I ChartSettingsDialog. Props tab, chartType, reason and zone were added. Every $id and the props theme and state kept their defaults. Board aOG was re-checked: it now shows the Body checkbox and the tab-strip fade. Other placements of Ca4I were not re-checked, if there are any.\n- Ca2F DockGttTable. Props rows (default []) and message (default '') were added. Every $id and the header prop were kept. Board aEB was re-checked and still shows 'No GTT orders'. The other 26 placements (TradingDesktop, TradingDesktopWide and the dock sheets) pass neither prop, so they render as before. They were not screenshotted one by one.\n- I also edited my own Ca5C, Ca5H and Ca5Q in place. Ca5Q gained scrolled; Ca5H's renko Body row gained its checkbox.\n\nSELF-REVIEW: every one of the 18 boards was screenshotted at scale 0.5, with dense regions at 0.6 to 0.75. I did not use scale 1 for whole boards, because Paper is slow on this page. I found no clipping, overlap or stray hex. The GTT Legs column fits two legs at 1420 wide.\n\nNOT DRAWN OR NOT VERIFIED:\n- The GTT loading spinner was not drawn.\n- The Modify GTT check messages are toasts from the toast lane and were not drawn: 'Quantity and limit price must be positive', 'Stoploss trigger must be less than target trigger', and 'triggerprice_sl or triggerprice_tg is required for SINGLE'. The last one is developer wording a trader will see and should be reworded.\n- The timezone menu's 'Unknown timezone' handling was not drawn.\n- Go to is drawn only on Asia/Kolkata. A UTC (crypto) board exists only as the zone prop.\n- There is no crypto row for the alert, study or chart-settings dialogs. They do not change by market apart from the zone and the TPO session times.\n\nSOURCE LABELS THAT WERE UNCLEAR, OR WHERE I DEPARTED FROM THE SOURCE:\n1. The Inputs and Style tabs carry no counts in the source.\n2. The Pick sample is the engine docs' custom study, Anchored growth. No built-in study has a time or price input. The app's button reads 'Pick'; the engine widget's reads 'Pick point on chart'. The time input shows raw seconds (1797480000), as the source does.\n3. The only row disabled with a reason is Open interest, in the Readout tab. The source shows the reason as a native hover title. I drew it with our Tooltip and added the title 'Open interest'.\n4. Body checkbox: engine 2.7.5 has bodyVisible and the app renders a checkbox whenever a pair is enabled. This contradicts the app's own stale comment in ColorPairRow and the previous designer's note, so I drew the checkbox in Ca4I and Ca5H.\n5. Booleans: the source puts the tick box in the control column. Ca4I keeps the earlier checkbox-before-label layout. A reviewer should decide which to use.\n6. Swatch column headers: Up/Down and X/O are an earlier designer's addition. The other side names are hover titles only in the source and appear in the captions instead: Top/Bottom, Above/Below, Thick/Thin, Long/Short, Take profit/Stop loss, Buy/Sell.\n7. The six tabs overflow 340px, so the strip scrolls. The edge fade is my proposal; the source has none. Tab labels are drawn at 14px; the source uses 13px.\n8. The TPO and SVP Price tabs are drawn clipped at 560 with a scrollbar.\n9. The TPO session defaults, 09:15 and 15:30, are Indian times hard-coded in the source, so they are not market neutral.\n10. Chart-settings swatches use theme tokens instead of the engine's hex. Only the plot palette carries the source hex, as data.\n11. The engine's Go button is drawn in ink, which needs a CSS override when implemented. The sample times in Go to are my own choice.\n12. The GTT sample rows are invented; the spec only says 'No GTT orders'. GTT labels keep the source's Title Case: Trigger Prices, Last Price, Trigger Price, Stoploss Trigger. Prices carry no currency sign, although the app's formatter may add one. The en-IN date style is assumed.\n13. A broker without GTT gets the server's message: GTT orders are not supported for broker '<id>' yet. It shows an internal broker id in quotes and should be reworded for traders. I drew it with 'deltaexchange' as the crypto example.\n14. In the source, Cancel GTT? sets the symbol in sans medium; I drew it in mono. The bottom bar clock is the engine's time with seconds plus the UTC offset; the offset is drawn at 12px instead of the engine's 10.5px. The tooltip text matches the engine: 'Timezone: Asia/Kolkata' over 'The zone the time axis and the sessions are read in'.\n15. Alert value: the alert editor shows the raw value 1556.5. The empty-value name 'RELIANCE crossing 0' is a quirk of the source. The datetime display assumes en-IN.\n16. Download chart data lists studies by name, so two EMAs both read EMA.\n\nCLEANUP: Ca65 holds an unused helper, d, with a dynamic $id. It is harmless and can be deleted. Scratch artboards aX5, aXB and aSP were deleted."
+}

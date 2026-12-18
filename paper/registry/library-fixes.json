@@ -1,0 +1,135 @@
+{
+  "components": [
+    {
+      "id": "Ca6S",
+      "name": "LibraryFixesSheetA",
+      "purpose": "NEW. Specimen sheet 1 of 2, 'Library fixes, before and after': 01 pane legend (bar change and bar volume), 02 dock P&L strip (quiet currency slot, INR and USD), 03 resize grips (old pills against PanelShell rest / hover / focus and Dock rest / hover), 04 option chain (old 4-row anatomy against the 21-strike panel). Before states are drawn locally; after states are the live library components.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca6T",
+      "name": "LibraryFixesSheetB",
+      "purpose": "NEW. Specimen sheet 2 of 2: 05 market depth, 06 Segmented on overlays, 07 more glyph, 08 long mode plate, 09 neutral tags on the canvas ground, 10 alert state dots, 11 Analyzer draft tape (drawn in Analyzer tokens on every look).",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca2",
+      "name": "Board",
+      "purpose": "CHANGED. The Analyzer draft tape is now one explicit svg path (AppShell's hatch: 4px, 1.5 accent stroke over a canvas rect) instead of an svg <pattern>, which Paper did not render. Every Analyzer board on every page now shows its tape. No prop change.",
+      "props": "unchanged: theme, kicker, title, note, width = 1440, children"
+    },
+    {
+      "id": "Ca22",
+      "name": "PaneLegend",
+      "purpose": "CHANGED. Defaults now describe one bar as legend.ts does: change '+0.63 (+0.04%)' (the sample bar's close 1,543.25 against the bar before, 1,542.62, from ChartCanvas seed 11) and volume '58,164' (that bar's volume). Before: session change '+16.85 (+1.10%)' and day volume '48.21L'. change='' now hides the change run. Layer 'Change' renamed 'Bar change'.",
+      "props": "same props; defaults volume = '58,164', change = '+0.63 (+0.04%)'"
+    },
+    {
+      "id": "Ca2P",
+      "name": "ChartPane",
+      "purpose": "CHANGED. Same new legend defaults (volume '58,164', change '+0.63 (+0.04%)'; O H L C and EMA 20 1,539.84 / EMA 50 1,534.12 unchanged). New rsi prop passed to ChartCanvas rsiLast, new crosshairBar prop passed through.",
+      "props": "added rsi?: number = 61.42; crosshairBar?: number = -1 (-1 keeps ChartCanvas's own bar 40; pass bars - 1 to put the crosshair on the sample bar the legend shows)"
+    },
+    {
+      "id": "Ca20",
+      "name": "DockPnlStrip",
+      "purpose": "CHANGED. The currency is no longer inside the coloured figure: a quiet text3 mono symbol sits before it, set by currency. Any ₹ or $ passed in a figure is stripped, so old callers do not double up. Defaults are now bare figures.",
+      "props": "added currency?: 'INR'|'USD'|'none' = 'INR'; defaults openPnl = '+4,810.00', realised = '+1,250.00'"
+    },
+    {
+      "id": "Ca2J",
+      "name": "Dock",
+      "purpose": "CHANGED. The resize grip is invisible at rest (DockShell.tsx): a 4px full-width strip at the top only for hover (accent 40%), focus or drag (accent 60%). Passes currency to DockPnlStrip; the empty state's figure is '0.00'.",
+      "props": "added currency?: 'INR'|'USD'|'none' = 'INR'; grip?: 'rest'|'hover'|'focus'|'drag' = 'rest'"
+    },
+    {
+      "id": "Ca2L",
+      "name": "PanelShell",
+      "purpose": "CHANGED. grip 'rest' (the default) now draws nothing, as panelShell.tsx does. hover: 4px full-height strip at the left edge, accent 40%. focus and drag: accent 60% (drag was a 2px solid accent line).",
+      "props": "grip?: 'rest'|'hover'|'focus'|'drag'|'none' = 'rest' (hover and focus added)"
+    },
+    {
+      "id": "Ca38",
+      "name": "OptionChainPanel",
+      "purpose": "CHANGED. 21 strikes (STRIKE_COUNT = 10 each side of ATM 26,000: 25,500 to 26,500; PCR(21) still 0.94). At the default 640 the list shows 18 rows from the top, as the app does (no scroll-to-ATM), with an 8px lineStrong scrollbar thumb; from height 724 all 21 show and the thumb goes. Each leg is [bar track][figure 52] (calls) or [figure][bar track] (puts): bars grow outward from the figure and never sit under digits. The hover B and S buttons sit at the outer end of the leg.",
+      "props": "unchanged: theme, width = 340, height = 640, metric 'oi'|'ltp', hover = 26050"
+    },
+    {
+      "id": "Ca2B",
+      "name": "MarketDepth",
+      "purpose": "CHANGED. Each half is [orders?][quantity 44][bar track][price] (asks mirrored). The bar (16 high, buySoft / sellSoft) has its own track anchored at the price side, so no price or quantity digit is split across two grounds. Orders column 24 wide.",
+      "props": "unchanged: theme, expanded, toggle, orders, empty, touch"
+    },
+    {
+      "id": "Ca1I",
+      "name": "Segmented",
+      "purpose": "CHANGED. New ground prop. ground='overlay' in Live dark and Analyzer: track surface, selected segment pressed with a lineStrong edge, so it reads lifted on a dialog or sheet. Live light on overlay keeps the surface treatment (white segment on a raised track). onCanvas still works and equals ground='canvas'.",
+      "props": "added ground?: 'surface'|'canvas'|'overlay' = 'surface'"
+    },
+    {
+      "id": "Ca6",
+      "name": "Glyph",
+      "purpose": "CHANGED. Every zero-length dot ('M x y h0') in the path data is drawn as a filled circle 2.6 CSS px across at any size; the rest of the path is stroked as before. Fixes more, and the dots in info, warning, error, grip, watchlist, keyboard, coordinates, capture-grid, palette, line-dotted.",
+      "props": "unchanged: name, size = 16, color"
+    },
+    {
+      "id": "CaU",
+      "name": "ModePlate",
+      "purpose": "CHANGED. long prints 'Live Mode' / 'Analyze Mode' (uppercase by style), as AccountControls.tsx does from 1800px in the terminal toolbar and from 1536px (2xl) in the navbar.",
+      "props": "added long?: boolean = false"
+    },
+    {
+      "id": "Ca1Y",
+      "name": "AccountControls",
+      "purpose": "CHANGED. longPlate passes long to ModePlate.",
+      "props": "added longPlate?: boolean = false"
+    },
+    {
+      "id": "CaT",
+      "name": "Tag",
+      "purpose": "CHANGED. ground='canvas' fills a neutral soft tag with pressed instead of raised, because in Live light raised (#F6F6F6) is lighter than canvas (#F5F5F5). Tokens unchanged.",
+      "props": "added ground?: 'surface'|'canvas' = 'surface'"
+    },
+    {
+      "id": "Ca3F",
+      "name": "AlertsPanel",
+      "purpose": "CHANGED. The Active state dot is text2 in every look (was info, which is the accent in Analyzer). Fired stays warning, Stopped and Expired text3.",
+      "props": "unchanged"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a19S",
+      "name": "Components / Library fixes, before and after / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a19T",
+      "name": "Components / Library fixes, before and after / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a19U",
+      "name": "Components / Library fixes, before and after / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "a19V",
+      "name": "Components / Library fixes, before and after 2 / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a19W",
+      "name": "Components / Library fixes, before and after 2 / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a19X",
+      "name": "Components / Library fixes, before and after 2 / Analyzer",
+      "page": "Pa2"
+    }
+  ],
+  "notes": "PROGRESS (answer to the owner's question, counted from what is on disk now):\n- This job, library fixes: 11 of 11 done. [##########] 100%\n- Page families with a registry file: 3 of 21 (public site, sign-in, books A). [#.........] 14%. The other 18 are being drawn by other lanes right now, so this number goes up as they finish.\n- Foundations, every component set and the /trading screens (desktop 1440 and 1920, tablet, phone) were already marked done in design files/openalgo-v3-design-links.md.\nI cannot give one honest percent for the whole redesign: the pages still to come differ a lot in size, and the code stage has not started.\n\nLAYOUT. Page Pa2, top 58000. Sheet 1 boards at left 0, 1560 and 3120. Sheet 2 boards at left 4680, 6240 and 7800. Each is 1440 wide, 120 apart, height fit-content (sheet 1 is about 2362 tall, sheet 2 about 2654). The 11 fixes did not fit on one board under about 2600, so they are split 4 and 7.\n\nLEFTOVERS. The earlier attempt in this lane (workflow wf_450391d2) only read: it called get_basic_info once and nothing else, and it wrote no artboards or components. So nothing needed cleaning up. My one scratch artboard (a144, at top 61200) and every check row in it are deleted. I never called get_basic_info, get_tree_summary or get_children on Pa2.\n\nPAPER. No Paper call timed out. paper_timeouts = 0.\n\nWHAT OTHER OWNERS MUST DO (the components are read-only to me, so their screens do not show these fixes yet):\n1. ModePlate long / AccountControls longPlate. Pass longPlate={true}:\n   - in TradingDesktopWide Ca4U (1920 toolbar);\n   - in every desktop page board drawn at 1536 or wider that uses the navbar variant.\n   The 1440 boards stay short. Shell bars sheet (aGS / aGT / aGU) has a row captioned '1536 and up', which should also show the long plate.\n2. Segmented ground='overlay'. Pass it to the Segmented controls in:\n   - PlaceOrderDialog Ca2Y (Price type, Product, Exchange);\n   - the phone order sheet Ca3A;\n   - the Holdings Exit ticket patch in pages-books-a (a Segmented drawn over Ca2Y);\n   - any dialog or sheet that holds a Segmented.\n   On aQD (1440 Place order) the selected LIMIT still reads pressed in.\n3. Tag ground='canvas'. Pass it to neutral soft tags on canvas bands:\n   - the TerminalToolbar Ca2N exchange tag;\n   - PhoneTerminalBand (screen-phone);\n   - any top-bar or status-strip tag.\n   The 24 raised search square in Ca2N and in PhoneTerminalBand has the same Live light problem. It is local code in those components, so the owners must fill it with pressed (or add a hairline). Count pills and Kbd on canvas bands (Tabs Ca1J, the top bar's Jump to Kbd) fill with raised too. I did not change them because they are not mine.\n4. ChartPane crosshairBar. The default stays -1 (ChartCanvas puts the crosshair on bar 40), because the 1440 Default board aQ7 passes bar 40's values explicitly. Any ChartPane that shows the crosshair with the default sample legend should pass crosshairBar={bars - 1}. The chart-pane sheets (aH5 / aHE / aHF, aMM / aMN / aMO) still show the crosshair on bar 40 next to the latest bar's values.\n5. Sheets whose captions now disagree with the library:\n   - Terminal panels, watchlist and option chain (Ca4H): says 'PCR over 17 strikes'; it is now 21.\n   - Terminal panels, alerts and inspectors (Ca4P): says 'blue Active'; it is now neutral.\n   - Controls registry purpose for Segmented: does not mention ground.\n6. TradingDesktopWide Ca4U draws its own 21- or 23-strike chain. It can switch back to Ca38, which now shows 21 strikes and takes a taller height.\n\nDECISIONS TO CONFIRM:\n- Legend volume reads '58,164', Indian grouping below a lakh (compactIndian, approved finding 2). The source fmtVolume today is compactVolume and would print '58.16K'.\n- In MarketDepth, the source draws gradient bars behind the text. Spec 3.1 bans gradients, so the bars are flat soft fills in their own track. That is a layout change from MarketDepthPanel.tsx, where the bar runs behind the quantity and price.\n- In the option chain, OptionChainPanel.tsx puts OI bars behind the figures. Here they sit beside them, which changes the source layout for the same reason. The hover B and S buttons sit at the outer end of each leg and can cover the outer part of a long bar. They never cover a figure.\n- The four strikes I added to reach 21 (25,500, 25,550, 26,450, 26,500) use invented OI and LTP values. They are chosen so that PCR(21) is 0.94 and the LTPs follow the curve.\n- Grip colours use accent at 40% and 60%. The source uses bg-primary/40 and /60, and I read primary as accent.\n- DockPnlStrip shows Live whenever live is true. The source also needs openCount > 0. Dock's empty state already passes live={false}.\n\nNOT VERIFIED:\n- The dot radius of 1.3 viewBox units (2.6px). I checked it by eye against plus at 16, 20 and 28 in all three looks. No source number exists for it: the app draws zero-length strokes at 1.3.\n- I only spot-checked boards outside the Components page: aQ7 (1440 Default), aQD (1440 Place order) and the sheets aPH, aLJ, aGT, aA0, a9Z and a2Q. The Glyph and Board changes touch about 300 and 180 places. I did not screenshot each one.\n\nUNCLEAR SOURCE LABELS:\n- MarketDepthPanel.tsx says '{Hide|Show} Market Depth' in title case. Ca2B says 'Hide market depth'. I did not change it, because that label was not one of the 11 fixes.\n- PnlStrip.tsx labels 'Open (n)' and 'Realised' were checked and match Ca20.\n\nSAFETY. No tokens changed. ChartCanvas Ca1 was not touched; Board Ca2 was changed only as the task ordered. Nothing under openalgo or openalgo-charts was edited. No app, dev server, browser or git was run.",
+  "paper_down": false,
+  "paper_timeouts": 0
+}

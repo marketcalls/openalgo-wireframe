@@ -1,0 +1,241 @@
+{
+ "components": [
+  {
+   "id": "Ca42",
+   "name": "ChartBottomBar",
+   "purpose": "CHANGED (all $ids, props and defaults kept; new $ids p, q, r, s, t, u). The engine bottom bar: 28 bar, 22 controls; range chips pressed on accentSoft with an accent border; Go to; market status as glyph, label and detail (profit glyph when open, warning on pre-open, post-close and extended hours, text3 when closed or on holiday); the clock in mono with its zone in text3 (it opens the timezone menu); the three price scale toggles as 24 x 22 glyph buttons (scale-auto, scale-log, scale-percent). Keeps the app's range drops at 700, 540 and 420 and the engine's at 760 (detail, Go to word), 600 (zone) and 360 (status label). Text drawn at 12 against the engine's 11.5 and 10.5.",
+   "props": "theme; width=1262; range ('' for none); scale; clock; zone; market: boolean | 'indian' | 'crypto' = 'indian' (true and false are the old open and closed values, kept); phase: 'open'|'pre'|'post'|'extended'|'closed'|'holiday' = 'open' (new); detail = '' (new; '' uses the phase sample: closes 15:30, opens 09:15, until 16:00, until 20:00, opens Fri 09:15, opens Mon 09:15; crypto shows no detail); gotoDisabled = false (new)"
+  },
+  {
+   "id": "Ca6P",
+   "name": "PriceScaleMenu",
+   "purpose": "NEW. The price axis right-click menu (app PriceScaleMenu.tsx): Auto-fit to the data (Alt + A), Fit to primary prices only, Invert scale (Alt + I), Reset price scale (Alt + R); the SCALE radio group Linear, Logarithmic (Alt + L), Percent (Alt + P), Indexed to 100 (Alt + 1); Move scale to the left or right; PRICE LEVELS: Last price, Previous close, Day high, Day low, Bid, Ask, each with Line and Tag halves (a level with no data reads 'no data' and its off halves are disabled); Chart settings... 240 wide on the overlay ground, 28 rows.",
+   "props": "theme; mode: 'linear'|'log'|'percent'|'indexed' = 'linear'; autoFit = true; primaryOnly = false; inverted = false; side: 'right'|'left' = 'right'; hover = '' (row under the pointer); levels = [{name, line, tag, available}] (default: Last price line and tag, Previous close line, Day high and Day low off, Bid tag, Ask tag, all available)"
+  },
+  {
+   "id": "Ca3W",
+   "name": "DrawingFlyout",
+   "purpose": "CHANGED (all $ids kept; new $ids i to q; imports Glyph Ca6). group adds 'cursor' (Cursor with Esc, Eraser, and the note 'Click a drawing, or drag across several, to delete them. Ctrl + Z brings them back.') and 'actions' (Hide selected, Lock selected, Delete selected with Del when something is selected, then Select all drawings (n) and Remove all drawings (n) in loss; both off at 0.5 with no drawings).",
+   "props": "existing props kept; group adds 'cursor' (240 wide) and 'actions' (256 wide); selection = true (new); drawings = 4 (new); modKey: 'Ctrl'|'Cmd' = 'Ctrl' (new)"
+  },
+  {
+   "id": "Ca3I",
+   "name": "TimeframeMenu",
+   "purpose": "CHANGED (all $ids kept). A SECONDS group (5, 10, 15, 30, 45 seconds) leads the list when the broker lists second intervals; Minutes can be drawn folded.",
+   "props": "existing props kept; seconds = false (new); foldMinutes = false (new)"
+  },
+  {
+   "id": "Ca24",
+   "name": "StudyLegendRow",
+   "purpose": "CHANGED ON PURPOSE to the engine canvas look (spec line 236: the pane legend is canvas text in the system sans at 11). Rows 18 high, 6 dot, name 600 text2, params text3, value in the plot colour; the optional plate is surface at 80%. Hover shows a plate (surface 82%) of 16 engine glyphs: hide (eye), settings, source (braces, scripted studies), up, down, collapse, maximize (lead row of a sub-pane only) and remove (trash, loss on hover). A hidden row dims to 0.45 and no longer shows a lasting eye-off button (as the engine). Comparison rows show symbol, exchange, last and change with hide and remove. The toggle kind is the collapsed 'Indicators N' control. $ids c, d, e, f, g, h, i kept on the main row. This restyles every ChartPane board that uses it.",
+   "props": "theme; name='EMA 20'; source='close'; value='1,539.84'; tone='warning'; state: 'default'|'hover'|'hidden'|'hidden-hover' (hidden-hover new); ground=true; kind: 'study'|'comparison'|'toggle' = 'study' (new); script=false (new); lead=false (new); paneState: 'open'|'maximized'|'collapsed' = 'open' (new); hoverButton='settings' (new); change='' (new); changeUp=true (new); count=3 (new); open=false (new); narrow=false (new)"
+  },
+  {
+   "id": "Ca35",
+   "name": "ChartGrid",
+   "purpose": "CHANGED (all $ids kept). Adds the 3 x 2 and 4 x 2 presets: columns row by row, the last column takes the remainder. Adds TCS, SBIN, ICICIBANK and ITC panes at 15m with Indian sample data. The minimum bar count per pane went from 32 to 24 so narrow cells draw; existing layouts are unchanged.",
+   "props": "theme; layout adds 'three-by-two' | 'four-by-two'; width=1200; height=640; focused=0; oneClick=true"
+  },
+  {
+   "id": "Ca6R",
+   "name": "TerminalBootStates",
+   "purpose": "NEW. What the terminal shows before the grid mounts (Trading.tsx): 'No API key found for charting.' with the link 'Generate an API key' (/apikey); 'Loading charting terminal…'; and the workspace strips above the terminal header: 'Workspace not saved: {error}', any other workspace message, 'Loading workspace...' with a ghost Cancel, and the workspace error, in loss.",
+   "props": "theme; state: 'no-key'|'loading'|'workspace-not-saved'|'workspace-message'|'workspace-loading'|'workspace-error' = 'no-key'; width=960; height=420 (area states); error='Browser workspace storage is unavailable'; hover=false"
+  },
+  {
+   "id": "Ca2N",
+   "name": "TerminalToolbar",
+   "purpose": "CHANGED (all $ids kept except the removed Segmented product control av; new $ids aW, aX). The product is one mono toggle on accentSoft with accent text (MIS, CNC or NRML; a 1px accent border on hover; tip 'Product MIS', 'Click for CNC'); no product control on crypto. 'Chart by OpenAlgo' in text3 before the feed dot, then a divider, Full screen and Chart snapshot. Live light fix: the search square takes pressed and the exchange tag is the outline variant, so both stay visible on the canvas band (no token changes).",
+   "props": "existing props kept (theme, width, labels, oneClick, open, symbol, exchange, interval, product 0|1|2, qty, indicators, panes); market: 'indian'|'crypto' = 'indian' (new); lots = false (new, quantity label Lots); broker = 'zerodha' (new); branding = true (new); productHover = false (new)"
+  },
+  {
+   "id": "Ca2Y",
+   "name": "PlaceOrderDialog",
+   "purpose": "CHANGED (all $ids kept; new $ids bq to bS). Tickets per market: RELIANCE in Shares, NIFTY29DEC2626000CE in Lots or Units (Units shows 150, two lots of 75), BTCUSDFUT in whole Contracts, BTCINR in BTC (0.0015, 0.0001 steps) with a rupee price in Indian grouping. The unit word is the quantity box suffix. Product is its own row with the code and a plain word (CNC · Delivery, MIS · Intraday, NRML · Overnight), cash CNC or MIS, derivatives NRML or MIS, none on crypto. Price type is its own row. The LIMIT price prefill is the last price rounded to tick on both sides (1,543.25). Depth only expands on cash. BTCINR hides the bid and ask sizes (no room beside a lakh-grouped price). Global architecture controls appear only from the capabilities prop: funding read-out under the quote, Margin mode and Leverage after Action, Time in force after Price type, Post only and Reduce only after the price, Liquidation price before the footer.",
+   "props": "existing props kept (theme, side, instrument, priceType, depth, placing, form); instrument adds 'perpetual'|'spot'; market: 'indian'|'crypto' = 'indian'; qtyMode: 'lots'|'units' = 'lots'; product: ''|'CNC'|'MIS'|'NRML' = '' (empty draws MIS on cash, NRML on derivatives); capabilities = [] (any of tif, marginMode, leverage, postOnly, reduceOnly, funding, liquidation); tif: 'DAY'|'GTC'|'IOC'|'FOK' = 'GTC'; marginMode: 'isolated'|'cross' = 'isolated'; leverage = '10'; postOnly = false; reduceOnly = false"
+  },
+  {
+   "id": "Ca3A",
+   "name": "OrderSheet",
+   "purpose": "CHANGED (all $ids kept). Passes the new ticket props through to PlaceOrderDialog with form='sheet'.",
+   "props": "existing props kept; instrument adds 'perpetual'|'spot'; market = 'indian'; qtyMode = 'lots'; product = ''"
+  },
+  {
+   "id": "Ca6U",
+   "name": "TerminalChromeBarsMenusSheet",
+   "purpose": "NEW sheet. Part 1: the bottom bar (Indian open, crypto 24/7 in UTC, pre-open, post-close, closed, holiday, 720, 500 and 340 widths, the scale toggle tips, the clock tip, the timezone menu, Go to off on Renko, the touch note) and the price scale menu (three states and the disabled-half tip). Part 2: the drawing rail Cursor and Drawing actions flyouts with their tips, and the interval menu with and without seconds.",
+   "props": "theme: 'dark'|'light'|'analyzer' = 'dark'; part: 1|2 = 1"
+  },
+  {
+   "id": "Ca6V",
+   "name": "TerminalChromeLegendsGridsSheet",
+   "purpose": "NEW sheet. Part 1: study legend rows in every state and kind, a collapsed RSI pane strip and a maximized RSI pane. Part 2: toolbar crops by market (cash MIS, derivative NRML with Lots, crypto with no product, the right end with the engine credit) and the boot and workspace states. Part 3: the 3 x 2 and 4 x 2 grids.",
+   "props": "theme: 'dark'|'light'|'analyzer' = 'dark'; part: 1|2|3 = 1"
+  },
+  {
+   "id": "Ca6W",
+   "name": "OrderTicketByMarketSheet",
+   "purpose": "NEW sheet. Part 1: RELIANCE and NIFTY option tickets with notes, and the words-by-market table. Part 2: BTCUSDFUT and BTCINR tickets with notes, then RELIANCE SL-L in CNC · Delivery and the NIFTY option in Units. Part 3: phone order sheets (option in Units, perpetual, spot).",
+   "props": "theme: 'dark'|'light'|'analyzer' = 'dark'; part: 1|2|3 = 1"
+  },
+  {
+   "id": "Ca76",
+   "name": "OrderTicketGlobalSheet",
+   "purpose": "NEW sheet, 'Order ticket, global architecture (not in the app yet)'. Part 1: the not-in-the-app notice, BTCUSDFUT with all seven capabilities declared beside 'Where each control sits' (each absent unless declared), and the Numbers by currency table (INR lakh and crore, L and Cr, against USD and USDT thousands, K, M and B). Part 2: BTCINR declaring only tif and postOnly against BTCUSDFUT declaring nothing.",
+   "props": "theme: 'dark'|'light'|'analyzer' = 'dark'; part: 1|2 = 1"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a1AA",
+   "name": "Components / Terminal chrome, bars and menus / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1AD",
+   "name": "Components / Terminal chrome, bars and menus / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1AE",
+   "name": "Components / Terminal chrome, bars and menus / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1AJ",
+   "name": "Components / Terminal chrome, bars and menus 2 / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1AK",
+   "name": "Components / Terminal chrome, bars and menus 2 / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1AL",
+   "name": "Components / Terminal chrome, bars and menus 2 / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1AW",
+   "name": "Components / Terminal chrome, legends, grids and boot / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1AZ",
+   "name": "Components / Terminal chrome, legends, grids and boot / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1B0",
+   "name": "Components / Terminal chrome, legends, grids and boot / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1B1",
+   "name": "Components / Terminal chrome, legends, grids and boot 2 / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1B2",
+   "name": "Components / Terminal chrome, legends, grids and boot 2 / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1B3",
+   "name": "Components / Terminal chrome, legends, grids and boot 2 / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1B4",
+   "name": "Components / Terminal chrome, legends, grids and boot 3 / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1B5",
+   "name": "Components / Terminal chrome, legends, grids and boot 3 / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1B6",
+   "name": "Components / Terminal chrome, legends, grids and boot 3 / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BN",
+   "name": "Components / Order ticket by market / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BQ",
+   "name": "Components / Order ticket by market / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BR",
+   "name": "Components / Order ticket by market / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BS",
+   "name": "Components / Order ticket by market 2 / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BT",
+   "name": "Components / Order ticket by market 2 / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BU",
+   "name": "Components / Order ticket by market 2 / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BV",
+   "name": "Components / Order ticket by market 3 / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BW",
+   "name": "Components / Order ticket by market 3 / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1BX",
+   "name": "Components / Order ticket by market 3 / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1D6",
+   "name": "Components / Order ticket, global architecture (not in the app yet) / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1D7",
+   "name": "Components / Order ticket, global architecture (not in the app yet) / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1D8",
+   "name": "Components / Order ticket, global architecture (not in the app yet) / Analyzer",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1D9",
+   "name": "Components / Order ticket, global architecture (not in the app yet) 2 / Live dark",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1DB",
+   "name": "Components / Order ticket, global architecture (not in the app yet) 2 / Live light",
+   "page": "Pa2"
+  },
+  {
+   "id": "a1DD",
+   "name": "Components / Order ticket, global architecture (not in the app yet) 2 / Analyzer",
+   "page": "Pa2"
+  }
+ ],
+ "notes": "PROGRESS (answer to 'How much work is completed?'): lane terminal-chrome-2 is complete. Overall [####################] 100%. By step: component edits (Ca42, Ca3W, Ca3I, Ca24, Ca35, Ca2N, Ca2Y, Ca3A) [##########] 100%; new components (PriceScaleMenu Ca6P, TerminalBootStates Ca6R) [##########] 100%; specimen sheets (Ca6U, Ca6V, Ca6W, Ca76) [##########] 100%; boards, 10 subjects x 3 looks = 30 [##########] 100%; self-review, scratch cleanup and this registry [##########] 100%. What is left is outside this lane: the cross-lane follow-ups listed below. PLACEMENT: 10 boards x 3 looks on Pa2 at top 52000, left (b*3+t)*1560 from 0 to 45240, each a Board (Ca2) at 1440 holding its sheet, height fit-content. Sheets taller than about 2600 were split: bars and menus (2 boards), legends, grids and boot (3), order ticket by market (3), global architecture (2). The scratch artboard was deleted. CROSS-LANE FOLLOW-UPS: (1) PageHoldings Ca6D (pages-books-a lane, the Exit order ticket on its boards) draws its own CNC/MIS control absolutely over the ticket's old product position; with Price type and Product now on their own rows that overlay lands on the Price type row. Its owner should drop the overlay and pass product='CNC' to PlaceOrderDialog. (2) PhoneOrderTicket Ca53 and the local order sheet in TradingTablet Ca4Y must take the unit words (Shares, Lots or Units, Contracts, the coin) and the product plain words; this lane could not edit them. (3) The legend sheet aMM caption 'Figures are mono' is now stale for the study rows, which are canvas text in the system sans. (4) In narrow ChartCanvas cells (4 x 2 grid) the order and position pills drop their type word and the position quantity tucks under its price tag, and top axis labels sit under the quick entry: canvas lane. DECISIONS AND LIMITS: Bottom bar text is drawn at 12 (spec floor) against the engine's 11.5 and 10.5. The bar keeps 28 and 22 on touch because the engine sets them in its own stylesheet with no size option; this is stated on the sheet. The crypto bottom-bar status (Market open with no closing time) is UNVERIFIED: the engine draws that line and WORDS-BY-MARKET finding 6 asks for a check on a crypto account. The timezone list in the menu is a sample; the real list comes from the chart settings zones. The engine's close-hover hex #ff6b6b is drawn with the loss token. Hover-only legend buttons on touch remain an open question. The toolbar at 1440 runs about 20 past the edge in Analyzer and on crypto with deltaexchange; the app row scrolls (overflow-x auto), so this is faithful, but it is an owner decision whether to tighten it. The crypto toolbar and tickets have no product control (approved finding 4); today the app offers NRML and MIS there and the order keeps sending NRML underneath. DATA: BTCINR, BTCUSDFUT contract sizes, quotes, depth sizes, funding, next funding and liquidation prices are samples. The ticket's workspace error strings are real app strings ('Browser workspace storage is unavailable', 'Chart workspace account or session changed. Retry in the current session.', 'Workspace removed, but its alert history could not be cleared'). The app rounds prices to tick with toFixed(2), which cuts 4-decimal currency ticks and crypto steps finer than 0.01: noted for the owner, not drawn. The ticket opens with depth closed in the app (setIsDepthExpanded(false)); the dialog's own fallback product on cash when nothing valid is passed is CNC, but the terminal always passes its product (MIS by default). BEHAVIOUR CHANGES TO EXISTING BOARDS: Ca24 changed look on every ChartPane board (canvas sans, engine glyphs). Ca2Y moved Price type and Product to their own rows, so tickets are about 60 taller; MarketDepth is drawn closed on non-cash tickets. Ca2N swapped the product Segmented for a single toggle and added the engine credit. Ca35 lowered the minimum bars per pane from 32 to 24 (existing layouts unaffected). Boards checked after each edit: rails sheet aJO, interval board aIM, legend sheet aMM, aQ7, grid board aI1, toolbar boards aQ9 and aQB, ticket boards aMZ, aNN, aQH and aN7. PAPER: 0 timeouts. Never called get_basic_info, get_tree_summary or get_children on Pa2."
+}

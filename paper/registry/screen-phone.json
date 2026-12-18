@@ -1,0 +1,136 @@
+{
+  "components": [
+    {
+      "id": "Ca54",
+      "name": "TradingPhone",
+      "purpose": "The /trading terminal on a 390 x 844 phone, edge to edge: status bar, Analyzer draft tape (4px, under the status bar), terminal band, then by screen: chart (chip row, ChartCanvas 390 x 516, or 512 in Analyzer, with a compact PaneLegend, chart bottom bar, trade bar), Watchlist tab (Core list, 15 rows), Positions tab (header, P&L strip with the feed Live tag beside Open (3), 3 rows, Close all), Orders tab (6 rows, Cancel all); every list tab header opens with the ModePlate and a divider at the same left 12 as band 2's plate, or the chart dimmed by a scrim under the buy order ticket sheet. Bottom tab bar on every screen. Section 7 sample data throughout.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; screen?: 'chart'|'watchlist'|'positions'|'orders'|'order' = 'chart'"
+    },
+    {
+      "id": "Ca55",
+      "name": "PhoneStatusBar",
+      "purpose": "The iOS status bar from Paper's mobile-status-bar guide, untouched except colour (text token) and a canvas ground. 62 high.",
+      "props": "theme?; time?: string = '14:35'"
+    },
+    {
+      "id": "Ca4W",
+      "name": "PhoneTerminalBand",
+      "purpose": "Band 1 of the phone terminal, 48 high, canvas ground, bottom hairline: Dashboard chevron-left (44 target, label hidden as below 768 in the source), symbol button (24 raised search square, symbol mono 14/500, exchange Tag, last price and signed day change beneath), then AccountControls touch (mode switch, theme toggle, avatar, each 44) with no broker badge and no plate.",
+      "props": "theme?; symbol?: string = 'RELIANCE'; exchange?: string = 'NSE'; last?: string = '1,543.25'; change?: string = '+1.10%' (sign picks profit or loss); initial?: string = 'R'"
+    },
+    {
+      "id": "Ca4X",
+      "name": "PhoneChipRow",
+      "purpose": "Band 2 of the phone terminal, 40 high, canvas ground, bottom hairline, horizontally scrolling and cut at the right edge: ModePlate 24 first, a divider, then 32 high chips on an 8 gap (surface ground, 1px line, radius 6, padding 12, or 12/8 with a caret, 16 glyph in text2, 12/500 label); divider 1 x 18: interval menu (mono '5m' + caret), chart type (candlestick + caret), Indicators with CountPill, Alerts, Compare (+ caret), Replay, chart layout, More.",
+      "props": "theme?; interval?: string = '5m'; indicators?: string = '2' ('' hides the pill)"
+    },
+    {
+      "id": "Ca4Z",
+      "name": "PhoneChartBottomBar",
+      "purpose": "Phone chart bottom bar, 28 high, canvas ground, top hairline, never scrolls or clips. Follows the source's narrow-strip rule (lib/trading/bottomBar.ts HOST_CSS: presets drop by width, Go to and market status become glyphs below 760, the zone goes below 600), so at 390: ranges 1D and 1Y (44 wide cells, current on pressed ground), divider, Go to (calendar glyph), spacer, market status glyph, clock 14:35:08, divider, %, log, auto. Box edges sit on the 12px grid of the trade bar.",
+      "props": "theme?; range?: ''|'1D'|'5D'|'1M'|'3M'|'6M'|'YTD'|'1Y'|'5Y'|'All' = '1D' (only 1D and 1Y are drawn at phone width, as in the source); scale?: 'none'|'%'|'log'|'auto' = 'auto'; clock?: string = '14:35:08'; market?: boolean = true. The zone prop was removed (the source drops the zone below 600 wide; no instance passed it)."
+    },
+    {
+      "id": "Ca50",
+      "name": "PhoneTradeBar",
+      "purpose": "Phone trade bar, 60 high, canvas ground, top hairline, one 44 high capsule: SELL with the bid, quantity stepper (44 wide minus and plus, mono value), BUY with the ask. One-Click off: sellSoft and buySoft grounds with side-coloured text (a press opens the ticket); on: full fills.",
+      "props": "theme?; bid?: string = '1,543.20'; ask?: string = '1,543.30'; qty?: string = '250'; oneClick?: boolean = false"
+    },
+    {
+      "id": "Ca51",
+      "name": "PhoneTabBar",
+      "purpose": "Phone terminal bottom tab bar, 55 + 1px top hairline + 34 safe area with the home indicator: Chart, Watchlist, Orders, Positions, More (More holds Option chain, Alerts, Objects, Data window, Scripts, Backtest, Strategies, Agent, Trades, GTT). 20px glyph over a 12/500 label; the current tab is the accent.",
+      "props": "theme?; current?: 'chart'|'watchlist'|'orders'|'positions'|'more' = 'chart'"
+    },
+    {
+      "id": "Ca52",
+      "name": "PhoneListRow",
+      "purpose": "Two-line list row for phone lists. Line 1: symbol mono 14/500 + tags at left; at right a mono 14/500 value, or a quiet time stamp + StatusPill. Line 2: tags, figures and labelled figures (label sans text3, figure mono) at left; detail figures or the row actions at right. Optional line 3: a note at left and the actions (44 targets) at right. compact = 52 high watchlist row; otherwise 12px padding book row. Current row (the charted symbol): pressed ground and a 2px accent rule. 1px grid separator.",
+      "props": "theme?; symbol?: string; tags?: {label, tone?}[]; meta?: {tag?, tagTone?, k?, t?, tone?, sans?}[]; value?: string; valueTone?: 'text'|'profit'|'loss'|'auto'; stamp?: string; status?: string; statusTone?: 'working'|'done'|'failed'|'off'|'unknown'; detail?: {k?, t, tone?, sans?}[]; note?: {k?, t, tone?, sans?}[]; current?: boolean; compact?: boolean = true; actionsLine?: 2|3 = 3; actions?: JSX slot"
+    },
+    {
+      "id": "Ca53",
+      "name": "PhoneOrderTicket",
+      "purpose": "Phone order ticket as a bottom sheet, 390 wide, about 732 high: side rule 4px (hatched in Analyzer), header (grab handle, 'Place order', BUY solid tag, symbol, ModePlate 20, close IconButton 44), quote band (exchange tag, LTP mono 18/28, '+16.85 (+1.10%)', then Bid and Ask with sizes), MarketDepth touch expanded, then the PlaceOrderDialog fields in their source order with micro labels: Action (BUY, SELL), Quantity (plain Input 44, no stepper, as the source) and Exchange (NSE, BSE), Price type (Market, Limit, SL-M, SL-L), Product (CNC, MIS) and Price (Input 44 stepper, 'Tick size: 0.05'). Footer: one full-width 44 'Place BUY order' button. Safe area 34 with the home indicator.",
+      "props": "theme?; side?: 'buy'|'sell' = 'buy'"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "aRV",
+      "name": "Trading / Phone / Chart / Live dark",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aRX",
+      "name": "Trading / Phone / Watchlist / Live dark",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aRY",
+      "name": "Trading / Phone / Positions / Live dark",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aRZ",
+      "name": "Trading / Phone / Orders / Live dark",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aS0",
+      "name": "Trading / Phone / Place order / Live dark",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aS5",
+      "name": "Trading / Phone / Chart / Live light",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aS6",
+      "name": "Trading / Phone / Watchlist / Live light",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aS7",
+      "name": "Trading / Phone / Positions / Live light",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aS8",
+      "name": "Trading / Phone / Orders / Live light",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aS9",
+      "name": "Trading / Phone / Place order / Live light",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aSA",
+      "name": "Trading / Phone / Chart / Analyzer",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aSB",
+      "name": "Trading / Phone / Watchlist / Analyzer",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aSC",
+      "name": "Trading / Phone / Positions / Analyzer",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aSD",
+      "name": "Trading / Phone / Orders / Analyzer",
+      "page": "Mobile (Pa5)"
+    },
+    {
+      "id": "aSE",
+      "name": "Trading / Phone / Place order / Analyzer",
+      "page": "Mobile (Pa5)"
+    }
+  ],
+  "notes": "Paper link: https://app.paper.design/file/01M9ZQK67DPVAG0T5M81QT0ZKG/Pa5 (file: https://app.paper.design/file/01M9ZQK67DPVAG0T5M81QT0ZKG). Paper Desktop works after the restart: every read, write, artboard and screenshot call after it succeeded. One component write timed out once; it worked on the retry about 45 seconds later.\n\nLayout: 15 boards on Mobile, each 390 x 844, padding 0, overflow hidden, holding one TradingPhone instance. Rows at top 0 (Live dark), 1044 (Live light) and 2088 (Analyzer). Columns at left 0, 510, 1020, 1530 and 2040 (Chart, Watchlist, Positions, Orders, Place order). The scratch board is deleted. Every board was checked at scale 1, with regions at scale 2.\n\nDrawn locally instead of with a library component (no library component was edited):\n(1) Status bar (PhoneStatusBar). The guide markup with only the colour changed. AppShell's copy is part of the whole shell and can't be used on its own.\n(2) Draft tape inside TradingPhone. Same hatch and stroke as AppShell, placed under the status bar.\n(3) Band 1 (PhoneTerminalBand). It wraps AccountControls touch. The Dashboard chevron and the symbol button are local because TerminalToolbar is the 40 high desktop band.\n(4) Band 2 chips (PhoneChipRow). The toolbar controls are 28 high desktop controls.\n(5) Chart bottom bar (PhoneChartBottomBar). ChartBottomBar (Ca42) clips mid-word at 390.\n(6) Trade bar (PhoneTradeBar). QuickEntry (Ca23) stepper targets are 32 x 42, under 44.\n(7) Bottom tab bar (PhoneTabBar). PhoneBottomBar (Ca33) holds the app navigation (Dashboard, Orderbook, Positions, Trading, Menu), not the terminal tabs.\n(8) List rows (PhoneListRow). WatchlistPanel, DockPositionsTable and DockOrdersTable are tables too wide for 390.\n(9) Tab headers, the Positions P&L strip ('Open (3)' and 'Realised', mono 18/28, quiet 'INR' code slot per spec 7.1) and the 'Live' tag (copied from the DockPnlStrip design). DockPnlStrip is a single 24 high desktop strip and prints a drawn-in rupee sign.\n(10) Order ticket (PhoneOrderTicket). OrderSheet (Ca3A) is about 976 high with depth open and about 792 with it closed, more than the 782 under the status bar. The Action toggle is two local 44 buttons. The quote band is local, with the same content and order as QuoteHeader, to fit the height. Inside it, MarketDepth, Segmented, Input, IconButton, ModePlate, Tag and Button are library instances.\n\nDeviations and things that could not be made fully right:\n(a) ChartCanvas uses compact={false}, bars 60 and crosshair off. The spec asks for compact, but compact mode clips 4-digit prices ('1,543.2') on the price scale. Non-compact fits 390 cleanly.\n(b) Band 2 is fixed at 40 by the spec, so chips are 32 visual and reach 40, not 44, with hit slop. The chart bottom bar is fixed at 28, so its cells are 44 wide by 27 high. Every other target is 44 or more.\n(c) The legend shows the last bar's change against the previous bar (+2.08 (+0.14%)), the same as legend.ts and the desktop screens. Band 1 and the ticket show the day change (+1.10%, +16.85 (+1.10%)).\n(d) In the sheet, Cancel is left out per the task (one full-width buy button; the X closes). Trigger price is hidden because Limit is selected (the source shows it only for SL types). No Lots/Shares toggle, because RELIANCE is equity. Price type takes a full row, and Product shares a row with Price, because Segmented needs about 249 for four options. The field order is still the source's.\n(e) The scrim starts under the status bar, and in Analyzer under the tape, so the mode cue stays visible.\n(f) The trade bar shows only on the chart. The Watchlist, Positions and Orders tabs give that room to the list. Band 1 stays on every tab.\n(g) Order rows put the time before the StatusPill on line 1. Line 2 uses the dock's column words (Qty, Price, and Trigger on line 3). Status words are in sentence case like StatusPill. Modify and Cancel appear only on working rows (Modify is hidden for MARKET). Rows of the charted symbol (RELIANCE) get the pressed ground and the accent rule, as the dock does.\n(h) Library defect, not edited: the engine Glyph 'more' (zero-length strokes) renders almost invisible in IconButton at 44. The watchlist Customise columns button uses lucide 'ellipsis-vertical', and the More chip uses 'ellipsis'.\n(i) Light look: the raised search square and soft neutral tags sit on the canvas with very low contrast. These are token values and were left as they are.\n(j) Not drawn: spec 7.1 (updated during this run) now asks for a crypto broker row for /trading phone, and WORDS-BY-MARKET.md was added. This task asked for 15 Indian boards, so the crypto row is still to do. The words used are the source's (Qty, Price, Product, Exchange, Tick size), and codes (NSE, MIS, CNC, NRML, LIMIT, SL) appear as mono tags. GOLDM shows 1,28,412.00, the Indian grouping the source prints.\n\nREVIEW PASS (design director, 17 Dec 2026). Paper link: https://app.paper.design/file/01M9ZQK67DPVAG0T5M81QT0ZKG/Pa5 . Paper Desktop answered every call in this pass after the restart (reads, four component writes, about 40 screenshots), no timeouts. Fixed, each confirmed by screenshot in all three looks:\n(1) Mode certainty on the list tabs: Watchlist, Positions and Orders had no mode plate at all (band 2 only shows on the chart), so on 9 of 15 boards nothing said Live or Analyze where Close, Cancel and Close all act. Each tab header now opens with ModePlate 24 and a 1 x 18 divider at left 12, the same place band 2 holds it on the chart tab.\n(2) The feed 'Live' tag moved from the Positions header into the P&L strip beside 'Open (3)', where the source PnlStrip has it; it no longer sits in the same row as the LIVE plate.\n(3) Left edges: tab headers and the P&L strip were inset 16 while rows, band 2, bottom bar and trade bar use 12. All now 12 (spec: 12 inside panels on phone). The pane legend moved from left 8 to 6 so its readout lands on the same 12 edge.\n(4) Chart bottom bar: the scrolling ranges were cut at the pinned group, leaving 'YTD' jammed against the divider, and the 'auto' pill nearly touched the right edge. Rebuilt to the source's narrow-strip rule (bottomBar.ts: 'Narrow strips drop the presets ... rather than letting the row scroll or clip'): at 390 it shows 1D and 1Y, the Go to glyph, the market status glyph, the clock, and %, log, auto, with nothing clipped and box edges on the trade bar's 12 grid. The zone is not drawn (source drops it below 600) and the prop was removed.\n(5) Order ticket: Quantity had an invented minus and plus stepper; the source's Quantity is a plain number input (only Price has the minus and plus buttons). Stepper removed.\n(6) Band 2 chip row: gap 6 and chip padding 10 were off the spacing scale; now gap 8, padding 12 (8 on the caret side, per the 32 Button anatomy), divider 18 like the desktop toolbar.\nStill open (not fixed here): see the reviewer's report. Library: Light look raised (#F6F6F6) is lighter than canvas (#F5F5F5), so every raised fill on a canvas band (search square, neutral exchange Tag) vanishes in Live light, here and in TerminalToolbar Ca2N; ChartCanvas Ca1 compact clips 4-digit prices (so the phone runs compact off); Glyph 'more' near invisible; the Analyzer dot grid in Ca1 draws near black. Owner decisions: the ticket drops the source's Cancel button (the builder's brief asked for one full-width button; the tablet sheet keeps Cancel); the crypto broker row for phone is still to draw."
+}

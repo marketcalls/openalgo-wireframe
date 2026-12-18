@@ -1,0 +1,414 @@
+{
+  "components": [
+    {
+      "id": "CcAV",
+      "name": "LogsShell",
+      "purpose": "Family frame: Rail (expanded 240, current Logs), top bar with breadcrumb and title, Jump to field, AccountControls (broker zerodha, initial T, Live/Analyze plate), page body slot, StatusStrip, overlay slot for scrims and toasts, Analyzer draft tape and the dashed Fold annotation.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; title?: string; breadcrumb?: string; phoneTitle?: string; fold?: number|null = 900; fits?: boolean = true (fold label at -52 above the status strip when the page fits, -20 on long pages); overlay?: ReactNode; children: slot"
+    },
+    {
+      "id": "CcAW",
+      "name": "LogsPageBand",
+      "purpose": "48 band under the top bar: back IconButton, page description, right-aligned actions slot.",
+      "props": "theme?; device?; back?: boolean; text?: string; actions?: slot"
+    },
+    {
+      "id": "CcAX",
+      "name": "DateField",
+      "purpose": "Local date input (dd/mm/yyyy placeholder or value, calendar icon) for Start Date and End Date.",
+      "props": "theme?; value?: string; placeholder?: string = 'dd/mm/yyyy'; width?: number"
+    },
+    {
+      "id": "CcAY",
+      "name": "LogsFilterBand",
+      "purpose": "Filters band: 'Filters' micro label, Start Date and End Date fields, trailing slot (default: Search logs... input).",
+      "props": "theme?; device?; start?: string; end?: string; trailing?: slot"
+    },
+    {
+      "id": "CcAZ",
+      "name": "LogTable",
+      "purpose": "Hairline log table on flex rows: micro header with sort carets, typed cells (text, mono, tag, tags, status, symbol, button, icon, actions, runs, bar, toggle with a mono well), row tones, pressed current row with 2px accent rule, expandable detail row, skeleton rows and empty state.",
+      "props": "theme?; columns: {label, width?, align?, sortable?}[]; rows?: (string | {k?, v?, tone?, w?, mono?, variant?, s?, e?, icon?, state?, pct?, open?, lines?, items?}[])[]; rowTones?: ('loss'|'warning'|'')[]; current?: number = -1; sort?: number; sortDir?: 'asc'|'desc'; density?: 28|32; inset?: 12|16; detail?: ReactNode; detailAfter?: number; loading?: number; empty?: {icon, title, helper, plain}"
+    },
+    {
+      "id": "CcB0",
+      "name": "JsonPair",
+      "purpose": "Request Data and Response Data panes side by side (JsonPane Cc9G), equal height from the longer one.",
+      "props": "theme?; request: string[]; response: string[]; minHeight?: number; maxHeight?: number = 630; ground?: 'surface'|'none' = 'surface'"
+    },
+    {
+      "id": "CcB1",
+      "name": "HubTile",
+      "purpose": "Hub tile for /logs: icon (or glyph slot), badge Tag, title, description, arrow and 'Click to view {title}' footer.",
+      "props": "theme?; variant?: 'tile'|'row'; icon?: string; glyph?: slot; badge?: string; title: string; description: string; state?: 'default'|'hover'|'focus'; divide?: string"
+    },
+    {
+      "id": "CcB2",
+      "name": "PageLogsIndex",
+      "purpose": "Route /logs (LogsIndex.tsx): six hub tiles in a 3 x 2 hairline grid.",
+      "props": "theme?: 'dark'|'light'|'analyzer'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; state?: 'default'|'focus'|'hover'; fold?: number|null = 900"
+    },
+    {
+      "id": "CcB3",
+      "name": "PageLiveLogs",
+      "purpose": "Route /logs/live (Logs.tsx): filters band, log table with expandable rows (Request Data / Response Data), pagination.",
+      "props": "theme?; device?; state?: 'default'|'open'|'paged'|'empty'|'loading'|'refreshing'|'refreshed'|'error'; fold?"
+    },
+    {
+      "id": "CcB6",
+      "name": "LogsStatStrip",
+      "purpose": "Stat strip in the Stat (Ca26) anatomy, drawn locally so cells can carry a status dot, a RingMeter 48 and a loading skeleton.",
+      "props": "theme?; items: {label, value, caption?, tone?: 'text'|'text2'|'profit'|'loss'|'warning'|'info', dot?, ring?, ringTone?}[]; columns?: number; padding?: number; divide?: string; loading?: boolean"
+    },
+    {
+      "id": "CcB8",
+      "name": "PageSandboxLogs",
+      "purpose": "Routes /analyzer and /logs/sandbox (Analyzer.tsx): filters band with Filter and Export CSV, stat strip, request table, Request Details dialog.",
+      "props": "theme?; device?; state?: 'default'|'dialog'|'filtered'|'empty'|'loading'; fold?"
+    },
+    {
+      "id": "CcB9",
+      "name": "InfoDialog",
+      "purpose": "Dialog anatomy without a footer (Dialog Ca15 always draws Cancel/Confirm): title, description, close button, body slot.",
+      "props": "theme?; title: string; description?: string; width?: number; closable?: boolean; children: slot"
+    },
+    {
+      "id": "CaBE",
+      "name": "PageSecurity",
+      "purpose": "Route /logs/security (SecurityDashboard.tsx): Threats, Login Activity and Active Sessions tabs; stat strip, manual IP and host ban, Banned IPs, Invalid API Key Attempts, Suspicious IPs (404 Tracker), Security Threshold Settings; Confirm Unban and Clear 404 Tracker dialogs; toasts.",
+      "props": "theme?; device?; state?: 'default'|'autoban'|'keys'|'unban'|'clear404'|'empty'|'loading'|'toastUnban'|'toastIp'|'login'|'loginFailed'|'loginEmpty'|'sessions'; fold?"
+    },
+    {
+      "id": "CaBN",
+      "name": "PageTraffic",
+      "purpose": "Route /logs/traffic (TrafficDashboard.tsx): All Traffic / API Traffic scope tabs, stat strip, Traffic Logs with filter, API Endpoint Statistics.",
+      "props": "theme?; device?; state?: 'default'|'api'|'empty'|'loading'|'refreshed'|'error'; fold?"
+    },
+    {
+      "id": "CaBR",
+      "name": "PageLatency",
+      "purpose": "Route /logs/latency (LatencyDashboard.tsx): endpoint group tabs with counts and the group sentence, stat strip with Fast Orders ring, Performance Levels and Latency Distribution, By Endpoint, Broker Performance Comparison, Recent Orders/Calls, breakdown dialog.",
+      "props": "theme?; device?; state?: 'default'|'market'|'switching'|'empty'|'error'|'loading'|'dialog'|'history'|'older'|'refreshed'; fold?"
+    },
+    {
+      "id": "CaBT",
+      "name": "MetricLineChart",
+      "purpose": "Local line chart for the Health 6h panels: right value axis (56), time row (20), last-value tag, no grid.",
+      "props": "theme?; values: number[]; min: number; max: number; ticks: number[]; times: string[]; timeStart?: number = 0.07; tone?: 'info'|'text'; width?: number = 568; height?: number = 208; empty?: boolean"
+    },
+    {
+      "id": "CaBU",
+      "name": "PageHealth",
+      "purpose": "Route /health (HealthMonitor.tsx): status band, Auto toggle, Active Alerts, five dotted stat cells, File Descriptors and Memory Usage 6h charts, four stat panels, processes and threads tables, Recent Metrics.",
+      "props": "theme?; device?; state?: 'default'|'warn'|'autoOff'|'failed'|'loading'|'handles'|'refreshed'; fold?"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "c2AT",
+      "name": "Logs & Monitoring / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "c2CB",
+      "name": "Logs & Monitoring / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "c2CC",
+      "name": "Logs & Monitoring / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "c2BM",
+      "name": "Live Trading Logs / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "c2CD",
+      "name": "Live Trading Logs / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "c2CE",
+      "name": "Live Trading Logs / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "c2BV",
+      "name": "Sandbox Request Monitor / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "c2CF",
+      "name": "Sandbox Request Monitor / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "c2CG",
+      "name": "Sandbox Request Monitor / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a2E8",
+      "name": "Security Dashboard / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "a2EP",
+      "name": "Security Dashboard / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "a2ER",
+      "name": "Security Dashboard / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a2EZ",
+      "name": "Traffic Dashboard / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "a2F4",
+      "name": "Traffic Dashboard / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "a2F5",
+      "name": "Traffic Dashboard / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a2FL",
+      "name": "Latency Monitor / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "a2FN",
+      "name": "Latency Monitor / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "a2FO",
+      "name": "Latency Monitor / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a2FZ",
+      "name": "System Health Monitor / desktop / Live dark",
+      "page": "PaC"
+    },
+    {
+      "id": "a2G1",
+      "name": "System Health Monitor / desktop / Live light",
+      "page": "PaC"
+    },
+    {
+      "id": "a2G2",
+      "name": "System Health Monitor / desktop / Analyzer",
+      "page": "PaC"
+    },
+    {
+      "id": "a2G8",
+      "name": "Logs & Monitoring / desktop / Live dark / Focus on a tile",
+      "page": "PaC"
+    },
+    {
+      "id": "a2G9",
+      "name": "Live Trading Logs / desktop / Live dark / Row open",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GB",
+      "name": "Live Trading Logs / desktop / Live dark / Page 6 of 11",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GC",
+      "name": "Live Trading Logs / desktop / Live dark / Empty",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GD",
+      "name": "Live Trading Logs / desktop / Live dark / Loading",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GE",
+      "name": "Live Trading Logs / desktop / Live dark / Toast, logs refreshed",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GF",
+      "name": "Live Trading Logs / desktop / Live dark / Toast, failed to load",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GG",
+      "name": "Sandbox Request Monitor / desktop / Live dark / Request Details dialog",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GP",
+      "name": "Sandbox Request Monitor / desktop / Live dark / Filtered, one day",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GQ",
+      "name": "Sandbox Request Monitor / desktop / Live dark / Empty",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GR",
+      "name": "Sandbox Request Monitor / desktop / Live dark / Loading",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GS",
+      "name": "Security Dashboard / desktop / Live dark / Auto-ban on",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GT",
+      "name": "Security Dashboard / desktop / Live dark / Keys open",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GU",
+      "name": "Security Dashboard / desktop / Live dark / Confirm Unban",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GV",
+      "name": "Security Dashboard / desktop / Live dark / Clear 404 Tracker",
+      "page": "PaC"
+    },
+    {
+      "id": "a2GW",
+      "name": "Security Dashboard / desktop / Live dark / Empty Threats",
+      "page": "PaC"
+    },
+    {
+      "id": "a2H5",
+      "name": "Security Dashboard / desktop / Live dark / Login Activity, Failed filter",
+      "page": "PaC"
+    },
+    {
+      "id": "a2H6",
+      "name": "Security Dashboard / desktop / Live dark / Login Activity, empty",
+      "page": "PaC"
+    },
+    {
+      "id": "a2H7",
+      "name": "Security Dashboard / desktop / Live dark / Active Sessions",
+      "page": "PaC"
+    },
+    {
+      "id": "a2H8",
+      "name": "Security Dashboard / desktop / Live dark / Loading",
+      "page": "PaC"
+    },
+    {
+      "id": "a2H9",
+      "name": "Security Dashboard / desktop / Live dark / Toast, IP unbanned",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HA",
+      "name": "Traffic Dashboard / desktop / Live dark / API Traffic, Errors Only",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HB",
+      "name": "Traffic Dashboard / desktop / Live dark / Empty",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HC",
+      "name": "Traffic Dashboard / desktop / Live dark / Loading",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HL",
+      "name": "Traffic Dashboard / desktop / Live dark / Toast, data refreshed",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HN",
+      "name": "Latency Monitor / desktop / Live dark / Market data",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HP",
+      "name": "Latency Monitor / desktop / Live dark / Switching group",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HQ",
+      "name": "Latency Monitor / desktop / Live dark / Empty Orders",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HR",
+      "name": "Latency Monitor / desktop / Live dark / First-load error",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HT",
+      "name": "Latency Monitor / desktop / Live dark / Loading",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HV",
+      "name": "Latency Monitor / desktop / Live dark / Order Latency Breakdown",
+      "page": "PaC"
+    },
+    {
+      "id": "a2HW",
+      "name": "Latency Monitor / desktop / Live dark / Latency Breakdown, History call",
+      "page": "PaC"
+    },
+    {
+      "id": "a2IC",
+      "name": "Latency Monitor / desktop / Live dark / Older server, no groups",
+      "page": "PaC"
+    },
+    {
+      "id": "a2ID",
+      "name": "System Health Monitor / desktop / Live dark / WARN with alert",
+      "page": "PaC"
+    },
+    {
+      "id": "a2IE",
+      "name": "System Health Monitor / desktop / Live dark / Auto OFF",
+      "page": "PaC"
+    },
+    {
+      "id": "a2IG",
+      "name": "System Health Monitor / desktop / Live dark / First-load failure",
+      "page": "PaC"
+    },
+    {
+      "id": "a2IH",
+      "name": "System Health Monitor / desktop / Live dark / Loading",
+      "page": "PaC"
+    },
+    {
+      "id": "a2II",
+      "name": "System Health Monitor / desktop / Live dark / Process Handles",
+      "page": "PaC"
+    },
+    {
+      "id": "a2JB",
+      "name": "Security Dashboard / desktop / Live dark / Login Activity",
+      "page": "PaC"
+    },
+    {
+      "id": "a2JC",
+      "name": "Traffic Dashboard / desktop / Live dark / Toast, failed to load",
+      "page": "PaC"
+    }
+  ],
+  "notes": "HOW MUCH WORK IS DONE (answer to \"How much work is completed?\")\n\nWhole project (tools/progress.py, run again at the end of this job). The script counts a job only once its result is recorded, so the first figure leaves this job out and the second adds it in:\nOVERALL design in Paper     ██████████░░░░░░░░░░  52.5%   53 of 101 design jobs (53.5%, 54 of 101, once this job is recorded)\nFoundations                 ████████████████████ 100.0%\nComponent library           ████████████████████ 100.0%\n/trading, first pass        ████████████████████ 100.0%   42 boards\n/trading, second pass       ███████████░░░░░░░░░  57.1%   4 of 7 jobs, 69 boards\nPage briefs (no Paper)      ████████████████████ 100.0%   21 of 21 families\nOther pages, desktop        ███████████████░░░░░  76.2%   16 of 21 families (81.0%, 17 of 21, once this job is recorded)\nOther pages, tablet+phone   ██░░░░░░░░░░░░░░░░░░   9.5%   2 of 21 families\nOther pages, review         ░░░░░░░░░░░░░░░░░░░░   0.0%   0 of 21 families\nBoards for the other pages: 770 before this job, plus this job's 61\nCode on the openalgov3 branch: not started (waits for your go-ahead)\n\nThis job (Logs and monitoring, desktop):\nRoutes drawn                ████████████████████ 100.0%   7 of 7 routes, 21 of 21 route boards (3 looks each)\nState boards                ██████████████████░░  88.9%   40 of the 45 non-default states the components carry\nBoards checked              ████████████████████ 100.0%   61 of 61 boards screenshot-checked\nFamily across all devices   ███████░░░░░░░░░░░░░  33.3%   desktop done; tablet and phone not started\n\nIn plain words: about half of the Paper design is done. The desktop pass for the other pages is about four fifths done. Tablet, phone and review have barely started, and no code has been written.\n\nPAPER\nFile 01M9ZQK67DPVAG0T5M81QT0ZKG, page PaC (Desktop · System). There were 7 Paper timeouts, all during the first PageSecurity write. I waited about 28 minutes in 2-minute steps and Paper came back, so paper_down is false. That write may have left an orphan PageSecurity component. I could not find one; CcBA, which I suspected, turned out to be another job's PageLeverage and was not touched. The live PageSecurity is CaBE. Nothing under openalgo was edited or run. No library component or token was changed. Only this job's components and boards were edited.\n\nLAYOUT ON PaC\n- Every board is 1440 wide, padding 0, height fit-content, with the rail expanded at 240 and a dashed Fold 900 line.\n- Lefts: 0 = Live dark, 1560 = Live light, 3120 = Analyzer. Analyzer boards are 4px taller because of the draft tape.\n- Route rows, each 400 below the tallest board above it:\n\n| Route | Top | Height |\n| --- | --- | --- |\n| /logs, hub (Logs & Monitoring) | 0 | 900 |\n| /logs/live | 1300 | 900 |\n| /analyzer and /logs/sandbox | 2600 | 900 |\n| /logs/security | 3900 | 1132/1136 |\n| /logs/traffic | 5436 | about 1171 |\n| /logs/latency | 7007 | about 1109 |\n| /health | 8516 | about 1573 |\n\n- States row at top 10489: 40 Live dark boards, lefts 0 to 60840 in steps of 1560, in route order. Each board is named \"<Page title> / desktop / Live dark / <state>\".\n- The lowest board ends near 11600, inside the 0 to 55000 band.\n- No crypto row: none of these pages branches on market.\n\nCHECKS AND FIXES THIS RUN\nEvery board was screenshot-checked: overviews at 0.5, regions at scale 1 and 2. Fixes made:\n1. Latency breakdown dialog showed \"Performance / Acceptable\" twice. A helper called twice shared layer ids; it is rebuilt with keyed maps (the same for the parts list), and the CSS margin was removed.\n2. Latency Distribution bands now fill the panel height.\n3. Latency empty state: the Orders tab count was 686 next to 0 tracked. It now reads 0, and All calls drops by the same amount.\n4. Latency loading: group counts and distribution figures are no longer shown before the data arrives.\n5. Latency Market data fits the fold, so the fold label moved off the copyright.\n6. Security loading: the panel counts (\"3 IPs currently banned\") are hidden while the rows are skeletons.\n7. Security Login Activity empty: the 'log-in' icon is not in the curated set and rendered a placeholder box; it now uses inbox.\n8. Traffic API Traffic, Errors Only: the fixed 616 scroll area left a large empty band. The scroll area is now fixed only when the list is full (21 sample rows standing for 100).\n9. Health: the light and Analyzer boards were added, and all three rows were re-measured, so Health moved to 8516.\n\nDRAWN LOCALLY INSTEAD OF A LIBRARY COMPONENT\n1. LogsShell (CcAV). It composes the library Rail, AccountControls and StatusStrip look as one frame; its own parts are the page body, the overlay slot, the Analyzer draft tape and the fold annotation.\n2. LogsPageBand (CcAW), the 48 band with back, description and actions.\n3. DateField (CcAX). There is no library date input.\n4. LogsFilterBand (CcAY).\n5. LogTable (CcAZ). DataTable Ca2Z was not used, because these tables need button, toggle, tag, status, bar and expandable-detail cells plus skeleton rows.\n6. HubTile (CcB1), including a local heart-pulse svg for Health Monitor. heart-pulse is not in the curated Icon set.\n7. LogsStatStrip (CcB6) in the Stat anatomy, with a status dot, an inline RingMeter 48 and a skeleton state.\n8. InfoDialog (CcB9). Dialog Ca15 always draws a Cancel/Confirm footer, and Request Details and the latency breakdown have none.\n9. MetricLineChart (CaBT) for the two Health 6h charts.\n10. Health parts:\n    - the system status band (profitSoft or warningSoft);\n    - the \"Auto: ON/OFF\" toggle button (accentSoft ground, accent outline);\n    - the Active Alerts block with Acknowledge;\n    - key/value lists inside the four stat panels.\n11. Latency parts:\n    - the Performance Levels list;\n    - the Latency Distribution bands (4px bars);\n    - the breakdown dialog body (cells, total block, parts, Total Latency).\n12. Security parts:\n    - the manual ban panel (two halves with an OR mark);\n    - the Auto-Ban row (library Switch plus Off/On text);\n    - the threshold field labels.\n13. Dialog scrims and toast lanes are layers in LogsShell's overlay slot. Dialog and Toast themselves are the library ones (Ca15, Ca13). The Sandbox JSON panes use the library JsonPane Cc9G through JsonPair (CcB0).\n\nLABELS NOT CONFIRMED IN THE SOURCE\n1. Live Trading Logs headers Timestamp, API Type, Source and Action: Logs.tsx is a card list with no column headers. These four come from the Sandbox (Analyzer.tsx) headers, as brief 0.7 proposes. Symbol, Quantity, Price, Product, Price Type and Order ID are the uppercase labels in Logs.tsx.\n2. Latency, Market data group: the endpoint figures other than counts, the Recent Calls rows and the 2,604 total are invented sample data. \"Reference\" is shown as \"--\" (log.order_id is empty for data calls). Labels, group names, sentences and endpoint names are confirmed in LatencyDashboard.tsx and database/latency_groups.py.\n3. Latency \"older\" state (no groups): this is how the page looks without the group API. It is drawn from the brief, not from a live response.\n4. Security sample data: User-Agent strings are truncated samples; key hashes are elided samples (5f1d…a93c); \"admin\" is a sample username for a failed password attempt. The toast \"IP 198.51.100.23 has been unbanned\" is confirmed in blueprints/security.py.\n5. Traffic: host \"algo.example.com\" is a sample. 127.0.0.1 and 127.0.0.1:5000 are replaced by 192.0.2.1 and 192.0.2.1:5000, because only documentation IP ranges may be shown. Seven extra rows were added to fill the 21-row sample of 100 requests.\n6. Health: process and thread names, PIDs and thread ids are samples. \"Process Handles\" and \"threshold: OK\" are confirmed (HealthMonitor.tsx:445/458).\n\nDEPARTURES FROM TODAY'S LAYOUT\n- All pages:\n  - Full width on hairlines instead of cards.\n  - One primary action per page:\n    - Export to CSV on Live Logs, Traffic and Latency;\n    - Filter on Sandbox, with Export CSV as secondary as in the source;\n    - Ban IP, Ban Host and Save Settings stay as in the source on Security;\n    - Health keeps Export CSV as outline, as in the source.\n  - Missing values read \"--\".\n  - Mono, right-aligned figures.\n  - Colour only for money and state.\n  - Toasts sit top right under the top bar.\n- Live Trading Logs and Sandbox:\n  - The card lists become tables.\n  - The \"View Request/Response Data\" disclosure becomes a chevron at the row start that opens a Request Data / Response Data detail row. The label is kept in the source; the chevron carries it.\n  - The rail shows Logs as current on /analyzer as well.\n- Sandbox: the Request Details dialog is 1376 wide, with the two JSON panes side by side. The JSON panes are monochrome (no syntax colours).\n- Security:\n  - The Threats, Login Activity and Active Sessions tabs lose their icons, because Tabs Ca1J has no icon slot. The tab order and position are unchanged.\n  - The em dash in the auto-ban sentence becomes a colon.\n  - Threshold fields are dimmed to 50% while auto-ban is off, instead of disabled.\n  - Rows at or over threshold carry a lossSoft ground.\n  - Sort carets on the sortable headers.\n- Traffic:\n  - The All Traffic / API Traffic tabs move above the counts, and the counts are drawn in ink.\n  - The filter funnel sits beside the select.\n  - Success Rate is a tag: profit at 95% and above, warning at 80% and above, loss below.\n- Latency:\n  - Group tabs carry counts.\n  - The speed bands become 4px bars.\n  - Recent rows use StatusPill. StatusPill shows \"SUCCESS\"/\"FAILED\" verbatim, but on Security it capitalises \"success\"/\"failed\" to \"Success\"/\"Failed\".\n  - Details is a ghost button.\n- Health:\n  - Active Alerts moves up under the status band.\n  - The two charts sit side by side.\n  - Recent Metrics status is a tag.\n- The Fold 900 label is an annotation, not product UI. On long pages it overlaps a little content near the fold (a Details button, a thread \"Yes\", a Repeat Offender value).\n\nSTATES NOT DRAWN AS BOARDS\nThese states are in the components but have no board:\n- Hub hover.\n- Live Logs refreshing.\n- Security toastIp (\"Please enter an IP address\", confirmed).\n- Latency refreshed (\"Data refreshed\", confirmed).\n- Health refreshed (\"Metrics refreshed\", confirmed).\n\nThe device prop takes tablet and phone, but only desktop is drawn."
+}

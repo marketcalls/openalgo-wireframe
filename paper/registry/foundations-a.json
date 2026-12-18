@@ -1,0 +1,35 @@
+{
+  "components": [
+    {
+      "id": "Ca7",
+      "name": "PrincipleFigure",
+      "purpose": "One 388 x 200 illustration for a principle, built from real interface fragments, with a 12px caption under it. Six figures: Live plate beside Analyze plate with draft tape, four densities, fixed places, two voices (annotated watchlist row), colour is money, today beside v3.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; figure?: 'mode' | 'density' | 'places' | 'voices' | 'colour' | 'edge' = 'mode'"
+    },
+    {
+      "id": "CaA",
+      "name": "PrinciplesSheet",
+      "purpose": "Specimen sheet for Foundations / 01 Principles: the print proof idea set large, the six numbered principles each with a PrincipleFigure, and the seven row before and after list. Fills its parent width (drawn for the 1312px content width of a 1440 Board).",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca4",
+      "name": "ModeVignette",
+      "purpose": "A small terminal in one look on its own canvas and surface colours: draft tape (Analyzer only), 40px toolbar band (Dashboard link, symbol button, broker badge, mode plate, mode switch, theme toggle, avatar), ChartCanvas with a one line pane legend, 28px dock header with tabs and the Open (3) figure, three row positions table. Reusable wherever a look has to be shown as a miniature screen.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark'; width?: number = 560 (inner width, the frame adds 1px each side); chartHeight?: number = 320; compact?: boolean = false (passed to ChartCanvas)"
+    },
+    {
+      "id": "CaD",
+      "name": "ModeIdentitySheet",
+      "purpose": "Specimen sheet for Foundations / 05 Mode identity: three ModeVignettes side by side (Live dark, Live light, Analyzer), the seven cues as a numbered checklist with a Live and an Analyzer specimen and a sense tag each, and four rules. Drawn for the 1792px content width of a 1920 Board.",
+      "props": "theme?: 'dark' | 'light' | 'analyzer' = 'dark' (theme of the sheet chrome only; the three vignettes always show all three looks)"
+    }
+  ],
+  "artboards": [
+    { "id": "a20", "name": "Foundations / 01 Principles / Live dark", "page": "Pa1" },
+    { "id": "a2K", "name": "Foundations / 01 Principles / Live light", "page": "Pa1" },
+    { "id": "a2L", "name": "Foundations / 01 Principles / Analyzer", "page": "Pa1" },
+    { "id": "a2H", "name": "Foundations / 05 Mode identity / Live dark", "page": "Pa1" }
+  ],
+  "notes": "LANE: Pa1, top 0. Principles boards (1440 wide, 1971 tall) at left 0, 1560, 3120. Mode identity is one board only, as briefed (Board theme dark, width 1920, 1787 tall) at left 4680. USE: import PrincipleFigure from 'paper:components/Ca7', ModeVignette from 'paper:components/Ca4'. All four components paste a trimmed theme map and use tokens only. DEVIATIONS FROM THE BRIEF: (1) The vignette chart is drawn with compact off, not on. ChartCanvas (Ca1) in compact mode has a 60px price scale with 8px padding, which leaves 44px for a label that needs about 58px, so every four digit price was cut off ('1,543.2', '1,530.0'). I may not edit Ca1, so ModeVignette has a compact prop that defaults to false; position and order are off as briefed. Whoever owns Ca1 should widen the compact scale, then the prop can be turned on. (2) Mode certainty figures, the Three looks swatches and the Mode identity board deliberately show tokens of the other looks inside one board, because comparing looks is their subject. Everything else on a board uses only that board's own look. FOUND AND WORKED AROUND: an svg <pattern> whose fill or stroke is a token var() does not render its colour in Paper (my test drew black, and the hatch drew nothing visible). My draft tapes and dot grids are therefore single explicit paths (helpers hatch(w) and dots(w, h, pitch, off) inside Ca4, Ca7, CaA, CaD; copy them). The same defect is still in the shared components, which I did not touch: the Board (Ca2) draft tape along the top edge of every Analyzer board does not show as an accent hatch, and the ChartCanvas (Ca1) Analyzer dot grid probably draws in the wrong colour. Both need their owner. SOURCE CHECKED: frontend/src/components/layout/AccountControls.tsx (badge words Live and Analyze, mode switch glyph is the lightning bolt in Live and the bar chart in Analyze, theme toggle disabled outside Live, sun in light and moon in dark, avatar initial). Sample data is spec section 7 (RELIANCE row, the three positions, Open (3) +4,810.00, dock counts 6, 3, 4 and no count for GTT). VERIFIED: all four boards screenshotted in Paper after the last change and checked against spec section 9: nothing clipped or overlapping, text 12px or larger on the type scale, figures in mono and right aligned, dashed panel rules in Analyzer, draft tape and hollow candles visible. NOT VERIFIED OR NOT DONE: the before and after figures (10 tabs, 16 entries, 20 tools, 24 sizes, 981 uses, 7 exchange colours, three palettes) are the ones given in the brief; I did not recount them in the source. In the figures the engine glyphs are hand drawn stand-ins (chevron, search, sun, moon at 1.3 stroke on a 16 grid; the two mode switch glyphs are the lucide paths at stroke 2 on a 24 grid, about 1.33px) because the Glyph and Icon components did not exist when these were built; they could be swapped for Ca6 and CaB. The crosshair in the vignette chart is ChartCanvas's default and was left on. The pressed row in the vignette puts the exchange tag on surface rather than raised so it stays visible on the pressed ground. A colleague's scratch artboard (foundations-b) was on the page while I worked; I left it alone. The four boards and components already existed in this lane from an earlier foundations-a pass; this pass reviewed them, fixed the clipped price scale and the invisible tapes and dot grids, and finished. My own scratch artboard is deleted."
+}

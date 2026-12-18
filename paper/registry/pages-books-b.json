@@ -1,0 +1,268 @@
+{
+  "components": [
+    {
+      "id": "Ca6O",
+      "name": "PageOrderBook",
+      "purpose": "The /orderbook page (OrderBook.tsx with its GTT tab, GttTab.tsx) inside BooksShell Ca6A. It has the page band, the Orders and GTT tabs (Tabs Ca1J), the Active Filters row, the counts strip (BooksBSummary) and the order table (BooksBTable). It also draws every dialog and state: Order Filters, Cancel All Orders?, Modify Order, Cancel GTT?, Modify GTT and the toast.",
+      "props": "theme: 'dark' | 'light' | 'analyzer' = 'dark'; device: 'desktop' | 'tablet' | 'phone' = 'desktop' (only desktop is drawn so far); market: 'indian' | 'crypto' = 'indian' (crypto: broker deltaexchange, USD, no Product column, GTT shows the server's 'not supported' reason, which happens in Live only: Analyze reads the Sandbox GTT book); state: 'orders' | 'filters' | 'filtered-empty' | 'cancel-all' | 'modify' | 'modify-market' | 'modify-loading' | 'toast' | 'empty' | 'loading' | 'error' | 'gtt' | 'gtt-empty' | 'gtt-unsupported' | 'cancel-gtt' | 'modify-gtt' | 'modify-gtt-oco' = 'orders'; fold: number | null = 900"
+    },
+    {
+      "id": "Ca7N",
+      "name": "PageTradeBook",
+      "purpose": "The /tradebook page (TradeBook.tsx) inside BooksShell Ca6A. It has the page band (Filters, Refresh, Export), the Active Filters row, the Total, Buy and Sell Trades strip, counted from the filtered trades as the app does, and the trade table. It also draws Trade Filters and the empty, filtered-empty, loading and error states.",
+      "props": "theme: 'dark' | 'light' | 'analyzer' = 'dark'; device: 'desktop' | 'tablet' | 'phone' = 'desktop'; market: 'indian' | 'crypto' = 'indian'; state: 'trades' | 'filters' | 'filtered' | 'filtered-empty' | 'empty' | 'loading' | 'error' = 'trades'; fold: number | null = 900"
+    },
+    {
+      "id": "Ca7O",
+      "name": "PageActionCenter",
+      "purpose": "The /action-center page (ActionCenter.tsx) inside BooksShell Ca6A. It has the page band (back, Approve All (n), Refresh, Toggle Order Mode), the Pending, Approved, Rejected and All Orders tabs with counts, the stats strip, and the Orders panel (SectionPanel Ca29 holding a BooksBTable). Rows can show the Sending and Status unclear tags, the 'This order may still be sending' warning row, and the expanded Order Details: field tiles, or the basket orders. The InlineAlert explanation sits below. It also draws Delete Order? (default and Deleting...), the empty state, first load and the queue toasts.",
+      "props": "theme: 'dark' | 'light' | 'analyzer' = 'dark'; device: 'desktop' | 'tablet' | 'phone' = 'desktop'; state: 'pending' | 'approved' | 'rejected' | 'all' | 'empty' | 'loading' | 'delete' | 'delete-busy' | 'toasts' = 'pending'; fold: number | null = 900. There is no market prop: the Action Center has no crypto variant in the brief."
+    },
+    {
+      "id": "Ca6I",
+      "name": "BooksBTable",
+      "purpose": "A local table for the three books, styled like DataTable Ca2Z (32 raised header, micro labels, sort carets, grid hairlines). It adds what DataTable lacks: 12px code cells at row height 36, two-line stacks, GTT legs, 28px action squares, warning rows, expanded detail rows (tiles, and basket blocks), skeleton loading rows, and an empty body that can be replaced.",
+      "props": "theme; columns: {label, width?, align?, sortable?, sort?, pad?}[]; rows: {cells, hover?, warn?, details?}[]. Cell kinds: sym, tag, num, code, text, status, icon, stack, acts, legs. rowHeight: number (0 = grows with content, at least 48); header: boolean; state: 'rows' | 'empty' | 'loading' | 'error'; empty: {icon, title, helper, action}; emptyBody?: JSX; error: string; loadingRows: number; fill: boolean"
+    },
+    {
+      "id": "Ca6N",
+      "name": "BooksBSummary",
+      "purpose": "The 40px counts strip that sits above each book table. It shows label and value pairs (values in mono 14/500, warning tone where marked) and prints '--' while loading. A quiet currency code (INR or USD) sits at the right end, so the cells carry no currency glyph.",
+      "props": "theme; items: {label, value, tone?: 'text' | 'warning'}[]; currency: string ('' hides it); loading: boolean; pad: 12 | 16"
+    },
+    {
+      "id": "Ca6F",
+      "name": "BooksBFilters",
+      "purpose": "The Order Filters and Trade Filters dialogs, built on Dialog Ca15 at 448 wide. Groups and chips use the app's own words. A chip that is on gets the accent; the footer has Clear All (ghost) and Done (primary). This id was first an earlier attempt's BooksBShell, which duplicated BooksShell Ca6A. Paper cannot delete components, so the id was repurposed.",
+      "props": "theme; kind: 'orders' | 'trades'; market: 'indian' | 'crypto' (crypto drops the Product group); on: string[] (the chip values that are on)"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a13S",
+      "name": "Order Book / desktop / Live dark",
+      "page": "Pa8"
+    },
+    {
+      "id": "a13U",
+      "name": "Order Book / desktop / Live light",
+      "page": "Pa8"
+    },
+    {
+      "id": "a13V",
+      "name": "Order Book / desktop / Analyzer",
+      "page": "Pa8"
+    },
+    {
+      "id": "a13Y",
+      "name": "Order Book / desktop / Live dark / Crypto broker",
+      "page": "Pa8"
+    },
+    {
+      "id": "a13Z",
+      "name": "Order Book / desktop / Live light / Crypto broker",
+      "page": "Pa8"
+    },
+    {
+      "id": "a140",
+      "name": "Order Book / desktop / Analyzer / Crypto broker",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L0",
+      "name": "Trade Book / desktop / Live dark",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L2",
+      "name": "Trade Book / desktop / Live light",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L3",
+      "name": "Trade Book / desktop / Analyzer",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L4",
+      "name": "Trade Book / desktop / Live dark / Crypto broker",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L5",
+      "name": "Trade Book / desktop / Live light / Crypto broker",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L6",
+      "name": "Trade Book / desktop / Analyzer / Crypto broker",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L7",
+      "name": "Action Center / desktop / Live dark",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L8",
+      "name": "Action Center / desktop / Live light",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1L9",
+      "name": "Action Center / desktop / Analyzer",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LL",
+      "name": "Order Book / desktop / Live dark / GTT",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LM",
+      "name": "Order Book / desktop / Live light / GTT",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LN",
+      "name": "Order Book / desktop / Analyzer / GTT",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LP",
+      "name": "Order Book / desktop / Live dark / Order Filters",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LQ",
+      "name": "Order Book / desktop / Live light / No orders match your filters",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LR",
+      "name": "Order Book / desktop / Analyzer / Cancel All Orders?",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LS",
+      "name": "Order Book / desktop / Live dark / Modify Order, SL",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LT",
+      "name": "Order Book / desktop / Live light / Modify Order, MARKET",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LU",
+      "name": "Order Book / desktop / Analyzer / Modify Order, loading quotes",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1LV",
+      "name": "Order Book / desktop / Live dark / Toast, Order cancelled",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1M6",
+      "name": "Order Book / desktop / Live light / Empty",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1M7",
+      "name": "Order Book / desktop / Analyzer / Loading",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1M8",
+      "name": "Order Book / desktop / Live dark / Error",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1M9",
+      "name": "Order Book / desktop / Analyzer / GTT, empty",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MA",
+      "name": "Order Book / desktop / Live light / GTT / Crypto broker",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MB",
+      "name": "Order Book / desktop / Live dark / Cancel GTT?",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MC",
+      "name": "Order Book / desktop / Live light / Modify GTT, Single",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MD",
+      "name": "Order Book / desktop / Analyzer / Modify GTT, OCO",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1ME",
+      "name": "Trade Book / desktop / Live dark / Trade Filters",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MF",
+      "name": "Trade Book / desktop / Live light / Trade Filters / Crypto broker",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MQ",
+      "name": "Trade Book / desktop / Analyzer / Filtered, Sell",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MR",
+      "name": "Trade Book / desktop / Live dark / Empty",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MS",
+      "name": "Action Center / desktop / Live dark / All Orders",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MT",
+      "name": "Action Center / desktop / Live light / All Orders",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MU",
+      "name": "Action Center / desktop / Analyzer / All Orders",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MV",
+      "name": "Action Center / desktop / Live light / Empty",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MW",
+      "name": "Action Center / desktop / Analyzer / Delete Order?",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MX",
+      "name": "Action Center / desktop / Live dark / Delete Order?, deleting",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MY",
+      "name": "Action Center / desktop / Live light / First load",
+      "page": "Pa8"
+    },
+    {
+      "id": "a1MZ",
+      "name": "Action Center / desktop / Analyzer / Toasts",
+      "page": "Pa8"
+    }
+  ],
+  "notes": "PROGRESS (the owner asked how much work is done). Counted from the files on disk and the Paper file on 17 Dec 2026.\n\n- This job, Books B on desktop (Order Book, Trade Book, Action Center)\n  [####################] 100%\n  45 of 45 boards are drawn. Every one was screenshot-checked again in this run, after the Paper restart.\n- Books B on all devices\n  [#######.............] 33%\n  Desktop is done. Tablet and phone are not started, but the page components already take a device prop.\n- Page families with a finished desktop stage\n  [#####...............] 24%\n  5 of 21: public site, sign-in, books A, books B and scalping.\n  4 more are partly drawn: agent (about 85% by its own notes), flow and python (both cut off when Paper went down), and options A (about 15%).\n- Page families with a finished tablet and phone stage\n  [##..................] 10%\n  2 of 21: public site and sign-in.\n- All page stages (21 families x 2 stages = 42)\n  [###.................] 17%\n  7 of 42 are finished. Counting the partly drawn lanes, it is about 20%.\n- Already marked done in design files/openalgo-v3-design-links.md: Foundations, every component set and the /trading screens.\n\nFamilies vary a lot in size, so the page percentages are rough. The code stage (implementation on the openalgov3 branch) has not started.\n\nTHIS RUN (a resume after the 17 Dec freeze). The earlier attempt had finished all 45 boards, but it could not run its final duplicate check before Paper stopped answering. This run did the following:\n\n- Paper answered at once, with no timeouts.\n- I called get_basic_info once, on Pa8 only. It listed 78 artboards:\n  - my 45, each holding exactly one page instance;\n  - 33 that belong to other families, all above top 60000.\n  There are no duplicates, scratch boards or leftovers anywhere from 60000 to 115000.\n- I made no calls on Pa2 and no find_nodes calls.\n- All six components (Ca6O, Ca7N, Ca7O, Ca6I, Ca6N, Ca6F) are listed once in the file, with no stray copies.\n- I made one correction, explained below.\n\nCORRECTION, from reading openalgo/services/gtt_orderbook_service.py:41-50. In Analyze mode the GTT tab reads the Sandbox GTT book: GttTab posts /gttorderbook with the API key, so original_data is set. The \"GTT orders are not supported for broker 'deltaexchange' yet\" message therefore appears only in Live mode. The old board 'Order Book / desktop / Analyzer / GTT / Crypto broker' showed a state that cannot happen, so I swapped two looks in the states row:\n\n- a1MA is now 'Order Book / desktop / Live light / GTT / Crypto broker' (theme light).\n- a1M9 is now 'Order Book / desktop / Analyzer / GTT, empty'. \"No GTT orders\" is what an empty Sandbox GTT book shows.\n\nBoth boards were re-checked by screenshot. No other board changed.\n\nLAYOUT (page Pa8, Desktop · Home and Books). All boards are 1440 wide, with the rail expanded, padding 0 and height fit-content.\n- The rows in the table below sit at left 0 (Live dark), 1560 (Live light) and 3120 (Analyzer). Each board shows the whole page, with a quiet dashed 'Fold 900' line.\n\n| Row | Top |\n| --- | --- |\n| Order Book | 60000 |\n| Order Book / Crypto broker | 61300 |\n| Trade Book | 62600 |\n| Trade Book / Crypto broker | 63900 |\n| Action Center (Pending) | 65200 |\n| States | 66500 |\n\n- The states row at top 66500 has 30 labelled boards, 1560 apart (left 0 to 45240). The tallest is Action Center All Orders, about 1632, so the family ends near 68132. No board sits above 60000 or below 115000.\n- The brief's board plan made 'Order Book / GTT' and 'Action Center / All Orders' main rows. The task's row model allows one row per route, plus crypto rows and one states row. Both therefore sit in the states row, still in all three looks: GTT on boards 0-2 and All Orders on boards 22-24.\n\nLEFTOVERS. The interrupted earlier attempt had left these:\n- six Order Book boards (a13S, a13U, a13V, a13Y, a13Z, a140). I kept them, reset their props and redrew them through PageOrderBook.\n- a page component with problems: the summary at the bottom, a 24-hour clock, fill prices on MARKET rows, data not matching the brief, tinted Bid and Ask, and a duplicate shell. I rewrote it (Ca6O).\n- the duplicate shell component Ca6F (BooksBShell). It is now BooksBFilters, because components cannot be deleted.\nNo scratch boards remain. I never called get_basic_info, get_tree_summary or get_children on Pa2 or on a whole page.\n\nDRAWN LOCALLY INSTEAD OF A LIBRARY COMPONENT (library components are read-only to me):\n1. BooksBTable (Ca6I) draws every book table. DataTable Ca2Z prints code cells at the row's 14px at density 36, so the 13 Order Book columns do not fit 1200 and Order ID and Time cannot be 12px. It also has no two-line rows, legs, warning rows, expanded rows or skeleton rows.\n2. The GTT table is BooksBTable, not DockGttTable Ca2F. At 1200 wide, Ca2F clips its MODIFY column and wraps the legs.\n3. BooksBSummary (Ca6N) replaces the stat cards. StatStrip is taller and has no '--' loading state.\n4. Filter chips and the Order and Trade Filters bodies, inside Dialog Ca15 (BooksBFilters Ca6F). There is no chip component.\n5. The Active Filters row: the label, Tag chips and a Clear All button, laid out locally.\n6. The Action Center tab strip. It copies Tabs Ca1J, because Tabs has no warning tone for the Pending count.\n7. The 28px icon squares for Approve, Reject and Delete, and the 24px ghost squares for row Cancel, Modify and expand. Button has no icon-only mode at these sizes.\n8. The Modify Order body: the instrument block, the Type, Product and Qty terms, the Market Data grid, the label and Input field rows, and the MARKET note. Dialog Ca15 has only a text title and a children slot.\n9. The scrim and the dialog position layer, because Dialog has no scrim, and the toast position layer (top 64, right 64).\n10. The 'API Key settings' link inside the Action Center empty sentence: 14px underlined text. Button 'link' at size 24 prints 12px, which is wrong inside a 14px sentence.\n11. The GTT empty and 'not supported' text, which the app prints as plain text and not as an empty state.\n12. The filter-on dot on the Filters button.\n\nLABELS NOT CONFIRMED. Every drawn word was checked against OrderBook.tsx, GttTab.tsx, TradeBook.tsx, ActionCenter.tsx and the server messages:\n- services/order_router_service.py:171, 'New {api_type} order queued for approval';\n- blueprints/orders.py:1090, 'Order approved but execution failed';\n- the action_center_service shapes: 'NIFTY (2 legs)', 'Basket (3 orders)', 'Multiple', '1000 (split: 250)'.\nThe brief's new tooltips for Approve, Reject and Delete are not drawn, because a tooltip is not in the source.\nThe words already marked Approved in WORDS-BY-MARKET.md are drawn as approved. Rail labels stay 'Orderbook' and 'Tradebook', and the top bar uses the page h1.\n\nDEPARTURES FROM TODAY'S LAYOUT:\nA. The brief's 13 departures, all drawn:\n   1. No currency glyph in cells; INR or USD at the end of the strip.\n   2. '--' for a zero price, and for counts while loading.\n   3. Action Center prices are formatted.\n   4. Skeletons replace spinners.\n   5. Counts in ink; Buy blue and Sell orange soft tags; neutral exchange, type and product tags; Bid, Ask, High and Low in ink.\n   6. StatusPill replaces the icon and coloured word.\n   7. The filter on-state is an accent dot and accent chips.\n   8. Approve All is primary; row Approve is neutral outline; Reject and Delete are danger-outline.\n   9. The Pending count is warning-toned and does not pulse.\n   10. The Action Center explanation moves below the table, without the PlayCircle glyph.\n   11. Empty states get icons (funnel, clipboard-list, inbox).\n   12. Narrow rows reflow (tablet and phone are not drawn yet).\n   13. The Cancel All confirm is danger.\nB. The side tag moves from the Modify Order title to the symbol line, because Dialog Ca15 takes a text title only.\nC. On the GTT tab, Refresh and Export move into the page band. The app has them right-aligned above the table, and the brief wanted the band empty there.\nD. Confirm dismiss buttons (Keep Orders, Keep, Cancel) are outline, not secondary, to match books A and the terminal dialogs.\nE. The 'Clear Filters' action in the filtered-empty states draws as a secondary button (EmptyState Ca17). The app uses ghost.\nF. StatusPill CaV capitalises the first letter. The app prints order statuses in lowercase and capitalises only GTT statuses. When building, implement it with ::first-letter so the data stays raw.\nG. The first two GTT sample rows use ModifyGttDialog Ca5R's built-in figures, not the brief's GTT sample, so the dialog boards agree with the book: 268431907 Single at 1,520.00, BUY 10 @ 1,521.00; 268431944 OCO at 1,480.00 / 1,600.00, SELL 25 @ 1,478.00 and 1,602.00.\nH. The 'Modify Order, MARKET' board turns the open RELIANCE LIMIT order into MARKET, to show the app's note line.\nI. The GTT order id a fired trigger placed sits on its own third line in the Legs cell. A split order's quantity wraps to '1000' over '(split: 250)'. An OCO's trigger prices stack on two lines.\nJ. Crypto Order Book: Price and Trigger are 104 wide, using the width the missing Product column frees.\nK. Action Center relative times ('Just now', '9 minutes ago') are sample data from the app's own phrases.\nL. The Order Book error and empty states show 0 counts, as the app does.\nM. Toasts sit at top 64, right 64 (open question 10).\nN. Trade Book filtered-empty, loading and error, and Order Book 'Toast' on crypto, exist as props but have no boards.\n\nOPEN QUESTIONS (the brief's section 6, unchanged; for the owner):\n1. Clock format (drawn as 12-hour with seconds).\n2. Prices on MARKET orders (drawn as '--').\n3. Crypto Trade Value.\n4. The Trade Filters exchange chips have no CRYPTO chip. The crypto board drops the Product group and keeps the app's exchange list.\n5. Trader wording: the broker id 'deltaexchange' and the raw api_type names in 'New placeorder order queued'.\n6. aria-labels.\n7. Row actions have no confirm.\n8. Phone bottom bar.\n9. Rail per market. Rail Ca25 has no market prop, so the crypto boards still list Holdings, which spec 7.1 hides for crypto brokers.\n10. Toast offset.\n11. Currency code placement.\n12. Crypto price step and Volume grouping.\n\nFOR OTHER OWNERS. These are read-only to me; I only report them:\n- DataTable Ca2Z: code cells could take a size, so that Order ID and Time fit at 12px.\n- DockGttTable Ca2F overflows at 1200.\n- Tabs Ca1J has no warning tone for counts.\n- Tag needs ground='canvas' on raised blocks. I passed it in the Modify Order instrument block.\n\nPAPER. In this run every call answered: paper_timeouts = 0 and paper_down = false. finish_working_on_nodes released all 45 boards."
+}

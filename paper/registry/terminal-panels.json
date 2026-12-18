@@ -1,0 +1,136 @@
+{
+  "components": [
+    {
+      "id": "Ca2L",
+      "name": "PanelShell",
+      "purpose": "Frame every right-dock panel of /trading sits in: surface ground, left hairline (dashed in Analyzer), 40px canvas header band, resize grip on the inner edge.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; title?: string = 'Data window' (used when no header slot); label?: string = 'Pane 1 · RELIANCE' (quiet text after the title, '' hides); width?: number = 340; height?: number = 640; grip?: 'rest'|'drag'|'none' = 'rest'; header?: JSX slot (replaces the whole band); actions?: JSX slot (right end of the default title band); children?: JSX slot (panel body)"
+    },
+    {
+      "id": "Ca2T",
+      "name": "WatchlistPanel",
+      "purpose": "Watchlist side panel: list menu trigger, Add instrument, Customise columns; sticky column header; 28px rows with symbol, exchange tag, Last, Chg, Chg%, remove; charted row marked; optional Vol, High, Low, Open.",
+      "props": "theme?; width?: number = 392; height?: number = 640; wide?: boolean = false (adds Vol, High, Low, Open; give it about 720 to 760); letter?: boolean = false (Symbol letter display option); listName?: string = 'Core'; current?: string = 'RELIANCE' (charted row: pressed ground, accent rule); hover?: string = '' (row under the pointer: drag grip, stronger remove); focus?: string = '' (row with keyboard focus ring); menu?: boolean = false (draws WatchlistListMenu open under the trigger)"
+    },
+    {
+      "id": "Ca2M",
+      "name": "WatchlistListMenu",
+      "purpose": "The watchlist's list menu, open: Create new list..., Make a copy..., Rename..., Import list..., Export list..., Clear list, Delete list, Your lists with item counts.",
+      "props": "theme?; width?: number = 224; current?: string = 'Core' (its row carries the check)"
+    },
+    {
+      "id": "Ca38",
+      "name": "OptionChainPanel",
+      "purpose": "Option chain side panel: Exchange segment, Underlying, Refresh; Expiry and Metric shown; Spot, ATM, PCR line; Calls | Strike | Puts with OI bars growing outward from the strike; ATM strike on accentSoft with accent ring; out-of-the-money legs on raised; B and S on the hovered row's legs.",
+      "props": "theme?; width?: number = 340; height?: number = 640; metric?: 'oi'|'ltp' = 'oi' (OI also draws the bars); hover?: number = 26050 (strike under the pointer, 0 for none)"
+    },
+    {
+      "id": "Ca3J",
+      "name": "ObjectsPanel",
+      "purpose": "Objects side panel: title with pane label, Search objects, one row per chart object with kind, pane, status, visibility and lock details, Hidden and Locked tags, and Hide or Show, Lock or Unlock, Settings, Focus, Remove actions.",
+      "props": "theme?; width?: number = 360; height?: number = 640; paneLabel?: string = 'Pane 1 · RELIANCE'; selected?: string = 'Trend line' (pressed row with accent rule; its Remove shows the destructive hover; '' for none)"
+    },
+    {
+      "id": "Ca3F",
+      "name": "AlertsPanel",
+      "purpose": "Alerts side panel: title with pane label and Alert list actions button; Alerts and Log tabs with counts; Search alerts plus Sort (Status) or Search log plus Clear; alert rows with state dot, title, condition, symbol and interval chip, state word, optional not-watching reason, Pause or Play, Settings, Remove; log rows with fired time, price, delivery channels.",
+      "props": "theme?; width?: number = 340; height?: number = 640; tab?: 'alerts'|'log' = 'alerts'; paneLabel?: string = 'Pane 1 · RELIANCE'"
+    },
+    {
+      "id": "Ca3L",
+      "name": "DataWindowPanel",
+      "purpose": "Data window side panel: title with pane label and the bar's readings under the crosshair grouped by source and study (body is drawn by the chart library in the app); empty state with the app's one line of help.",
+      "props": "theme?; width?: number = 280; height?: number = 640; paneLabel?: string = 'Pane 1 · RELIANCE'; empty?: boolean = false"
+    },
+    {
+      "id": "Ca3Z",
+      "name": "ScriptPanel",
+      "purpose": "Scripts side panel: script menu trigger with kind chip, Apply to chart (play), Save, Script actions; numbered code area; console drawer with diagnostic code, place, source line and fix; status bar with state, Esc then Tab hint, Ln and Col.",
+      "props": "theme?; width?: number = 480; height?: number = 640; script?: string = 'ema-cross'; kind?: 'strategy'|'study' = 'strategy' (code follows it); state?: 'ready'|'unsaved'|'error' = 'ready'; console?: boolean (opens the console drawer); menu?: boolean = false (script menu open); actions?: boolean = false (Script actions menu open); focused?: boolean = false (editor focus ring and leave hint)"
+    },
+    {
+      "id": "Ca48",
+      "name": "BacktestPanel",
+      "purpose": "Backtest side panel: Strategy, From and To, Run backtest, Show trades on chart and Clear marks, the eight figures (Net profit, Return, Trades, Win rate, Profit factor, Expectancy, Max drawdown, Max run-up), Equity, Drawdown, Trades result tabs, run note, Settings, footnote.",
+      "props": "theme?; width?: number = 400; height?: number = 640; tab?: 'equity'|'drawdown'|'trades' = 'trades'; result?: boolean = true (false: before the first run, no figures); scroll?: number = 0 (px the body is scrolled; scrollbar thumb follows)"
+    },
+    {
+      "id": "Ca4B",
+      "name": "StrategiesPanel",
+      "purpose": "Strategies side panel: title, mode plate (the platform mode decides where a run trades) and running count; Deploy a strategy with deployment count; deploy form (Strategy, instrument, exchange, interval, product, Inputs, notes, Deploy, Cancel); one card per deployment with status, instrument line, position and P&L, Pause, Stop or Start live / Start in sandbox, Settings, Activity, remove; the app's explanatory note.",
+      "props": "theme?; width?: number = 400; height?: number = 640; form?: boolean = false (deploy form open, band button reads Cancel)"
+    },
+    {
+      "id": "Ca4E",
+      "name": "AgentPanel",
+      "purpose": "Agent side panel: bot name with Inbox (count), Recent chats and New conversation; empty thread help or a conversation; the four chart chips (Analyse this chart, Draw demand and supply, Candlestick patterns, Read my drawings); composer 'Ask Agent about this chart' with model picker.",
+      "props": "theme?; width?: number = 400; height?: number = 640; thread?: boolean = true (false: empty thread); botName?: string = 'Agent'; inbox?: string = '2' ('' hides the count)"
+    },
+    {
+      "id": "Ca4H",
+      "name": "TerminalPanelsSheetWatchlist",
+      "purpose": "Specimen sheet 1: watchlist default and wide, Customise columns menu, list menu, watchlist with list menu open, option chain on OI and LTP, Metric menu.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca4P",
+      "name": "TerminalPanelsSheetInspectors",
+      "purpose": "Specimen sheet 2: Alerts (Alerts tab and Log tab), Alert list actions menu, Objects, Data window (readings and no chart), Strategies (list and deploy form).",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca4R",
+      "name": "TerminalPanelsSheetScripts",
+      "purpose": "Specimen sheet 3: Scripts (ready with script menu, unsaved and focused with actions menu, compile error), Backtest (Trades tab, Equity tab scrolled), Agent (empty thread, thread).",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "aL4",
+      "name": "Components / Terminal panels, watchlist and option chain / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "aLJ",
+      "name": "Components / Terminal panels, watchlist and option chain / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "aLK",
+      "name": "Components / Terminal panels, watchlist and option chain / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "aP0",
+      "name": "Components / Terminal panels, alerts and inspectors / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "aPG",
+      "name": "Components / Terminal panels, alerts and inspectors / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "aPH",
+      "name": "Components / Terminal panels, alerts and inspectors / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "aPI",
+      "name": "Components / Terminal panels, scripts, backtest and agent / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "aPJ",
+      "name": "Components / Terminal panels, scripts, backtest and agent / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "aPK",
+      "name": "Components / Terminal panels, scripts, backtest and agent / Analyzer",
+      "page": "Pa2"
+    }
+  ],
+  "notes": "Paper link (Components page): https://app.paper.design/file/01M9ZQK67DPVAG0T5M81QT0ZKG/Pa2 . Paper Desktop answered normally after the restart and every call in this pass succeeded. Lane Pa2 top 22400. Boards are 1856 wide (so the 760 wide watchlist fits beside the default one and both menus), 120 apart: sheet 1 at left 0, 1976, 3952; sheet 2 at 5928, 7904, 9880; sheet 3 at 11856, 13832, 15808; heights fit-content, about 2000 to 2070, so they stay clear of the dock lane at 25600. USE: in a terminal screen place the panel component (not PanelShell) with the exact width and height of the slot; every panel takes theme, width, height and fills that box. RESUMED WORK: all eleven panel components and the three sheets came from two earlier interrupted attempts. This pass checked each against its source file and by screenshot in all three looks, kept them, and changed only: ObjectsPanel (Remove is neutral at rest as in the source, destructive outline only on the selected row as its hovered state; 4px gap inside each object so all seven objects fit 640 with no clipping), BacktestPanel (removed a count on the Trades result tab that the source does not have; the scrollbar thumb now shows whenever there is a result, so the trades table cut at the panel foot reads as a scrolling list), TerminalPanelsSheetWatchlist (added a Metric menu specimen: Price LTP, OI, Volume; Greeks IV, Delta, Gamma, Theta, Vega with their notations). Placed the missing Analyzer board of sheet 1 and the six boards of sheets 2 and 3; deleted the scratch board 'Scratch / terminal panels'. The two misplaced sheet 1 boards had already been moved into the lane before this pass. DECISIONS TO REVIEW: (1) Option chain shows 17 strikes, 25,600 to 26,400, not the 9 of spec section 7 (25,800 to 26,200), so a 640 tall panel is full; PCR(17) 0.94 is labelled with that count as the source does. Calls OI bars are profitSoft and puts lossSoft, following the source's green calls and red puts (it says the polarity must match the Option Chain page); bars are flat soft fills, not the source's gradient. B and S use buy and sell, not the source's emerald and amber. (2) Alert state dots: Active is info, Fired is warning, Stopped and Expired text3; the source uses green for Active and the accent for Fired, which the spec reserves for money and for the current thing. (3) The Scripts kind chip STRATEGY is warning-toned, following the source's amber. (4) Strategies uses the shared mode plate, so its badge reads LIVE or ANALYZE; the source badge reads 'Live' or 'Analyzer' on red or amber. Owner decides. (5) The Customise columns and Alert list actions buttons use the engine's 'more' glyph (vertical dots); the source uses a horizontal lucide ellipsis. (6) Missing values show '--' per spec; the watchlist source prints '-'. COULD NOT VERIFY: the alert not-watching sentence ('Watching on 15m. This chart is on 5m.') is produced by the chart library at runtime and is a stand-in; the Data window body and its labels are drawn by the chart library and are my reading; Agent thread content and the 'Read the chart' tool line are sample conversation, not app copy. The Strategies deploy specimen and the Backtest Trades specimen end in scrolling content cut at the panel foot (by design of a scrolling panel); only Backtest draws a scrollbar thumb. Screenshots were reviewed at 0.5 for whole boards and at 1 for every panel region; Paper occasionally returned a stale render right after a component update, so recheck a board if something looks out of date."
+}

@@ -1,0 +1,418 @@
+{
+ "components": [
+  {
+   "id": "Ca5B",
+   "name": "SignInFrame",
+   "purpose": "The family frame for every sign-in, broker connect and system page (they keep their own frame, no AppShell). Draws the Analyzer draft tape (4px accent hatch), a 48 top band (canvas, bottom hairline, dashed in Analyzer) with the Rail's brand mark placeholder and the OpenAlgo wordmark, then either a split body (plate on canvas for context, flex 1, padding 64 desktop / 32 tablet / 16 phone; panel on surface for the work, panelWidth wide, left hairline) or a page body on surface. Tablet and phone stack the panel above the plate. Draws the quiet dashed text3 fold line with its 'Fold n' label.",
+   "props": "theme: 'dark'|'light'|'analyzer'; device: 'desktop'|'tablet'|'phone' (1440/768/390 wide); layout: 'split'|'page'; fold: number (0 hides); minHeight: number (0 = 900/1024/844); panelWidth: number (560); plate: slot; end: slot (top band right); children: slot"
+  },
+  {
+   "id": "Ca5D",
+   "name": "PasswordRequirements",
+   "purpose": "The five password rules of Setup and Reset password as a raised checklist: a profit check on each rule met, text colour when met and text2 when not.",
+   "props": "theme; met: boolean[5] (Minimum 8 characters, uppercase, lowercase, number, special character)"
+  },
+  {
+   "id": "Ca5F",
+   "name": "CodeEntry",
+   "purpose": "One-time code entry. kind field: one 44-high centred mono field (TOTP codes). kind boxes: one box per character, grouped with a dash (the 8-character device code, 2 groups of 4), the active box with the accent focus ring and a caret.",
+   "props": "theme; kind: 'boxes'|'field'; length: number (8); group: number (4); value: string; placeholder: string; focused: boolean; error: boolean; onRaised: boolean"
+  },
+  {
+   "id": "Ca5G",
+   "name": "QuickLinkList",
+   "purpose": "The Quick Links block of the 500 and 404 pages as a micro-labelled list of 44-high rows (Documentation with external-link, FAQ and Download with chevron), grid separators.",
+   "props": "theme; title: string ('Quick Links'); items: {label, icon, external}[]"
+  },
+  {
+   "id": "Ca5S",
+   "name": "BrokerCard",
+   "purpose": "One broker tile of Select broker: name, status Tag (Active soft profit, Configured soft neutral, Not Configured outline), 'Exchanges:' line in mono (or 'not listed'), the Kite or Data API subscription note in warning colour once keys are saved, an optional card error, then the action (Open Dashboard primary, Login with {name} secondary, Configure outline) and the Edit keys link. The logged-in broker carries a 2px accent rule on its left edge.",
+   "props": "theme; name: string; status: 'active'|'configured'|'not'; exchanges: string; note: string; error: string; busy: boolean"
+  },
+  {
+   "id": "Ca5I",
+   "name": "PageLogin",
+   "purpose": "/login (Login.tsx). Split: plate 'Welcome to OpenAlgo', lead, First Time User? note, GitHub and Discord; panel 'Welcome Back' with Username, Password (Forgot password? on the label row, eye button) and Sign in, or the two-factor step (Authentication code, Back, Verify code). checking is the session check spinner.",
+   "props": "theme; device; state: 'password'|'totp'|'error'|'checking'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca5J",
+   "name": "PageSetup",
+   "purpose": "/setup (Setup.tsx). Split: plate 'Initial Setup', welcome text and First Time Setup note; panel Username, Email, Password with strength bar and label, Confirm Password with match line, the five rules and Create Account.",
+   "props": "theme; device; state: 'complete'|'typing'|'error'|'creating'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca5M",
+   "name": "PageResetPassword",
+   "purpose": "/reset-password (ResetPassword.tsx). Split: plate 'Reset Password'; panel holds the step (Email Address, Choose Verification Method, TOTP Code, Check Your Email, New Password) then the OR divider and Back to Login, as the source draws on every step.",
+   "props": "theme; device; state: 'email'|'method'|'totp'|'email_sent'|'password'|'error'|'success'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca5P",
+   "name": "PageDeviceApprove",
+   "purpose": "/device (DeviceApprove.tsx). Split: plate 'Sign in a device?' with what the request says, when and where it came from, the host it used and the different-network alert; panel the code (shown when same network, typed in boxes otherwise), What this device may do (Market data, Account, Trading, Charts), the password confirm box when needed, the caution line and Approve / Deny at equal width. Also the enter-code, done, denied, loading and turned-off screens.",
+   "props": "theme; device; state: 'request'|'other-network'|'enter'|'done'|'denied'|'loading'|'unavailable'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca5U",
+   "name": "PageBrokerSelect",
+   "purpose": "/broker (BrokerSelect.tsx). Page layout: header band (Select Broker, welcome sentence; Broker Configuration outline, Documentation ghost, Sign out link), search band (Search brokers, 384 wide), then all 39 brokers as a full-width tiled grid of BrokerCard on hairlines (4 columns desktop, 2 tablet, 1 phone), sorted logged-in, saved, then the rest by name. Delta Exchange sits among the brokers (Exchanges: CRYPTO), no crypto row. States add the switch confirm (End your Zerodha session?), the logout confirm, a refused sign-in on its card, the no-match line and the loading spinner.",
+   "props": "theme; device; state: 'default'|'loading'|'empty'|'switch'|'signout'|'error'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca5V",
+   "name": "PageBrokerConfig",
+   "purpose": "/broker/config (BrokerConfig.tsx). Page layout: header band (Back to Select Broker, Broker Configuration, description), then a settings section: API Credentials title and description in a 320 column, the form at 560 (Broker select, status tag, broker banner, each key with its Saved: mask, input and hint, Redirect URL, API plan where the broker has plans, the save or error message, Save / Forget this broker / Log in).",
+   "props": "theme; device; state: 'active'|'configured'|'none'|'forget'|'error'|'saved'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca5W",
+   "name": "PageBrokerTOTP",
+   "purpose": "/broker/:broker/totp (BrokerTOTP.tsx). Split: plate Back, shield mark, '{Broker} Login' and its description; panel the broker's warning (Kotak), its fields with prefix and hints, the error, Authenticate, then the encrypted-transmission line and Back to Broker Selection, Documentation, Sign out.",
+   "props": "theme; device; state: 'angel'|'kotak'|'error'|'authenticating'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca5X",
+   "name": "PageSamcoAuth",
+   "purpose": "/broker/samco/auth (SamcoAuth.tsx). Split: plate shield mark, 'Connect to Samco' and the setup description; panel Open Samco Web Dashboard, Connect, then after connecting the session line, Verifying static IP, the Static IP box (This server, Primary, Secondary, and the not-registered alert), Recheck IP / Continue and Back to brokers.",
+   "props": "theme; device; state: 'connect'|'connecting'|'checking'|'not-registered'|'registered'|'error'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca5Y",
+   "name": "PageServerError",
+   "purpose": "/error (ServerError.tsx). Split: plate status code 500 (loss, mono), Internal Server Error, the apology line; panel the Common Cause alert, Logout & Fix Issue (danger) and Back to Home, then Quick Links.",
+   "props": "theme; device; state: 'default'|'logging-out'; fold: number|null (900)"
+  },
+  {
+   "id": "Ca60",
+   "name": "PageRateLimited",
+   "purpose": "/rate-limited (RateLimited.tsx). Split: plate status code 429 (warning, mono), Too Many Requests, the explanation; panel the Rate Limit Exceeded alert, Common limits as key/value rows, the countdown or 'You can retry now!', Please Wait... / Retry Now and Back to Home, then the tips.",
+   "props": "theme; device; state: 'waiting'|'ready'; seconds: number (42); fold: number|null (900)"
+  },
+  {
+   "id": "Ca5Z",
+   "name": "PageNotFound",
+   "purpose": "* (NotFound.tsx). Split: plate status code 404 (text colour, mono), Page Not Found, the explanation; panel Back to Home (primary) and Login, then Quick Links.",
+   "props": "theme; device; fold: number|null (900)"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "aTP",
+   "name": "Initial setup / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aTQ",
+   "name": "Initial setup / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aTR",
+   "name": "Initial setup / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aTJ",
+   "name": "Sign in / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aTL",
+   "name": "Sign in / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aTM",
+   "name": "Sign in / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aTX",
+   "name": "Reset password / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aTY",
+   "name": "Reset password / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aTZ",
+   "name": "Reset password / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aUG",
+   "name": "Sign in a device / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aUH",
+   "name": "Sign in a device / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aUI",
+   "name": "Sign in a device / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aV0",
+   "name": "Select broker / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aV1",
+   "name": "Select broker / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aV2",
+   "name": "Select broker / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVE",
+   "name": "Broker configuration / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVF",
+   "name": "Broker configuration / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVG",
+   "name": "Broker configuration / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVK",
+   "name": "Broker login / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVL",
+   "name": "Broker login / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVM",
+   "name": "Broker login / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVU",
+   "name": "Connect to Samco / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVV",
+   "name": "Connect to Samco / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aVW",
+   "name": "Connect to Samco / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWI",
+   "name": "Server error / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWJ",
+   "name": "Server error / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWK",
+   "name": "Server error / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWL",
+   "name": "Too many requests / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWM",
+   "name": "Too many requests / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWN",
+   "name": "Too many requests / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWO",
+   "name": "Page not found / desktop / Live dark",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWP",
+   "name": "Page not found / desktop / Live light",
+   "page": "Pa7"
+  },
+  {
+   "id": "aWQ",
+   "name": "Page not found / desktop / Analyzer",
+   "page": "Pa7"
+  },
+  {
+   "id": "aX0",
+   "name": "Sign in / desktop / Live dark / Two-factor",
+   "page": "Pa7"
+  },
+  {
+   "id": "aX1",
+   "name": "Sign in / desktop / Live light / Error",
+   "page": "Pa7"
+  },
+  {
+   "id": "aX2",
+   "name": "Sign in / desktop / Analyzer / Checking",
+   "page": "Pa7"
+  },
+  {
+   "id": "aX3",
+   "name": "Initial setup / desktop / Live dark / Typing",
+   "page": "Pa7"
+  },
+  {
+   "id": "aX4",
+   "name": "Initial setup / desktop / Live dark / Error",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXC",
+   "name": "Reset password / desktop / Live dark / Verification method",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXD",
+   "name": "Reset password / desktop / Live dark / TOTP code",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXE",
+   "name": "Reset password / desktop / Live light / Email sent",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXH",
+   "name": "Reset password / desktop / Live dark / New password",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXI",
+   "name": "Reset password / desktop / Analyzer / Email not found",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXO",
+   "name": "Sign in a device / desktop / Live dark / Different network",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXP",
+   "name": "Sign in a device / desktop / Live dark / Enter code",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXQ",
+   "name": "Sign in a device / desktop / Live light / Approved",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXR",
+   "name": "Sign in a device / desktop / Live dark / Denied",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXS",
+   "name": "Sign in a device / desktop / Live dark / Turned off",
+   "page": "Pa7"
+  },
+  {
+   "id": "aXT",
+   "name": "Sign in a device / desktop / Analyzer / Different network",
+   "page": "Pa7"
+  },
+  {
+   "id": "aY0",
+   "name": "Select broker / desktop / Live dark / Switch broker",
+   "page": "Pa7"
+  },
+  {
+   "id": "aY1",
+   "name": "Select broker / desktop / Live dark / Sign out",
+   "page": "Pa7"
+  },
+  {
+   "id": "aY2",
+   "name": "Select broker / desktop / Live light / Login refused",
+   "page": "Pa7"
+  },
+  {
+   "id": "aY3",
+   "name": "Select broker / desktop / Live dark / No match",
+   "page": "Pa7"
+  },
+  {
+   "id": "aY4",
+   "name": "Select broker / desktop / Live dark / Loading",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYA",
+   "name": "Broker configuration / desktop / Live dark / New key and API plan",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYB",
+   "name": "Broker configuration / desktop / Live dark / Forget broker",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYC",
+   "name": "Broker configuration / desktop / Live light / No broker chosen",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYD",
+   "name": "Broker configuration / desktop / Analyzer / Saved",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYE",
+   "name": "Broker login / desktop / Live dark / Kotak NEO",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYF",
+   "name": "Broker login / desktop / Live light / Refused",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYG",
+   "name": "Connect to Samco / desktop / Live dark / IP not registered",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYI",
+   "name": "Connect to Samco / desktop / Live light / IP registered",
+   "page": "Pa7"
+  },
+  {
+   "id": "aYK",
+   "name": "Too many requests / desktop / Live dark / Ready",
+   "page": "Pa7"
+  }
+ ],
+ "notes": "Paper link: https://app.paper.design/file/01M9ZQK67DPVAG0T5M81QT0ZKG/Pa7 (file \"OpenAlgo v3 design system\", page Desktop · Public and sign-in). Paper answered every call; no timeouts. Nothing under openalgo was edited or run; no library component or token was changed.\n\nLayout on Pa7 (lefts 0, 1560, 3120 = Live dark, Live light, Analyzer; every board 1440 wide, padding 0, height fit-content, fold line at 900; each row 400 below the tallest board above it):\n- Initial setup: top 60000 (900 high). Sign in: 61300. Reset password: 62600. Sign in a device: 63900. Select broker: 65200 (about 2120 high, 39 brokers). Broker configuration: 67800 (about 920). Broker login: 69200. Connect to Samco: 70500. Server error: 71800. Too many requests: 73100. Page not found: 74400.\n- States rows (lefts 0, 1560, 3120, 4680, 6240, 7800, 9360, 10920, 12480; each board names its look and state): 75700 sign in and setup; 77000 reset password; 78300 device sign-in; 79600 select broker (dialogs over the full 2120 page); 82200 broker configuration, broker login, Samco, too many requests ready. Lowest board ends near 83200, well above 115000. No board above 60000 was touched.\n- Every board was screenshot-checked (scale 1 or 0.5) and the select broker header/cards and the device code boxes at scale 2. Fixes made during checks: Sign in button lost a missing log-in icon; a helper rendered twice in PageBrokerTOTP and PageResetPassword shared layer ids and merged its text (rewritten inline / mapped with keys); Rate limit values set to sans; Samco connected line set to the neutral alert the source uses; Select broker loading set to the source's spinner and its no-match state to the source's plain line; Sign out link set back to muted text as in the source.\n- No crypto rows: none of these pages branches on crypto. Delta Exchange sits in the broker grid (Exchanges: CRYPTO, sorted with the saved brokers).\n- Sample data: user trader / trader@example.com; IPs are documentation ranges (192.168.1.x local, 203.0.113.x, 198.51.100.x); masked keys follow the server's mask (first 6 characters + 8 asterisks for API keys, 8 asterisks for secrets).\n\nDrawn locally instead of a library component:\n1. SignInFrame (Ca5B): the family frame, because these routes have no AppShell; its brand mark copies the Rail's placeholder (24 ink square, onInk diamond) and the Analyzer draft tape.\n2. Password eye on Sign in: Input (Ca1E) has no trailing slot, so the Input is wrapped and a 36x36 eye icon is laid over its right end.\n3. CodeEntry (Ca5F): no library one-time-code input exists (TOTP field and 8-box device code).\n4. PasswordRequirements (Ca5D), QuickLinkList (Ca5G) and BrokerCard (Ca5S, built from Tag, Button, InlineAlert, Icon).\n5. Reset password: the two verification method rows and the 'Didn't receive the email?' box (InlineAlert text is a plain string and cannot hold the bullet list).\n6. Device sign-in: the shown-code box, the done and denied marks, the 'Confirm your password to approve' box; each permission row is the library Checkbox plus local label and description (Checkbox label cannot carry a description).\n7. Samco: 'Open Samco Web Dashboard' is drawn in the outline Button's style because Button (CaS) only takes a leading icon and the source puts external-link after the label; the Static IP box is local around a library KeyValueList.\n8. Text links drawn locally: Sign out (Select broker header, Broker login footer), Back to Broker Selection and Documentation (Broker login footer), Back to Select Broker, Back to Login, Edit keys, Forgot password?.\n9. Broker configuration: the 'Saved:' line and the broker banner box.\n10. Dialog scrims: Dialog (Ca15) has no scrim, so a scrim layer is drawn behind it; it covers the page body, not the 48 top band, because it lives in SignInFrame's children slot. Dialog titles take no icon, so the warning icons of 'End your {from} session?' and 'Forget {broker}?' are not drawn.\n11. Status codes 500/429/404, the 429 countdown and the tips list are local text.\n\nLabels and values not confirmed:\n- Samco matched_as is drawn as 'Primary' in the registered state; the real value comes from Samco's API (matchedAs) and is not in the source.\n- Device request sample: client 'OpenAlgo Mobile' and the device name 'Android phone' are sample values for {client} and '{name}'; 'OpenAlgo Mobile' is one of the source's client names. Host 192.168.1.10:5000 and the age are sample.\n- Sample codes: 482193 (sign-in TOTP), KQRT-MZLW (device code, from the source alphabet), Fyers App ID AB12CD34EF-100 and masks kt9x2m******** / AB12CD********.\n- Which card shows the refused-login message (Dhan) and which broker is logged in (Zerodha) are sample; the message text is LOGIN_ERRORS.switch_refused.\n- 'Saved your Fyers settings.' follows the server message f\"Saved your {name} settings.\" (blueprints/broker_config.py).\n- 'Admin → Device sign-in' keeps the arrow the source AdminLink prints.\n\nDepartures from today's layout (skin only; content and order kept within each column):\n- Every page of the family gets a 48 top band with the brand mark placeholder and the OpenAlgo wordmark. The Login card's 80px logo is replaced by the band; the yoga illustration on 500/429/404 is dropped (a local /images file; imagery has no replacement).\n- Centred cards become a split screen on Sign in, Initial setup, Reset password, Sign in a device, Broker login, Connect to Samco, 500, 429 and 404: the plate (canvas, left) holds the heading and context, the panel (surface, 560, right) holds the form or actions. The card title moves to the plate as the 48 display heading (Reset Password, Sign in a device, {Broker} Login, Connect to Samco); Login's left welcome column already existed.\n- Sign in: 'Welcome to OpenAlgo' and 'Initial Setup' emphasise the second word by text over text2 instead of the primary colour; 'Forgot password?' moves from under the field to the Password label row; GitHub and Discord have no brand icons (not in the icon set); Sign in has no LogIn icon (log-in is not in the icon set).\n- Initial setup and reset password: the strength bar takes the profit/warning/loss tone of its label (the source bar is primary).\n- Select broker: a full-width tiled grid, 4 columns on hairlines, instead of 3 cards in a 1152 container; the logged-in broker carries a 2px accent rule; 'Login with {name}' is secondary instead of primary so Open Dashboard stays the one primary; the Active badge is a soft profit tag instead of solid green; exchange codes set in mono. Loading keeps the source's single spinner.\n- Broker configuration: the card becomes a settings section (API Credentials title and description in a 320 column, the form at 560 beside it) under a header band. With the Fyers API plan the Save row falls below the 900 fold (the form is long; nothing moved out of order).\n- Broker login: the Back ghost button sits at the top of the plate; footer links are in text colour instead of the primary colour (accent is kept for the current thing).\n- Destructive confirms ('Yes, Logout', 'Sign out and forget') use the danger button; the source draws 'Sign out and forget' as the default action.\n- 500/429/404: '500 - Internal Server Error' and its siblings are split into a mono status code line and the title (the ' - ' is dropped); the lead is 18 instead of 20 (type scale). The Common Cause alert drops its bold, red and green word emphasis (InlineAlert text is one string). 'Common limits:' and its three limits move out of the alert into key/value rows right under it; the countdown is 30 mono instead of 36; Quick Links become a list of rows instead of three ghost buttons in a line; the 404 Login button has no icon.\n- Samco: the Network icon is not in the icon set, so the Static IP head uses globe.\n- No mode plate on these pages (none exists today); Analyzer shows only by the draft tape, blueprint ground and dashed hairlines.\n- Desktop only so far; every page component takes device (tablet/phone) and SignInFrame already stacks panel over plate for them."
+}

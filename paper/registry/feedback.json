@@ -1,0 +1,160 @@
+{
+  "components": [
+    {
+      "id": "CaT",
+      "name": "Tag",
+      "purpose": "20px label chip for codes and words: exchange, side, product, order type, broker badge, any toned label.",
+      "props": "theme?: 'dark'|'light'|'analyzer'; label?: string = 'NSE'; tone?: 'neutral'|'accent'|'profit'|'loss'|'buy'|'sell'|'warning'|'info' = 'neutral'; variant?: 'soft'|'solid'|'outline' = 'soft'; mono?: boolean = true (false for words)"
+    },
+    {
+      "id": "CaU",
+      "name": "ModePlate",
+      "purpose": "The Live / Analyze plate. Live is solid ink, Analyze is dashed accent on accentSoft. Text is fixed by mode.",
+      "props": "theme?; mode?: 'live'|'analyze' = 'live'; size?: 24|20 = 24 (20 in terminal toolbars)"
+    },
+    {
+      "id": "CaV",
+      "name": "StatusPill",
+      "purpose": "6px tone dot plus the broker's status word in text colour, shown in sentence case. For order status cells.",
+      "props": "theme?; label?: string = 'open'; tone?: 'working'|'done'|'failed'|'off'|'unknown' = 'working'; plate?: boolean = false (raised pill ground for use outside tables)"
+    },
+    {
+      "id": "CaW",
+      "name": "CountPill",
+      "purpose": "18px mono count on a raised full-radius ground, for tabs and toolbar buttons.",
+      "props": "theme?; count?: string = '3'"
+    },
+    {
+      "id": "CaX",
+      "name": "Kbd",
+      "purpose": "Key caps, 20 high. A chord string is split on + into one cap per key.",
+      "props": "theme?; keys?: string = 'Ctrl+Z'"
+    },
+    {
+      "id": "CaY",
+      "name": "Avatar",
+      "purpose": "Profile avatar: ink circle with one onInk initial.",
+      "props": "theme?; initial?: string = 'R'; size?: 24|28|32|40 = 28"
+    },
+    {
+      "id": "CaZ",
+      "name": "Spinner",
+      "purpose": "Static loading spinner, one 1.3px line (quarter arc over a 25% ring). Replaces an icon.",
+      "props": "size?: number = 16; color?: string (full token, e.g. c.text2) = 'var(--color-dark-text-2)'. No theme prop."
+    },
+    {
+      "id": "Ca10",
+      "name": "Skeleton",
+      "purpose": "Loading placeholder block, radius 4, raised ground.",
+      "props": "theme?; width?: string = '100%' (any CSS width, e.g. '64px'); height?: number = 12; on?: 'surface'|'raised' = 'surface' (raised steps the block up to pressed); round?: boolean = false"
+    },
+    {
+      "id": "Ca11",
+      "name": "Progress",
+      "purpose": "4px progress bar, fills its parent's width.",
+      "props": "theme?; value?: number = 62; max?: number = 100; tone?: 'accent'|'profit'|'warning'|'loss' = 'accent'"
+    },
+    {
+      "id": "Ca12",
+      "name": "Tooltip",
+      "purpose": "The terminal hover label (Tip.tsx): name, optional chord, optional sub line. Ink ground, max 260 wide, no arrow.",
+      "props": "theme?; title?: string = 'Undo drawing'; chord?: string = 'Ctrl+Z' ('' hides); sub?: string = 'Takes back the last drawing' ('' hides)"
+    },
+    {
+      "id": "Ca13",
+      "name": "Toast",
+      "purpose": "The app's popup alert (sonner), 356 wide: tone icon, message, optional description, close button.",
+      "props": "theme?; kind?: 'success'|'info'|'warning'|'error'|'loading' = 'success'; title?: string = 'Switched to Analyze mode'; description?: string = '' ('' hides); closable?: boolean = true; shadow?: boolean = true"
+    },
+    {
+      "id": "Ca14",
+      "name": "InlineAlert",
+      "purpose": "In-flow alert box (ui/alert.tsx): soft tone ground, 40% tone outline, 16 icon, 14 text. Fills its parent's width.",
+      "props": "theme?; tone?: 'neutral'|'info'|'profit'|'warning'|'loss' = 'warning'; title?: string = '' ('' hides); text?: string"
+    },
+    {
+      "id": "Ca15",
+      "name": "Dialog",
+      "purpose": "Dialog shell: header with title and optional close, body slot, footer slot on a hairline. Draws no scrim; put it on a c.scrim layer.",
+      "props": "theme?; title?: string = 'Dialog title'; width?: number = 400; closable?: boolean = true (false for confirm dialogs, as in the app); children?: JSX.Element (body, style text 14/20 text2 yourself); footer?: JSX.Element (buttons, right-aligned by the dialog)"
+    },
+    {
+      "id": "Ca16",
+      "name": "Popover",
+      "purpose": "Popover shell: overlay ground, 1px line, radius 8, shadow.",
+      "props": "theme?; width?: number = 320; padding?: 0|8|12|16 = 12; children?: JSX.Element (body)"
+    },
+    {
+      "id": "Ca17",
+      "name": "EmptyState",
+      "purpose": "Centred empty state: 24 glyph, title, optional helper, optional secondary button. Fills its parent's width.",
+      "props": "theme?; icon?: string = 'inbox' (an Icon CaB name); title?: string = 'No GTT orders'; helper?: string = '' ('' hides); action?: string = '' (button label, '' hides)"
+    },
+    {
+      "id": "Ca18",
+      "name": "ErrorState",
+      "purpose": "Centred error state: loss glyph, message, optional detail, Retry / Try again button. Fills its parent's width.",
+      "props": "theme?; message?: string = 'Comparison history unavailable'; detail?: string = '' ('' hides); action?: string = 'Retry' ('' hides)"
+    },
+    {
+      "id": "Ca1P",
+      "name": "LabelsSheet",
+      "purpose": "Specimen sheet: tag matrix, trading codes, orders table in use, mode plates, status pills, count pills, key chords, tooltips, avatar, spinner.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'"
+    },
+    {
+      "id": "Ca1R",
+      "name": "FeedbackSheet",
+      "purpose": "Specimen sheet in two parts. messages: toast kinds and stack, inline alerts, Confirm Logout and confirm dialogs. states: empty, loading, error, Compare popover, progress.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; part?: 'messages'|'states' = 'messages'"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a95",
+      "name": "Components / Labels and feedback, labels / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a98",
+      "name": "Components / Labels and feedback, labels / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a99",
+      "name": "Components / Labels and feedback, labels / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9A",
+      "name": "Components / Labels and feedback, surfaces / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9B",
+      "name": "Components / Labels and feedback, surfaces / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "a9C",
+      "name": "Components / Labels and feedback, surfaces / Analyzer",
+      "page": "Pa2"
+    },
+    {
+      "id": "aA8",
+      "name": "Components / Labels and feedback, states / Live dark",
+      "page": "Pa2"
+    },
+    {
+      "id": "aA9",
+      "name": "Components / Labels and feedback, states / Live light",
+      "page": "Pa2"
+    },
+    {
+      "id": "aAA",
+      "name": "Components / Labels and feedback, states / Analyzer",
+      "page": "Pa2"
+    }
+  ],
+  "notes": "Lane Pa2, top 6400, lefts 0 to 12480 (three boards by three looks, 1440 wide, 120 apart). The feedback sheet came out at 2993px, so it is split with a part prop into 'messages' and 'states', giving three boards instead of two. Things to know. (1) No Button component existed in the file when this was built, so the buttons in Dialog's default footer, EmptyState, ErrorState and the specimen sheets are drawn locally to the spec's Button anatomy (outline, secondary, primary, danger at 24, 28, 32). Swap them for the shared Button once it exists; Dialog footers and Popover bodies are slots, so pass real buttons there. (2) The spec has no info-soft token, so the info soft ground in Tag and InlineAlert is color-mix(info 16%, transparent), and tone outlines are color-mix(tone 40%, transparent); both render correctly in Paper. (3) StatusPill has a fifth tone 'unknown' (hollow dot) because the source keeps unrecognised broker words in a neutral tone, and an optional plate; the label is shown in sentence case (the source uses CSS capitalize). (4) Confirm dialogs are drawn without a close button because the app's AlertDialog has none; Dialog defaults to closable for standard dialogs. The source styles 'Close all positions' as a default action; it is drawn as danger per the spec's destructive rule. (5) Progress defaults to accent per spec; the source colours the bar by threshold (below 50 red, 50 to 79 yellow, 80 and above green), exposed as the tone prop. Which is right per usage is the owner's call. (6) Spinner is static (no motion in Paper) and takes a colour, not a theme. Tooltip has no arrow (Tip.tsx has none; ui/tooltip.tsx has one). (7) Specimen-only copy that is not app copy: tag matrix labels (Neutral, Accent, ATM, AMO, 5m), the 'Title line' toast with a description (no app toast sets a description), the 'Dialog title' anatomy dialog, 'amo req received' as the unknown status example, the order id 25121700048213, and the pairing of 'Login successful' and 'Live mode: this goes to your broker.' with inline alerts (both strings are real, but the app shows them as a toast and a chart order hint). No app code calls toast.loading; the loading kind is shown with the real string 'Loading history'. Comparison series dots are neutral greys, not the chart's series colours. (8) Not verified: the final revision was screenshotted for all three labels boards, for the messages boards in Live dark and Live light, and for the states board in Live dark. Messages in Analyzer and states in Live light and Analyzer were checked one revision earlier; the later change was caption text and the Compare item layout only. Mona Sans and Geist Mono rendered correctly in screenshots. Skeleton blocks in Live dark are very low contrast (raised on surface, as the spec says); consider pressed if the owner finds them too faint. The Board title on the 'surfaces' artboards reads 'Toasts, alerts and dialogs'."
+}

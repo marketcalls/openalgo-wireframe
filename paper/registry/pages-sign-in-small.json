@@ -1,0 +1,582 @@
+{
+  "components": [
+    {
+      "id": "Ca5B",
+      "name": "SignInFrame",
+      "purpose": "Family frame for every sign-in route (no AppShell). Desktop 1440 unchanged. Tablet is now 1024 landscape (was 768): split kept, plate flex + panel 560, padding 32, min height 768, content top aligned. Phone 390: PhoneStatusBar (Ca55) first, then the Analyzer draft tape and the 48 band; split stacks as head (canvas), panel (surface), rest of the plate (canvas, top hairline); padding 24/16. When the plate is null on the phone the panel runs to the bottom. viewport cuts the frame at the device height (one-screen boards: dialogs, first screen), pins the dock to the bottom and hides the fold. dock draws a pinned bar (surface, top hairline, 12/16/34 padding) with a 'Pinned to the screen bottom' chrome note when drawn at the page end.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone' (1440 / 1024 / 390); layout?: 'split' | 'page'; fold?: number (0 hides); minHeight?: number (0 = 900 / 768 / 844); panelWidth?: number (560); viewport?: boolean; end?: slot; plate?: slot | null; head?: slot (phone only); children?: slot; dock?: slot (phone) }"
+    },
+    {
+      "id": "Ca5S",
+      "name": "BrokerCard",
+      "purpose": "One broker tile in the Select broker grid. Desktop unchanged (size 32, padding 20/24, Edit keys 12/16). size 36 (tablet): padding 16/20, buttons 36, Edit keys a 36 hit row in 14/20. size 44 (phone): padding 16, buttons 44, Edit keys a 44 hit row. inlineAction (phone, Not Configured only): exchanges and a hug Configure button share one row, no spacer, no lane. lane: a Not Configured card keeps an empty lane under Configure the height of Edit keys so buttons line up in rows that hold saved brokers; PageBrokerSelect turns it off in all-Not-Configured rows off desktop.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; name?: string; status?: 'active' | 'configured' | 'not'; exchanges?: string; note?: string; error?: string; busy?: boolean; size?: 32 | 36 | 44 (32); inlineAction?: boolean (false); lane?: boolean (true) }"
+    },
+    {
+      "id": "Ca5I",
+      "name": "PageLogin",
+      "purpose": "/login. Desktop unchanged. Tablet: split, top aligned, heading 30/36, controls 36. Phone: panel first (Welcome Back, fields and Sign in at 44), then the whole plate (Welcome to OpenAlgo 24/32, First Time User, GitHub and Discord half width at 44). Off desktop 'Forgot password?' sits right aligned under the password field (its source position) on a hit row of the control height; the eye box matches the control height.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'password' | 'totp' | 'error' | 'checking'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5J",
+      "name": "PageSetup",
+      "purpose": "/setup. Desktop unchanged. Tablet: split, top aligned, heading 30/36, fields 36. Phone: head = Initial Setup + lead (14/20), panel = the form at 44, plate = the First Time Setup note (source order: text first).",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'complete' | 'typing' | 'error' | 'creating'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5M",
+      "name": "PageResetPassword",
+      "purpose": "/reset-password. Desktop unchanged. Tablet: split, top aligned, controls 36. Phone: head = Reset Password, panel to the bottom, controls 44, Email sent actions stacked full width. New state 'refused': the method step with the loss alert 'Email reset is not available. Please use TOTP authentication.' (drawn on tablet).",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'email' | 'method' | 'totp' | 'email_sent' | 'password' | 'error' | 'refused' | 'success'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5P",
+      "name": "PageDeviceApprove",
+      "purpose": "/device. Desktop unchanged. Tablet: split, top aligned. Phone: head holds the whole request context (32 mark beside the 24 heading, facts 14/20), panel holds code, permissions (12 padded rows on hairlines) and the password box; for request states the caution line and Approve/Deny (44) move into a pinned decision bar. firstScreen draws one 844 screen with the bar pinned to its bottom.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'request' | 'other-network' | 'enter' | 'done' | 'denied' | 'loading' | 'unavailable'; firstScreen?: boolean (phone); fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5U",
+      "name": "PageBrokerSelect",
+      "purpose": "/broker. Desktop unchanged (4 columns). Tablet: 3 columns, header on one row, search band 60, controls 36. Phone: one column, header stacked (Broker Configuration full width 44, then Documentation and Sign out side by side at 44), search band 76 with a full-width 44 search, Not Configured cards inline. Switch broker and Sign out dialogs off desktop are one-screen boards (viewport), dialog 358 wide on the phone with Cancel and the action side by side at 44.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'default' | 'loading' | 'empty' | 'switch' | 'signout' | 'error'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5V",
+      "name": "PageBrokerConfig",
+      "purpose": "/broker/config. Desktop unchanged. Tablet: the API Credentials title in a 280 column beside the form, controls 36. Phone: one column, controls 44, Back to Select Broker on a 44 hit row, Save / Forget this broker / Log in stacked full width in source order. Forget dialog off desktop is a one-screen board, 358 wide on the phone.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'active' | 'configured' | 'none' | 'forget' | 'error' | 'saved'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5W",
+      "name": "PageBrokerTOTP",
+      "purpose": "/broker/:broker/totp. Desktop unchanged. Tablet: split, top aligned, shield 48, heading 30/36, controls 36. Phone: head = Back, shield 40, heading 24/32 and lead 14/20; fields 44; footer links on 44 hit rows (they wrap). Off desktop the Back ghost button is shifted 16 left so its arrow lines up with the content edge.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'angel' | 'kotak' | 'error' | 'authenticating'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5X",
+      "name": "PageSamcoAuth",
+      "purpose": "/broker/samco/auth. Desktop unchanged. Tablet: split, top aligned, heading 30/36, controls 36. Phone: head = shield, Connect to Samco 24/32 and the setup lead 14/20; panel steps at 44 (Open Samco Web Dashboard, Connect, Recheck IP / Continue, Back to brokers).",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'connect' | 'connecting' | 'checking' | 'not-registered' | 'registered' | 'error'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5Y",
+      "name": "PageServerError",
+      "purpose": "/error (500). Desktop unchanged. Tablet: code 48 mono, title 30/36, lead 16/24, buttons 36 in a wrapping row. Phone: head = code 30/36, title 24/32, lead 16/24; Logout & Fix Issue and Back to Home stacked full width at 44; Quick Links after.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'default' | 'logging-out'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca60",
+      "name": "PageRateLimited",
+      "purpose": "/rate-limited (429). Desktop unchanged. Tablet and phone as PageServerError; the source order below (alert, Common limits, countdown, Retry and Back to Home, tips) with buttons full width at 44 on the phone.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'waiting' | 'ready'; seconds?: number (42); fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    },
+    {
+      "id": "Ca5Z",
+      "name": "PageNotFound",
+      "purpose": "* (404). Desktop unchanged. Tablet and phone as PageServerError: Back to Home and Login (full width at 44 on the phone), then Quick Links.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; fold?: number | null (900 desktop; pass 768 on tablet, 844 on phone) }"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a1BY",
+      "name": "Initial setup / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1C6",
+      "name": "Initial setup / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1C9",
+      "name": "Initial setup / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1AS",
+      "name": "Sign in / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1CC",
+      "name": "Sign in / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1CD",
+      "name": "Sign in / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1CO",
+      "name": "Reset password / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1CP",
+      "name": "Reset password / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1CQ",
+      "name": "Reset password / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1CR",
+      "name": "Sign in a device / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1CS",
+      "name": "Sign in a device / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1CT",
+      "name": "Sign in a device / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1D0",
+      "name": "Select broker / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1D1",
+      "name": "Select broker / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1D2",
+      "name": "Select broker / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DA",
+      "name": "Broker configuration / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DC",
+      "name": "Broker configuration / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DE",
+      "name": "Broker configuration / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DF",
+      "name": "Broker login / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DG",
+      "name": "Broker login / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DH",
+      "name": "Broker login / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DQ",
+      "name": "Connect to Samco / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DR",
+      "name": "Connect to Samco / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DS",
+      "name": "Connect to Samco / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DT",
+      "name": "Server error / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DU",
+      "name": "Server error / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1DV",
+      "name": "Server error / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EA",
+      "name": "Too many requests / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1ED",
+      "name": "Too many requests / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EE",
+      "name": "Too many requests / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EF",
+      "name": "Page not found / tablet / Live dark",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EG",
+      "name": "Page not found / tablet / Live light",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EH",
+      "name": "Page not found / tablet / Analyzer",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EO",
+      "name": "Sign in / tablet / Live dark / Two-factor",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EP",
+      "name": "Sign in / tablet / Live light / Error",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EQ",
+      "name": "Initial setup / tablet / Analyzer / Typing",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1ER",
+      "name": "Reset password / tablet / Live dark / Verification method",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1ES",
+      "name": "Reset password / tablet / Live light / Email sent",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1ET",
+      "name": "Reset password / tablet / Analyzer / New password",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EU",
+      "name": "Reset password / tablet / Live dark / Email reset refused",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1EV",
+      "name": "Sign in a device / tablet / Live dark / Different network",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1F6",
+      "name": "Sign in a device / tablet / Live light / Approved",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1F7",
+      "name": "Select broker / tablet / Live dark / Switch broker",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1F8",
+      "name": "Select broker / tablet / Live light / Sign out",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1F9",
+      "name": "Broker configuration / tablet / Analyzer / New key and API plan",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1FA",
+      "name": "Broker configuration / tablet / Live dark / Forget broker",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1FB",
+      "name": "Broker login / tablet / Live light / Kotak NEO",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1FC",
+      "name": "Connect to Samco / tablet / Analyzer / IP not registered",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1FD",
+      "name": "Too many requests / tablet / Live dark / Ready",
+      "page": "Tablet · Public and sign-in"
+    },
+    {
+      "id": "a1FM",
+      "name": "Initial setup / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1FN",
+      "name": "Initial setup / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1FO",
+      "name": "Initial setup / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1AU",
+      "name": "Sign in / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1FP",
+      "name": "Sign in / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1FQ",
+      "name": "Sign in / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1FW",
+      "name": "Reset password / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1FX",
+      "name": "Reset password / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1FY",
+      "name": "Reset password / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1FZ",
+      "name": "Sign in a device / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1G0",
+      "name": "Sign in a device / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1G1",
+      "name": "Sign in a device / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1GB",
+      "name": "Select broker / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1GD",
+      "name": "Select broker / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1GE",
+      "name": "Select broker / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1GG",
+      "name": "Broker configuration / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1GI",
+      "name": "Broker configuration / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1GJ",
+      "name": "Broker configuration / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1H2",
+      "name": "Broker login / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1H3",
+      "name": "Broker login / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1H4",
+      "name": "Broker login / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1H5",
+      "name": "Connect to Samco / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1H6",
+      "name": "Connect to Samco / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1H7",
+      "name": "Connect to Samco / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HE",
+      "name": "Server error / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HF",
+      "name": "Server error / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HG",
+      "name": "Server error / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HH",
+      "name": "Too many requests / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HI",
+      "name": "Too many requests / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HJ",
+      "name": "Too many requests / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HK",
+      "name": "Page not found / phone / Live dark",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HL",
+      "name": "Page not found / phone / Live light",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HM",
+      "name": "Page not found / phone / Analyzer",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HW",
+      "name": "Initial setup / phone / Analyzer / Typing",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HX",
+      "name": "Sign in / phone / Live dark / Two-factor",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1HY",
+      "name": "Sign in / phone / Live light / Error",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1I0",
+      "name": "Reset password / phone / Live dark / Verification method",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1I2",
+      "name": "Reset password / phone / Live light / Email sent",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1I3",
+      "name": "Reset password / phone / Analyzer / New password",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1I4",
+      "name": "Sign in a device / phone / Live dark / First screen",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1I5",
+      "name": "Sign in a device / phone / Live dark / Different network",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1I7",
+      "name": "Sign in a device / phone / Live light / Approved",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1IU",
+      "name": "Select broker / phone / Live dark / Switch broker",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1IV",
+      "name": "Select broker / phone / Live light / Sign out",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1IW",
+      "name": "Select broker / phone / Analyzer / Login refused",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1IX",
+      "name": "Broker configuration / phone / Analyzer / New key and API plan",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1IZ",
+      "name": "Broker configuration / phone / Live dark / Forget broker",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1J1",
+      "name": "Broker login / phone / Live light / Kotak NEO",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1J3",
+      "name": "Connect to Samco / phone / Analyzer / IP not registered",
+      "page": "Mobile · Public and sign-in"
+    },
+    {
+      "id": "a1J4",
+      "name": "Too many requests / phone / Live dark / Ready",
+      "page": "Mobile · Public and sign-in"
+    }
+  ],
+  "notes": "Progress (the user's question): this job (sign-in family on tablet and phone) is 100% done [####################] 100%: 13 page components updated in place (no new component), 99 of 99 boards placed (tablet 33 + 16 states, phone 33 + 17 states), every board checked by screenshot, desktop checked unchanged. Page design overall, counted the way the public-site-small job did (19 page families, each drawn once for desktop and once for tablet and phone = 38 stages; finished now: desktop public site, sign-in and books-a, small-screen public site, and this small-screen sign-in = 5): about 13% [###-----------------] 13%. Work other builders have started but not yet written to the registry is not counted, so the real figure may be higher.\n\nPaper: file 01M9ZQK67DPVAG0T5M81QT0ZKG, pages Tablet · Public and sign-in (PaD) and Mobile · Public and sign-in (PaJ). Paper answered every call; 0 timeouts. Nothing under openalgo was edited or run; no library component or token was changed. Every edit was made in place on the family's own page components (all $ids kept).\n\nLayout on PaD (tablet, every board 1024 wide, padding 0, height fit-content, fold 768; lefts 0 / 1144 / 2288 = Live dark / Live light / Analyzer; each row 400 below the tallest board above): Initial setup 60000, Sign in 61168, Reset password 62336, Sign in a device 63504, Select broker 64672 (about 2444 high), Broker configuration 67516 (about 916), Broker login 68832, Connect to Samco 70000, Server error 71168, Too many requests 72336, Page not found 73504; states row at 74672 (16 boards, lefts 0 to 17160 in 1144 steps). Lowest tablet board ends near 75700.\nLayout on PaJ (phone, every board 390 wide, padding 0, height fit-content, fold 844): route r at lefts r*1770 + 0 / 510 / 1020 (r = 0 Initial setup, 1 Sign in, 2 Reset password, 3 Sign in a device, 4 Select broker, 5 Broker configuration, 6 Broker login, 7 Connect to Samco, 8 Server error, 9 Too many requests, 10 Page not found), all at top 60000. The tallest is Select broker (5278), so the states row sits at 65878, each state under its own route's column (up to three per route). Lowest phone board ends near 71200. No board above 60000 was touched; nothing is below 115000.\n\nDesktop checked unchanged after the last component edit: Sign in (aTJ), Select broker (aV0), Broker login (aVK) and Reset password Email sent (aXE) screenshot on Pa7 and match the desktop job.\n\nDecisions (flag to the owner where marked):\n1. No app shell on these routes, so the phone boards use PhoneStatusBar (Ca55) plus the family's 48 band, not PhoneTopBar/PhoneBottomBar.\n2. Tablet is drawn at 1024 landscape only (the task's size); the split is kept and top aligned (never centred off desktop). Tablet portrait 768 is not drawn.\n3. Phone order: plate head (title and lead) first, then the panel, then the rest of the plate. Sign in keeps the source's card-first order (panel, then the welcome column). Setup keeps text first.\n4. Sign in a device on the phone: the caution line and Approve / Deny move into a pinned decision bar so the decision is always in reach (owner decision; the source scrolls them with the page). Long boards draw it at the page end with a 'Pinned to the screen bottom' chrome note; 'Sign in a device / phone / Live dark / First screen' shows it pinned on one 844 screen.\n5. Dialog states (Switch broker, Sign out, Forget broker) off desktop are one-screen boards; the scrim covers the page body but not the band or status bar (same construction as desktop: Dialog Ca15 has no scrim, so it is drawn in the frame's children slot). The phone dialog is 358 wide with Cancel and the action side by side at 44.\n6. Select broker: tablet 3 columns, phone 1 column; Not Configured cards on the phone put Configure beside the exchanges; the empty Edit keys lane is kept only in rows that hold saved brokers (off desktop).\n7. 'Forgot password?' goes back under the password field off desktop (its source position); desktop keeps it in the label row.\n8. Phone type steps down: page headings 24/32 (30/36 on tablet), leads 14/20 (status-code pages keep 16/24), status codes 30/36 mono on the phone and 48 on tablet; controls 36 on tablet and 44 on the phone; text links get hit rows of the control height.\n\nBelow the fold (content kept in source order, nothing moved out of it): Initial setup phone (Create Account at about 894 of 844), Broker configuration on tablet and phone (Save row, as on desktop), Sign in a device tablet Different network (Approve and Deny at about 790 of 768). The Fold chrome label sits over content in a few places (Select broker tablet Arrow tag, Initial setup phone last requirement, Too many requests phone last tip); it is annotation only.\n\nStates drawn only on desktop (the components render them on tablet and phone through the same state prop): Sign in Checking, Initial setup Error, Reset password TOTP code and Email not found, Sign in a device Enter code, Denied and Turned off, Select broker No match and Loading, Broker configuration No broker chosen and Saved, Broker login Refused, Samco IP registered, Server error Logging out. No crypto rows: none of these pages branches on market (Delta Exchange stays a card in the broker grid). The Select broker morning state is not drawn (owner decision pending from the desktop job).\n\nDrawn locally and parity notes carried from desktop: GitHub, Discord and log-in icons are absent from the icon set (no glyphs); Samco Static IP head uses globe (network not in the set); sample data trader / trader@example.com, documentation-range IPs, masked keys and the KQRT-MZLW code as on desktop. The registry entry for SignInFrame in pages-sign-in.json still says tablet 768; it is 1024 now (see components here).",
+  "paper_down": false,
+  "paper_timeouts": 0
+}

@@ -1,0 +1,599 @@
+{
+ "components": [
+  {
+   "id": "CaD9",
+   "name": "HistorifyTouch",
+   "purpose": "NEW, local to this family. /historify on tablet (1024) and phone (390), all eight states. Tablet: figure band 56 (38.6 MB, 5,48,801 Total Records, 12 Symbols, Charts outline 36); Tabs 40 (Watchlist, Scheduler, Download Jobs, Export/Import); watchlist = 320 Download Settings column (Quick Date Range, From/To, Interval, Incremental Download, Download All primary 44) beside the Symbols panel (Select All / Delete (n) / n selected, search + exchange select + Add + Bulk at 36, DataGrid density 40 target 36). Jobs rows in 184/136/216 columns; Scheduler cards with the executions DataTable; Export/Import with a filter band and the interval chips. Phone: band 64 with stacked figures and a 44 Charts square; tab strip Watch / Sched / Jobs / Export; two-line add row; Download Settings as a disclosure (open only when the watchlist is empty); 60-high two-line symbol rows; pinned action bar (Download All (n), or Clear Selection + Download Selected (n)); execution and catalog lists. Dialogs (Create Schedule, Remove n Symbol(s)) use FlowSheet CcC9: dialog on tablet, bottom sheet on phone.",
+   "props": "theme dark|light|analyzer; device tablet|phone; market indian|crypto; state watchlist|selected|empty|jobs|scheduler|export|schedule-dialog|remove-confirm; fold number|null (768)"
+  },
+  {
+   "id": "CaDE",
+   "name": "HistorifyChartsTouch",
+   "purpose": "NEW, local to this family. /historify/charts on tablet and phone. Pane toolbar: fixed left (symbol button with exchange tag, favourite intervals on wide panes, interval menu), scrolling middle (chart type, Indicators, pane back, layout, refresh, Replay with engine glyph 'replay', undo, redo), fixed right (camera, objects, settings, maximize). Tablet single pane keeps the widget desktop chrome (DrawingRail 42, ChartBottomBar). In 2 x 2 each pane is 484 wide, so the openalgo-charts 2.7.5 widget switches to its compact controls (<= 640): no rail, PhoneChartBottomBar Ca4Z kept (topbar off) and a 45 'Draw' bar. Phone: one pane with the compact controls, back chevron in the top bar. Picker: Popover 320 on tablet, FlowSheet sheet with 56 rows on phone. Not-stored card + warning toast; loading card.",
+   "props": "theme; device tablet|phone; market indian|crypto; state single|grid|picker|not-stored|loading; fold number|null (768)"
+  },
+  {
+   "id": "CaDF",
+   "name": "SymbolSearchTouch",
+   "purpose": "NEW, local to this family. /search on tablet and phone. Tablet: band 40; query row (Symbol, Name, or Token 520 | Exchange 240 | Search Symbol 160) at 36; F&O row (Underlying 200, Futures/Calls/Puts with 36 targets, Expiry 200) and Min/Max Strike; Recent Searches (flex) beside Search Tips (440). Phone: every field stacked at 44, Instrument Type as three 44 check rows, strikes in two columns, Search Symbol full width, Recent Searches and Search Tips stacked. Suggestions popover rows 56; exchange picker Popover 288 on tablet, FlowSheet sheet titled 'Exchange' on phone. Every helper output carries a unique key (see notes).",
+   "props": "theme; device tablet|phone; market indian|crypto; state default|suggestions|exchanges|multi|error; fold number|null (768; phone boards pass 844)"
+  },
+  {
+   "id": "CaDG",
+   "name": "SearchResultsTouch",
+   "purpose": "NEW, local to this family. /search results on tablet and phone. Tablet: FOUND band 56; toolbar 52 (n selected, Clear, copy-format select 336, Copy selected, Copy all, Download CSV (n)) at 36; DataGrid density 52 target 36 with Symbol over Broker Symbol (mono) stacked in one 268 column so all eight columns fit 968. Phone: band 60; toolbar in three lines (selection + Clear + Download CSV; format select; Copy selected + Copy all); list header 44; three-line rows (symbol + exchange tags; broker symbol + name; Token / Lot Size / Freeze Qty) with 44 check and copy targets. Paged: 'Showing 1 to 25 of 214 results', chevrons, 'Page 1 of 9', '25 per page'. Loading spinner; Session expired row + toast.",
+   "props": "theme; device tablet|phone; market indian|crypto; state results|paged|loading|error; fold number|null (768; phone boards pass 844)"
+  },
+  {
+   "id": "CaDH",
+   "name": "MasterContractTouch",
+   "purpose": "NEW, local to this family. /master-contract on tablet and phone. Tablet: band 56 with Reload Cache and Force Download at 36; Smart Download InlineAlert; Download Status (five-cell strip, last cell wider) and message; Download History beside Cache Health; Exchange Statistics full width in two columns. Phone: band with the two actions side by side at 44; status as 44 key-value rows; panels stacked; key-value density 36; exchange rows 40. States: ready, downloading (indeterminate bar), error ('Download timed out (stuck for >5 minutes). Click Force Download to retry.'), loading skeleton.",
+   "props": "theme; device tablet|phone; market indian|crypto; state ready|downloading|error|loading; fold number|null (768; phone boards pass 844)"
+  },
+  {
+   "id": "Cc9U",
+   "name": "DataShell",
+   "purpose": "EDITED in place (every $id kept, desktop path unchanged). Family frame. New tablet and phone branches modelled on BooksShell Ca6A. Phone: PhoneStatusBar Ca55 (14:35), mode tape, 48 top bar (IconButton 44 menu, or chevron-left when back is set; title 18/600; AccountControls touch with no broker or switches), body, PhoneBottomBar Ca33 current 'menu'. Tablet: tape, Rail collapsed in a 56 rail column with a rail-edge filler, 48 top bar (breadcrumb + title, Jump to 36, AccountControls touch with broker), body, StatusStrip compact. height 0 grows with the body (never shorter than 844 phone / 768 tablet); a dashed fold mark at the device viewport.",
+   "props": "theme; device desktop|tablet|phone; rail; current historify|search|master-contract; title; breadcrumb; back (phone: chevron-left instead of menu); broker; initial='T'; height; fold; foldLift; overlay; children"
+  },
+  {
+   "id": "Cc9Y",
+   "name": "DataGrid",
+   "purpose": "EDITED in place (all $ids a..w kept; defaults leave desktop unchanged). New target prop 24|36|44 for row action and copy buttons (36+: 1px line border, radius 6, chips 32 high, copy cell flexes). density now 32|36|40|44|52|56. Column flag subMono makes a stacked sub line mono; the stacked 'sub' column and its second header label are kept.",
+   "props": "theme; density 32|36|40|44|52|56; inset; target 24|36|44; headCheck; sort; columns [{label, sub?, subMono?, width?, align?, kind, sortable?}]; rows; empty"
+  },
+  {
+   "id": "CcA3",
+   "name": "PageHistorify",
+   "purpose": "EDITED in place (every $id kept, desktop rendering unchanged). Off desktop it returns HistorifyTouch CaD9 with the same theme, market and state; fold 900 (the desktop default) becomes the device fold. Docstring updated.",
+   "props": "theme; device desktop|tablet|phone (all drawn); market indian|crypto; state (as before); fold number|null"
+  },
+  {
+   "id": "CcAG",
+   "name": "PageHistorifyCharts",
+   "purpose": "EDITED in place (every $id kept, desktop rendering unchanged). Off desktop it returns HistorifyChartsTouch CaDE with the same theme, market and state; fold 900 (the desktop default) becomes the device fold. Docstring updated.",
+   "props": "theme; device desktop|tablet|phone (all drawn); market indian|crypto; state (as before); fold number|null"
+  },
+  {
+   "id": "CcAQ",
+   "name": "PageSymbolSearch",
+   "purpose": "EDITED in place (every $id kept, desktop rendering unchanged). Off desktop it returns SymbolSearchTouch CaDF with the same theme, market and state; fold 900 (the desktop default) becomes the device fold. Docstring updated.",
+   "props": "theme; device desktop|tablet|phone (all drawn); market indian|crypto; state (as before); fold number|null"
+  },
+  {
+   "id": "CcAT",
+   "name": "PageSearchResults",
+   "purpose": "EDITED in place (every $id kept, desktop rendering unchanged). Off desktop it returns SearchResultsTouch CaDG with the same theme, market and state; fold 900 (the desktop default) becomes the device fold. Docstring updated.",
+   "props": "theme; device desktop|tablet|phone (all drawn); market indian|crypto; state (as before); fold number|null"
+  },
+  {
+   "id": "CcAU",
+   "name": "PageMasterContract",
+   "purpose": "EDITED in place (every $id kept, desktop rendering unchanged). Off desktop it returns MasterContractTouch CaDH with the same theme, market and state; fold 900 (the desktop default) becomes the device fold. Docstring updated.",
+   "props": "theme; device desktop|tablet|phone (all drawn); market indian|crypto; state (as before); fold number|null"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a4L2",
+   "name": "Historify / tablet / Live dark",
+   "page": "PaH"
+  },
+  {
+   "id": "a4MM",
+   "name": "Historify / tablet / Live light",
+   "page": "PaH"
+  },
+  {
+   "id": "a4MO",
+   "name": "Historify / tablet / Analyzer",
+   "page": "PaH"
+  },
+  {
+   "id": "a4LA",
+   "name": "Historify Charts / tablet / Live dark",
+   "page": "PaH"
+  },
+  {
+   "id": "a4MQ",
+   "name": "Historify Charts / tablet / Live light",
+   "page": "PaH"
+  },
+  {
+   "id": "a4MS",
+   "name": "Historify Charts / tablet / Analyzer",
+   "page": "PaH"
+  },
+  {
+   "id": "a4LE",
+   "name": "Symbol Search / tablet / Live dark",
+   "page": "PaH"
+  },
+  {
+   "id": "a4MU",
+   "name": "Symbol Search / tablet / Live light",
+   "page": "PaH"
+  },
+  {
+   "id": "a4MW",
+   "name": "Symbol Search / tablet / Analyzer",
+   "page": "PaH"
+  },
+  {
+   "id": "a4M2",
+   "name": "Search Results / tablet / Live dark",
+   "page": "PaH"
+  },
+  {
+   "id": "a4MY",
+   "name": "Search Results / tablet / Live light",
+   "page": "PaH"
+  },
+  {
+   "id": "a4N0",
+   "name": "Search Results / tablet / Analyzer",
+   "page": "PaH"
+  },
+  {
+   "id": "a4M8",
+   "name": "Master Contract / tablet / Live dark",
+   "page": "PaH"
+  },
+  {
+   "id": "a4N2",
+   "name": "Master Contract / tablet / Live light",
+   "page": "PaH"
+  },
+  {
+   "id": "a4N4",
+   "name": "Master Contract / tablet / Analyzer",
+   "page": "PaH"
+  },
+  {
+   "id": "a4N8",
+   "name": "Historify / tablet / Live dark / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NA",
+   "name": "Historify / tablet / Live light / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NC",
+   "name": "Historify / tablet / Analyzer / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NG",
+   "name": "Historify Charts / tablet / Live dark / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NI",
+   "name": "Historify Charts / tablet / Live light / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NK",
+   "name": "Historify Charts / tablet / Analyzer / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NM",
+   "name": "Symbol Search / tablet / Live dark / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NO",
+   "name": "Symbol Search / tablet / Live light / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NQ",
+   "name": "Symbol Search / tablet / Analyzer / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NS",
+   "name": "Search Results / tablet / Live dark / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NU",
+   "name": "Search Results / tablet / Live light / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NW",
+   "name": "Search Results / tablet / Analyzer / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4NY",
+   "name": "Master Contract / tablet / Live dark / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4O0",
+   "name": "Master Contract / tablet / Live light / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4O2",
+   "name": "Master Contract / tablet / Analyzer / Crypto broker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OC",
+   "name": "Historify / tablet / Live dark / Selected",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OE",
+   "name": "Historify / tablet / Live light / Empty watchlist",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OG",
+   "name": "Historify / tablet / Analyzer / Download Jobs",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OI",
+   "name": "Historify / tablet / Live dark / Scheduler",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OK",
+   "name": "Historify / tablet / Live light / Export-Import",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OM",
+   "name": "Historify / tablet / Analyzer / Create Schedule dialog",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OO",
+   "name": "Historify / tablet / Live dark / Remove confirm",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OU",
+   "name": "Historify Charts / tablet / Live light / 2 x 2",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OW",
+   "name": "Historify Charts / tablet / Analyzer / Symbol picker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4OY",
+   "name": "Historify Charts / tablet / Live dark / Not stored",
+   "page": "PaH"
+  },
+  {
+   "id": "a4P0",
+   "name": "Historify Charts / tablet / Live light / Loading",
+   "page": "PaH"
+  },
+  {
+   "id": "a4P2",
+   "name": "Symbol Search / tablet / Analyzer / Suggestions",
+   "page": "PaH"
+  },
+  {
+   "id": "a4P4",
+   "name": "Symbol Search / tablet / Live dark / Exchange picker",
+   "page": "PaH"
+  },
+  {
+   "id": "a4P6",
+   "name": "Symbol Search / tablet / Live light / Two exchanges",
+   "page": "PaH"
+  },
+  {
+   "id": "a4P8",
+   "name": "Symbol Search / tablet / Analyzer / No exchange error",
+   "page": "PaH"
+  },
+  {
+   "id": "a4PA",
+   "name": "Symbol Search / tablet / Live dark / Crypto broker / Suggestions",
+   "page": "PaH"
+  },
+  {
+   "id": "a4PC",
+   "name": "Search Results / tablet / Live light / Paginated",
+   "page": "PaH"
+  },
+  {
+   "id": "a4PE",
+   "name": "Search Results / tablet / Analyzer / Loading",
+   "page": "PaH"
+  },
+  {
+   "id": "a4PG",
+   "name": "Search Results / tablet / Live dark / Session expired",
+   "page": "PaH"
+  },
+  {
+   "id": "a4PI",
+   "name": "Master Contract / tablet / Live light / Downloading",
+   "page": "PaH"
+  },
+  {
+   "id": "a4PK",
+   "name": "Master Contract / tablet / Analyzer / Timed out",
+   "page": "PaH"
+  },
+  {
+   "id": "a4PM",
+   "name": "Master Contract / tablet / Live dark / Loading",
+   "page": "PaH"
+  },
+  {
+   "id": "a4L4",
+   "name": "Historify / phone / Live dark",
+   "page": "PaN"
+  },
+  {
+   "id": "a4PW",
+   "name": "Historify / phone / Live light",
+   "page": "PaN"
+  },
+  {
+   "id": "a4PY",
+   "name": "Historify / phone / Analyzer",
+   "page": "PaN"
+  },
+  {
+   "id": "a4LC",
+   "name": "Historify Charts / phone / Live dark",
+   "page": "PaN"
+  },
+  {
+   "id": "a4Q0",
+   "name": "Historify Charts / phone / Live light",
+   "page": "PaN"
+  },
+  {
+   "id": "a4Q2",
+   "name": "Historify Charts / phone / Analyzer",
+   "page": "PaN"
+  },
+  {
+   "id": "a4LG",
+   "name": "Symbol Search / phone / Live dark",
+   "page": "PaN"
+  },
+  {
+   "id": "a4Q4",
+   "name": "Symbol Search / phone / Live light",
+   "page": "PaN"
+  },
+  {
+   "id": "a4Q6",
+   "name": "Symbol Search / phone / Analyzer",
+   "page": "PaN"
+  },
+  {
+   "id": "a4M4",
+   "name": "Search Results / phone / Live dark",
+   "page": "PaN"
+  },
+  {
+   "id": "a4Q8",
+   "name": "Search Results / phone / Live light",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QA",
+   "name": "Search Results / phone / Analyzer",
+   "page": "PaN"
+  },
+  {
+   "id": "a4MB",
+   "name": "Master Contract / phone / Live dark",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QC",
+   "name": "Master Contract / phone / Live light",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QE",
+   "name": "Master Contract / phone / Analyzer",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QG",
+   "name": "Historify / phone / Live dark / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QI",
+   "name": "Historify / phone / Live light / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QK",
+   "name": "Historify / phone / Analyzer / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QM",
+   "name": "Historify Charts / phone / Live dark / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QO",
+   "name": "Historify Charts / phone / Live light / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QQ",
+   "name": "Historify Charts / phone / Analyzer / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QS",
+   "name": "Symbol Search / phone / Live dark / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QU",
+   "name": "Symbol Search / phone / Live light / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4QW",
+   "name": "Symbol Search / phone / Analyzer / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4R0",
+   "name": "Search Results / phone / Live dark / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4R2",
+   "name": "Search Results / phone / Live light / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4R4",
+   "name": "Search Results / phone / Analyzer / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4R7",
+   "name": "Master Contract / phone / Live dark / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RA",
+   "name": "Master Contract / phone / Live light / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RC",
+   "name": "Master Contract / phone / Analyzer / Crypto broker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RE",
+   "name": "Historify / phone / Live dark / Selected",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RG",
+   "name": "Historify / phone / Live light / Empty watchlist",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RI",
+   "name": "Historify / phone / Analyzer / Download Jobs",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RK",
+   "name": "Historify / phone / Live dark / Scheduler",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RM",
+   "name": "Historify / phone / Live light / Export-Import",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RO",
+   "name": "Historify / phone / Analyzer / Create Schedule dialog",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RQ",
+   "name": "Historify / phone / Live dark / Remove confirm",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RS",
+   "name": "Historify Charts / phone / Live light / 2 x 2",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RU",
+   "name": "Historify Charts / phone / Analyzer / Symbol picker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RW",
+   "name": "Historify Charts / phone / Live dark / Not stored",
+   "page": "PaN"
+  },
+  {
+   "id": "a4RY",
+   "name": "Historify Charts / phone / Live light / Loading",
+   "page": "PaN"
+  },
+  {
+   "id": "a4S0",
+   "name": "Symbol Search / phone / Analyzer / Suggestions",
+   "page": "PaN"
+  },
+  {
+   "id": "a4S2",
+   "name": "Symbol Search / phone / Live dark / Exchange picker",
+   "page": "PaN"
+  },
+  {
+   "id": "a4S4",
+   "name": "Symbol Search / phone / Live light / Two exchanges",
+   "page": "PaN"
+  },
+  {
+   "id": "a4S6",
+   "name": "Symbol Search / phone / Analyzer / No exchange error",
+   "page": "PaN"
+  },
+  {
+   "id": "a4S8",
+   "name": "Symbol Search / phone / Live dark / Crypto broker / Suggestions",
+   "page": "PaN"
+  },
+  {
+   "id": "a4SA",
+   "name": "Search Results / phone / Live light / Paginated",
+   "page": "PaN"
+  },
+  {
+   "id": "a4SC",
+   "name": "Search Results / phone / Analyzer / Loading",
+   "page": "PaN"
+  },
+  {
+   "id": "a4SE",
+   "name": "Search Results / phone / Live dark / Session expired",
+   "page": "PaN"
+  },
+  {
+   "id": "a4SG",
+   "name": "Master Contract / phone / Live light / Downloading",
+   "page": "PaN"
+  },
+  {
+   "id": "a4SI",
+   "name": "Master Contract / phone / Analyzer / Timed out",
+   "page": "PaN"
+  },
+  {
+   "id": "a4SK",
+   "name": "Master Contract / phone / Live dark / Loading",
+   "page": "PaN"
+  }
+ ],
+ "notes": "Data family, tablet (PaH \"Tablet · Data\") and phone (PaN \"Mobile · Data\"). Finishing pass: 52 tablet boards and 52 phone boards, 104 in all. The 5 routes (/historify, /historify/charts, /search, /search results, /master-contract) appear in Live dark, Live light and Analyzer on both devices. Each route also has a crypto row (deltaexchange, CRYPTO, UTC clock) and the states row with all 22 desktop states, in the desktop's order and looks. Every board was checked by screenshot (overview at 0.5, regions at 1-2 where detail mattered). Lane check: both pages held only this job's boards, so there were no duplicates or leftovers to delete.\n\nSYNC (the relayed request to update to the latest main): tools/last-sync.txt reads 00414338 (synced 18 Dec 2026 11:02 IST by the harness; read as a file, git not run). recon/frontend-changes-2026-12-18-1100.md puts every frontend change of f10bd1c9 -> 00414338 in the Agent family. The Data sources (Historify.tsx, HistorifyCharts.tsx, Search.tsx, Token.tsx, MasterContract.tsx) are unchanged since 16 Dec, so nothing here needed redrawing for the sync. Nothing under openalgo was edited or run.\n\nLAYOUT\nTablet (PaH): 1024 wide, height fit-content, looks at lefts 0 / 1144 / 2288, each row 400 below the tallest board above it, each crypto row directly under its Indian row. Tops: Historify 0; crypto 1200; Charts 2380; crypto 3548; Symbol Search 4716; crypto 5896; Search Results 7064; crypto 8244; Master Contract 9412 (tallest about 894); crypto 10712. States row at 11892: 22 boards at lefts 0 to 24024 in steps of 1144 (Paginated is the tallest, about 1570).\nPhone (PaN): 390 wide, height fit-content. Route r sits at left r*1770 (Historify 0, Charts 1770, Symbol Search 3540, Search Results 5310, Master Contract 7080), with the looks at +0 / +510 / +1020. Indian boards at top 0. Crypto row at 2140, which is 600 below the tallest Indian board (Master Contract Analyzer, about 1534). States row at 4130, 600 below the tallest crypto board (about 1384): 22 boards at lefts 0 to 10710 in steps of 510. Everything lies between top 0 and about 6600, inside the 55000 limit.\n\nDESIGN DECISIONS AND DEPARTURES\n- Tablet: rail collapsed 56, top bar 48, panels padded 12, targets at least 36. Phone: status bar, 48 top bar, PhoneBottomBar (Menu current), targets at least 44, two- or three-line row lists, nothing scrolls sideways. The only exceptions are the chart pane toolbar and the 'Scrolling part' of the widget, which scroll horizontally as the widget does.\n- Historify: on tablet the Download Settings stay a 320 column beside the Symbols panel. On phone they become a disclosure, closed while symbols exist and open when the watchlist is empty (the 'No symbols in watchlist' line then sits below the 844 fold). The phone band stacks its figures ('38.6' over 'MB'). The tabs become Watch / Sched / Jobs / Export, and a pinned action bar holds Download All (n), or Clear Selection + Download Selected (n). The Create Schedule and Remove dialogs are FlowSheet dialogs on tablet and bottom sheets on phone.\n- Historify Charts: the app passes topbar={false} to openalgo-charts 2.7.5. resolveMobileMode('auto') treats any container 640 wide or less as compact, and compact mode hides the rail, top bar and status line. So the tablet 2 x 2 panes (484 wide) and the phone pane show no DrawingRail, the kept bottom bar (PhoneChartBottomBar Ca4Z) and a 45 'Draw' bar. With topbar off, the widget's compact footer has only Draw: the brief's Draw / Studies / Objects needs topbar on, so it is not drawn. The tablet single pane (968 wide) keeps the desktop chrome (DrawingRail, ChartBottomBar). On phone, 'grid' shows pane 0 only (Q9: the source has no phone layout rule for 2 x 2). The symbol picker is a Popover 320 on tablet and a bottom sheet with 56 rows on phone. The phone top bar has a back chevron (to Historify).\n- Symbol Search: tablet keeps one query row (520 | 240 | 160) and the F&O row at 36. Phone stacks every field at 44 and draws Instrument Type as three 44 check rows. The exchange picker is a Popover 288 on tablet and a bottom sheet titled 'Exchange' on phone (the source popover has no title; the sheet needs one for the close control).\n- Search Results: on tablet, Symbol and Broker Symbol (mono) are stacked in one 268 column, so all columns fit 968. The copy-format select is 336 wide, so 'EXCHANGE:SYMBOL (NSE:RELIANCE)' does not truncate. On phone each result is a three-line row: symbol + exchange tags; broker symbol + name; Token / Lot Size / Freeze Qty. The rows have 44 check and copy targets, and the toolbar takes three lines. Pagination uses the source wording ('Showing 1 to 25 of 214 results', 'Page 1 of 9', '25 per page').\n- Master Contract: tablet keeps the five-cell status strip and puts History beside Cache Health, with Exchange Statistics full width. Phone stacks everything, with Force Download and Reload Cache side by side at 44.\n\nCOMPONENTS: 5 new touch components (HistorifyTouch CaD9, HistorifyChartsTouch CaDE, SymbolSearchTouch CaDF, SearchResultsTouch CaDG, MasterContractTouch CaDH). Edited in place: DataShell Cc9U and DataGrid Cc9Y, plus the five page components (PageHistorify CcA3, PageHistorifyCharts CcAG, PageSymbolSearch CcAQ, PageSearchResults CcAT, PageMasterContract CcAU). Each page component now returns its touch component when device is tablet or phone, passing the same theme, market and state; the desktop default fold 900 becomes 768 (tablet) or 844 (phone). Every $id is kept and the desktop path is byte-for-byte as before. Fixes made after the screenshot review: CaDE Replay now uses the engine glyph 'replay' (it was a placeholder); CaDG's Broker Symbol sub line is now mono (subMono) and its copy-format select was widened from 272 to 336. Desktop was re-checked after the edits by screenshot (Search Results desktop Live dark c27N after the CcAT edit; Historify c23P and Master Contract c28Q): unchanged.\n\nLIBRARY GAPS (read-only; worked around locally, for library-fixes)\n- App Icon CaB has no 'step-back' or 'rewind'. The desktop PageHistorifyCharts CcAG uses iconName=\"step-back\" for Replay and draws a dashed placeholder. This is pre-existing and was left alone, because desktop must not change. The touch component uses the engine glyph 'replay' through Button and IconButton glyphName. Suggested fix: add lucide Rewind to CaB, or switch CcAG to glyphName=\"replay\".\n- PhoneChartBottomBar Ca4Z shows only 1D / 1Y; at 484 the widget also shows 1M / All.\n- Rail collapsed rows are 28 high (below the 36 tablet target); used as is, as in the other families.\n- ChartBottomBar Ca42 clips at 390, hence Ca4Z on phone.\n- AppShell has no broker prop, hence DataShell's own tablet top bar.\n\nKNOWN NITS (not fixed, visually nil)\n- HistorifyTouch CaD9 draws the dark interval chips (Export/Import '1m 93k') with text/surface instead of the ink/onInk tokens. The values are identical in Live dark and within 3% in light and Analyzer. Switch the tokens on the next edit of CaD9.\n\nPAPER NOTES\n- Key collision: sibling subtrees made by the same helper function without a key can be cross-wired by Paper's auto ids (SymbolSearchTouch panel headers showed StatusStrip text). Every helper output root now carries a unique key; use keys in every repeated helper.\n- create_artboard ignores left/top; boards were moved onto the lanes with one batched update_styles per page.\n- One earlier turn sent update_props and rename_nodes in parallel (both succeeded); every other Paper call was made one at a time.\n- Paper timed out 7 times in one spell (about 18 minutes, 12:15 to 12:33 IST). The rule (sleep 120, retry) was followed, and the interrupted write was verified not to have landed before it was retried."
+}

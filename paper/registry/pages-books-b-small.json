@@ -1,0 +1,527 @@
+{
+  "components": [
+    {
+      "id": "CcC5",
+      "name": "BooksBFrame",
+      "purpose": "New. The tablet and phone shell for the three Books B pages, which BooksShell Ca6A cannot draw. Tablet: 1024 wide, Rail Ca25 collapsed to 56, a local 48 top bar (page title, 'Jump to' field with Ctrl K, AccountControls touch with broker and avatar 'T'), the page body and StatusStrip compact. Phone: 390 wide, PhoneStatusBar, the Analyzer tape, a local 48 top bar (menu, title, mode plate, avatar 'T'), the page body and PhoneBottomBar. The overlay layer starts under the status bar and the 4px Analyzer tape, so the mode cue stays visible under scrims. Draws the dashed fold line (768 or 844).",
+      "props": "theme: 'dark' | 'light' | 'analyzer'; device: 'tablet' | 'phone'; current: string (rail item; the bottom bar marks Orderbook or Menu); title: string; broker: string; initial = 'T'; clock = '14:35'; height = 0 (0 grows with the page from 768 or 844; a number fixes it for dialog and sheet boards); fold = 0 (0 marks the viewport; null hides it); foldLift = -6 (label under the line); overlay?: JSX; children"
+    },
+    {
+      "id": "CcC6",
+      "name": "BooksBSheet",
+      "purpose": "New. A touch dialog (tablet, 36 controls and close) and a phone bottom sheet (grabber, 44 close, full-width 44 buttons, 34 safe area with the home indicator). Dialog Ca15 has a 24 close and no sheet form. Used for Order Filters, Trade Filters, Modify Order and Modify GTT below desktop.",
+      "props": "theme: 'dark' | 'light' | 'analyzer'; kind: 'dialog' | 'sheet'; title: string; tag?: string; tagMono?: boolean; width = 448 (dialog only); height = 0; closable = true; actions: { label, variant, state?, iconName? }[]; children"
+    },
+    {
+      "id": "Ca6I",
+      "name": "BooksBTable",
+      "purpose": "Edited in place, every $id kept, the desktop table unchanged. Adds the list layout: the same rows and cells reflowed into lines (thead hidden), as CSS would place them below 1024. Items can print the column word, lay a two-line cell flat, draw an icon cell as a labelled button, or take only the tags or only the buttons of an actions cell. aside places row actions at the right edge in a fixed-width column (kept empty on rows without actions), so line ends share one edge. Adds a second header line (sub) for stacked tablet columns and touch-size row actions.",
+      "props": "theme; columns: { label, width?, align?, sortable?, sort?, pad?, sub? }[]; rows; rowHeight = 48; header = true; state: 'rows' | 'empty' | 'loading' | 'error'; empty; emptyBody?; error; loadingRows = 6; fill = false; layout: 'table' | 'list' (new); lines: { left?, right?: (index | { i, label?, flat?, button?, part?: 'tags' | 'buttons' })[] }[] (new); aside: (index | { i, part? })[] (new); asideWidth = 0 (new); touch: 0 | 36 | 44 (new); pad = 12 (new); tiles = 4 (new; 2 on phone)"
+    },
+    {
+      "id": "Ca6N",
+      "name": "BooksBSummary",
+      "purpose": "Edited in place, $ids a to f kept, the desktop strip unchanged. Adds the phone cells layout: each count as a label over a 16 mono figure, cells sharing the row and wrapping only at spaces, the currency code last.",
+      "props": "theme; items: { label, value, tone? }[]; currency: string; loading: boolean; pad: number; layout: 'strip' | 'cells' (new)"
+    },
+    {
+      "id": "Ca6F",
+      "name": "BooksBFilters",
+      "purpose": "Edited in place, desktop Dialog $ids b to e and content $ids f to j kept. Order Filters and Trade Filters below desktop: a 448 BooksBSheet dialog on tablet (36 chips) and a bottom sheet on phone (44 chips), with Clear All and Done.",
+      "props": "theme; kind: 'orders' | 'trades'; market: 'indian' | 'crypto'; on: string[]; device: 'desktop' | 'tablet' | 'phone' (new)"
+    },
+    {
+      "id": "Ca6O",
+      "name": "PageOrderBook",
+      "purpose": "Edited in place; desktop output identical (BooksShell $id aA, page $id aB). Tablet: the Order Book table fits 952 with no sideways scroll by stacking Symbol over Exchange, Action over Type and Time over Order ID, with 36 Cancel and Modify squares. Phone: four-line rows with labelled 44 Cancel and Modify buttons on working rows, local 44 tabs with 44 icon actions, summary cells. GTT as three-line (tablet, fixed 80 action column) or five-line (phone) rows. Modify Order and Modify GTT as a touch dialog (tablet) or sheet (phone); confirms at 400 or 358 with touch buttons.",
+      "props": "theme: 'dark' | 'light' | 'analyzer'; device: 'desktop' | 'tablet' | 'phone'; market: 'indian' | 'crypto'; state: 'orders' | 'filters' | 'filtered-empty' | 'cancel-all' | 'modify' | 'modify-market' | 'modify-loading' | 'toast' | 'empty' | 'loading' | 'error' | 'gtt' | 'gtt-empty' | 'gtt-unsupported' | 'cancel-gtt' | 'modify-gtt' | 'modify-gtt-oco'; fold = 900 (desktop; tablet and phone mark their own viewport; null hides)"
+    },
+    {
+      "id": "Ca7N",
+      "name": "PageTradeBook",
+      "purpose": "Edited in place; desktop output identical (filter dot $id f restored). Tablet: every column fits at 44 rows with 36 targets. Phone: three-line rows (Symbol and Action, Trade Value; Exchange, Product, Qty, Price; Order ID, Time), 44 icon actions in the band, Trade Filters as a bottom sheet.",
+      "props": "theme: 'dark' | 'light' | 'analyzer'; device: 'desktop' | 'tablet' | 'phone'; market: 'indian' | 'crypto'; state: 'trades' | 'filters' | 'filtered' | 'filtered-empty' | 'empty' | 'loading' | 'error'; fold = 900"
+    },
+    {
+      "id": "Ca7O",
+      "name": "PageActionCenter",
+      "purpose": "Edited in place; desktop output identical (BooksShell $id L, page $id M). Tablet: two-line rows with expand, Approve and Reject (or expand and Delete) as 36 squares in a fixed 124 column, Sending and Status unclear tags at the end of the strategy line. Phone: four-line rows with 44 squares, 44 equal tabs, Approve All (n) as a full-width 44 primary row, summary cells, expanded details at 2 tiles per line. Delete Order? keeps Cancel enabled while deleting, as the source does.",
+      "props": "theme: 'dark' | 'light' | 'analyzer'; device: 'desktop' | 'tablet' | 'phone'; state: 'pending' | 'approved' | 'rejected' | 'all' | 'empty' | 'loading' | 'delete' | 'delete-busy' | 'toasts'; fold = 900"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "c2Q8",
+      "name": "Order Book / tablet / Live dark",
+      "page": "PaE"
+    },
+    {
+      "id": "c2RY",
+      "name": "Order Book / tablet / Live light",
+      "page": "PaE"
+    },
+    {
+      "id": "c2S1",
+      "name": "Order Book / tablet / Analyzer",
+      "page": "PaE"
+    },
+    {
+      "id": "c2S4",
+      "name": "Order Book / tablet / Live dark / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "c2S6",
+      "name": "Order Book / tablet / Live light / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "c2S8",
+      "name": "Order Book / tablet / Analyzer / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SA",
+      "name": "Trade Book / tablet / Live dark",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SC",
+      "name": "Trade Book / tablet / Live light",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SE",
+      "name": "Trade Book / tablet / Analyzer",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SG",
+      "name": "Trade Book / tablet / Live dark / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SI",
+      "name": "Trade Book / tablet / Live light / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SK",
+      "name": "Trade Book / tablet / Analyzer / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SM",
+      "name": "Action Center / tablet / Live dark",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SO",
+      "name": "Action Center / tablet / Live light",
+      "page": "PaE"
+    },
+    {
+      "id": "c2SQ",
+      "name": "Action Center / tablet / Analyzer",
+      "page": "PaE"
+    },
+    {
+      "id": "c2V3",
+      "name": "Order Book / tablet / Live dark / Order Filters",
+      "page": "PaE"
+    },
+    {
+      "id": "c2V5",
+      "name": "Order Book / tablet / Live light / Modify Order",
+      "page": "PaE"
+    },
+    {
+      "id": "c2V7",
+      "name": "Order Book / tablet / Analyzer / Modify Order, market",
+      "page": "PaE"
+    },
+    {
+      "id": "c2V9",
+      "name": "Order Book / tablet / Live dark / Modify Order, loading quotes",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VB",
+      "name": "Order Book / tablet / Live dark / Cancel All Orders?",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VD",
+      "name": "Order Book / tablet / Live light / Order cancelled toast",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VF",
+      "name": "Order Book / tablet / Live dark / Filtered, no match",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VH",
+      "name": "Order Book / tablet / Analyzer / Empty",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VJ",
+      "name": "Order Book / tablet / Live dark / Loading",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VL",
+      "name": "Order Book / tablet / Live light / Error",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VN",
+      "name": "Order Book / tablet / Live dark / GTT",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VP",
+      "name": "Order Book / tablet / Live light / GTT / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VR",
+      "name": "Order Book / tablet / Live dark / Cancel GTT?",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VT",
+      "name": "Order Book / tablet / Live dark / Modify GTT, Single",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VV",
+      "name": "Order Book / tablet / Analyzer / Modify GTT, OCO",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VX",
+      "name": "Trade Book / tablet / Live dark / Trade Filters",
+      "page": "PaE"
+    },
+    {
+      "id": "c2VZ",
+      "name": "Trade Book / tablet / Analyzer / Trade Filters / Crypto broker",
+      "page": "PaE"
+    },
+    {
+      "id": "c2W1",
+      "name": "Trade Book / tablet / Live light / Filtered",
+      "page": "PaE"
+    },
+    {
+      "id": "c2W3",
+      "name": "Trade Book / tablet / Live dark / Filtered, no match",
+      "page": "PaE"
+    },
+    {
+      "id": "c2W5",
+      "name": "Trade Book / tablet / Live light / Empty",
+      "page": "PaE"
+    },
+    {
+      "id": "c2W7",
+      "name": "Trade Book / tablet / Analyzer / Loading",
+      "page": "PaE"
+    },
+    {
+      "id": "c2W9",
+      "name": "Trade Book / tablet / Live dark / Error",
+      "page": "PaE"
+    },
+    {
+      "id": "c2TK",
+      "name": "Action Center / tablet / Live dark / All Orders",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WB",
+      "name": "Action Center / tablet / Live light / All Orders",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WD",
+      "name": "Action Center / tablet / Analyzer / All Orders",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WF",
+      "name": "Action Center / tablet / Live dark / Approved",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WH",
+      "name": "Action Center / tablet / Live dark / Rejected",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WJ",
+      "name": "Action Center / tablet / Live light / Empty",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WL",
+      "name": "Action Center / tablet / Live dark / Loading",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WN",
+      "name": "Action Center / tablet / Analyzer / Delete Order?",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WP",
+      "name": "Action Center / tablet / Live dark / Delete Order?, deleting",
+      "page": "PaE"
+    },
+    {
+      "id": "c2WR",
+      "name": "Action Center / tablet / Analyzer / Toasts",
+      "page": "PaE"
+    },
+    {
+      "id": "c2QP",
+      "name": "Order Book / phone / Live dark",
+      "page": "PaK"
+    },
+    {
+      "id": "c2SS",
+      "name": "Order Book / phone / Live light",
+      "page": "PaK"
+    },
+    {
+      "id": "c2SU",
+      "name": "Order Book / phone / Analyzer",
+      "page": "PaK"
+    },
+    {
+      "id": "c2SW",
+      "name": "Trade Book / phone / Live dark",
+      "page": "PaK"
+    },
+    {
+      "id": "c2SY",
+      "name": "Trade Book / phone / Live light",
+      "page": "PaK"
+    },
+    {
+      "id": "c2T0",
+      "name": "Trade Book / phone / Analyzer",
+      "page": "PaK"
+    },
+    {
+      "id": "c2T2",
+      "name": "Action Center / phone / Live dark",
+      "page": "PaK"
+    },
+    {
+      "id": "c2T4",
+      "name": "Action Center / phone / Live light",
+      "page": "PaK"
+    },
+    {
+      "id": "c2T6",
+      "name": "Action Center / phone / Analyzer",
+      "page": "PaK"
+    },
+    {
+      "id": "c2T8",
+      "name": "Order Book / phone / Live dark / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "c2TA",
+      "name": "Order Book / phone / Live light / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "c2TC",
+      "name": "Order Book / phone / Analyzer / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "c2TE",
+      "name": "Trade Book / phone / Live dark / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "c2TG",
+      "name": "Trade Book / phone / Live light / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "c2TI",
+      "name": "Trade Book / phone / Analyzer / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "c2WT",
+      "name": "Order Book / phone / Live dark / Order Filters",
+      "page": "PaK"
+    },
+    {
+      "id": "c2WV",
+      "name": "Order Book / phone / Live light / Modify Order",
+      "page": "PaK"
+    },
+    {
+      "id": "c2WX",
+      "name": "Order Book / phone / Analyzer / Modify Order, market",
+      "page": "PaK"
+    },
+    {
+      "id": "c2WZ",
+      "name": "Order Book / phone / Live dark / Modify Order, loading quotes",
+      "page": "PaK"
+    },
+    {
+      "id": "c2X1",
+      "name": "Order Book / phone / Live dark / Cancel All Orders?",
+      "page": "PaK"
+    },
+    {
+      "id": "c2X3",
+      "name": "Order Book / phone / Live light / Order cancelled toast",
+      "page": "PaK"
+    },
+    {
+      "id": "c2X5",
+      "name": "Order Book / phone / Live dark / Filtered, no match",
+      "page": "PaK"
+    },
+    {
+      "id": "c2X7",
+      "name": "Order Book / phone / Analyzer / Empty",
+      "page": "PaK"
+    },
+    {
+      "id": "c2X9",
+      "name": "Order Book / phone / Live dark / Loading",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XB",
+      "name": "Order Book / phone / Live light / Error",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XD",
+      "name": "Order Book / phone / Live dark / GTT",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XF",
+      "name": "Order Book / phone / Live light / GTT / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XH",
+      "name": "Order Book / phone / Live dark / Cancel GTT?",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XJ",
+      "name": "Order Book / phone / Live dark / Modify GTT, Single",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XL",
+      "name": "Order Book / phone / Analyzer / Modify GTT, OCO",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XN",
+      "name": "Trade Book / phone / Live dark / Trade Filters",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XP",
+      "name": "Trade Book / phone / Analyzer / Trade Filters / Crypto broker",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XR",
+      "name": "Trade Book / phone / Live light / Filtered",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XT",
+      "name": "Trade Book / phone / Live dark / Filtered, no match",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XV",
+      "name": "Trade Book / phone / Live light / Empty",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XX",
+      "name": "Trade Book / phone / Analyzer / Loading",
+      "page": "PaK"
+    },
+    {
+      "id": "c2XZ",
+      "name": "Trade Book / phone / Live dark / Error",
+      "page": "PaK"
+    },
+    {
+      "id": "c2TM",
+      "name": "Action Center / phone / Live dark / All Orders",
+      "page": "PaK"
+    },
+    {
+      "id": "c2Y1",
+      "name": "Action Center / phone / Live light / All Orders",
+      "page": "PaK"
+    },
+    {
+      "id": "c2Y3",
+      "name": "Action Center / phone / Analyzer / All Orders",
+      "page": "PaK"
+    },
+    {
+      "id": "c2Y5",
+      "name": "Action Center / phone / Live dark / Approved",
+      "page": "PaK"
+    },
+    {
+      "id": "c2Y7",
+      "name": "Action Center / phone / Live dark / Rejected",
+      "page": "PaK"
+    },
+    {
+      "id": "c2Y9",
+      "name": "Action Center / phone / Live light / Empty",
+      "page": "PaK"
+    },
+    {
+      "id": "c2YB",
+      "name": "Action Center / phone / Live dark / Loading",
+      "page": "PaK"
+    },
+    {
+      "id": "c2YD",
+      "name": "Action Center / phone / Analyzer / Delete Order?",
+      "page": "PaK"
+    },
+    {
+      "id": "c2YF",
+      "name": "Action Center / phone / Live dark / Delete Order?, deleting",
+      "page": "PaK"
+    },
+    {
+      "id": "c2YH",
+      "name": "Action Center / phone / Analyzer / Toasts",
+      "page": "PaK"
+    }
+  ],
+  "notes": "PROGRESS (the owner asked how much work is done). Counted with tools/progress.py at the end of this job, plus this job. The script printed 62 of 101 jobs and 4 of 21 small-screen families because it still listed this job as running.\n\n- This job, Books B on tablet and phone (Order Book, Trade Book, Action Center)\n  [####################] 100%\n  94 of 94 boards are placed and screenshot-checked: 47 tablet and 47 phone.\n  There are 2 new components, and 6 family components were edited in place with every $id kept.\n- Books B on all devices\n  [####################] 100%\n  139 boards: 45 desktop, 47 tablet and 47 phone.\n- Other pages, tablet and phone\n  [#####...............] 24%\n  5 of 21 families: public site, sign-in, scalping, agent and books B. Options A and python are running now.\n- Other pages, desktop\n  [##################..] 90%\n  19 of 21 families.\n- Other pages, review\n  [###.................] 14%\n  3 of 21 families.\n- Overall design in Paper\n  [############........] 62%\n  63 of 101 design jobs once this job is counted.\n- Foundations, the component library, the /trading first pass and the page briefs are at 100%. The /trading second pass is at 71% (5 of 7 jobs).\n- Code on the openalgov3 branch has not started. It waits for the owner's go-ahead.\n\nPAPER\n- paper_timeouts = 0 and paper_down = false.\n- get_basic_info was called once on PaE and once on PaK, and both pages were empty then. It was never called on Pa2 or Pa8, and get_tree_summary and get_children were not used.\n- Two slips: twice, a create_artboard and its write_jsx went out together. The first time the guessed id failed ('Node not found') and was redone one call at a time. The second time both calls succeeded. Every other call was made one at a time.\n- finish_working_on_nodes released all 94 boards.\n- Nothing under openalgo was edited or run. No library component and no token was changed.\n\nLAYOUT\nTablet, page PaE (Tablet · Home and Books):\n- Every board is 1024 wide, with Rail collapsed to 56, padding 0 and height fit-content. Boards that run past 768 carry a dashed 'Fold 768' line.\n- Looks sit at left 0 (Live dark), 1144 (Live light) and 2288 (Analyzer).\n\n| Row | Top |\n| --- | --- |\n| Order Book | 60000 |\n| Order Book / Crypto broker | 61168 |\n| Trade Book | 62336 |\n| Trade Book / Crypto broker | 63504 |\n| Action Center (Pending) | 64672 |\n| States | 65840 |\n\n- The states row holds 32 boards at left n*1144 (0 to 35464): Order Book 15, then Trade Book 7 (from 17160), then Action Center 10 (from 25168).\n- The tallest board is Action Center All Orders, at about 1785, so the family ends near 67625.\n\nPhone, page PaK (Mobile · Home and Books):\n- Every board is 390 wide. PhoneStatusBar and the 48 top bar sit at the top, PhoneBottomBar (56 plus a 34 safe area) at the bottom. Height is fit-content, with a 'Fold 844' line.\n- Each route starts at left r*1770: Order Book 0, Trade Book 1770, Action Center 3540. Looks sit at +0, +510 and +1020.\n- The Indian row is at top 60000. Its tallest board is Action Center Pending at 1086.\n- The second row is at top 61686, 600 below that. It holds:\n  - Order Book crypto at 0, 510 and 1020;\n  - Trade Book crypto at 1770, 2280 and 2790;\n  - the 32 states at left 3540 + n*510 (3540 to 19350): Order Book 15, Trade Book 7, Action Center 10.\n- The tallest state is Action Center All Orders at 2935, so the family ends near 64621.\n\nOn both pages:\n- No board sits above 60000 or below 115000.\n- Each board holds exactly one page instance.\n- The main rows are drawn in all three looks, and All Orders is in all three looks on both devices. The other states are spread across the looks, as on desktop.\n- GTT 'not supported' boards are Live only, because the Analyzer GTT tab reads the Sandbox GTT book (desktop correction).\n\nHOW EACH PAGE REFLOWS. The rows and cells are the same as on desktop. CSS moves them; there is never a second list.\n\nOrder Book:\n- Tablet: a real table that fits 952 with no sideways scroll.\n  - Symbol over Exchange, Action over Type, and Time over Order ID each stack as a pair under a two-line header.\n  - Qty is 48, Price 88, Trigger 80, Product 76 and Status 120.\n  - Cancel and Modify are 64 columns holding 36 squares. Rows are 56.\n  - Crypto drops Product and gives Price and Trigger 104 each.\n- Phone: four-line rows.\n  - Line 1: Symbol and Action, with Price at the end.\n  - Line 2: Exchange, Type, Product and 'Qty n', with 'Trigger n' at the end.\n  - Line 3: Status and Time, with Order ID at the end.\n  - Line 4: Cancel and Modify as labelled 44 buttons, on working rows only (as screen-phone.json).\n  - The band holds the description and Cancel All at 44.\n  - The tab band holds local 44 tabs (Orders, GTT) and 44 icon buttons for Filters (accent dot when a filter is on), Refresh and Export.\n- GTT on tablet: three-line rows. Modify and Cancel are 36 squares in a fixed 80 column, so every line end shares one edge.\n- GTT on phone: five lines, then labelled 44 Modify and Cancel buttons.\n\nTrade Book:\n- Tablet: a plain table at 44 rows where every column fits.\n- Phone: three lines.\n  - Symbol and Action, with Trade Value at the end.\n  - Exchange, Product and 'Qty n', with 'Price n' at the end.\n  - Order ID, with Time at the end.\n\nAction Center:\n- Tablet: two-line rows.\n  - Expand, Approve and Reject (or expand and Delete) are 36 squares in a fixed 124 column.\n  - The Sending and Status unclear tags sit at the end of line 2.\n- Phone: four-line rows.\n  - The tags sit at the end of line 3 and the 44 squares at the end of line 4.\n  - There are 4 equal 44 tabs.\n  - 'Approve All (3)' is a full-width 44 primary row under the tabs. It is still the page's one primary action.\n- Pending rows keep exactly 3 buttons; approved rows keep exactly 2.\n- Expanded details show 4 tiles per line on tablet and 2 on phone, and basket pairs follow the same split.\n\nDialogs, sheets and toasts:\n- Tablet keeps centred dialogs with 36 targets: Modify Order 560, Modify GTT 600, Filters 448 and confirms 400.\n- Phone uses bottom sheets for Order Filters, Trade Filters, Modify Order and Modify GTT.\n- Phone confirms (Cancel All Orders?, Cancel GTT?, Delete Order?) are centred 358 dialogs with 44 buttons, because the source uses AlertDialog.\n- The scrim starts under the status bar and the Analyzer tape.\n- Toasts sit at top 64, right 64 on tablet, and centred at top 16 on phone.\n\nThe summary is a strip on tablet and wrapped cells on phone.\n\nDESKTOP CHECK. After the last component edit I re-screenshotted a13S (Order Book dark), a1L7 (Action Center dark) and a1L0 (Trade Book dark). They are unchanged.\n\nDRAWN LOCALLY (library components are read-only to me):\n1. BooksBFrame CcC5:\n   - BooksShell Ca6A has no 1024 or 390 width.\n   - TopBar has no broker or initial prop, so the tablet top bar is a local copy.\n   - PhoneTopBar has no initial prop, so the phone top bar is a local copy (menu, title, mode plate, avatar 'T').\n2. BooksBSheet CcC6: Dialog Ca15 has a 24 close and no sheet form.\n3. Local 44 tabs on phone, because Tabs Ca1J stops at 40.\n4. The Modify GTT body below desktop: ModifyGttDialog Ca5R is a fixed 600 with 24 and 32 targets.\n5. The phone Modify Order body: quotes as two columns of label and value, and fields as a 104 label beside a 44 Input.\n6. The labelled phone row buttons are Button CaS (outline and danger-outline, 44).\n\nFOR OTHER OWNERS (I only report these):\n- Rail Ca25, collapsed: rows are 28 tall, below the 36 tablet target, and it clips with a scroll thumb at 768.\n- PhoneTopBar needs an initial prop.\n- Tabs Ca1J needs a 44 size and a warning-toned count.\n- Dialog Ca15 needs a 36 or 44 close and a sheet variant.\n- ModifyGttDialog Ca5R needs width and control-size props.\n- BooksShell Ca6A has no tablet width.\n\nDEPARTURES NEW IN THIS STAGE (desktop A to N still stand):\nO. Tablet Order Book stacks columns in pairs instead of the brief's pinned Symbol column with sideways scroll. There is no sideways scroll or pinching anywhere.\nP. Phone Cancel and Modify (Order Book and GTT) are labelled 44 buttons, using the column header words (the data-label pattern). Action Center row actions stay icon-only, because the source gives them no words: ActionCenter.tsx:691-725 has no aria-label.\nQ. The Action Center 'Sending' and 'Status unclear' tags leave the button line and sit at the end of the strategy line, so the buttons keep one right edge. It is the same element, moved by CSS (order, or display: contents on the cell).\nR. On phone, Approve All gets its own full-width row. Refresh and Toggle Order Mode become 44 icon buttons in the band.\nS. On phone Order Book, Filters, Refresh and Export become 44 icon buttons beside the tabs, while Cancel All stays a labelled danger-outline button in the band. Trade Book does the same in its band.\nT. The fold label sits under the fold line at the right edge. On boards whose content runs just past the fold, it can overlap a right-hand figure. It is an annotation only.\nU. Trade Book filtered-empty, loading and error now have tablet and phone boards. On desktop they were props without boards (departure N).\n\nLABELS. Every word comes from the desktop components, which were checked against OrderBook.tsx, GttTab.tsx, TradeBook.tsx, ActionCenter.tsx and the server messages. Small screens add no new words: the phone row buttons reuse the column words 'Cancel' and 'Modify'. In the Delete Order? dialog, Cancel stays enabled while deleting, because the source disables only the action (ActionCenter.tsx:851).\n\nOPEN QUESTIONS (desktop 1 to 12 carry over). New ones:\n13. Action Center row actions have no words in the source, so they are icon-only 44 squares on phone. Should they get aria-labels such as 'Approve order', 'Reject order' and 'Delete order'?\n14. Is the full-width Approve All row on phone right as the one primary action?\n15. Stacked tablet columns, or the brief's pinned column with scroll?\n16. Should tablet Rail rows move to 36 (a library fix)?\n17. Should phone Cancel All stay in the band at 44, or move into a menu?",
+  "paper_down": false,
+  "paper_timeouts": 0
+}

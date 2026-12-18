@@ -1,0 +1,97 @@
+{
+  "components": [
+    {
+      "id": "Ca59",
+      "name": "PublicHeader",
+      "purpose": "The marketing header that only / and /faq draw (they keep their own frame, not the AppShell). 56 high, canvas ground, bottom hairline (dashed in Analyzer), 48 gutter. Left: logo placeholder (24 ink square with an onInk diamond, the Rail's mark) and the wordmark OpenAlgo. Links in source order for each page; the current link is in text colour with a 2px accent underline, the rest text2. Right: one primary 32 Button Download and an IconButton 32 theme toggle (sun in dark, moon in light, disabled at 50% in Analyzer because toggleMode does nothing outside live mode). Below desktop the links fold into a menu IconButton (layout to be drawn with tablet and phone).",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; page?: 'home' | 'faq'; device?: 'desktop' | 'tablet' | 'phone' }"
+    },
+    {
+      "id": "Ca5A",
+      "name": "PublicFooter",
+      "purpose": "The shared Footer of / and /faq, as one 56 row on canvas with a top hairline. Left: Copyright 2026 | www.openalgo.in (underlined) | Open Source Algo Platform for Everyone. Right: version Tag (mono, neutral soft, from /auth/app-info), an optional sessions tag, a separator, then the four social links as text (GitHub, Discord, X, YouTube) instead of brand icons, as StatusStrip does.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; version?: string; sessions?: number; device?: 'desktop' | 'tablet' | 'phone' }"
+    },
+    {
+      "id": "Ca5E",
+      "name": "PageHome",
+      "purpose": "Route / (pages/Home.tsx). Full width, left aligned, 48 gutter. Analyzer draft tape, PublicHeader page=home. Hero split at 720: New Here / Learn Free on Open Varsity, 13 Courses pill, two-line H1 at 48 (Your Personal / Trading Platform in text2), the audience line, the summary, then Login (primary 44) and Download (outline 44); beside it the Integrates With list as a 4 x 4 grid of the 16 integrations on hairlines. One platform, many desks: section head (micro label, 30 title, lede) and six desks in a 3 x 2 grid of 480 tiles (icon box, 18 title, 14 text). Made for AI: section head and two 720 tiles (icon box, 24 title, micro kicker, description, three neutral Tags). PublicFooter. Optional fold line.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'default'; fold?: number | null; version?: string }"
+    },
+    {
+      "id": "Ca5K",
+      "name": "PageFaq",
+      "purpose": "Route /faq (pages/Faq.tsx). Analyzer draft tape, PublicHeader page=faq. Title band (Frequently Asked Questions at 48 and the subtitle). The four categories as a 2 x 2 grid on hairlines (General | Costs & Security, Features & Integration | Licensing & Usage), each a 18 title with its description, then accordion rows (56 high, 16/24 question, chevron). An open row gets a 2px accent left rule, chevron-up and the answer in 16/24 text2. All questions and answers are copied verbatim. Need More Help?: three tiles (Documentation, Discord Community, GitHub) with outline 32 Buttons Read Docs, Join Discord, View GitHub. PublicFooter. All 15 questions sit above the 900 fold.",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'default' | 'answer-open'; openQuestion?: string; fold?: number | null; version?: string }"
+    },
+    {
+      "id": "Ca5T",
+      "name": "PageDownload",
+      "purpose": "Route /download (pages/Download.tsx). No header, footer, navigation or theme toggle, as the source has none. Analyzer draft tape. Title band: Download OpenAlgo at 48 (OpenAlgo in text2), the four anchor buttons (outline 32) and the intro on the right. OpenAlgo Desktop in two 720 columns: left the name with v1.0.5 and AGPL-3.0 Tags, Release notes, description, the Windows | macOS | Linux Tabs over a download table (Platform, Version, Download; the first row's button is the page's one primary), Good to know and the SHA256SUMS.txt line; right the Works like OpenAlgo web, Built in and Safety lists. Before you use a companion app as a canvas band with its four numbered steps. Then the three companions in 480 columns (FastScalper Desktop with its own OS tabs, Chrome Plugin, Excel Add-in): head, download table with secondary 28 buttons, feature lists, Requirements, How to install and Good to know. All strings verbatim. States: default (Windows), macos, linux (both tabbed cards follow it).",
+      "props": "{ theme?: 'dark' | 'light' | 'analyzer'; device?: 'desktop' | 'tablet' | 'phone'; state?: 'default' | 'macos' | 'linux'; fold?: number | null }"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "aT4",
+      "name": "Home / desktop / Live dark",
+      "page": "Pa7"
+    },
+    {
+      "id": "aT6",
+      "name": "Home / desktop / Live light",
+      "page": "Pa7"
+    },
+    {
+      "id": "aT8",
+      "name": "Home / desktop / Analyzer",
+      "page": "Pa7"
+    },
+    {
+      "id": "aTV",
+      "name": "FAQ / desktop / Live dark",
+      "page": "Pa7"
+    },
+    {
+      "id": "aUC",
+      "name": "FAQ / desktop / Live light",
+      "page": "Pa7"
+    },
+    {
+      "id": "aUD",
+      "name": "FAQ / desktop / Analyzer",
+      "page": "Pa7"
+    },
+    {
+      "id": "aUY",
+      "name": "Download / desktop / Live dark",
+      "page": "Pa7"
+    },
+    {
+      "id": "aVQ",
+      "name": "Download / desktop / Live light",
+      "page": "Pa7"
+    },
+    {
+      "id": "aVR",
+      "name": "Download / desktop / Analyzer",
+      "page": "Pa7"
+    },
+    {
+      "id": "aWC",
+      "name": "FAQ / desktop / Live dark / Answer open",
+      "page": "Pa7"
+    },
+    {
+      "id": "aWD",
+      "name": "Download / desktop / Live light / macOS tab",
+      "page": "Pa7"
+    },
+    {
+      "id": "aWE",
+      "name": "Download / desktop / Analyzer / Linux tab",
+      "page": "Pa7"
+    }
+  ],
+  "notes": "Paper link: https://app.paper.design/file/01M9ZQK67DPVAG0T5M81QT0ZKG/Pa7 (file \"OpenAlgo v3 design system\", page Desktop · Public and sign-in). Paper answered every call in this run; no timeouts.\n\nLayout on Pa7 (lefts 0, 1560, 3120 = Live dark, Live light, Analyzer; every board 1440 wide, padding 0, height fit-content; each row starts 400 below the tallest board above it):\n- Row 1, Home: top 0. Heights 1715, 1715, 1719 (Analyzer adds the 4px tape).\n- Row 2, FAQ: top 2119. Heights 1276, 1276, 1280.\n- Row 3, Download: top 3799. Heights 2400, 2400, 2404.\n- States row: top 6603. FAQ Live dark Answer open (What is OpenAlgo? open, about 1420), Download Live light macOS tab (2400), Download Analyzer Linux tab (2404). The lowest board ends near 9010, well above 55000; nothing above top 0 was touched.\n- No crypto row: none of the three pages branches on market or broker type, so the market prop is left off all five components.\n\nChecks: every board screenshotted. Overviews at 0.5, then scale 1 regions of the header, the first fold, the hero, the desks, the FAQ grid, the open answer, every download table (all three OS tabs) and the footer. Fixes made along the way: Home hero, section heads and desk tiles tightened so the desk titles reach the 900 fold; FAQ title band and category heads tightened so all 15 questions are above the fold, subtitle widened to one line, the shorter list closed with a bottom rule; Download page inset set to 40 and the download cells widened (Download AppImage at 28 needs 164) so no button overlaps the Version column.\n\nLibrary use (read only, nothing in the library was changed, no token changed): Button CaS, IconButton Ca1D, Icon CaB, Tag CaT, Tabs Ca1J. The draft tape hatch helper is copied from AppShell Ca39 (an explicit svg path; svg patterns with var() do not render).\n\nLocal drawings (not library components):\n- Logo placeholder in PublicHeader: the Rail's 24 ink square with an onInk diamond. The real OpenAlgo logo asset is not in the library.\n- Three icons drawn as local svg paths because the curated Icon set lacks them, paths from icons/lucide-all-icon-nodes.json at the Icon stroke: log-in (Home Login button), message-circle (FAQ Discord tile), github (FAQ GitHub tile).\n- Footer social icons (GitHub, Discord, X, YouTube brand glyphs) replaced by text links, the StatusStrip precedent; no brand glyphs exist in the library.\n- FAQ accordion rows and category panels drawn locally: the library has no Accordion, and SectionPanel Ca29 is a boxed panel where this page uses a full-width hairline grid.\n- Download tables drawn locally as flex rows (raised 32 header band with micro labels, 44 rows, grid-colour row rules) because each row ends in a Button. DataTable Ca2Z was not checked for a button cell; a reviewer may swap it in if it takes one.\n- List blocks (4px text3 bullets, mono step numbers) drawn locally.\n- Integrations grid, desk tiles and AI tiles drawn locally on hairlines.\n- Fold annotation: a 1px dashed text3 line at the fold prop and a mono label Fold 900. This is board chrome, not product UI.\n\nDepartures from today's layout (reviewer decisions):\n- Full width and left aligned everywhere; today the pages are centred in max-width columns (Home: max-w-4xl hero, max-w-3xl section heads, max-w-6xl card grids; FAQ: max-w-4xl; Download: max-w-4xl) with centred headings.\n- Colour removed from the copy: Home's amber New Here, the emerald, purple and primary-coloured words and icon tints, and Download's primary-coloured OpenAlgo in the H1, all become text or text2. Accent appears only on the current header link, the current OS tab and the open FAQ row's left rule.\n- Home: the New Here - Learn Free... hyphen separator becomes a pill with a divider; the second H1 line is text2; the Integrates With list moves from a centred row under the hero into a 4 x 4 grid beside the hero copy; desks and AI cards lose their card borders for a hairline grid.\n- FAQ: the four category cards, stacked in one column today, become a 2 x 2 hairline grid in source order; the open row gains an accent left rule (today only the chevron turns).\n- Download: the cards become full-width bands and columns. OpenAlgo Desktop's feature lists move to a right column beside the download table; in each companion the download table moves above the feature lists (today sections, requirements and install steps come before the table). Today every download button is the default primary Button; here only the first row of OpenAlgo Desktop's current tab is primary, the rest are secondary, so the page has one primary action. The OS tabs lose their Monitor, Apple and Linux circle icons because Tabs Ca1J has no icon slot; labels are unchanged. Before you use a companion app is a canvas band, not a dashed-border card. The page inset is 40, not 48, so three 480 columns keep a 400 measure for their tables.\n- Download keeps no header or footer, matching the source; a reviewer may decide to give it the PublicHeader.\n- Analyzer on public pages: tape, dashed hairlines and the disabled theme toggle only. No mode plate, because the public header has none today.\n- PageTemplatesSheet and LayoutFrameSheet were not reused: they are app-shell templates and these pages keep their own frame.\n\nUnconfirmed or adjusted labels:\n- Footer link X: the source's aria-label is X (Twitter) and its title Follow us on X; the board shows the short X.\n- Fold 900: annotation, not product copy.\n- Theme toggle in Analyzer: drawn disabled from themeStore behaviour (toggleMode returns outside live mode); the public header has no disabled styling today, so how it looks disabled is a design choice.\n- Copy that keeps a spaced hyphen in the source is kept verbatim.\n- Home's audience line, the section ledes and the desk and AI texts are verbatim from Home.tsx; the Options trading platform desk text uses tools.length, drawn as 20 from lib/tools.ts.\n\nNot drawn yet: tablet and phone layouts (the device prop is there; below desktop the header shows a menu IconButton), the header menu drawer below 1024, and hover or focus states.\n\nHousekeeping: PublicHeader imports Icon CaB without using it; harmless, can be removed on the next edit."
+}

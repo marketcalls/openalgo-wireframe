@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "id": "Ca4V",
+      "name": "TradingDesktop",
+      "purpose": "The whole trading terminal at 1440 x 900, a pure function of props. Built from the library: Analyzer draft tape (4px hatch, Analyzer only, the chart gives up the 4px), TerminalToolbar 40 (icon-only, fits 1440), DrawingRail 42, ChartPane (RELIANCE NSE 5m with legend, quick entry, EMA 20 and EMA 50 rows, volume, position line, pending order line), ChartBottomBar 28, a right panel (Watchlist 320 or Alerts 340), RightRail 42 and Dock (open 232 on Positions with the P&L strip, or collapsed 28). Chart width is 1036 with the Watchlist and 1016 with Alerts. Scenarios: default (Watchlist Core with RELIANCE current, dock open, crosshair on); order (dock collapsed, PlaceOrderDialog buy RELIANCE LIMIT with quote header and market depth over the theme scrim); draw (Lines flyout open with Trend Line held, a selected trend line on candle lows with its DrawingStyleBar above it, Alerts panel with the RELIANCE crossing 1,556.50 alert and its line on the chart, RSI subpane, dock collapsed).",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; scenario?: 'default'|'order'|'draw' = 'default'"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "aQ7",
+      "name": "Trading / Desktop 1440 / Default / Live dark",
+      "page": "Pa3"
+    },
+    {
+      "id": "aQ9",
+      "name": "Trading / Desktop 1440 / Default / Live light",
+      "page": "Pa3"
+    },
+    {
+      "id": "aQB",
+      "name": "Trading / Desktop 1440 / Default / Analyzer",
+      "page": "Pa3"
+    },
+    {
+      "id": "aQD",
+      "name": "Trading / Desktop 1440 / Place order / Live dark",
+      "page": "Pa3"
+    },
+    {
+      "id": "aQF",
+      "name": "Trading / Desktop 1440 / Place order / Live light",
+      "page": "Pa3"
+    },
+    {
+      "id": "aQH",
+      "name": "Trading / Desktop 1440 / Place order / Analyzer",
+      "page": "Pa3"
+    },
+    {
+      "id": "aQJ",
+      "name": "Trading / Desktop 1440 / Draw and alert / Live dark",
+      "page": "Pa3"
+    },
+    {
+      "id": "aQL",
+      "name": "Trading / Desktop 1440 / Draw and alert / Live light",
+      "page": "Pa3"
+    },
+    {
+      "id": "aQN",
+      "name": "Trading / Desktop 1440 / Draw and alert / Analyzer",
+      "page": "Pa3"
+    }
+  ],
+  "notes": "Paper link: https://app.paper.design/file/01M9ZQK67DPVAG0T5M81QT0ZKG/Pa3 (file \"OpenAlgo v3 design system\", page Desktop). Paper Desktop check after the restart: PASS. get_basic_info answered normally, and every create, write, update and screenshot call in this run worked with no timeouts.\n\nLayout: nine 1440 x 900 boards, padding 0, overflow hidden, one TradingDesktop instance each. Lefts are 0 (Live dark), 1560 (Live light) and 3120 (Analyzer). Tops are 0 (Default), 1100 (Place order) and 2200 (Draw and alert). Main row height = 900 - tape (4 in Analyzer) - 40 - dock (232 or 28). Chart height = main row - 28, which gives 600 in A (596 Analyzer) and 804 in B and C (800 Analyzer). Each hairline belongs to one part only: the toolbar draws its bottom, the rail its right, the panel its left, the right rail its left, the bottom bar its top, the dock its top. Every board was checked with a screenshot at scale 1. These were checked at scale 2: both toolbar halves, the legend, the watchlist top and bottom, the dock, the dialog, the flyout, the style bar, the Alerts panel, the RSI legend and the Analyzer anchors. Nothing is clipped or wrapped, text is 12px or larger, and figures are in mono and right-aligned. Accent marks only the held tool, the current watchlist row, the open right-rail button, the active tab, the selected flyout item, the extend toggle and the selected drawing's anchors.\n\nParts drawn locally instead of a library component (no library component was edited):\n1. Watchlist (instead of WatchlistPanel Ca2T). At 320 the library panel leaves a 67px symbol column, so 6 of the 15 symbols were cut off and no exchange tags showed. The app's own minimum width for three columns is 342 (96+16+16+70+62+58+4*6), above the 320 the brief sets. So the local list shows the app's two default columns (Last and Chg%, FIRST_DEFAULT_COLUMNS). It is built from PanelShell, IconButton, Glyph and Tag: the \"Core\" list menu, plus, more, a 28px column header and 15 rows of 28px. RELIANCE is the current row, shown with the pressed ground and a 2px accent rule. An exchange tag appears only where it fits (NIFTY, BANKNIFTY and the plain NSE names). The long F&O, MCX and CDS symbols show without a tag so that every symbol shows in full.\n2. Alerts panel (instead of AlertsPanel Ca3F). The library panel has a fixed list with no 1,556.50 alert. The local panel is built from PanelShell, Tabs (Alerts 5, Log 3), Input (Search alerts), SelectTrigger (Sort: Status), Tag and IconButton. Five rows in the app's Status sort: RELIANCE crossing 1,556.50 and Stop level 1,520.00 (Active), Resistance break 1,540.00 (Fired 13:03, where the chart crosses 1,540 in the 13:00 bar), Round number 1,600.00 (Stopped), Gap fill 1,526.40 (Expired). An Active alert keeps its line on the chart and a fired or expired one loses it (terminal.ts attachAlerts, spentLines hide), so the two Active levels are the two alert lines on the pane: 1,556.50 from ChartCanvas, 1,520.00 drawn locally in the pane overlay in the canvas's alert style (its tag sits exactly over the 1,520.00 scale label). The symbol and figures inside a title are set in mono. Text and box edges in the panel share the title's 12px inset. The app would write the automatic title as \"RELIANCE crossing 1556.5\"; 1,556.50 keeps the figure rules. 3. RSI legend. A surface patch with StudyLegendRow \"RSI 14 close 75.65\" covers ChartCanvas's own label so the study row matches the EMA rows. The value is the RSI of the series ChartCanvas draws (75.65): the sample 61.42 contradicted the line, which ends above the 70 band. Put 61.42 back only when ChartCanvas can draw an RSI that ends there. 4. Selected trend line and anchors. ChartCanvas cannot draw drawings, so the line is a local svg in the ChartPane overlay slot. It copies the canvas's series and price mapping (seed 11, 92 bars, the same padding) so that both anchors sit exactly on candle lows: bar 28 and bar 89, the lower hull, so no bar crosses the extended line. It is 2px in the text colour, so it is not mistaken for the buy-coloured position line, and is extended right to the price scale. The anchors are surface circles with an accent ring. The DrawingStyleBar is centred over the drawing and sits 10px above it, the same placement rule as the app. Its name, \"Trend Line\", is the tool name the app uses (drawingToolName), which matches the flyout.\n5. Draft tape. A 4px accent hatch drawn as an explicit svg path, copied from AppShell Ca39, because svg patterns using var() do not render.\n\nChoices to confirm:\n- One-Click is off in both the toolbar and the quick entry. The library defaults disagree: ChartPane defaults to on and TerminalToolbar to off.\n- The indicator count is 2 in A and B and 3 in C, because of the RSI.\n- The crosshair is on only in A. In B and C the pointer is on the dialog or the flyout.\n- The Lines flyout uses the app's placement: right of the rail button, aligned to its top, 6px gap.\n- The style bar and the flyout do not overlap: the bar starts near x 465 and the flyout ends near x 287.\n\nNot quite right:\n- The pending SELL LIMIT line at 1,552.00 runs behind the legend's study rows at the left edge. This happens inside ChartPane and ChartCanvas.\n- In C, the canvas's \"Alert\" line label at the left edge is hidden under the legend and the Lines flyout. The 1,556.50 tag on the price scale and the dotted line are visible.\n- The resize grips on PanelShell and Dock show at rest, as the library draws them by default.\n- The order dialog's quote header uses the dialog's own sample data, which matches the chart (1,543.25, +16.85, +1.10%).\n\nAnother designer's boards are also on Pa3: the 1920 desktop boards at tops 3400 and 4680, and component Ca4U TradingDesktopWide. I did not touch them, and my boards (tops 0 to 3100) do not overlap them.\n\nReview pass (design director, 17 Dec): the pane legend now follows lib/trading/legend.ts. It reads one bar: the crosshair bar in Default (bar 40, 10:20, where ChartCanvas puts the crosshair: O 1,522.99 H 1,523.77 L 1,522.73 C 1,523.75 V 56,927, EMA 20 1,516.90, EMA 50 1,514.56) and the latest bar in Place order and Draw and alert (spec bar values, V 58,164). The change is that bar's close against the close before it (+0.86 (+0.06%) and +0.63 (+0.04%)), not the day change, and V is the bar's volume, not the day's 48.21L; both from the canvas's own series. The day change stays where the app shows it: the watchlist row and the order ticket's quote header. Still open (library owners): ChartCanvas top clearance is 64px but the legend block is about 115px, so the 1,552.00 order line runs behind the study rows; ChartCanvas has no RSI target and no RSI value scale; ChartPane and PaneLegend default to the day change and day volume in the legend; PanelShell and Dock draw their resize grips at rest while the app shows them only on hover or focus (Dock has no prop to hide it); PlaceOrderDialog prefills a LIMIT price with the bid (1,543.20) where the app prefills the LTP rounded to tick (1,543.25); in Analyzer the info token equals the accent, so the Active alert dots read as accent."
+}
