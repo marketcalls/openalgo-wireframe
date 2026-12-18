@@ -1,0 +1,789 @@
+{
+  "components": [
+    {
+      "id": "Cc9T",
+      "name": "AlertsShell",
+      "purpose": "App frame for every alerts page. Desktop 1440 unchanged. EDITED IN THIS JOB: the AppShell import is gone (AppShell and PhoneTopBar draw no avatar initial), the phone branch is drawn locally: PhoneStatusBar Ca55 (14:35), Analyzer tape, a 48 top bar (menu IconButton 44, title, AccountControls touch with initial T, no broker or switches), body, then PhoneBottomBar Ca33 with Menu current. Tablet 1024: Rail collapsed 56 with a run-on column when the board grows, top bar padding 0 4 0 16, title block min 200, Jump to 36, AccountControls touch. New height -1: the board grows with the page (never shorter than one screen). On a phone board drawn whole, the Fold mark is drawn before the bottom bar so its label passes under the bar instead of over the Menu label; one-screen boards keep the mark on top. Review 18 Dec: the fold mark hangs off the main column and passes under the status strip (desktop, tablet) as it passes under the phone bottom bar; on pages drawn taller than one screen its label sits on the line.",
+      "props": "theme dark|light|analyzer; device desktop|tablet|phone; current='alerts'; title; breadcrumb (' / ' separated); broker='zerodha'; initial='T'; width (0 = 1440 / 1024 / 390); height (0 = one viewport 900 / 768 / 844; -1 grows with the page); fold number|null; overlay node (whole frame: scrim and dialog, or toast lane); children"
+    },
+    {
+      "id": "Cc9V",
+      "name": "AlertsPageBand",
+      "purpose": "Description and actions band at the top of each page. EDITED: on phone the band stacks (description, then the actions as a full-width column, gap 8, stack padding-top 4); tablet and desktop keep one row.",
+      "props": "theme; device desktop|tablet|phone; stack boolean; lead node; children (description); actions node"
+    },
+    {
+      "id": "Cc9W",
+      "name": "AlertChannelCell",
+      "purpose": "One channel on /alerts (name, status tag, switch, detail line, Send test, setup link). EDITED: control height phone 44, tablet 36, desktop 32; switch hit box phone 44, tablet 36, desktop 28.",
+      "props": "theme; device; channel; status ready|not-ready|needs-setup|off; on boolean; switchState default|disabled; detail; test default|disabled|loading; setupLabel; divide boolean"
+    },
+    {
+      "id": "CaDL",
+      "name": "AlertsPanel",
+      "purpose": "NEW IN THIS JOB. Panel with a title row for tablet and phone, used instead of library SectionPanel Ca29 on every non-desktop alerts page because Ca29 truncates its meta on one line (phone meta such as 'Most used bot commands' or 'Send a message to all users' was cut). Header min 40 tablet, 44 phone, 12 inset; on phone the meta stacks under the title (padding 10 12, no truncation); hairline in the look's rule (dashed in Analyzer). Desktop keeps SectionPanel.",
+      "props": "theme; device tablet|phone; title; meta; padding 0|12; divide none|bottom; actions node; children"
+    },
+    {
+      "id": "Cc9Z",
+      "name": "PageAlerts",
+      "purpose": "/alerts. EDITED: AlertsPanel for the routing section off desktop; routing column width 112 on tablet; phone routing becomes stacked event rows with the four ticks under each label; shell height desktop 0, else -1 (drawn whole); phone toast lane centred under the top bar (62 + 48 + 8, plus 4 in Analyzer).",
+      "props": "theme; device desktop|tablet|phone; state default|fresh|not-ready|saving|test-sent|save-failed|loading|error; fold number|null"
+    },
+    {
+      "id": "CcA1",
+      "name": "PageWebhookChannel",
+      "purpose": "/slack (and /discord). EDITED: back link 44 / 36 / 28; Status column 400 desktop, 360 tablet, full width phone; main row stacks only on phone; controls 44 / 36 / 32; URL field 44 / 36; mask 38 bullets on phone, 44 elsewhere; AlertsPanel off desktop; dialog buttons at the device control height; phone toast lane; shell height 0 for desktop and the Remove dialog, else -1.",
+      "props": "theme; device; channel slack|discord; state saved|not-saved|typing|remove|invalid-url|loading|error; fold"
+    },
+    {
+      "id": "CcA4",
+      "name": "PageTelegram",
+      "purpose": "/telegram with the connection states (Connecting, Reconnecting with the retry countdown, Flood control, Token rejected, Stopping). EDITED: controls 44 / 36 / 32; bot and links column 400 desktop, 360 tablet; phone band actions in rows (first action fills the row beside Configuration; when Start Bot and Stop Bot both show, Stop Bot takes its own row); phone hero full width with a bottom rule; phone figures as two StatStrips (2 x 2, the page's grid-cols-2); Send Test 44 / 36 / 28; AlertsPanel for Your Telegram Link, Broadcast Message and Popular Commands off desktop; Send Broadcast stretched on phone; dialog buttons at control height; phone toast lane; shell height 0 for desktop and Confirm, else -1. Unused panel helper removed at the end of this job.",
+      "props": "theme; device; state running|stopped|not-configured|confirm|loading|failed|connecting|reconnecting|flood-control|token-rejected|stopping; retryIn seconds (0 = sample: 12 reconnecting, 38 flood-control); fold"
+    },
+    {
+      "id": "CcA2",
+      "name": "TelegramCommandBars",
+      "purpose": "Popular commands as a table or bar list. EDITED: phone table Count column 56 and Percentage padding 16 so the bar fits 390; desktop 96 / 24 unchanged.",
+      "props": "theme; device; variant table|list; rows {command, count}[]; barWidth (0 = 96 table, 128 list)"
+    },
+    {
+      "id": "CcA5",
+      "name": "PageTelegramConfig",
+      "purpose": "/telegram/config. EDITED: desktop keeps SectionPanel (explicit $ids), tablet and phone use AlertsPanel; token eye IconButton 28 on desktop, field height (36 / 44) elsewhere; Broadcast Messages switch wrapped in a hit box at control height off desktop; Rate Limit input 120 on every device; settings gap 24 desktop, 16 else; action band a column on phone (gap 8); setup guide 480 desktop, 400 tablet, full width phone; commands block stacks below the guide off desktop (padding 12 phone, 16 else); mask 34 bullets on phone, 46 elsewhere; phone toast lane; shell height desktop 0, else -1. Review 18 Dec: both rows split on the family column 400 (desktop and tablet); the guide box is local (InlineAlert info look) so its link shows; masked token 34 bullets.",
+      "props": "theme; device; state saved|fresh|typing|saved-toast|loading; fold"
+    },
+    {
+      "id": "CcA6",
+      "name": "TelegramUserTable",
+      "purpose": "Users table (/telegram/users) and activity table (/telegram/analytics). EDITED: tablet column widths (account 136, notifications 112, joined 168, last active 112, actions 80, row buttons 36); desktop unchanged. Phone: no header, each user is a list row (handle, account tag or 'Not linked', send and unlink IconButtons 44; 'ID: n' with Notifications tag; Joined and Last Active line). Activity rows: handle, account, Status tag, dates line.",
+      "props": "theme; device; variant users|activity; rows {name, id, account, on, joined, last}[]; empty string; moreLabel string"
+    },
+    {
+      "id": "CcA7",
+      "name": "PageTelegramUsers",
+      "purpose": "/telegram/users. EDITED: back 44 / 36 / 32; phone figures 2 x 2; search 384 x 36 tablet, full width x 44 phone; AlertsPanel off desktop; dialog buttons at control height; shell height 0 for desktop, Send dialog and Unlink, else -1.",
+      "props": "theme; device; state default|send|unlink|no-match|empty|loading; fold"
+    },
+    {
+      "id": "CcA8",
+      "name": "PageTelegramAnalytics",
+      "purpose": "/telegram/analytics. EDITED: AlertsPanel off desktop; the 7-day and 30-day panels stack on phone (7-day with a bottom rule); empty bodies padded 32 and centred on phone; phone figures 2 x 2; phone toast lane; shell height desktop 0, else -1.",
+      "props": "theme; device; state default|empty|failed|loading; fold"
+    },
+    {
+      "id": "CcAA",
+      "name": "PageWhatsApp",
+      "purpose": "/whatsapp. EDITED: Status column 400 desktop, 360 tablet; controls 44 / 36 / 32; AlertsPanel off desktop; phone status body stretched with Disconnect full width; Pair this device row stacks on phone with the button full width; pairing column ruled below on phone; QR block padding 16 12 on phone; phone toast lane; shell height desktop 0, else -1.",
+      "props": "theme; device; state paired|pairing|logged-out|failed|idle; fold"
+    },
+    {
+      "id": "Cc9X",
+      "name": "AlertRoutingGrid",
+      "purpose": "Event x channel tick grid used by PageAlerts. Used unchanged in this job (colWidth passed per device).",
+      "props": "theme; device; channels string[]; groups {label, description}[]; ticks boolean[group][channel]; locked number; colWidth=104"
+    },
+    {
+      "id": "CcA0",
+      "name": "AlertsStepList",
+      "purpose": "Numbered setup steps on the Slack and Bot Configuration pages. Used unchanged in this job.",
+      "props": "theme; steps string[]; tone text|text2; gap=8"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a5NO",
+      "name": "Alerts / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5P8",
+      "name": "Alerts / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PA",
+      "name": "Alerts / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5O2",
+      "name": "Slack alerts / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PC",
+      "name": "Slack alerts / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PE",
+      "name": "Slack alerts / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5OI",
+      "name": "Telegram Bot / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PG",
+      "name": "Telegram Bot / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PI",
+      "name": "Telegram Bot / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5OQ",
+      "name": "Bot Configuration / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PK",
+      "name": "Bot Configuration / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PM",
+      "name": "Bot Configuration / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5OU",
+      "name": "Telegram Users / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PP",
+      "name": "Telegram Users / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PR",
+      "name": "Telegram Users / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5OY",
+      "name": "Bot Analytics / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PT",
+      "name": "Bot Analytics / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PV",
+      "name": "Bot Analytics / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5PY",
+      "name": "WhatsApp Bot / tablet / Live dark",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5Q0",
+      "name": "WhatsApp Bot / tablet / Live light",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5Q2",
+      "name": "WhatsApp Bot / tablet / Analyzer",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5P2",
+      "name": "WhatsApp Bot / tablet / Live dark / Pairing",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5Q5",
+      "name": "WhatsApp Bot / tablet / Live light / Pairing",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5Q7",
+      "name": "WhatsApp Bot / tablet / Analyzer / Pairing",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QB",
+      "name": "Alerts / tablet / Live dark / Loading",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QD",
+      "name": "Alerts / tablet / Live light / Error",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QF",
+      "name": "Alerts / tablet / Analyzer / Fresh install",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QH",
+      "name": "Alerts / tablet / Live dark / Not ready",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QJ",
+      "name": "Alerts / tablet / Live light / Saving",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QL",
+      "name": "Alerts / tablet / Analyzer / Test sent",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QN",
+      "name": "Alerts / tablet / Live dark / Save failed",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QP",
+      "name": "Slack alerts / tablet / Live light / Not saved",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QR",
+      "name": "Slack alerts / tablet / Analyzer / Typing",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QT",
+      "name": "Slack alerts / tablet / Live dark / Remove dialog",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QV",
+      "name": "Slack alerts / tablet / Live light / Invalid URL",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QX",
+      "name": "Slack alerts / tablet / Analyzer / Loading",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5QZ",
+      "name": "Slack alerts / tablet / Live dark / Error",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5R1",
+      "name": "Telegram Bot / tablet / Analyzer / Not configured",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5R3",
+      "name": "Telegram Bot / tablet / Live light / Stopped",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5R5",
+      "name": "Telegram Bot / tablet / Live dark / Confirm",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5R7",
+      "name": "Telegram Bot / tablet / Live light / Loading",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5R9",
+      "name": "Telegram Bot / tablet / Analyzer / Failed",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RB",
+      "name": "Bot Configuration / tablet / Live dark / Fresh",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RD",
+      "name": "Bot Configuration / tablet / Live light / Typing",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RF",
+      "name": "Bot Configuration / tablet / Analyzer / Saved",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RH",
+      "name": "Telegram Users / tablet / Live dark / Send dialog",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RJ",
+      "name": "Telegram Users / tablet / Live light / Unlink",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RL",
+      "name": "Telegram Users / tablet / Analyzer / No matches",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RN",
+      "name": "Telegram Users / tablet / Live dark / No users",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RP",
+      "name": "Bot Analytics / tablet / Live light / Empty",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RR",
+      "name": "Bot Analytics / tablet / Analyzer / Failed",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RT",
+      "name": "WhatsApp Bot / tablet / Live dark / Logged out",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RV",
+      "name": "WhatsApp Bot / tablet / Live light / Pair failed",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RX",
+      "name": "WhatsApp Bot / tablet / Analyzer / Idle",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5RZ",
+      "name": "Telegram Bot / tablet / Live dark / Connecting",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5S1",
+      "name": "Telegram Bot / tablet / Live light / Connecting",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5S3",
+      "name": "Telegram Bot / tablet / Analyzer / Connecting",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5S5",
+      "name": "Telegram Bot / tablet / Live dark / Reconnecting",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5S7",
+      "name": "Telegram Bot / tablet / Live light / Reconnecting",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5S9",
+      "name": "Telegram Bot / tablet / Analyzer / Reconnecting",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SB",
+      "name": "Telegram Bot / tablet / Live dark / Flood control",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SD",
+      "name": "Telegram Bot / tablet / Live light / Flood control",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SF",
+      "name": "Telegram Bot / tablet / Analyzer / Flood control",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SH",
+      "name": "Telegram Bot / tablet / Live dark / Token rejected",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SJ",
+      "name": "Telegram Bot / tablet / Live light / Token rejected",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SL",
+      "name": "Telegram Bot / tablet / Analyzer / Token rejected",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SN",
+      "name": "Telegram Bot / tablet / Live dark / Stopping",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SP",
+      "name": "Telegram Bot / tablet / Live light / Stopping",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5SR",
+      "name": "Telegram Bot / tablet / Analyzer / Stopping",
+      "page": "Tablet · Automate"
+    },
+    {
+      "id": "a5NW",
+      "name": "Alerts / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5ST",
+      "name": "Alerts / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5SV",
+      "name": "Alerts / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5SX",
+      "name": "Slack alerts / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5SZ",
+      "name": "Slack alerts / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5T1",
+      "name": "Slack alerts / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5OK",
+      "name": "Telegram Bot / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5T3",
+      "name": "Telegram Bot / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5T5",
+      "name": "Telegram Bot / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5T7",
+      "name": "Bot Configuration / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5T9",
+      "name": "Bot Configuration / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TB",
+      "name": "Bot Configuration / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5OW",
+      "name": "Telegram Users / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TD",
+      "name": "Telegram Users / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TF",
+      "name": "Telegram Users / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5P0",
+      "name": "Bot Analytics / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TH",
+      "name": "Bot Analytics / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TJ",
+      "name": "Bot Analytics / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TL",
+      "name": "WhatsApp Bot / phone / Live dark",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TN",
+      "name": "WhatsApp Bot / phone / Live light",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TP",
+      "name": "WhatsApp Bot / phone / Analyzer",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5P4",
+      "name": "WhatsApp Bot / phone / Live dark / Pairing",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TR",
+      "name": "WhatsApp Bot / phone / Live light / Pairing",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5TT",
+      "name": "WhatsApp Bot / phone / Analyzer / Pairing",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5U3",
+      "name": "Alerts / phone / Live dark / Loading",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5U5",
+      "name": "Alerts / phone / Live light / Error",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5U7",
+      "name": "Alerts / phone / Analyzer / Fresh install",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5U9",
+      "name": "Alerts / phone / Live dark / Not ready",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UB",
+      "name": "Alerts / phone / Live light / Saving",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UD",
+      "name": "Alerts / phone / Analyzer / Test sent",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UF",
+      "name": "Alerts / phone / Live dark / Save failed",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UH",
+      "name": "Slack alerts / phone / Live light / Not saved",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UJ",
+      "name": "Slack alerts / phone / Analyzer / Typing",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UL",
+      "name": "Slack alerts / phone / Live dark / Remove dialog",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UN",
+      "name": "Slack alerts / phone / Live light / Invalid URL",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UP",
+      "name": "Slack alerts / phone / Analyzer / Loading",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UR",
+      "name": "Slack alerts / phone / Live dark / Error",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UT",
+      "name": "Telegram Bot / phone / Analyzer / Not configured",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UV",
+      "name": "Telegram Bot / phone / Live light / Stopped",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UX",
+      "name": "Telegram Bot / phone / Live dark / Confirm",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5UZ",
+      "name": "Telegram Bot / phone / Live light / Loading",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5V1",
+      "name": "Telegram Bot / phone / Analyzer / Failed",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5V3",
+      "name": "Bot Configuration / phone / Live dark / Fresh",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5V5",
+      "name": "Bot Configuration / phone / Live light / Typing",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5V7",
+      "name": "Bot Configuration / phone / Analyzer / Saved",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5V9",
+      "name": "Telegram Users / phone / Live dark / Send dialog",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VB",
+      "name": "Telegram Users / phone / Live light / Unlink",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VD",
+      "name": "Telegram Users / phone / Analyzer / No matches",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VF",
+      "name": "Telegram Users / phone / Live dark / No users",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VH",
+      "name": "Bot Analytics / phone / Live light / Empty",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VJ",
+      "name": "Bot Analytics / phone / Analyzer / Failed",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VL",
+      "name": "WhatsApp Bot / phone / Live dark / Logged out",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VN",
+      "name": "WhatsApp Bot / phone / Live light / Pair failed",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VP",
+      "name": "WhatsApp Bot / phone / Analyzer / Idle",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VR",
+      "name": "Telegram Bot / phone / Live dark / Connecting",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VT",
+      "name": "Telegram Bot / phone / Live light / Connecting",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VV",
+      "name": "Telegram Bot / phone / Analyzer / Connecting",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VX",
+      "name": "Telegram Bot / phone / Live dark / Reconnecting",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5VZ",
+      "name": "Telegram Bot / phone / Live light / Reconnecting",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5W1",
+      "name": "Telegram Bot / phone / Analyzer / Reconnecting",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5W3",
+      "name": "Telegram Bot / phone / Live dark / Flood control",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5W5",
+      "name": "Telegram Bot / phone / Live light / Flood control",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5W7",
+      "name": "Telegram Bot / phone / Analyzer / Flood control",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5W9",
+      "name": "Telegram Bot / phone / Live dark / Token rejected",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5WB",
+      "name": "Telegram Bot / phone / Live light / Token rejected",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5WD",
+      "name": "Telegram Bot / phone / Analyzer / Token rejected",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5WF",
+      "name": "Telegram Bot / phone / Live dark / Stopping",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5WH",
+      "name": "Telegram Bot / phone / Live light / Stopping",
+      "page": "Mobile · Automate"
+    },
+    {
+      "id": "a5WJ",
+      "name": "Telegram Bot / phone / Analyzer / Stopping",
+      "page": "Mobile · Automate"
+    }
+  ],
+  "notes": "Alerts family, tablet (PaG, Tablet · Automate) and phone (PaM, Mobile · Automate). Finishing pass complete: 69 tablet boards and 69 phone boards, one for each of the 69 desktop boards on PaA: 8 routes in three looks (Alerts, Slack alerts, Telegram Bot, Bot Configuration, Telegram Users, Bot Analytics, WhatsApp Bot, WhatsApp Bot Pairing), the 30-board states row, and the 15 Telegram connection-state boards (Connecting, Reconnecting, Flood control, Token rejected, Stopping in the three looks). No crypto rows: no alerts page branches on market. Paper file 01M9ZQK67DPVAG0T5M81QT0ZKG; 1 outage (one screenshot answered 'Paper Desktop isn't running'), followed by a 2-minute wait; the retry worked and every call after that answered. paper_down false.\n\nSYNC (the relayed request to update to the latest main): tools/last-sync.txt is 00414338. The only alerts change in tools/pending-updates.json is the Telegram connection states (c3ebf297, recon/frontend-changes-2026-12-18.md); later commits touch Agent, Account and CI only. Those states were already on desktop; this job adds them on tablet and phone (15 boards each). Git was not run; nothing under openalgo was edited or run.\n\nLANES\nTablet PaG: boards 1024 wide, fit-content, rail collapsed 56, fold 768, targets 36. Lefts 0 / 1144 / 2288 per look. Row tops: Alerts 240000, Slack 241455, Telegram 242623, Config 243810, Users 245243, Analytics 246411, WhatsApp 247579, WhatsApp Pairing 248747; states row 249915 (lefts 0 to 33176, step 1144, same order as desktop); connection row 251387 (lefts 0 to 16016). Each row starts 400 below the tallest board above it (Alerts 1055, Config 1033, states 1072). Bottom of the lane about 252200, well above 295000.\nPhone PaM: boards 390 wide, fit-content, phone status bar, local top bar, bottom bar, fold 844, targets 44. Route r at left r*1770 with looks at +0 / +510 / +1020, top 240000; states row top 242494 (600 below the tallest main board, 1894), lefts 0 to 14790 step 510; connection row top 245024 (600 below the tallest state board, 1930), lefts 0 to 7140. Names follow '<Page title> / tablet|phone / <look>' plus ' / <state>'. Positions and names verified with get_node_info after the last write; nothing else of mine is on either lane (nothing stood at top 240000 or lower on PaG or PaM before this job, and no board was duplicated or left over).\n\nLAYOUT DECISIONS\nEvery non-desktop board is drawn whole (shell height -1) except dialogs (Slack Remove, Telegram Confirm, Users Send and Unlink), which show one screen with the scrim. Tables become lists on phone: Telegram Users and the Analytics activity list (handle, account tag or Not linked, notifications tag, Joined and Last Active line, send and unlink 44). Command tables stay tables on phone with narrower Count and Percentage. Figures become 2 x 2 on phone (the page's own grid-cols-2). Band actions: on phone the first action fills the row beside Configuration; Stop Bot gets its own row when Start Bot and Stop Bot both show (Connecting, Reconnecting, Flood control). Toasts: top right on tablet, centred under the top bar on phone. Secrets: the Slack URL and bot token are masked bullets in the Typing states only (38 / 34 bullets on phone); 'trader' and 'T' are the only user names.\n\nLIBRARY GAPS (library read-only, worked around locally)\n1. SectionPanel Ca29 truncates its meta on one line, so tablet and phone use the new family component AlertsPanel CaDL (meta stacks under the title on phone). 2. StatStrip Ca30 has no wrap, so phone figures are two strips of two. 3. Dialog Ca15 draws no scrim; pages draw their own. 4. AppShell and PhoneTopBar show no avatar initial, so AlertsShell draws the phone top bar locally with AccountControls touch. 5. IconButton Ca1D at 44 uses a 20 glyph; used for menu, send and unlink.\n\nCONVENTION: the Fold mark is an annotation drawn over the content; on tablet boards a little taller than 768 its label can sit over the last rows, and on phone boards it can cover a few words or a tag on the right. On phone boards drawn whole the mark now passes under the bottom bar so it never covers the Menu label.\n\nCHECKS: every one of the 138 boards screenshotted, whole at 0.5 or, for five phone states (Test sent, Save failed, Typing, Saved, Reconnecting dark), the top region at 1; extra regions at 1 for dialogs, the reconnect line and the phone bottom bar; issues found and fixed during the pass: fold label over the phone Menu label (shell), meta truncation (AlertsPanel), phone command table width (CommandBars), phone Config commands block width (Config). Desktop regression: Alerts / desktop / Live dark (c23L) and Telegram Bot / desktop / Live dark (c23R) screenshotted after the last component write and unchanged. finish_working_on_nodes called on all 138 boards.\n\nOPEN: none owed in this family.\n\nDESIGN DIRECTOR REVIEW, 18 Dec 2026 (all 207 boards of the family: 69 desktop on PaA, 69 tablet on PaG, 69 phone on PaM; frontend at 00414338, the only alerts change since the designs is the Telegram connection states c3ebf297, already drawn on every device)\nChecked: get_basic_info once on PaA; all 69 tablet boards confirmed on their lane by get_node_info (names, positions); 24 desktop main boards confirmed the same way; registry ids match the job list one for one (207 ids, no duplicates). Screenshots, one look per screen rotating: desktop Alerts dark, Slack light, Telegram Analyzer, Config dark, Users light, Analytics Analyzer, WhatsApp dark, Pairing light; tablet Alerts Analyzer, Slack light, Telegram dark, Config light, Users Analyzer, Analytics dark, Pairing Analyzer, Send dialog dark; phone Alerts dark, Telegram Analyzer, Users light, Config dark, Pairing light, Reconnecting light (top region); plus regions after each fix.\nFIXED\n1. AlertsShell Cc9T, fold mark on tablet (and the desktop dialog boards): on every tablet board that ends at or just past the fold (768 to about 790 high: Slack, Telegram, Users, Analytics, WhatsApp and most states) the 'Fold 768' label sat on the status strip and hid the version (v2.0.4.2), and on boards a little taller than 768 the dashed line struck through the strip text ('Connected', 'zerodha', '3 sessions'). The mark now hangs off the main column (which is position relative) and is drawn before a relative 'Status strip layer', so it passes under the status strip, the way the phone mark passes under the bottom bar. On a page drawn taller than one screen the label sits on the line at the right (top -8, a tag on the line) instead of 20 above it; at-end boards (desktop, tablet dialogs) keep the label 50 above the line, clear of the strip. The line now spans the main column (not the rail). Phone unchanged. Checked: Telegram tablet dark (strip clean), Alerts tablet Analyzer (label on the line between rows), Alerts desktop Analyzer (Fold 900 above the strip, as before).\n2. PageTelegramConfig CcA5, Quick Setup Guide: the source's link 'Telegram Bot Setup Guide' (an anchor to docs.openalgo.in/trading-platform/telegram, semibold primary) was drawn as plain text inside InlineAlert, so the box had no visible way out. InlineAlert Ca14 takes plain text only, so the box is now drawn locally in the InlineAlert info look (16% info ground, 40% info outline, info glyph) with the link in text colour, 500, underlined, as 'Alerts page' on /slack.\n3. PageTelegramConfig CcA5, column grid: the form row split 600 | 600 and the lower row 480 | 720, so the two vertical hairlines did not line up (840 against 720 on desktop; 540 against 456 on tablet). Both rows now split on the family's left column, 400 (the column of /telegram's bot cell and links, /alerts' channels, /slack's and /whatsapp's Status): Bot Token 400 | Settings, Quick Setup Guide 400 | Bot Commands Available, on desktop and tablet; one hairline runs from the band to the foot of the page, and moving between /telegram and /telegram/config the left edge stays at 640. The masked token in the Typing boards is now 34 bullets on every device (it was 46 on desktop and tablet) so it fits the 400 panel beside the eye button. Checked: Config desktop Typing light and tablet Typing light.\nNOT CHANGED (reviewed and kept)\n- Top bar Jump to field moves 5 px right on desktop when the breadcrumb title is long (Bot Configuration) and further on tablet: the title block leads, as in the library TopBar; fixing its place would squeeze the tablet bar. Not a defect.\n- The fold mark still sits over content on boards drawn taller than one screen (tablet Alerts, Config; phone pages): an annotation, by convention.\n- Departures already listed above (Stop Bot danger-outline beside Start Bot, token-rejected line in loss, soft warning Reconnecting/Stopping tag) stand.\nPaper: 1 timeout at the start of the review ('Paper Desktop isn't running'); after a 2-minute wait every call answered. finish_working_on_nodes called on all 207 boards.",
+  "paper_down": false,
+  "paper_timeouts": 1
+}

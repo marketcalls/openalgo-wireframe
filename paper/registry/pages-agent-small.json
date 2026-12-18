@@ -1,401 +1,922 @@
 {
- "components": [
-  {
-   "id": "Ca6X",
-   "name": "AgentShell",
-   "purpose": "Frame for every agent route (FullWidthLayout, Navbar fluid). Desktop 1440 unchanged. Tablet 1024: Rail collapsed 56, top bar with back (36) or title, Jump to (36), AccountControls touch variant with broker, StatusStrip compact; viewport 768. Phone 390: PhoneStatusBar, the Analyzer tape, a local 48 top bar (menu 44, title 18/600, AccountControls touch with initial T, no broker or switches; PhoneTopBar has no initial prop), a 48 'Back to chat' row when back, the body, an optional sheet layer over the body only (the mode plate stays visible), then the v3 PhoneBottomBar or, when bottomBar is false, a local 34 safe area with the home indicator.",
-   "props": "theme dark|light|analyzer; device desktop|tablet|phone; title; crumb; back boolean; broker 'zerodha'; initial 'T'; height number (0 = 900 / 768 / 844 viewport, -1 = grows with the body); fold number|null; overlay node (dialogs and inbox over the whole frame); sheet node (NEW: phone sheet over the page body); bottomBar boolean (NEW, phone only, default true); children"
-  },
-  {
-   "id": "Ca72",
-   "name": "AgentApproval",
-   "purpose": "The approval card (API model or engine). Tablet: buttons 36, full width up to 640. Phone: padding 12, Approve and Reject each stretch to half the row at 44, arguments block padding 6/10.",
-   "props": "theme; variant api|engine; expires string; device desktop|tablet|phone (NEW)"
-  },
-  {
-   "id": "Ca78",
-   "name": "AgentChat",
-   "purpose": "The chat column. Tablet: header 48 with the bot, Total usage, model picker 36 and Agent settings 36; check-backs and watches on two lines (lead, then note) with 36 targets; answer table tools 36. Phone (AgentChat.tsx useIsMobile): header 48 with Show conversations 44, the bot (28 mascot, 16/600), Inbox with its count 44 and Agent settings 44; the model picker moves into the composer controls (as the source does on phone) and takes the room between the 44 targets, '(default)' giving way first, then the model name; the usage line sits in the dock above the check-backs (sm:hidden); the answer table reads as two-line rows (symbol and P&L, then Qty, Avg, LTP); every control 44.",
-   "props": "theme; state conversation|engine|new-chat; botName; device desktop|tablet|phone (NEW); inbox string (NEW, phone header count, '' hides)"
-  },
-  {
-   "id": "Ca6Z",
-   "name": "AgentConversations",
-   "purpose": "Bots and their chats. On touch the hover-only controls show on every row as the source does ([@media(hover:none)]:opacity-100): per-bot New chat and menu, per-chat 'Delete this conversation'. Tablet 36 targets, top row 48; phone 44 targets, top row 56, search pill 40 round, no right border (it is a sheet). Running chat meta truncates with an ellipsis before the delete button; a running chat keeps its delete button, as in the source.",
-   "props": "theme; state list|loading; current key|''; inbox string; inboxOpen boolean; width number; device desktop|tablet|phone (NEW)"
-  },
-  {
-   "id": "Ca7A",
-   "name": "AgentInbox",
-   "purpose": "Inbox sheet. Tablet: close 36, 'All items' 36, note input 36. Phone: full width with no border or shadow, close 44, back bar 52 with 'All items' 44, note input 44, Approve and Reject stretched at 44, 'Open the chat' a 44 row.",
-   "props": "theme; view list|item|empty; device desktop|tablet|phone (NEW)"
-  },
-  {
-   "id": "Ca7B",
-   "name": "PageAgent",
-   "purpose": "/agent, /agent/c/:id, /agent/inbox. Desktop and tablet: Conversations beside the Chat, inbox as an overlay with scrim, delete dialog 440 (tablet buttons 36). Phone: the Chat alone; the conversation list (the source's expanded sidebar: search, Inbox, Automations, New chat, bots and chats) is the new 'conversations' state, a sheet over the body; the inbox is a sheet over the body; the delete dialog is 358 with stretched 44 buttons; setup button stretched 44. Phone passes bottomBar false to the shell: the agent routes sit in FullWidthLayout, which draws no bottom bar today.",
-   "props": "theme; device desktop|tablet|phone; state conversation|new-chat|inbox|inbox-item|engine|loading|setup|delete|conversations (NEW, phone); fold"
-  },
-  {
-   "id": "Ca7D",
-   "name": "AgentConfigNav",
-   "purpose": "Settings section list. Desktop: the column, unchanged. Tablet and phone: the strip the source shows below lg (height 48, items 14 with 12 padding, hints hidden, the current item in text colour with a 2px accent rule under it). On phone the strip is the page's one deliberate sideways scroller, with a fade at the right edge.",
-   "props": "theme; current models|engines|behaviour|trading|chat-apps|connectors|web-search|voice|move; device desktop|tablet|phone (NEW)"
-  },
-  {
-   "id": "Ca7E",
-   "name": "AgentModels",
-   "purpose": "Models section. Tablet: the eight-column table across 968 (COLS_TABLET: Key narrows and the fingerprint truncates, Actions widens), Switch and Radio in 36 hit boxes, Test, edit, remove at 36, rows 64. Phone: one entry per model (name and id with Enabled and its switch in a 44 row; Provider, Key, Capabilities, Last test as label and value rows; Default radio 44, Test 44, edit 44, remove 44), no table head; providers as a one-column list of 64 rows with monogram, tags, '1 added' and a chevron; search 44; 'Add a model by hand' under the heading; 'Show more providers' stretched. On touch the error state is drawn locally in ErrorState's style so 'Try again' meets the target size.",
-   "props": "theme; state list|loading|empty|error; device desktop|tablet|phone (NEW)"
-  },
-  {
-   "id": "Ca7F",
-   "name": "AgentSettingsGroups",
-   "purpose": "Behaviour and limits, Trading. Switches sit in hit boxes of the target size (Switch is fixed 28x16); on phone the select ('Sending while a bot works') and the spend field drop under the title at full width; row padding 12/8/12/16 phone, 12/16/12/24 tablet.",
-   "props": "theme; section behaviour|trading; device desktop|tablet|phone (NEW)"
-  },
-  {
-   "id": "Ca7G",
-   "name": "PageAgentConfig",
-   "purpose": "/agent/config/:section. Desktop: the section column beside the open section, unchanged. Tablet and phone: the strip above the open section at full width; boards grow with the content (fit-content) and are never shorter than one screen (body min 692 tablet, 595 phone).",
-   "props": "theme; device desktop|tablet|phone; section models|behaviour|trading; state list|loading|empty|error (models only); fold"
-  },
-  {
-   "id": "Ca7H",
-   "name": "AgentAutomations",
-   "purpose": "Automations list, watches and the card. Tablet: toolbar 52 with 36 controls, rows with 36 switch and menu, the card beside the list (the source's 1024 query). Phone: toolbar in two rows (bot select 44 and List/Calendar 44; 'Automations on' switch, then 'New automation' 44), rows with 44 switch and menu, no open row, watches in two parts (text, then 'Open chat', switch, Stop or Cancel at 44), limits band stacked with Edit 44, empty-state button stretched; the new 'card' state returns the card alone at full width for the phone sheet.",
-   "props": "theme; state list|empty|loading|card (NEW); bot string; device desktop|tablet|phone (NEW)"
-  },
-  {
-   "id": "Ca7I",
-   "name": "PageAgentAutomations",
-   "purpose": "/agent/automations/:bot. Tablet: one viewport, editor as a 640 dialog with 36 controls, delete dialog 440 with 36 buttons. Phone: the list is drawn whole (the page scrolls), empty and loading fill one 844 screen; the card ('card' state) and the editor open as sheets over the page body (editor sheet: head 56 'New automation' with close 44, the form with kinds stacked, 44 inputs, a 44 row for the Started by tabs, footer Cancel and Add automation stretched at 44); delete dialog 358 with stretched 44 buttons. Keeps the v3 bottom bar.",
-   "props": "theme; device desktop|tablet|phone; state list|empty|loading|editor|delete|card (NEW, phone); fold"
-  }
- ],
- "artboards": [
-  {
-   "id": "c2O1",
-   "name": "Agent / tablet / Live dark",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2O3",
-   "name": "Agent / tablet / Live light",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2O5",
-   "name": "Agent / tablet / Analyzer",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2O7",
-   "name": "Agent, new chat / tablet / Live dark",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2O9",
-   "name": "Agent, new chat / tablet / Live light",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OB",
-   "name": "Agent, new chat / tablet / Analyzer",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OD",
-   "name": "Agent, Inbox / tablet / Live dark",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OF",
-   "name": "Agent, Inbox / tablet / Live light",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OH",
-   "name": "Agent, Inbox / tablet / Analyzer",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OJ",
-   "name": "Agent settings, Models / tablet / Live dark",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OL",
-   "name": "Agent settings, Models / tablet / Live light",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2ON",
-   "name": "Agent settings, Models / tablet / Analyzer",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OP",
-   "name": "Automations / tablet / Live dark",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OR",
-   "name": "Automations / tablet / Live light",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OT",
-   "name": "Automations / tablet / Analyzer",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OV",
-   "name": "Agent / tablet / Live dark / engine",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OW",
-   "name": "Agent / tablet / Analyzer / engine",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OX",
-   "name": "Agent / tablet / Live dark / inbox-item",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OY",
-   "name": "Agent / tablet / Live dark / setup",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2OZ",
-   "name": "Agent / tablet / Live dark / loading",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P0",
-   "name": "Agent / tablet / Live dark / delete",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P1",
-   "name": "Automations / tablet / Live dark / editor",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P2",
-   "name": "Automations / tablet / Live dark / empty",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P3",
-   "name": "Automations / tablet / Live dark / loading",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P4",
-   "name": "Automations / tablet / Live dark / delete",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P5",
-   "name": "Agent settings, Behaviour and limits / tablet / Live dark",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P6",
-   "name": "Agent settings, Trading / tablet / Live dark",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P7",
-   "name": "Agent settings, Trading / tablet / Analyzer",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P8",
-   "name": "Agent settings, Models / tablet / Live dark / loading",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2P9",
-   "name": "Agent settings, Models / tablet / Live dark / empty",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2PA",
-   "name": "Agent settings, Models / tablet / Live dark / error",
-   "page": "Tablet · Terminals"
-  },
-  {
-   "id": "c2PT",
-   "name": "Agent / phone / Live dark",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2PV",
-   "name": "Agent / phone / Live light",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2PW",
-   "name": "Agent / phone / Analyzer",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2PX",
-   "name": "Agent, new chat / phone / Live dark",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2PY",
-   "name": "Agent, new chat / phone / Live light",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2PZ",
-   "name": "Agent, new chat / phone / Analyzer",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q0",
-   "name": "Agent, Inbox / phone / Live dark",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q1",
-   "name": "Agent, Inbox / phone / Live light",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q2",
-   "name": "Agent, Inbox / phone / Analyzer",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q3",
-   "name": "Agent settings, Models / phone / Live dark",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q4",
-   "name": "Agent settings, Models / phone / Live light",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q5",
-   "name": "Agent settings, Models / phone / Analyzer",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q6",
-   "name": "Automations / phone / Live dark",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q7",
-   "name": "Automations / phone / Live light",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2Q9",
-   "name": "Automations / phone / Analyzer",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QR",
-   "name": "Agent / phone / Live dark / conversations",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QS",
-   "name": "Agent / phone / Live dark / engine",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QT",
-   "name": "Agent / phone / Analyzer / engine",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QU",
-   "name": "Agent / phone / Live dark / inbox-item",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QV",
-   "name": "Agent / phone / Live dark / setup",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QW",
-   "name": "Agent / phone / Live dark / loading",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QX",
-   "name": "Agent / phone / Live dark / delete",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QY",
-   "name": "Automations / phone / Live dark / card",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2QZ",
-   "name": "Automations / phone / Live dark / editor",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R0",
-   "name": "Automations / phone / Live dark / empty",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R1",
-   "name": "Automations / phone / Live dark / loading",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R2",
-   "name": "Automations / phone / Live dark / delete",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R3",
-   "name": "Agent settings, Behaviour and limits / phone / Live dark",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R4",
-   "name": "Agent settings, Trading / phone / Live dark",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R5",
-   "name": "Agent settings, Trading / phone / Analyzer",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R6",
-   "name": "Agent settings, Models / phone / Live dark / loading",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R7",
-   "name": "Agent settings, Models / phone / Live dark / empty",
-   "page": "Mobile · Terminals"
-  },
-  {
-   "id": "c2R8",
-   "name": "Agent settings, Models / phone / Live dark / error",
-   "page": "Mobile · Terminals"
-  }
- ],
- "notes": "Progress (the user's question), from tools/progress.py run at the end of this job, plus this job:\n  This job (agent family, tablet and phone)  [####################] 100%   12 page components edited in place, 64 of 64 boards placed and screenshot-checked\n  Overall design in Paper                    [############--------]  60%   61 of 101 design jobs once this job is counted (the script printed 59.4%, 60 of 101, while this job was still running)\n  Other pages, tablet and phone              [###-----------------]  14%   3 of 21 families once this job is counted (script: 9.5%, 2 of 21, with small:agent, small:books-b and small:scalping still running)\n  Other pages, desktop                       [##################--]  90%   19 of 21 families\n  Other pages, review                        [###-----------------]  14%   3 of 21 families\n  Foundations, component library, /trading first pass, page briefs: 100%. /trading second pass: 71% (5 of 7 jobs).\n  Code on the openalgov3 branch: not started (waits for the user's go-ahead).\n\nPaper: file 01M9ZQK67DPVAG0T5M81QT0ZKG, pages Tablet · Terminals (Pa4) and Mobile · Terminals (Pa5). 0 timeouts; Paper answered every call. Slip to record: twice early in the job two or more Paper calls went out in parallel (an update_styles with a write_jsx, then four create_artboard calls); all succeeded and every call after that was made one at a time. Nothing under openalgo was edited or run. No library component and no token was changed; every edit was made in place on the agent family's own page components with every $id kept, and desktop was re-checked unchanged by screenshot at the end (Agent / desktop / Live dark a1F4, Automations / desktop / Live dark a1JS, plus Agent settings, Models / desktop / Live dark / error a1KT after the error-state change).\n\nLanes. Tablet (Pa4, every board 1024 wide, padding 0, fit-content, fold 768, lefts 0 / 1144 / 2288 = Live dark / Live light / Analyzer): Agent 60000, Agent, new chat 61168, Agent, Inbox 62336, Agent settings, Models 63504 (about 1660 high), Automations 65564; states row at 66736, lefts 0 to 17160 in steps of 1144 (16 boards). Phone (Pa5, every board 390 wide, padding 0, fit-content, fold 844, top 60000; route r at left r*1770 + 0 / 510 / 1020): Agent 0, Agent, new chat 1770, Agent, Inbox 3540, Agent settings, Models 5310 (about 3338 high, the tallest), Automations 7080; states row at 63950 (612 below the tallest), lefts 0 to 8670 in steps of 510 (18 boards). Nothing placed above 60000 or below 115000; nothing outside these lanes touched.\n\nWhat a trader can do on each device. Tablet: everything the desktop does at 36 targets with no sideways scroll; the conversation list stays beside the chat; the Models table keeps all eight columns; the automation card stays beside the list (the source's 1024 query). Phone: the chat is the screen; Show conversations opens the list as a sheet (search, Inbox, Automations, New chat, bots, chats, delete); the approval, check-backs, watches and composer all fit above the fold with 44 targets; the Inbox and an item open as sheets with Approve and Reject at 44; settings read as stacked entries; the automation card and the editor open as sheets.\n\nDecisions and departures.\n- Tablet settings: the section list becomes the strip. The source keeps the column from lg (1024), but beside v3's 56 rail the 240 column and the eight-column table at 36 targets cannot fit 1024 without sideways scrolling, so the strip (the source's own below-lg form) is used at 1024 as well.\n- Phone chat header carries Show conversations, the bot, Inbox (count 2) and Agent settings. Search, Automations and New chat live in the conversations sheet, which is the source's expanded sidebar top row.\n- Sheets sit over the page body, below the top bar, so the Live or Analyze plate stays visible while one is open.\n- Phone chat has no bottom bar: the agent routes use FullWidthLayout, which draws none today (the spec's 4-item phone bar does not apply here); a safe area with the home indicator is drawn instead. Agent settings and Automations keep the v3 bottom bar (drawn at the page end on long boards).\n- Answer tables on phone read as two-line rows; the settings strip on phone is the one deliberate sideways scroller (with an edge fade).\n- Phone model picker sits in the composer controls (as the source does on phone) between 44 targets; with the context ring present '(default)' truncates first, then the model name ('Claude Co...' on the engine board). The source truncates the model name only; truncating the suffix keeps the model readable.\n- Phone Automations empty and loading fill one 844 screen; the list board is drawn whole. Agent settings boards are never shorter than one screen.\n- Tablet Agent settings boards run past 768 (Trading about 896) because the library Rail at auto height shows its whole list; accepted, nothing in the page clips.\n\nLibrary limits (read-only, worked around locally, not changed):\n- Rail (Ca25): collapsed rows are under 36 and the list clips its last icons at 768 on one-screen tablet boards.\n- PhoneTopBar has no initial prop, so the phone top bar is drawn locally in its style.\n- Tabs (Ca1J) max out at 40, so on phone they sit in a 44 row.\n- Switch (Ca1K) is fixed 28x16, so it is wrapped in hit boxes of the target size.\n- Dialog (Ca15) close button is 24.\n- ErrorState (Ca18) button is 28, so on touch the Models error state is drawn locally in its style with a target-size 'Try again'.\n\nMarkets: no crypto rows. The agent pages, settings and automations have no market or exchange branch in the source; IST times are hard-coded there and drawn verbatim. Sample data is the spec's (RELIANCE, NIFTY, SBIN; user 'trader', initial T); no real names, keys or accounts.",
- "paper_down": false,
- "paper_timeouts": 0
+  "components": [
+    {
+      "id": "Ca6X",
+      "name": "AgentShell",
+      "purpose": "Frame for every agent route (FullWidthLayout, Navbar fluid). Desktop 1440 unchanged. Tablet 1024: Rail collapsed 56, top bar with back (36) or title, Jump to (36), AccountControls touch variant with broker, StatusStrip compact; viewport 768. Phone 390: PhoneStatusBar, the Analyzer tape, a local 48 top bar (menu 44, title 18/600, AccountControls touch with initial T, no broker or switches; PhoneTopBar has no initial prop), a 48 'Back to chat' row when back, the body, an optional sheet layer over the body only (the mode plate stays visible), then the v3 PhoneBottomBar or, when bottomBar is false, a local 34 safe area with the home indicator.",
+      "props": "theme dark|light|analyzer; device desktop|tablet|phone; title; crumb; back boolean; broker 'zerodha'; initial 'T'; height number (0 = 900 / 768 / 844 viewport, -1 = grows with the body); fold number|null; overlay node (dialogs and inbox over the whole frame); sheet node (NEW: phone sheet over the page body); bottomBar boolean (NEW, phone only, default true); children"
+    },
+    {
+      "id": "Ca72",
+      "name": "AgentApproval",
+      "purpose": "The approval card (API model or engine). Tablet: buttons 36, full width up to 640. Phone: padding 12, Approve and Reject each stretch to half the row at 44, arguments block padding 6/10.",
+      "props": "theme; variant api|engine; expires string; device desktop|tablet|phone (NEW)"
+    },
+    {
+      "id": "Ca78",
+      "name": "AgentChat",
+      "purpose": "The chat column. Tablet: header 48 with the bot, Total usage, model picker 36 and Agent settings 36; check-backs and watches on two lines (lead, then note) with 36 targets; answer table tools 36. Phone (AgentChat.tsx useIsMobile): header 48 with Show conversations 44, the bot (28 mascot, 16/600), Inbox with its count 44 and Agent settings 44; the model picker moves into the composer controls (as the source does on phone) and takes the room between the 44 targets, '(default)' giving way first, then the model name; the usage line sits in the dock above the check-backs (sm:hidden); the answer table reads as two-line rows (symbol and P&L, then Qty, Avg, LTP); every control 44. Finishing pass for main 00414338 (desktop unchanged): typed-model on tablet opens AgentModelMenu (CaDM) 6 under the header pill, right-aligned with it (top 54, right 48), 36 rows; on phone the picker sits in the composer with its accent ring and the menu is a full-width layer (left and right 8) whose bottom sits 6 above the picker (bottom 88), covering the composer text and the check-backs, as the source's dropdown flips above its trigger. drawing on touch: the thread is drawn scrolled (flex-start, the 40vh spacer below) so the finished turn leads: tablet shows 'Used Excalidraw: Read me, Create view' (36), the view card filling the column (frame 216), the prose, the follow-up, the 'Drawing in Excalidraw, step 2' line (28: an output, not a target) and the turn status; phone cannot hold the finished card and the streaming turn in one screen, so its drawing screen is scrolled to the card (frame 160), and the new drawn state shows the finished turn from the question down (question, Used line 44, card, prose) with the composer idle. Phone running composer: Ways to send and Stop join the row, so the picker shows the model name and chevron only (the effort gives way too).",
+      "props": "theme; state conversation|engine|new-chat|typed-model|drawing|drawn (drawn NEW this pass); botName; device desktop|tablet|phone; inbox string (phone header count, '' hides)"
+    },
+    {
+      "id": "Ca6Z",
+      "name": "AgentConversations",
+      "purpose": "Bots and their chats. On touch the hover-only controls show on every row as the source does ([@media(hover:none)]:opacity-100): per-bot New chat and menu, per-chat 'Delete this conversation'. Tablet 36 targets, top row 48; phone 44 targets, top row 56, search pill 40 round, no right border (it is a sheet). Running chat meta truncates with an ellipsis before the delete button; a running chat keeps its delete button, as in the source.",
+      "props": "theme; state list|loading; current key|''; inbox string; inboxOpen boolean; width number; device desktop|tablet|phone (NEW)"
+    },
+    {
+      "id": "Ca7A",
+      "name": "AgentInbox",
+      "purpose": "Inbox sheet. Tablet: close 36, 'All items' 36, note input 36. Phone: full width with no border or shadow, close 44, back bar 52 with 'All items' 44, note input 44, Approve and Reject stretched at 44, 'Open the chat' a 44 row.",
+      "props": "theme; view list|item|empty; device desktop|tablet|phone (NEW)"
+    },
+    {
+      "id": "Ca7B",
+      "name": "PageAgent",
+      "purpose": "/agent, /agent/c/:id, /agent/inbox. Desktop and tablet: Conversations beside the Chat, inbox as an overlay with scrim, delete dialog 440 (tablet buttons 36). Phone: the Chat alone; the conversation list (the source's expanded sidebar: search, Inbox, Automations, New chat, bots and chats) is the new 'conversations' state, a sheet over the body; the inbox is a sheet over the body; the delete dialog is 358 with stretched 44 buttons; setup button stretched 44. Phone passes bottomBar false to the shell: the agent routes sit in FullWidthLayout, which draws no bottom bar today. Finishing pass: passes typed-model, drawing and the new drawn state to the chat on every device.",
+      "props": "theme; device desktop|tablet|phone; state conversation|new-chat|inbox|inbox-item|engine|loading|setup|delete|conversations (phone)|typed-model|drawing|drawn (drawn NEW, used on phone); fold"
+    },
+    {
+      "id": "Ca7D",
+      "name": "AgentConfigNav",
+      "purpose": "Settings section list. Desktop: the column, unchanged. Tablet and phone: the strip the source shows below lg (height 48, items 14 with 12 padding, hints hidden, the current item in text colour with a 2px accent rule under it). On phone the strip is the page's one deliberate sideways scroller, with a fade at the right edge. Updated in the finishing pass: on phone the strip is drawn scrolled so the open section shows. From Trading on, the section before it leads; from Web search on, the strip sits at its scroll end with Move your agent flush right. A fade marks each side that has more. Desktop and tablet unchanged.",
+      "props": "theme; current models|engines|behaviour|trading|chat-apps|connectors|web-search|voice|move; device desktop|tablet|phone (NEW)"
+    },
+    {
+      "id": "Ca7E",
+      "name": "AgentModels",
+      "purpose": "Models section. Tablet: the eight-column table across 968 (COLS_TABLET: Key narrows and the fingerprint truncates, Actions widens), Switch and Radio in 36 hit boxes, Test, edit, remove at 36, rows 64. Phone: one entry per model (name and id with Enabled and its switch in a 44 row; Provider, Key, Capabilities, Last test as label and value rows; Default radio 44, Test 44, edit 44, remove 44), no table head; providers as a one-column list of 64 rows with monogram, tags, '1 added' and a chevron; search 44; 'Add a model by hand' under the heading; 'Show more providers' stretched. On touch the error state is drawn locally in ErrorState's style so 'Try again' meets the target size.",
+      "props": "theme; state list|loading|empty|error; device desktop|tablet|phone (NEW)"
+    },
+    {
+      "id": "Ca7F",
+      "name": "AgentSettingsGroups",
+      "purpose": "Behaviour and limits, Trading. Switches sit in hit boxes of the target size (Switch is fixed 28x16); on phone the select ('Sending while a bot works') and the spend field drop under the title at full width; row padding 12/8/12/16 phone, 12/16/12/24 tablet.",
+      "props": "theme; section behaviour|trading; device desktop|tablet|phone (NEW)"
+    },
+    {
+      "id": "Ca7G",
+      "name": "PageAgentConfig",
+      "purpose": "/agent/config/:section. Desktop: the section column beside the open section, unchanged. Tablet and phone: the strip above the open section at full width; boards grow with the content (fit-content) and are never shorter than one screen (body min 692 tablet, 595 phone). Not edited in the finishing passes. It already routes every section to its device-aware body: Models Ca7E, Engines CaCS, Behaviour and Trading Ca7F, the five later sections CaCT, and the connector page CaCV, with the strip current on Connectors. The keys and keys-empty Engines states (main 00414338) reach tablet and phone through it unchanged.",
+      "props": "theme; device desktop|tablet|phone; section models|engines|behaviour|trading|chat-apps|connectors|connector|web-search|voice|move; state list|loading|empty|error (models), list|installing|failed|loading|error|keys|keys-empty (engines); fold"
+    },
+    {
+      "id": "Ca7H",
+      "name": "AgentAutomations",
+      "purpose": "Automations list, watches and the card. Tablet: toolbar 52 with 36 controls, rows with 36 switch and menu, the card beside the list (the source's 1024 query). Phone: toolbar in two rows (bot select 44 and List/Calendar 44; 'Automations on' switch, then 'New automation' 44), rows with 44 switch and menu, no open row, watches in two parts (text, then 'Open chat', switch, Stop or Cancel at 44), limits band stacked with Edit 44, empty-state button stretched; the new 'card' state returns the card alone at full width for the phone sheet.",
+      "props": "theme; state list|empty|loading|card (NEW); bot string; device desktop|tablet|phone (NEW)"
+    },
+    {
+      "id": "Ca7I",
+      "name": "PageAgentAutomations",
+      "purpose": "/agent/automations/:bot. Tablet: one viewport, editor as a 640 dialog with 36 controls, delete dialog 440 with 36 buttons. Phone: the list is drawn whole (the page scrolls), empty and loading fill one 844 screen; the card ('card' state) and the editor open as sheets over the page body (editor sheet: head 56 'New automation' with close 44, the form with kinds stacked, 44 inputs, a 44 row for the Started by tabs, footer Cancel and Add automation stretched at 44); delete dialog 358 with stretched 44 buttons. Keeps the v3 bottom bar. view calendar and all-bots render CaCU with the device; those boards grow with their content.",
+      "props": "theme; device desktop|tablet|phone; state list|empty|loading|editor|delete|card (phone); view list|calendar|all-bots; fold"
+    },
+    {
+      "id": "CaCS",
+      "name": "AgentEngines",
+      "props": "theme; state list|installing|failed|loading|error|keys|keys-empty; device desktop|tablet|phone",
+      "purpose": "Engines section (EnginesPanel, EngineChats). Device-aware from the desktop job; not edited in the first finishing pass (edited once in the second, below). Tablet: 36 targets; an open engine's About and its test or own-copy box sit side by side. Phone: one column with 44 targets. installing: Codex open with its sandbox held line (OutcomeLine ok), and OpenCode open with 'Installing OpenCode 2.5.1 for OpenAlgo: 41 of 118 MB.' and progress. failed: Codex's sandbox-did-not-hold alert (loss tone) and OpenCode's own-copy offer with 'The download of OpenCode failed: ConnectTimeout.' and 'Try installing OpenCode 2.5.1 again'. loading: skeleton rows. error: 'OpenAlgo could not list the engines.' with Try again. The rows for Re-test engines and Backup model stay in every state. Finishing pass for main 00414338: keys and keys-empty placed and checked on tablet and phone. Tablet: OpenCode's open fold in two columns (About 400, the API keys box and the Chats box beside it), Provider select 208 and the key field sharing a row, Save key under them; the saved keys' Remove buttons are now 36 on tablet (were 28; the only edit, desktop stays 28, phone 44). Phone: one column in the source's RowBody order (facts, models, notes, sign-in command, Check again, then the API keys box and the Chats box); Provider and key field each full width at 44, Save key 44, Remove 44, the fingerprint wrapping under 'Anthropic:', the unreadable OpenAI line in loss with its alert icon."
+    },
+    {
+      "id": "CaCT",
+      "name": "AgentSettingsMore",
+      "props": "theme; section chat-apps|connectors|web-search|voice|move; device desktop|tablet|phone",
+      "purpose": "Chat apps, Connectors, Web search, Voice and Move your agent sections. Tablet: paired fields side by side (sm:grid-cols-2), switches in 36 hit boxes, 36 controls. Phone: one column, 44 targets, switches in 44 hit boxes, connector cards full width, the API key field full width with Save key and Test under it. Edited in this pass, phone only: the two-button row '1. Ask it for its export' puts Show prompt and Copy prompt under its text, because beside them the text would squeeze to about 85px. In code this is only a class change (flex-col under sm). Desktop unchanged."
+    },
+    {
+      "id": "CaCU",
+      "name": "AgentAutomationsMore",
+      "props": "theme; view calendar|all-bots; device desktop|tablet|phone",
+      "purpose": "Automations Calendar and All bots. Edited in this pass for touch, with every $id kept and desktop unchanged. Tablet: toolbar 52 with 36 controls, the Automations on switch in a 36 row, the whole week (md and up), rows like Ca7H's (switch in a 36 hit box, menu 36), bot heads with the switch in a 36 row, watches with 36 targets. Phone: toolbar in two rows like Ca7H's (bot select 44 and List/Calendar 44, then Automations on or Pause all and New automation 44); limits stacked with Edit 44; rows padded 0 4 12 16 with the switch in a 44 hit box and menu 44; each bot's count sits under its name; watches as two-part rows (Open chat, a 44 switch, Stop or Cancel 44). Phone calendar, as the source does below md: week bar (Previous week, This week, Next week at 44, range), the note on its own line, a 7-day picker (grid-cols-7; each day a 44 cell with the weekday at 12 muted over the date; the shown day secondary, the rest ghost), then one day column with the 48 hour labels. Fri 18 is drawn picked."
+    },
+    {
+      "id": "CaCV",
+      "name": "AgentConnectorPage",
+      "props": "theme; device desktop|tablet|phone",
+      "purpose": "NSE India connector page, Overview tab. Tablet: the facts column 256 beside the overview (the source's lg query fires at 1024), 36 targets. Phone: facts stacked under the overview at full width, highlights full width, 44 targets. Edited in this pass, touch only: each built-in server's switch sits in a hit box of the target size, and on phone the tabs are 40 high in a 44 row (Tabs tops out at 40). Desktop unchanged (switch $id kept, tabs 36)."
+    },
+    {
+      "id": "CaDM",
+      "name": "AgentModelMenu",
+      "props": "theme; device desktop|tablet|phone; ai; query; matches",
+      "purpose": "The chat's model menu on one AI's page with a provider/model typed by hand (ModelPicker.tsx SearchField, lib/agent/typedModel.ts). Placed this pass through AgentChat's typed-model state; not edited. Tablet: 340 wide, page head 40, search 36, rows 36. Phone: fills its layer (390 less 8 each side; the source caps it at min(340, 100vw - 16)), radius 12, page head 52 with Back at 44, search 44, rows 44, '(typed by hand)' in text2 after the typed id, hovered."
+    },
+    {
+      "id": "CaDN",
+      "name": "AgentViewCard",
+      "props": "theme; device desktop|tablet|phone; title; width (0 fills); frameHeight",
+      "purpose": "A connector's view card (mcpApps/McpAppCard.tsx) with Excalidraw's drawing of the RELIANCE trade. Edited this pass for phone only, desktop and tablet unchanged, every $id kept: the header is 44 with Full screen and Report this view at 44 filling it; the drawing is drawn smaller, as the view scales it to the narrow card: level boxes 128 x 28 with 1.5 strokes, 12px labels and mono 12 prices, notes 12 wrapping their gain under them, no arrows, frame padding 14 (the price axis now follows the padding). Tablet fills the chat column (width 0) at 36 header buttons."
+    }
+  ],
+  "artboards": [
+    {
+      "id": "c2O1",
+      "name": "Agent / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2O3",
+      "name": "Agent / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2O5",
+      "name": "Agent / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2O7",
+      "name": "Agent, new chat / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2O9",
+      "name": "Agent, new chat / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OB",
+      "name": "Agent, new chat / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OD",
+      "name": "Agent, Inbox / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OF",
+      "name": "Agent, Inbox / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OH",
+      "name": "Agent, Inbox / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OJ",
+      "name": "Agent settings, Models / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OL",
+      "name": "Agent settings, Models / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2ON",
+      "name": "Agent settings, Models / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OP",
+      "name": "Automations / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OR",
+      "name": "Automations / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OT",
+      "name": "Automations / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OV",
+      "name": "Agent / tablet / Live dark / engine",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OW",
+      "name": "Agent / tablet / Analyzer / engine",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OX",
+      "name": "Agent / tablet / Live dark / inbox-item",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OY",
+      "name": "Agent / tablet / Live dark / setup",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2OZ",
+      "name": "Agent / tablet / Live dark / loading",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P0",
+      "name": "Agent / tablet / Live dark / delete",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P1",
+      "name": "Automations / tablet / Live dark / editor",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P2",
+      "name": "Automations / tablet / Live dark / empty",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P3",
+      "name": "Automations / tablet / Live dark / loading",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P4",
+      "name": "Automations / tablet / Live dark / delete",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P5",
+      "name": "Agent settings, Behaviour and limits / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P6",
+      "name": "Agent settings, Trading / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P7",
+      "name": "Agent settings, Trading / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P8",
+      "name": "Agent settings, Models / tablet / Live dark / loading",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2P9",
+      "name": "Agent settings, Models / tablet / Live dark / empty",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2PA",
+      "name": "Agent settings, Models / tablet / Live dark / error",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "c2PT",
+      "name": "Agent / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2PV",
+      "name": "Agent / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2PW",
+      "name": "Agent / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2PX",
+      "name": "Agent, new chat / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2PY",
+      "name": "Agent, new chat / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2PZ",
+      "name": "Agent, new chat / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q0",
+      "name": "Agent, Inbox / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q1",
+      "name": "Agent, Inbox / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q2",
+      "name": "Agent, Inbox / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q3",
+      "name": "Agent settings, Models / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q4",
+      "name": "Agent settings, Models / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q5",
+      "name": "Agent settings, Models / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q6",
+      "name": "Automations / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q7",
+      "name": "Automations / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2Q9",
+      "name": "Automations / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QR",
+      "name": "Agent / phone / Live dark / conversations",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QS",
+      "name": "Agent / phone / Live dark / engine",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QT",
+      "name": "Agent / phone / Analyzer / engine",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QU",
+      "name": "Agent / phone / Live dark / inbox-item",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QV",
+      "name": "Agent / phone / Live dark / setup",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QW",
+      "name": "Agent / phone / Live dark / loading",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QX",
+      "name": "Agent / phone / Live dark / delete",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QY",
+      "name": "Automations / phone / Live dark / card",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2QZ",
+      "name": "Automations / phone / Live dark / editor",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R0",
+      "name": "Automations / phone / Live dark / empty",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R1",
+      "name": "Automations / phone / Live dark / loading",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R2",
+      "name": "Automations / phone / Live dark / delete",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R3",
+      "name": "Agent settings, Behaviour and limits / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R4",
+      "name": "Agent settings, Trading / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R5",
+      "name": "Agent settings, Trading / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R6",
+      "name": "Agent settings, Models / phone / Live dark / loading",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R7",
+      "name": "Agent settings, Models / phone / Live dark / empty",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "c2R8",
+      "name": "Agent settings, Models / phone / Live dark / error",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5K6",
+      "name": "Agent settings, Engines / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5K8",
+      "name": "Agent settings, Engines / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KA",
+      "name": "Agent settings, Engines / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KC",
+      "name": "Agent settings, Engines / tablet / Live dark / installing, sandbox held",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KE",
+      "name": "Agent settings, Engines / tablet / Live light / installing, sandbox held",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KG",
+      "name": "Agent settings, Engines / tablet / Analyzer / installing, sandbox held",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KI",
+      "name": "Agent settings, Engines / tablet / Live dark / install failed, sandbox did not hold",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KK",
+      "name": "Agent settings, Engines / tablet / Live light / install failed, sandbox did not hold",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KM",
+      "name": "Agent settings, Engines / tablet / Analyzer / install failed, sandbox did not hold",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KO",
+      "name": "Agent settings, Engines / tablet / Live dark / loading",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KQ",
+      "name": "Agent settings, Engines / tablet / Live dark / error",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KS",
+      "name": "Agent settings, Chat apps / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KU",
+      "name": "Agent settings, Chat apps / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KW",
+      "name": "Agent settings, Chat apps / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5KY",
+      "name": "Agent settings, Connectors / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5L0",
+      "name": "Agent settings, Connectors / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5L2",
+      "name": "Agent settings, Connectors / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5L4",
+      "name": "Agent settings, Web search / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5L6",
+      "name": "Agent settings, Web search / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5L8",
+      "name": "Agent settings, Web search / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LA",
+      "name": "Agent settings, Voice / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LC",
+      "name": "Agent settings, Voice / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LE",
+      "name": "Agent settings, Voice / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LG",
+      "name": "Agent settings, Move your agent / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LI",
+      "name": "Agent settings, Move your agent / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LK",
+      "name": "Agent settings, Move your agent / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LM",
+      "name": "Agent settings, Connector page / tablet / Live dark",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LO",
+      "name": "Agent settings, Connector page / tablet / Live light",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LQ",
+      "name": "Agent settings, Connector page / tablet / Analyzer",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LS",
+      "name": "Automations / tablet / Live dark / calendar",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LV",
+      "name": "Automations / tablet / Live light / calendar",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5LX",
+      "name": "Automations / tablet / Analyzer / calendar",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5M0",
+      "name": "Automations / tablet / Live dark / All bots",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5M2",
+      "name": "Automations / tablet / Live light / All bots",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5M4",
+      "name": "Automations / tablet / Analyzer / All bots",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a5MA",
+      "name": "Agent settings, Engines / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MC",
+      "name": "Agent settings, Engines / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5ME",
+      "name": "Agent settings, Engines / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MG",
+      "name": "Agent settings, Engines / phone / Live dark / installing, sandbox held",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MI",
+      "name": "Agent settings, Engines / phone / Live light / installing, sandbox held",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MK",
+      "name": "Agent settings, Engines / phone / Analyzer / installing, sandbox held",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MM",
+      "name": "Agent settings, Engines / phone / Live dark / install failed, sandbox did not hold",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MO",
+      "name": "Agent settings, Engines / phone / Live light / install failed, sandbox did not hold",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MQ",
+      "name": "Agent settings, Engines / phone / Analyzer / install failed, sandbox did not hold",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MS",
+      "name": "Agent settings, Engines / phone / Live dark / loading",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MU",
+      "name": "Agent settings, Engines / phone / Live dark / error",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MW",
+      "name": "Agent settings, Chat apps / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5MY",
+      "name": "Agent settings, Chat apps / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5N0",
+      "name": "Agent settings, Chat apps / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5N2",
+      "name": "Agent settings, Connectors / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5N4",
+      "name": "Agent settings, Connectors / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5N6",
+      "name": "Agent settings, Connectors / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5N8",
+      "name": "Agent settings, Web search / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5NI",
+      "name": "Agent settings, Web search / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5NK",
+      "name": "Agent settings, Web search / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5NM",
+      "name": "Agent settings, Voice / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5NP",
+      "name": "Agent settings, Voice / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5NR",
+      "name": "Agent settings, Voice / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5NU",
+      "name": "Agent settings, Move your agent / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5NY",
+      "name": "Agent settings, Move your agent / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5O0",
+      "name": "Agent settings, Move your agent / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5O4",
+      "name": "Agent settings, Connector page / phone / Live dark",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5O6",
+      "name": "Agent settings, Connector page / phone / Live light",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5O8",
+      "name": "Agent settings, Connector page / phone / Analyzer",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5OA",
+      "name": "Automations / phone / Live dark / calendar",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5OC",
+      "name": "Automations / phone / Live light / calendar",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5OE",
+      "name": "Automations / phone / Analyzer / calendar",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5OG",
+      "name": "Automations / phone / Live dark / All bots",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5OM",
+      "name": "Automations / phone / Live light / All bots",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a5OO",
+      "name": "Automations / phone / Analyzer / All bots",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a688",
+      "name": "Agent settings, Engines / tablet / Live dark / API keys saved",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68A",
+      "name": "Agent settings, Engines / tablet / Live light / API keys saved",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68C",
+      "name": "Agent settings, Engines / tablet / Analyzer / API keys saved",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68E",
+      "name": "Agent settings, Engines / tablet / Live dark / API keys, none saved",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68G",
+      "name": "Agent settings, Engines / tablet / Live light / API keys, none saved",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68I",
+      "name": "Agent settings, Engines / tablet / Analyzer / API keys, none saved",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68K",
+      "name": "Agent / tablet / Live dark / model menu, typed model",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68M",
+      "name": "Agent / tablet / Live light / model menu, typed model",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68O",
+      "name": "Agent / tablet / Analyzer / model menu, typed model",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68Q",
+      "name": "Agent / tablet / Live dark / drawing in Excalidraw",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68S",
+      "name": "Agent / tablet / Live light / drawing in Excalidraw",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68U",
+      "name": "Agent / tablet / Analyzer / drawing in Excalidraw",
+      "page": "Tablet · Terminals"
+    },
+    {
+      "id": "a68W",
+      "name": "Agent settings, Engines / phone / Live dark / API keys saved",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a68Y",
+      "name": "Agent settings, Engines / phone / Live light / API keys saved",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a690",
+      "name": "Agent settings, Engines / phone / Analyzer / API keys saved",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a692",
+      "name": "Agent settings, Engines / phone / Live dark / API keys, none saved",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a694",
+      "name": "Agent settings, Engines / phone / Live light / API keys, none saved",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a696",
+      "name": "Agent settings, Engines / phone / Analyzer / API keys, none saved",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a698",
+      "name": "Agent / phone / Live dark / model menu, typed model",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a69C",
+      "name": "Agent / phone / Live light / model menu, typed model",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a69E",
+      "name": "Agent / phone / Analyzer / model menu, typed model",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a69A",
+      "name": "Agent / phone / Live dark / drawing in Excalidraw",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a69G",
+      "name": "Agent / phone / Live light / drawing in Excalidraw",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a69I",
+      "name": "Agent / phone / Analyzer / drawing in Excalidraw",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a69K",
+      "name": "Agent / phone / Live dark / drawn in Excalidraw, finished",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a69M",
+      "name": "Agent / phone / Live light / drawn in Excalidraw, finished",
+      "page": "Mobile · Terminals"
+    },
+    {
+      "id": "a69O",
+      "name": "Agent / phone / Analyzer / drawn in Excalidraw, finished",
+      "page": "Mobile · Terminals"
+    }
+  ],
+  "notes": "Progress, second finishing pass (main 00414338 on tablet and phone):\n  Agent family, tablet and phone   [####################] 100%   161 boards on Pa4 and Pa5 (78 tablet, 83 phone): the 134 from the earlier passes plus 27 new\n  New this pass: 12 tablet, 15 phone.\n  - Engines API keys (EngineKeys.tsx), keys saved and none saved: 3 looks each, tablet and phone.\n  - The typed-model menu ('Search, or type provider/model', '{id} (typed by hand)'): 3 looks, tablet and phone.\n  - Drawing in steps (ToolTimeline.tsx DrawingLine, 'Drawing in Excalidraw, step 2', with 'Used Excalidraw: Read me, Create view' over the last drawing only): 3 looks on tablet; on phone 3 looks of the drawing screen plus 3 of the finished turn (see Decisions).\n  Owed: nothing for this family on tablet and phone.\n\nPaper, this pass: file 01M9ZQK67DPVAG0T5M81QT0ZKG, pages Tablet · Terminals (Pa4) and Mobile · Terminals (Pa5).\n- Timeouts: 0. Every Paper call went out one at a time. get_basic_info ran once on Pa4 and once on Pa5, and on no other page; no agent duplicates were found in either lane.\n- Screenshots: 20. Each new screen was checked in one look, with the looks rotated, and fixes were re-checked by region.\n- Component edits, in place, every $id kept, desktop output unchanged:\n  - CaCS: saved-key Remove is 36 on tablet (was 28; desktop 28, phone 44).\n  - Ca78: touch drawing layouts, phone picker, phone menu anchor, new drawn state.\n  - Ca7B: passes drawn through.\n  - CaDN: phone-only drawing scale.\n  CaDM was placed, not edited. No library component or token was changed; nothing under openalgo was edited or run; nothing was deleted.\n- Desktop re-checked unchanged by screenshot after the edits: Agent / desktop / Live dark / drawing in Excalidraw (a62O) and Agent settings, Engines / desktop / Live dark / API keys saved (a626). The desktop card keeps its 176 x 36 boxes and arrows, and Remove stays 28.\n\nLanes, new rows.\n- Tablet (Pa4), 1024 wide, fit-content, fold 768. Each row starts 400 below the tallest board of the row above.\n  - Row at 83563 (400 below All bots' 1219): keys saved at 0 / 1144 / 2288, keys none saved at 3432 / 4576 / 5720. The tallest is a68C at 1345.\n  - Row at 85308: typed model at 0 / 1144 / 2288, drawing at 3432 / 4576 / 5720. All are 768, so the lane ends at 86076.\n- Phone (Pa5), 390 wide, fit-content, fold 844, top 60000. Route r at r*1770, looks at +0 / +510 / +1020.\n  - 16 at 28320: keys saved.\n  - 17 at 30090: keys none saved.\n  - 18 at 31860: typed model.\n  - 19 at 33630: drawing.\n  - 20 at 35400: drawn in Excalidraw, finished.\n  The keys boards are about 2360 high, ending near 62360. The phone states row at 63950 stops near left 10080, so it is not crossed.\n\nWhat a trader can do on each device, new screens.\n- Tablet keys: OpenCode's open row shows the About column (400) beside the API keys box and the Chats box.\n  - The saved Anthropic key reads 'Anthropic: ...a1F9 sha256:3c7e09b1d2f4'. The OpenAI key reads 'OpenAI: saved, but it does not open on this install', in loss.\n  - Each key has a 36 Remove. The Provider select (208) and the '{provider} key' field share a row, with Save key under them (disabled while empty), then the 'Saved. OpenAlgo is checking OpenCode again.' notice.\n  - None saved shows the intro and the form only, with 'OpenCode Zen and Go' as the provider.\n- Phone keys: one column in RowBody order, with the keys box below the facts and the sign-in command.\n  - The fingerprint wraps under the provider. Remove is 44.\n  - Provider and key field are full width at 44, and Save key is 44.\n- Tablet typed model: the header pill reads 'OpenCode: its default model' with an accent ring. The menu (340) opens 6 under the pill and is right-aligned with it.\n  - The menu shows Back, the 'OpenCode' page head, a search reading 'anthropic/claude-sonnet-5-5', and a MODELS group with the matched model and the hovered '(typed by hand)' row. Rows are 36.\n- Phone typed model: the picker lives in the composer controls, so the menu flips above it: a full-width layer (inset 8) whose bottom sits 6 above the picker. Back, search and rows are 44.\n- Tablet drawing: the finished turn has its 36 'Used Excalidraw: Read me, Create view' line and Excalidraw's last drawing only, in a card filling the 628 column with a frame 216. Then come the prose, the follow-up question, the 28 'Drawing in Excalidraw, step 2' line and 'Using a connector'.\n  - The composer is in its running form: 'Ways to send while the bot works', Send and Stop, with the hint 'Running. Enter steers your message into this answer.'\n- Phone drawing: the screen is scrolled so the card leads (frame 160), with the 12px drawing, then the prose, the follow-up, the step line and the status. The running composer keeps its 44 targets.\n\nDecisions, this pass.\n- Phone split: drawing and drawn are separate phone screens. One 844 screen cannot hold the finished card (with its Used line and question) and the streaming turn together.\n  - The drawing board is the scroll position that shows the card and the step line. The drawn board shows the finished turn from the question down, with the composer idle.\n  - Both are valid scroll and time states of the same thread; no new feature.\n- Touch threads start at the top (flex-start). This draws the scroll position where the turn leads, as the source's 40vh spacer leaves room below. Desktop keeps flex-end.\n- The step line ('Drawing in ...') is an <output>, not a control, so it stays 28 on touch. The 'Used ...' line is a button, so it takes 36 / 44.\n- Phone composer while running: 6 targets of 44 leave the picker about 92, so it shows the model name and chevron only. '(default)' and the effort give way first, and the name truncates (the source's label is min-w-0 truncate). When idle the picker keeps '(def...' truncated and 'Medium'.\n- Phone view card (CaDN): drawn at 12px with 128 x 28 level boxes, frame padding 14, a 1.5 stroke and no arrows, so 'Target 1,552.00' fits without wrapping and the notes wrap their gains under them.\n- The tablet keys row moved the tablet second row from 85298 to 85308, after Remove 36 made a68C 1345 high.\n\nLibrary limits, this pass: none new. The 'Fold 768' and 'Fold 844' labels still sit over a box corner on some keys boards (annotation only).\n\nEarlier finishing pass (134 boards), notes kept as written:\n  Agent family, tablet and phone   [####################] 100%   134 boards on Pa4 and Pa5 (66 tablet, 68 phone): the 64 from the first pass plus 70 new, every one screenshot-checked\n  What the desktop HAND-OFF listed as owed on tablet and phone: all drawn. That covers Engines (main, installing with the sandbox held, install failed with the sandbox not holding, each in 3 looks; loading and error in Live dark), Chat apps, Connectors, Web search, Voice, Move your agent, the connector page (NSE India, Overview), the Automations Calendar and the All bots grouped list, each in 3 looks.\n  Owed then: main 00414338's three additions (API keys block, typed-models menu, drawing in steps). Drawn on desktop since, and on tablet and phone in the second finishing pass above.\n\nPaper: file 01M9ZQK67DPVAG0T5M81QT0ZKG, pages Tablet · Terminals (Pa4) and Mobile · Terminals (Pa5).\n- Timeouts: 1. One get_jsx_component call answered 'Paper Desktop isn't running'; after a 120 s wait the retry worked.\n- Calls: every Paper call in this pass went out one at a time.\n- Scope: nothing under openalgo was edited or run (it was only read, with grep and sed). No library component and no token was changed. No board above top 60000 or outside the agent lanes was touched; nothing was deleted, and no duplicates or leftovers were found.\n- Component edits: made in place on the family's own components (CaCU, CaCV, CaCT, Ca7D) with every $id kept.\n- Desktop: re-checked unchanged by screenshot after the edits on Agent / desktop / Live dark (a1F4), Automations / desktop / Live dark (a1JS), Automations / desktop / Live dark / calendar (a3IA), Automations / desktop / Live dark / All bots (a3IC) and Agent settings, Connector page / desktop / Analyzer (a3JA).\n\nLanes, new rows.\n- Tablet (Pa4): every board is 1024 wide with padding 0, fit-content and fold 768. Lefts are 0 / 1144 / 2288 for Live dark / Live light / Analyzer, and each row starts 400 below the tallest board of the row above. Rows:\n  - Engines at 68800, one row of 11 boards: main at 0 / 1144 / 2288; installing at 3432 / 4576 / 5720; failed at 6864 / 8008 / 9152; loading at 10296; error at 11440. The tallest is failed, about 1504.\n  - Chat apps at 70704.\n  - Connectors at 72000.\n  - Web search at 73296 (about 2128 high).\n  - Voice at 75824.\n  - Move your agent at 77662.\n  - Connector page at 79064.\n  - Automations calendar at 80648.\n  - Automations All bots at 81944 (about 1215 high, so the lane ends near 83160).\n- Phone (Pa5): every board is 390 wide with padding 0, fit-content and fold 844, at top 60000. Route r sits at left r*1770, with the three looks at +0 / +510 / +1020. Routes:\n  - 5 at 8850: Engines.\n  - 6 at 10620: Engines installing.\n  - 7 at 12390: Engines failed.\n  - 8 at 14160: Chat apps.\n  - 9 at 15930: Connectors.\n  - 10 at 17700: Web search (about 3930 high, the tallest).\n  - 11 at 19470: Voice.\n  - 12 at 21240: Move your agent.\n  - 13 at 23010: Connector page.\n  - 14 at 24780: Automations calendar.\n  - 15 at 26550: Automations All bots.\n- Phone states row at 63950: Engines loading at 9180 and error at 9690 continue it. Route 5 overlaps that x range, but its boards are about 1571 high, so they end near 61571, well clear of 63950, and the states row did not move.\n\nWhat a trader can do on each device, new pages.\n- Tablet: every settings section and the connector page at 36 targets with no sideways scroll. The connector facts column stays beside the overview. The Automations calendar shows the whole week, and All bots shows every bot's group with its switch.\n- Phone: every section reads as one column at 44 targets, and the strip scrolls to the open section. The engines' install progress, the sandbox lines and the own-copy offer all fit the width. The calendar uses the source's 7-day picker and one day column. All bots reads as stacked rows with the bot's count under its name.\n\nDecisions.\n- Phone calendar shows Fri 18 picked. The source opens on today (Thu 17), whose column has only the 5 skipped runs and the now line; one tap on Fri shows the single mark, the 24-run band and the 13 skipped. The board shows that tap's result so the run marks are visible.\n- Phone settings strip is drawn scrolled to the open section (Ca7D). Before this, Chat apps to Move your agent would have shown a strip with no current item in view. This also changes the existing phone Trading boards (c2R4, c2R5), which now lead with Behaviour and limits so Trading is fully visible. The scroll is a drawing of a valid scroll position, not a new feature.\n- Tablet settings keep the strip from the first pass, so every new section board shows it with the current item underlined.\n- Phone Move your agent: the two-button row stacks its buttons under the text (see CaCT). The single-button rows (Export, Choose a file, Choose a folder) keep the source's side-by-side layout.\n- Phone All bots: the bot head puts '5 automations' under the bot's name. The labelled switch 'Automations on' must keep its words, so beside it the count would wrap to two lines.\n- Web search provider cards on phone keep the status tag to the right of the tags, as the source lays them out, which leaves the description about 256 wide.\n\nLibrary limits (read-only, worked around locally, not changed): the same as the first pass.\n- Switch (Ca1K) is fixed 28x16, so it sits in hit boxes.\n- Tabs (Ca1J) tops out at 40, so on phone it sits in a 44 row.\n- Rail (Ca25) clips at 768 on one-screen tablet boards, and the 'Fold 768' label sits over the Re-test switch on the tablet Engines main boards.\n- PhoneTopBar has no initial prop.\n- Dialog close button is 24.\n- ErrorState button is 28.\n\nMarkets: no crypto rows. The agent pages have no market or exchange branch. Sample data follows the spec: NSE India connector, user 'trader', initial T. No real names, keys or accounts.\n\nREVIEW PASS (design director, 18 Dec 2026). No boards added or deleted; every board of the job stays listed. Fixed in the page components, so desktop, tablet and phone all follow:\n- AgentSettingsMore (CaCT): buttons the source disables until something changes are drawn disabled: Web search and Voice 'Save settings' and 'Discard changes' (no unsaved draft, WebSearchPanel.tsx and VoicePanel.tsx), every 'Save key' and 'Test' under an empty key field with no key stored (DuckDuckGo's keyless Test stays enabled), and Move your agent 'Read the reply' (empty reply, MoveAgentSection.tsx).\n- AgentSettingsGroups (Ca7F): 'Monthly spend limit' Save drawn disabled, as the field shows the stored $20.00 (SpendLimitRow.tsx disables it until the value changes).\n- AgentModels (Ca7E): desktop columns Model 144, Key 216 (sum still 928), so the whole key fingerprint reads on desktop; tablet columns unchanged.\n- AgentAutomations (Ca7H) and AgentAutomationsMore (CaCU): watch rows end in a fixed slot (64 desktop, 80 touch) for Stop or Cancel, so 'Open chat' and the switch line up from row to row.\n- AgentAutomationsMore (CaCU): All bots check-back reads 'Morning brief: Check-back' (it is Morning brief's check-back, as its own list shows); All bots 'New automation' carries its trailing chevron (AutomationsPage.tsx opens 'For which bot?' there); calendar hour rows 72 on desktop and 56 on tablet (48 on phone), and on desktop the tall band and skipped marks wrap their words instead of truncating.\n- PageAgentAutomations (Ca7I): the calendar view is one viewport on desktop (900) and tablet (768) instead of growing to 1020; All bots and phone still grow with their body.\nLeft open for the owner: tablet settings nav is the horizontal strip at 1024 though the source switches to the column at lg (1024); phone chat boards have no bottom bar while settings and automations phone boards do; 'Run now' stays secondary on the card; a short mark in a half-width calendar lane still truncates (as the source does), and on tablet the band labels truncate too.",
+  "paper_down": false,
+  "paper_timeouts": 1
 }

@@ -1,763 +1,763 @@
 {
-  "components": [
-    {
-      "id": "CcA9",
-      "name": "AccountShell",
-      "purpose": "Family frame for /profile, /apikey, /devices, /leverage: Rail Ca25 (expanded at desktop, held at 56 on tablet), local top bar with Jump to and AccountControls Ca1Y (broker badge and initial), StatusStrip Ca2K, draft tape on Analyzer, quiet dashed Fold line, overlay layer. Simulates the rail scrolled to its end when the frame is shorter than the rail (so System items such as Profile and Leverage show at 900). broker '' draws no badge and a local status strip without a broker (pre-broker). Phone draws its own frame from PhoneStatusBar Ca55 and PhoneBottomBar Ca33 (AppShell Ca39 prints the initial R and has no initial prop).",
-      "props": "theme: 'dark'|'light'|'analyzer'; device: 'desktop'|'tablet'|'phone' = 'desktop'; current: Rail key ('profile'|'apikey'|'devices'|'leverage'); title; breadcrumb; phoneTitle; broker = 'zerodha' ('' before a broker login); initial = 'T'; width = 0 (device width); height = 0 (device viewport; long pages pass their full height); fold: number|null = 900; overlay: JSX; children: JSX; fits: boolean = false (tablet and phone: the page fits the viewport, so the fold label is lifted clear of the status strip or bottom bar). Tablet now grows with the page (height 0): rail held at the 768 viewport with canvas ground below, Jump to 36 without Kbd, AccountControls touch. Phone is a local frame: PhoneStatusBar Ca55 (14:35), analyzer tape, 48 top bar (IconButton 44 menu, 18/600 title, AccountControls touch without broker or switches), body on surface, PhoneBottomBar Ca33 current menu, overlay over the whole frame; upright 14x64 fold label at the right edge."
-    },
-    {
-      "id": "CcAB",
-      "name": "AccountGlyph",
-      "purpose": "Local lucide glyphs missing from the curated Icon CaB set, at the Icon stroke: folder-check, tv, monitor-smartphone, file-exclamation-point, rotate-ccw, volume-x.",
-      "props": "name: 'folder-check'|'tv'|'monitor-smartphone'|'file-exclamation-point'|'rotate-ccw'|'volume-x'; size = 16; color"
-    },
-    {
-      "id": "CcAC",
-      "name": "SettingsSectionList",
-      "purpose": "Profile's 240 section list (settings template): back IconButton, lead line, seven rows Account, Broker, Alerts, System, Theme, SMTP, TOTP with icons; current row pressed with a 2px accent rule.",
-      "props": "theme; current: 'account'|'broker'|'alerts'|'system'|'theme'|'smtp'|'totp'; hover: string"
-    },
-    {
-      "id": "CcAD",
-      "name": "SettingRow",
-      "purpose": "Title 14/500 with a 12/16 text2 description at the left, a control at the right, grid separator. Used by Alerts, TOTP.",
-      "props": "theme; title; description; strong: boolean; size: 'default'|'touch'; disabled: boolean; last: boolean; icon: JSX slot; children: control slot (default Switch Ca1K)"
-    },
-    {
-      "id": "CcAE",
-      "name": "KeyBar",
-      "purpose": "Raised bar for a secret: key glyph, mono value (masked or full, or an empty sentence in text3), end slot for eye or copy IconButtons. Can wrap (break anywhere) so a key is never cut in the middle.",
-      "props": "theme; value: string (masked API key by default); empty: boolean; textSize: 12|14; wrap: boolean; icon: boolean; height = 44; end: JSX slot (default IconButton 32 eye) (wrap with height >= 44 gives a 44 lane: value padded to centre, end slot at 44)"
-    },
-    {
-      "id": "CcAF",
-      "name": "PasswordChecklist",
-      "purpose": "Profile's five password rules with Profile's own labels ('8+ chars', 'A-Z', 'a-z', '0-9', 'Special (@#$%^&*)'): circle-check in profit when met, x in text3 when not. Replaces PasswordRequirements Ca5D whose labels are Setup's.",
-      "props": "theme; met: boolean[5]; columns: 1|2"
-    },
-    {
-      "id": "CcAH",
-      "name": "ProfileAccountTab",
-      "purpose": "Account tab body: Change Password (three fields, match line, Strength block with Progress Ca11 and PasswordChecklist, primary Change Password) beside a 320 Account Information aside (Username disabled, Account Type tag).",
-      "props": "theme; state: 'empty'|'mismatch'|'match'|'changing'; layout: 'split'|'stack'; username = 'trader'; size: 36|44"
-    },
-    {
-      "id": "CcAI",
-      "name": "PageProfile",
-      "purpose": "/profile page: AccountShell + SettingsSectionList + the open tab body, toasts and the Restart Required dialog as overlays. Frame height per state is measured (tab body + 76), so every board shows the whole page.",
-      "props": "theme; device: 'desktop'|'tablet'|'phone' = 'desktop' (desktop, tablet and phone drawn); state: 'account'|'account-mismatch'|'account-changed'|'broker'|'broker-pre'|'broker-changed'|'broker-restart'|'broker-error'|'alerts'|'alerts-power'|'alerts-off'|'system'|'system-issues'|'system-loading'|'system-unchecked'|'theme'|'smtp'|'smtp-debug'|'totp'|'totp-on'|'totp-missing'|'loading' = 'account'; fold: number|null = 900; fits: boolean = false. Tablet and phone: back band (tablet 48 with IconButton 36, phone 52 with IconButton 44) and a 44 tab strip (Account, Broker, Alerts, System, Theme, SMTP, TOTP; current tab 600 with a 2px accent underline; phone strip scrolled to keep the current tab in view with a 32 fade on the cut side); tab props per device (tablet layout split/wide, controls 36; phone stack/narrow, controls 44); Theme tab gets the Navigation section on tablet and phone; Restart Required dialog centred 400 on tablet, bottom-anchored 358 with a stretched 44 Got it on phone; toasts under the top bar."
-    },
-    {
-      "id": "CcAJ",
-      "name": "SettingsLead",
-      "purpose": "The source's intro Alerts (Broker API Credentials, Toast Notification Settings, File Permissions Monitor, TOTP Authentication) drawn as a quiet lead band: title 14/600 and one line 14/20 text2 on surface, bottom hairline.",
-      "props": "theme; title; text; padding: 12|16; end: JSX slot"
-    },
-    {
-      "id": "CcAK",
-      "name": "ProfileBrokerTab",
-      "purpose": "Broker tab body, structure fixed by the standing rule: lead, Brokers (Logged in, Configured brokers, Select Broker and Broker Configuration), Server Status (three Running pills with addresses), Server Configuration (Enable Ngrok Tunnel, Host Server URL, WebSocket URL, Save Ngrok Settings).",
-      "props": "theme; state: 'default'|'changed'|'saving'|'error'; layout: 'wide'|'narrow'; loggedIn = 'Zerodha' ('' shows No broker logged in); configured: string[]; size: 36|44; touch: boolean (36/44 broker buttons; narrow layout stacks services as rows with the pill at the right and moves the Changed from tag under the Host field)"
-    },
-    {
-      "id": "CcAL",
-      "name": "ProfileAlertsTab",
-      "purpose": "Alerts tab body: Master Controls, Display Settings, Actions with Current Configuration, Tips for Power Users in the left column; the four category panels in the right; Understanding Notification Categories full width below.",
-      "props": "theme; state: 'default'|'power'|'off'; layout: 'wide'|'narrow'; size: 36|44; touch: boolean (44 rows inset 12, Toast Position select 176, 44 action buttons)"
-    },
-    {
-      "id": "CcAM",
-      "name": "PermissionRow",
-      "purpose": "One file permission check: status icon, mono path with Sensitive and Directory tags, description, Expected and Actual modes (mono, rwx in text3); an issue band with the chmod fix on lossSoft, or a warning band on warningSoft. Rows tint only when something is wrong.",
-      "props": "theme; status: 'ok'|'wrong'|'missing'; path; description; sensitive; directory; expected; expectedRwx; actual ('' hides it); actualRwx; issue; fix; warning; layout: 'row'|'stacked'; last"
-    },
-    {
-      "id": "CcAN",
-      "name": "ProfileSystemTab",
-      "purpose": "System tab body: lead, System Status band (All OK or Issues Found, Platform, Refresh, Fix Issues), Permission Details with the 14 checks of blueprints/system_permissions.py, Understanding Permissions.",
-      "props": "theme; state: 'default'|'issues'|'fixing'|'loading'|'unchecked'; layout: 'wide'|'stacked'; platform = 'Linux'; controlSize: 28|36|44 = 28 (status band wraps when stacked; Refresh and fix buttons stretch)"
-    },
-    {
-      "id": "CcAO",
-      "name": "ProfileThemeSection",
-      "purpose": "Theme tab body at any content width, composed from ThemeModeTile Ca1U and AccentTile Ca2O with Ca36's copy and states: Current Theme with swatches and Reset, Theme Mode tiles, Accent Color tiles with the accent proposal note, About Themes; Analyzer locks the tab with Theme Changes Disabled.",
-      "props": "theme (dark selects Dark, light selects Light, analyzer locks); width = 960; columns: 1|2|3; size: 32|36|44 (Reset); navigation: boolean = false (NavStyleSection CaCX between Accent Color and About Themes); device: 'desktop'|'tablet'|'phone'. Under 700 wide: Current Theme stacks, mapping table 136 wide with wrapping rows."
-    },
-    {
-      "id": "CcAP",
-      "name": "ProfileSmtpTab",
-      "purpose": "SMTP tab body: SMTP Configuration form (fields in pairs on desktop), Use TLS/SSL, Save SMTP Settings; Test Configuration with Send Test and Debug and the Debug result; Gmail Configuration Tips in a 320 aside.",
-      "props": "theme; state: 'default'|'debug'|'saving'; layout: 'split'|'stack'; size: 36|44; padding: 16|24 (split only; stack uses 12). Stack: checkbox row at the control size, Send Test and Debug side by side, stretched."
-    },
-    {
-      "id": "CcAR",
-      "name": "QrTile",
-      "purpose": "192 QR placeholder on a white tile (light tokens in every look, scanners need dark on light): three finder squares, timing lines and a seeded random module field. Never a scannable secret.",
-      "props": "size = 192; seed = 7"
-    },
-    {
-      "id": "CcAS",
-      "name": "ProfileTotpTab",
-      "purpose": "TOTP tab body: lead, 2FA Enforcement (Enable 2FA, Apply 2FA to with three purposes, Confirm with TOTP code using CodeEntry Ca5F, Last TOTP verification), About TOTP Authentication, and the Your TOTP QR Code aside (QrTile, Manual Entry KeyBar with copy, Setup Instructions) or TOTP Not Available.",
-      "props": "theme; state: 'off'|'on'|'missing'|'loading'; layout: 'split'|'stack'; secret = random sample; size: 36|44; touch: boolean (Select all link and Apply 2FA to rows at the control size, confirm actions stretched when stacked, Copy at the control size; tablet QR panel inset 12 so the 32-character secret stays on one line)"
-    },
-    {
-      "id": "CcB4",
-      "name": "PageApiKey",
-      "purpose": "/apikey page: left 800 column with API Key Management (KeyBar, primary Copy, Regenerate) and Order Execution Mode (Segmented Auto Mode / Semi-Auto with captions, current-mode line drawn locally), right 400 API Playground; Regenerate dialog with devices; toasts.",
-      "props": "theme; device = 'desktop' (desktop, tablet and phone drawn); state: 'default'|'revealed'|'nokey'|'semi'|'dialog'|'loading'|'toasts' = 'default'; fold: number|null = 900; fits: boolean = false. tablet: left 608, key mono 12, eye 36, buttons 36, dialog centred 400. phone: one column, key wraps with eye 44, Copy and Regenerate side by side 44, Segmented 44 full width, Open Playground stretched 44, dialog bottom-anchored 358 with Cancel and Regenerate side by side 44."
-    },
-    {
-      "id": "CcB5",
-      "name": "DeviceRow",
-      "purpose": "Connected devices row. Active: identity 360 (smartphone or tv glyph, curly-quoted name, New tag, client, one Tag per permission), history sentences with mono addresses, outline Sign out. Ended: 56 high at 60% opacity with the reason and date, text stepped up to text and text2.",
-      "props": "theme; kind: 'active'|'ended'; name; client: 'OpenAlgo Mobile'|'OpenAlgo TV'; isNew; scopes: string[]; lines: string[]; reason; date; layout: 'row'|'stacked'; size: 28|36|44; last; identityWidth = 360 (tablet 300). Stacked ended rows put the reason under the client."
-    },
-    {
-      "id": "CcB7",
-      "name": "PageDevices",
-      "purpose": "/devices page: page band with the description and danger-outline Sign out all devices, alerts strip (sign-in off, no API key, trading off, error), Signed in panel with DeviceRows or the empty state, Signed out in the last 30 days, the two sign-out dialogs and the toast.",
-      "props": "theme; device = 'desktop' (desktop, tablet and phone drawn); state: 'default'|'empty'|'signin-off'|'trading-off'|'error'|'loading'|'signout'|'signout-all'|'toast' = 'default'; broker = 'zerodha' ('' before a broker login); fold: number|null = 900; fits: boolean = false. tablet: rows 36 with identity 300; phone: stacked rows 44, band stacks with Sign out all devices stretched 44; dialogs as on API Key; toasts under the top bar."
-    },
-    {
-      "id": "CcBA",
-      "name": "PageLeverage",
-      "purpose": "/leverage page, crypto brokers only: one Leverage Configuration panel with the description and a Default Leverage row (label column 320, SelectTrigger 256, Set or Retry); Menu Ca1H open list; toasts.",
-      "props": "theme; device = 'desktop' (desktop, tablet and phone drawn); market: 'crypto' (the only market this page exists for); state: 'default'|'modified'|'menu'|'saving'|'saved'|'error'|'loading' = 'default'; broker = 'deltaexchange'; fold: number|null = 900. tablet: label column 280, controls 36, open list drawn locally with 36 rows. phone: label, select (flex) plus Set 88 on one 44 row, hint; open list drawn locally at 270 with 44 rows. Desktop keeps Menu Ca1H. Small boards always fit the viewport."
-    }
-  ],
-  "artboards": [
-    {
-      "id": "a4ZM",
-      "name": "Profile Settings / tablet / Live dark",
-      "page": "PaI"
-    },
-    {
-      "id": "a500",
-      "name": "Profile Settings / tablet / Live light",
-      "page": "PaI"
-    },
-    {
-      "id": "a502",
-      "name": "Profile Settings / tablet / Analyzer",
-      "page": "PaI"
-    },
-    {
-      "id": "a504",
-      "name": "Profile Settings / tablet / Live dark / Broker",
-      "page": "PaI"
-    },
-    {
-      "id": "a506",
-      "name": "Profile Settings / tablet / Live light / Broker",
-      "page": "PaI"
-    },
-    {
-      "id": "a508",
-      "name": "Profile Settings / tablet / Analyzer / Broker",
-      "page": "PaI"
-    },
-    {
-      "id": "a50A",
-      "name": "Profile Settings / tablet / Live dark / Alerts",
-      "page": "PaI"
-    },
-    {
-      "id": "a50C",
-      "name": "Profile Settings / tablet / Live light / Alerts",
-      "page": "PaI"
-    },
-    {
-      "id": "a50E",
-      "name": "Profile Settings / tablet / Analyzer / Alerts",
-      "page": "PaI"
-    },
-    {
-      "id": "a50G",
-      "name": "Profile Settings / tablet / Live dark / System",
-      "page": "PaI"
-    },
-    {
-      "id": "a50I",
-      "name": "Profile Settings / tablet / Live light / System",
-      "page": "PaI"
-    },
-    {
-      "id": "a50K",
-      "name": "Profile Settings / tablet / Analyzer / System",
-      "page": "PaI"
-    },
-    {
-      "id": "a50M",
-      "name": "Profile Settings / tablet / Live dark / Theme",
-      "page": "PaI"
-    },
-    {
-      "id": "a50O",
-      "name": "Profile Settings / tablet / Live light / Theme",
-      "page": "PaI"
-    },
-    {
-      "id": "a50Q",
-      "name": "Profile Settings / tablet / Analyzer / Theme",
-      "page": "PaI"
-    },
-    {
-      "id": "a50S",
-      "name": "Profile Settings / tablet / Live dark / SMTP",
-      "page": "PaI"
-    },
-    {
-      "id": "a50U",
-      "name": "Profile Settings / tablet / Live light / SMTP",
-      "page": "PaI"
-    },
-    {
-      "id": "a50W",
-      "name": "Profile Settings / tablet / Analyzer / SMTP",
-      "page": "PaI"
-    },
-    {
-      "id": "a50Y",
-      "name": "Profile Settings / tablet / Live dark / TOTP",
-      "page": "PaI"
-    },
-    {
-      "id": "a510",
-      "name": "Profile Settings / tablet / Live light / TOTP",
-      "page": "PaI"
-    },
-    {
-      "id": "a512",
-      "name": "Profile Settings / tablet / Analyzer / TOTP",
-      "page": "PaI"
-    },
-    {
-      "id": "a514",
-      "name": "API Key / tablet / Live dark",
-      "page": "PaI"
-    },
-    {
-      "id": "a51P",
-      "name": "API Key / tablet / Live light",
-      "page": "PaI"
-    },
-    {
-      "id": "a51R",
-      "name": "API Key / tablet / Analyzer",
-      "page": "PaI"
-    },
-    {
-      "id": "a51E",
-      "name": "Connected devices / tablet / Live dark",
-      "page": "PaI"
-    },
-    {
-      "id": "a525",
-      "name": "Connected devices / tablet / Live light",
-      "page": "PaI"
-    },
-    {
-      "id": "a527",
-      "name": "Connected devices / tablet / Analyzer",
-      "page": "PaI"
-    },
-    {
-      "id": "a51I",
-      "name": "Leverage / tablet / Live dark / Crypto broker",
-      "page": "PaI"
-    },
-    {
-      "id": "a52P",
-      "name": "Leverage / tablet / Live light / Crypto broker",
-      "page": "PaI"
-    },
-    {
-      "id": "a52R",
-      "name": "Leverage / tablet / Analyzer / Crypto broker",
-      "page": "PaI"
-    },
-    {
-      "id": "a53C",
-      "name": "Profile Settings / tablet / Live dark / Loading",
-      "page": "PaI"
-    },
-    {
-      "id": "a53E",
-      "name": "Profile Settings / tablet / Live light / Password mismatch",
-      "page": "PaI"
-    },
-    {
-      "id": "a53G",
-      "name": "Profile Settings / tablet / Analyzer / Password changed",
-      "page": "PaI"
-    },
-    {
-      "id": "a53I",
-      "name": "Profile Settings / tablet / Live dark / Broker, before a broker login",
-      "page": "PaI"
-    },
-    {
-      "id": "a53K",
-      "name": "Profile Settings / tablet / Live light / Ngrok changed",
-      "page": "PaI"
-    },
-    {
-      "id": "a53M",
-      "name": "Profile Settings / tablet / Analyzer / Restart Required",
-      "page": "PaI"
-    },
-    {
-      "id": "a53O",
-      "name": "Profile Settings / tablet / Live dark / Alerts, power user with test toast",
-      "page": "PaI"
-    },
-    {
-      "id": "a53Q",
-      "name": "Profile Settings / tablet / Live light / Alerts, toasts off",
-      "page": "PaI"
-    },
-    {
-      "id": "a53S",
-      "name": "Profile Settings / tablet / Analyzer / System, checking permissions",
-      "page": "PaI"
-    },
-    {
-      "id": "a53U",
-      "name": "Profile Settings / tablet / Live dark / System, issues found",
-      "page": "PaI"
-    },
-    {
-      "id": "a53W",
-      "name": "Profile Settings / tablet / Live light / SMTP debug result",
-      "page": "PaI"
-    },
-    {
-      "id": "a53Y",
-      "name": "Profile Settings / tablet / Analyzer / 2FA on, confirm with code",
-      "page": "PaI"
-    },
-    {
-      "id": "a540",
-      "name": "Profile Settings / tablet / Live dark / TOTP Not Available",
-      "page": "PaI"
-    },
-    {
-      "id": "a51T",
-      "name": "API Key / tablet / Live light / No API key yet",
-      "page": "PaI"
-    },
-    {
-      "id": "a51V",
-      "name": "API Key / tablet / Analyzer / Key shown",
-      "page": "PaI"
-    },
-    {
-      "id": "a51X",
-      "name": "API Key / tablet / Live dark / Semi-Auto mode",
-      "page": "PaI"
-    },
-    {
-      "id": "a51Z",
-      "name": "API Key / tablet / Live light / Regenerate API Key?",
-      "page": "PaI"
-    },
-    {
-      "id": "a521",
-      "name": "API Key / tablet / Analyzer / Loading",
-      "page": "PaI"
-    },
-    {
-      "id": "a523",
-      "name": "API Key / tablet / Live dark / Toasts",
-      "page": "PaI"
-    },
-    {
-      "id": "a529",
-      "name": "Connected devices / tablet / Live light / No devices",
-      "page": "PaI"
-    },
-    {
-      "id": "a52B",
-      "name": "Connected devices / tablet / Analyzer / Device sign-in off",
-      "page": "PaI"
-    },
-    {
-      "id": "a52D",
-      "name": "Connected devices / tablet / Live dark / Trading off for devices",
-      "page": "PaI"
-    },
-    {
-      "id": "a52F",
-      "name": "Connected devices / tablet / Live light / Load error",
-      "page": "PaI"
-    },
-    {
-      "id": "a52H",
-      "name": "Connected devices / tablet / Analyzer / Loading",
-      "page": "PaI"
-    },
-    {
-      "id": "a52J",
-      "name": "Connected devices / tablet / Live dark / Sign out one device",
-      "page": "PaI"
-    },
-    {
-      "id": "a52L",
-      "name": "Connected devices / tablet / Live light / Sign out all devices",
-      "page": "PaI"
-    },
-    {
-      "id": "a52N",
-      "name": "Connected devices / tablet / Analyzer / Signed out toast",
-      "page": "PaI"
-    },
-    {
-      "id": "a52T",
-      "name": "Leverage / tablet / Live dark / Crypto broker / Changed, not set",
-      "page": "PaI"
-    },
-    {
-      "id": "a52V",
-      "name": "Leverage / tablet / Live light / Crypto broker / Menu open",
-      "page": "PaI"
-    },
-    {
-      "id": "a52X",
-      "name": "Leverage / tablet / Analyzer / Crypto broker / Saving",
-      "page": "PaI"
-    },
-    {
-      "id": "a52Z",
-      "name": "Leverage / tablet / Live dark / Crypto broker / Saved",
-      "page": "PaI"
-    },
-    {
-      "id": "a531",
-      "name": "Leverage / tablet / Live light / Crypto broker / Read failed",
-      "page": "PaI"
-    },
-    {
-      "id": "a533",
-      "name": "Leverage / tablet / Analyzer / Crypto broker / Loading",
-      "page": "PaI"
-    },
-    {
-      "id": "a4ZY",
-      "name": "Profile Settings / phone / Live dark",
-      "page": "PaO"
-    },
-    {
-      "id": "a56U",
-      "name": "Profile Settings / phone / Live light",
-      "page": "PaO"
-    },
-    {
-      "id": "a56W",
-      "name": "Profile Settings / phone / Analyzer",
-      "page": "PaO"
-    },
-    {
-      "id": "a56Y",
-      "name": "Profile Settings / phone / Live dark / Broker",
-      "page": "PaO"
-    },
-    {
-      "id": "a570",
-      "name": "Profile Settings / phone / Live light / Broker",
-      "page": "PaO"
-    },
-    {
-      "id": "a572",
-      "name": "Profile Settings / phone / Analyzer / Broker",
-      "page": "PaO"
-    },
-    {
-      "id": "a574",
-      "name": "Profile Settings / phone / Live dark / Alerts",
-      "page": "PaO"
-    },
-    {
-      "id": "a576",
-      "name": "Profile Settings / phone / Live light / Alerts",
-      "page": "PaO"
-    },
-    {
-      "id": "a578",
-      "name": "Profile Settings / phone / Analyzer / Alerts",
-      "page": "PaO"
-    },
-    {
-      "id": "a57A",
-      "name": "Profile Settings / phone / Live dark / System",
-      "page": "PaO"
-    },
-    {
-      "id": "a57C",
-      "name": "Profile Settings / phone / Live light / System",
-      "page": "PaO"
-    },
-    {
-      "id": "a57E",
-      "name": "Profile Settings / phone / Analyzer / System",
-      "page": "PaO"
-    },
-    {
-      "id": "a57G",
-      "name": "Profile Settings / phone / Live dark / Theme",
-      "page": "PaO"
-    },
-    {
-      "id": "a57I",
-      "name": "Profile Settings / phone / Live light / Theme",
-      "page": "PaO"
-    },
-    {
-      "id": "a57K",
-      "name": "Profile Settings / phone / Analyzer / Theme",
-      "page": "PaO"
-    },
-    {
-      "id": "a57M",
-      "name": "Profile Settings / phone / Live dark / SMTP",
-      "page": "PaO"
-    },
-    {
-      "id": "a57O",
-      "name": "Profile Settings / phone / Live light / SMTP",
-      "page": "PaO"
-    },
-    {
-      "id": "a57Q",
-      "name": "Profile Settings / phone / Analyzer / SMTP",
-      "page": "PaO"
-    },
-    {
-      "id": "a57S",
-      "name": "Profile Settings / phone / Live dark / TOTP",
-      "page": "PaO"
-    },
-    {
-      "id": "a57U",
-      "name": "Profile Settings / phone / Live light / TOTP",
-      "page": "PaO"
-    },
-    {
-      "id": "a57W",
-      "name": "Profile Settings / phone / Analyzer / TOTP",
-      "page": "PaO"
-    },
-    {
-      "id": "a54T",
-      "name": "API Key / phone / Live dark",
-      "page": "PaO"
-    },
-    {
-      "id": "a55B",
-      "name": "API Key / phone / Live light",
-      "page": "PaO"
-    },
-    {
-      "id": "a55D",
-      "name": "API Key / phone / Analyzer",
-      "page": "PaO"
-    },
-    {
-      "id": "a54Z",
-      "name": "Connected devices / phone / Live dark",
-      "page": "PaO"
-    },
-    {
-      "id": "a55R",
-      "name": "Connected devices / phone / Live light",
-      "page": "PaO"
-    },
-    {
-      "id": "a55T",
-      "name": "Connected devices / phone / Analyzer",
-      "page": "PaO"
-    },
-    {
-      "id": "a553",
-      "name": "Leverage / phone / Live dark / Crypto broker",
-      "page": "PaO"
-    },
-    {
-      "id": "a56B",
-      "name": "Leverage / phone / Live light / Crypto broker",
-      "page": "PaO"
-    },
-    {
-      "id": "a56D",
-      "name": "Leverage / phone / Analyzer / Crypto broker",
-      "page": "PaO"
-    },
-    {
-      "id": "a57Y",
-      "name": "Profile Settings / phone / Live dark / Loading",
-      "page": "PaO"
-    },
-    {
-      "id": "a580",
-      "name": "Profile Settings / phone / Live light / Password mismatch",
-      "page": "PaO"
-    },
-    {
-      "id": "a582",
-      "name": "Profile Settings / phone / Analyzer / Password changed",
-      "page": "PaO"
-    },
-    {
-      "id": "a584",
-      "name": "Profile Settings / phone / Live dark / Broker, before a broker login",
-      "page": "PaO"
-    },
-    {
-      "id": "a586",
-      "name": "Profile Settings / phone / Live light / Ngrok changed",
-      "page": "PaO"
-    },
-    {
-      "id": "a588",
-      "name": "Profile Settings / phone / Analyzer / Restart Required",
-      "page": "PaO"
-    },
-    {
-      "id": "a58A",
-      "name": "Profile Settings / phone / Live dark / Alerts, power user with test toast",
-      "page": "PaO"
-    },
-    {
-      "id": "a58C",
-      "name": "Profile Settings / phone / Live light / Alerts, toasts off",
-      "page": "PaO"
-    },
-    {
-      "id": "a58E",
-      "name": "Profile Settings / phone / Analyzer / System, checking permissions",
-      "page": "PaO"
-    },
-    {
-      "id": "a58G",
-      "name": "Profile Settings / phone / Live dark / System, issues found",
-      "page": "PaO"
-    },
-    {
-      "id": "a58I",
-      "name": "Profile Settings / phone / Live light / SMTP debug result",
-      "page": "PaO"
-    },
-    {
-      "id": "a58K",
-      "name": "Profile Settings / phone / Analyzer / 2FA on, confirm with code",
-      "page": "PaO"
-    },
-    {
-      "id": "a58M",
-      "name": "Profile Settings / phone / Live dark / TOTP Not Available",
-      "page": "PaO"
-    },
-    {
-      "id": "a55F",
-      "name": "API Key / phone / Live light / No API key yet",
-      "page": "PaO"
-    },
-    {
-      "id": "a55H",
-      "name": "API Key / phone / Analyzer / Key shown",
-      "page": "PaO"
-    },
-    {
-      "id": "a55J",
-      "name": "API Key / phone / Live dark / Semi-Auto mode",
-      "page": "PaO"
-    },
-    {
-      "id": "a55L",
-      "name": "API Key / phone / Live light / Regenerate API Key?",
-      "page": "PaO"
-    },
-    {
-      "id": "a55N",
-      "name": "API Key / phone / Analyzer / Loading",
-      "page": "PaO"
-    },
-    {
-      "id": "a55P",
-      "name": "API Key / phone / Live dark / Toasts",
-      "page": "PaO"
-    },
-    {
-      "id": "a55V",
-      "name": "Connected devices / phone / Live light / No devices",
-      "page": "PaO"
-    },
-    {
-      "id": "a55X",
-      "name": "Connected devices / phone / Analyzer / Device sign-in off",
-      "page": "PaO"
-    },
-    {
-      "id": "a55Z",
-      "name": "Connected devices / phone / Live dark / Trading off for devices",
-      "page": "PaO"
-    },
-    {
-      "id": "a561",
-      "name": "Connected devices / phone / Live light / Load error",
-      "page": "PaO"
-    },
-    {
-      "id": "a563",
-      "name": "Connected devices / phone / Analyzer / Loading",
-      "page": "PaO"
-    },
-    {
-      "id": "a565",
-      "name": "Connected devices / phone / Live dark / Sign out one device",
-      "page": "PaO"
-    },
-    {
-      "id": "a567",
-      "name": "Connected devices / phone / Live light / Sign out all devices",
-      "page": "PaO"
-    },
-    {
-      "id": "a569",
-      "name": "Connected devices / phone / Analyzer / Signed out toast",
-      "page": "PaO"
-    },
-    {
-      "id": "a56F",
-      "name": "Leverage / phone / Live dark / Crypto broker / Changed, not set",
-      "page": "PaO"
-    },
-    {
-      "id": "a56H",
-      "name": "Leverage / phone / Live light / Crypto broker / Menu open",
-      "page": "PaO"
-    },
-    {
-      "id": "a56J",
-      "name": "Leverage / phone / Analyzer / Crypto broker / Saving",
-      "page": "PaO"
-    },
-    {
-      "id": "a56L",
-      "name": "Leverage / phone / Live dark / Crypto broker / Saved",
-      "page": "PaO"
-    },
-    {
-      "id": "a56N",
-      "name": "Leverage / phone / Live light / Crypto broker / Read failed",
-      "page": "PaO"
-    },
-    {
-      "id": "a56P",
-      "name": "Leverage / phone / Analyzer / Crypto broker / Loading",
-      "page": "PaO"
-    }
-  ],
-  "notes": "DONE. Account and settings family, tablet and phone finishing pass. 126 new boards: 63 tablet on PaI and 63 phone on PaO. Every desktop route, look and state has a tablet and a phone board, including the Leverage crypto row and all 33 states. SYNC: the 18 Dec sync (00414338) changed only the Agent and Alerts families (recon/frontend-changes-2026-12-18*.md); the account routes (/profile, /apikey, /devices, /leverage) are unchanged, so no account board needed a redraw for the sync. TABLET LAYOUT (PaI, 1024 wide, padding 0, fit-content, looks at lefts 0/1144/2288; each row 400 below the tallest board of the row above, heights measured from screenshots): Account 120000 (768), Broker 121168 (914), Alerts 122482 (1772), System 124654 (1244), Theme 126298 (2084), SMTP 128782 (782), TOTP 129964 (842), API Key 131206 (768), Connected devices 132374 (768), Leverage crypto 133542 (768), states row 134710 at lefts 0 to 36608 in steps of 1144, in the desktop order. Lowest board ends near 136500. PHONE LAYOUT (PaO, 390 wide, padding 0, fit-content): Indian row at top 120000 with routes at left r*1770 (Account 0, Broker 1770, Alerts 3540, System 5310, Theme 7080, SMTP 8850, TOTP 10620, API Key 12390, Connected devices 14160) and looks at +0/+510/+1020. Leverage crypto at left 15930, top 124400 (tallest Indian board is Theme Analyzer, about 3780; Theme dark measured 3636, Alerts Analyzer 3486). States row at top 125844, lefts 0 to 16320 in steps of 510, in the desktop order. Lowest board ends near 129400. Nothing at or below 175000; nothing above 120000 touched. CHECKS: screenshots of every route on tablet and phone across the three looks (Broker, Alerts, System, Theme, TOTP, API Key, Devices, Leverage on tablet; Account, Broker, Alerts, System, Theme, SMTP, TOTP, API Key, Devices, Leverage on phone) plus the Restart Required dialog (tablet and phone), Regenerate API Key? dialog (phone, scrim checked to the foot), Sign out one device dialog (phone), Trading off (tablet), Leverage menu (phone after the 44-row fix; tablet only before the 36-row fix, so a52V is not re-shot with its new rows), Password mismatch, test toast, Device sign-in off and the loading skeletons. Fixes made during review: tablet TOTP secret wrapped one character (QR panel inset 12 on tablet); fold labels on boards that fit the viewport were lifted (fits prop); the phone API Key Loading board grows 28 past 844 so it got fits; Menu Ca1H rows were 32 on tablet and phone, so PageLeverage now draws its own list with 36 and 44 rows on small devices. Desktop unchanged: c25B (Profile, Account) and a2E7 (Leverage, Menu open) screenshotted after the last component write. Paper went down once mid-review (Paper Desktop not running); it came back after one 120 s wait, nothing was lost. OWED TO THE OWNER: tools/pending-updates.json asks for the Navigation section on the Theme tab on every device. Tablet and phone boards now show it (CcAO navigation, passed by CcAI on small devices). Desktop Theme boards (c2AY, c2AZ, c2B0) do not, because this pass kept desktop rendering exactly as it was: it is a one-prop flip in CcAI (pass navigation on desktop too) once approved. ProfileAccountTab CcAH was not edited; it keeps 24 panel padding inside the tablet split. DRAWN LOCALLY (no library piece fits): the phone frame inside AccountShell (status bar, 48 top bar, bottom bar from the library); the Profile back band and the 44 tab strip; the bottom-anchored phone dialogs and their stretched footers; toast placement under the top bar; the 36/44 leverage option list. LIBRARY GAPS: Menu Ca1H has only 32 and 28 (dense) rows, no 36/44 touch size. Tabs Ca1J tops out at 40, no 44. Dialog Ca15 footer is flex-end with no stretch option, so phone footers are wrapped in flex-1 boxes. No library bottom sheet (other families draw their own: LogsSheet CaDC, BooksBSheet CcC6, FlowSheet CcC9). AppShell Ca39 and TopBar print the avatar initial R with no initial prop, so AccountShell keeps its own frame. NavStyleSection CaCX heads with 18/600, unlike SectionPanel's 14/600 headers. get_node_info returns null heights for fit-content boards on an inactive page, so row spacing used screenshot pixel heights. DESKTOP BOARDS (PaC, unchanged): c25B Profile Settings / desktop / Live dark; c29Q Profile Settings / desktop / Live light; c29R Profile Settings / desktop / Analyzer; c2AE Profile Settings / desktop / Live dark / Broker; c2AF Profile Settings / desktop / Live light / Broker; c2AG Profile Settings / desktop / Analyzer / Broker; c2AH Profile Settings / desktop / Live dark / Alerts; c2AI Profile Settings / desktop / Live light / Alerts; c2AJ Profile Settings / desktop / Analyzer / Alerts; c2AV Profile Settings / desktop / Live dark / System; c2AW Profile Settings / desktop / Live light / System; c2AX Profile Settings / desktop / Analyzer / System; c2AY Profile Settings / desktop / Live dark / Theme; c2AZ Profile Settings / desktop / Live light / Theme; c2B0 Profile Settings / desktop / Analyzer / Theme; c2B8 Profile Settings / desktop / Live dark / SMTP; c2B9 Profile Settings / desktop / Live light / SMTP; c2BA Profile Settings / desktop / Analyzer / SMTP; c2BB Profile Settings / desktop / Live dark / TOTP; c2BC Profile Settings / desktop / Live light / TOTP; c2BD Profile Settings / desktop / Analyzer / TOTP; c2BO API Key / desktop / Live dark; c2BP API Key / desktop / Live light; c2BQ API Key / desktop / Analyzer; c2BW Connected devices / desktop / Live dark; c2BX Connected devices / desktop / Live light; c2BY Connected devices / desktop / Analyzer; c2C4 Leverage / desktop / Live dark / Crypto broker; c2C5 Leverage / desktop / Live light / Crypto broker; c2C6 Leverage / desktop / Analyzer / Crypto broker; c2CL Profile Settings / desktop / Live dark / Loading; c2CN Profile Settings / desktop / Live light / Password mismatch; c2CP Profile Settings / desktop / Analyzer / Password changed; c2CQ Profile Settings / desktop / Live dark / Broker, before a broker login; c2CR Profile Settings / desktop / Live light / Ngrok changed; c2CS Profile Settings / desktop / Analyzer / Restart Required; a2CZ Profile Settings / desktop / Live dark / Alerts, power user with test toast; a2D1 Profile Settings / desktop / Live light / Alerts, toasts off; a2D3 Profile Settings / desktop / Analyzer / System, checking permissions; a2D5 Profile Settings / desktop / Live dark / System, issues found; a2D7 Profile Settings / desktop / Live light / SMTP debug result; a2D9 Profile Settings / desktop / Analyzer / 2FA on, confirm with code; a2DB Profile Settings / desktop / Live dark / TOTP Not Available; a2DD API Key / desktop / Live light / No API key yet; a2DF API Key / desktop / Analyzer / Key shown; a2DH API Key / desktop / Live dark / Semi-Auto mode; a2DJ API Key / desktop / Live light / Regenerate API Key?; a2DL API Key / desktop / Analyzer / Loading; a2DN API Key / desktop / Live dark / Toasts; a2DP Connected devices / desktop / Live light / No devices; a2DR Connected devices / desktop / Analyzer / Device sign-in off; a2DT Connected devices / desktop / Live dark / Trading off for devices; a2DV Connected devices / desktop / Live light / Load error; a2DX Connected devices / desktop / Analyzer / Loading; a2DZ Connected devices / desktop / Live dark / Sign out one device; a2E1 Connected devices / desktop / Live light / Sign out all devices; a2E3 Connected devices / desktop / Analyzer / Signed out toast; a2E5 Leverage / desktop / Live dark / Crypto broker / Changed, not set; a2E7 Leverage / desktop / Live light / Crypto broker / Menu open; a2EA Leverage / desktop / Analyzer / Crypto broker / Saving; a2ED Leverage / desktop / Live dark / Crypto broker / Saved; a2EF Leverage / desktop / Live light / Crypto broker / Read failed; a2EH Leverage / desktop / Analyzer / Crypto broker / Loading. NEW TABLET BOARDS (PaI): a4ZM Profile Settings / tablet / Live dark; a500 Profile Settings / tablet / Live light; a502 Profile Settings / tablet / Analyzer; a504 Profile Settings / tablet / Live dark / Broker; a506 Profile Settings / tablet / Live light / Broker; a508 Profile Settings / tablet / Analyzer / Broker; a50A Profile Settings / tablet / Live dark / Alerts; a50C Profile Settings / tablet / Live light / Alerts; a50E Profile Settings / tablet / Analyzer / Alerts; a50G Profile Settings / tablet / Live dark / System; a50I Profile Settings / tablet / Live light / System; a50K Profile Settings / tablet / Analyzer / System; a50M Profile Settings / tablet / Live dark / Theme; a50O Profile Settings / tablet / Live light / Theme; a50Q Profile Settings / tablet / Analyzer / Theme; a50S Profile Settings / tablet / Live dark / SMTP; a50U Profile Settings / tablet / Live light / SMTP; a50W Profile Settings / tablet / Analyzer / SMTP; a50Y Profile Settings / tablet / Live dark / TOTP; a510 Profile Settings / tablet / Live light / TOTP; a512 Profile Settings / tablet / Analyzer / TOTP; a514 API Key / tablet / Live dark; a51P API Key / tablet / Live light; a51R API Key / tablet / Analyzer; a51E Connected devices / tablet / Live dark; a525 Connected devices / tablet / Live light; a527 Connected devices / tablet / Analyzer; a51I Leverage / tablet / Live dark / Crypto broker; a52P Leverage / tablet / Live light / Crypto broker; a52R Leverage / tablet / Analyzer / Crypto broker; a53C Profile Settings / tablet / Live dark / Loading; a53E Profile Settings / tablet / Live light / Password mismatch; a53G Profile Settings / tablet / Analyzer / Password changed; a53I Profile Settings / tablet / Live dark / Broker, before a broker login; a53K Profile Settings / tablet / Live light / Ngrok changed; a53M Profile Settings / tablet / Analyzer / Restart Required; a53O Profile Settings / tablet / Live dark / Alerts, power user with test toast; a53Q Profile Settings / tablet / Live light / Alerts, toasts off; a53S Profile Settings / tablet / Analyzer / System, checking permissions; a53U Profile Settings / tablet / Live dark / System, issues found; a53W Profile Settings / tablet / Live light / SMTP debug result; a53Y Profile Settings / tablet / Analyzer / 2FA on, confirm with code; a540 Profile Settings / tablet / Live dark / TOTP Not Available; a51T API Key / tablet / Live light / No API key yet; a51V API Key / tablet / Analyzer / Key shown; a51X API Key / tablet / Live dark / Semi-Auto mode; a51Z API Key / tablet / Live light / Regenerate API Key?; a521 API Key / tablet / Analyzer / Loading; a523 API Key / tablet / Live dark / Toasts; a529 Connected devices / tablet / Live light / No devices; a52B Connected devices / tablet / Analyzer / Device sign-in off; a52D Connected devices / tablet / Live dark / Trading off for devices; a52F Connected devices / tablet / Live light / Load error; a52H Connected devices / tablet / Analyzer / Loading; a52J Connected devices / tablet / Live dark / Sign out one device; a52L Connected devices / tablet / Live light / Sign out all devices; a52N Connected devices / tablet / Analyzer / Signed out toast; a52T Leverage / tablet / Live dark / Crypto broker / Changed, not set; a52V Leverage / tablet / Live light / Crypto broker / Menu open; a52X Leverage / tablet / Analyzer / Crypto broker / Saving; a52Z Leverage / tablet / Live dark / Crypto broker / Saved; a531 Leverage / tablet / Live light / Crypto broker / Read failed; a533 Leverage / tablet / Analyzer / Crypto broker / Loading. NEW PHONE BOARDS (PaO): a4ZY Profile Settings / phone / Live dark; a56U Profile Settings / phone / Live light; a56W Profile Settings / phone / Analyzer; a56Y Profile Settings / phone / Live dark / Broker; a570 Profile Settings / phone / Live light / Broker; a572 Profile Settings / phone / Analyzer / Broker; a574 Profile Settings / phone / Live dark / Alerts; a576 Profile Settings / phone / Live light / Alerts; a578 Profile Settings / phone / Analyzer / Alerts; a57A Profile Settings / phone / Live dark / System; a57C Profile Settings / phone / Live light / System; a57E Profile Settings / phone / Analyzer / System; a57G Profile Settings / phone / Live dark / Theme; a57I Profile Settings / phone / Live light / Theme; a57K Profile Settings / phone / Analyzer / Theme; a57M Profile Settings / phone / Live dark / SMTP; a57O Profile Settings / phone / Live light / SMTP; a57Q Profile Settings / phone / Analyzer / SMTP; a57S Profile Settings / phone / Live dark / TOTP; a57U Profile Settings / phone / Live light / TOTP; a57W Profile Settings / phone / Analyzer / TOTP; a54T API Key / phone / Live dark; a55B API Key / phone / Live light; a55D API Key / phone / Analyzer; a54Z Connected devices / phone / Live dark; a55R Connected devices / phone / Live light; a55T Connected devices / phone / Analyzer; a553 Leverage / phone / Live dark / Crypto broker; a56B Leverage / phone / Live light / Crypto broker; a56D Leverage / phone / Analyzer / Crypto broker; a57Y Profile Settings / phone / Live dark / Loading; a580 Profile Settings / phone / Live light / Password mismatch; a582 Profile Settings / phone / Analyzer / Password changed; a584 Profile Settings / phone / Live dark / Broker, before a broker login; a586 Profile Settings / phone / Live light / Ngrok changed; a588 Profile Settings / phone / Analyzer / Restart Required; a58A Profile Settings / phone / Live dark / Alerts, power user with test toast; a58C Profile Settings / phone / Live light / Alerts, toasts off; a58E Profile Settings / phone / Analyzer / System, checking permissions; a58G Profile Settings / phone / Live dark / System, issues found; a58I Profile Settings / phone / Live light / SMTP debug result; a58K Profile Settings / phone / Analyzer / 2FA on, confirm with code; a58M Profile Settings / phone / Live dark / TOTP Not Available; a55F API Key / phone / Live light / No API key yet; a55H API Key / phone / Analyzer / Key shown; a55J API Key / phone / Live dark / Semi-Auto mode; a55L API Key / phone / Live light / Regenerate API Key?; a55N API Key / phone / Analyzer / Loading; a55P API Key / phone / Live dark / Toasts; a55V Connected devices / phone / Live light / No devices; a55X Connected devices / phone / Analyzer / Device sign-in off; a55Z Connected devices / phone / Live dark / Trading off for devices; a561 Connected devices / phone / Live light / Load error; a563 Connected devices / phone / Analyzer / Loading; a565 Connected devices / phone / Live dark / Sign out one device; a567 Connected devices / phone / Live light / Sign out all devices; a569 Connected devices / phone / Analyzer / Signed out toast; a56F Leverage / phone / Live dark / Crypto broker / Changed, not set; a56H Leverage / phone / Live light / Crypto broker / Menu open; a56J Leverage / phone / Analyzer / Crypto broker / Saving; a56L Leverage / phone / Live dark / Crypto broker / Saved; a56N Leverage / phone / Live light / Crypto broker / Read failed; a56P Leverage / phone / Analyzer / Crypto broker / Loading."
+ "components": [
+  {
+   "id": "CcA9",
+   "name": "AccountShell",
+   "purpose": "Family frame for /profile, /apikey, /devices, /leverage: Rail Ca25 (expanded at desktop, held at 56 on tablet), local top bar with Jump to and AccountControls Ca1Y (broker badge and initial), StatusStrip Ca2K, draft tape on Analyzer, quiet dashed Fold line, overlay layer. Simulates the rail scrolled to its end when the frame is shorter than the rail (so System items such as Profile and Leverage show at 900). broker '' draws no badge and a local status strip without a broker (pre-broker). Phone draws its own frame from PhoneStatusBar Ca55 and PhoneBottomBar Ca33 (AppShell Ca39 prints the initial R and has no initial prop).",
+   "props": "theme: 'dark'|'light'|'analyzer'; device: 'desktop'|'tablet'|'phone' = 'desktop'; current: Rail key ('profile'|'apikey'|'devices'|'leverage'); title; breadcrumb; phoneTitle; broker = 'zerodha' ('' before a broker login); initial = 'T'; width = 0 (device width); height = 0 (device viewport; long pages pass their full height); fold: number|null = 900; overlay: JSX; children: JSX; fits: boolean = false (tablet and phone: the page fits the viewport, so the fold label is lifted clear of the status strip or bottom bar). Fold label: on a desktop page longer than the viewport the 'Fold 900' tag sits at the right edge of the rail, just above the line (right: width - 240 + 12), clear of the page (review pass 18 Dec 2026; it covered the Python Strategy switch on Alerts and the Ink accent tile on Theme); a desktop page that ends at the viewport keeps it at the right above the status strip; a tablet page that grows past 768 puts it in the empty rail ground under the line, clear of the page; on phone it is an upright 12 x 64 tab in the 12 gutter at the right edge, just above the line (fits: lifted above the bottom bar)."
+  },
+  {
+   "id": "CcAB",
+   "name": "AccountGlyph",
+   "purpose": "Local lucide glyphs missing from the curated Icon CaB set, at the Icon stroke: folder-check, tv, monitor-smartphone, file-exclamation-point, rotate-ccw, volume-x.",
+   "props": "name: 'folder-check'|'tv'|'monitor-smartphone'|'file-exclamation-point'|'rotate-ccw'|'volume-x'; size = 16; color"
+  },
+  {
+   "id": "CcAC",
+   "name": "SettingsSectionList",
+   "purpose": "Profile's 240 section list (settings template): back IconButton, lead line, seven rows Account, Broker, Alerts, System, Theme, SMTP, TOTP with icons; current row pressed with a 2px accent rule.",
+   "props": "theme; current: 'account'|'broker'|'alerts'|'system'|'theme'|'smtp'|'totp'; hover: string"
+  },
+  {
+   "id": "CcAD",
+   "name": "SettingRow",
+   "purpose": "Title 14/500 with a 12/16 text2 description at the left, a control at the right, grid separator. Used by Alerts, TOTP.",
+   "props": "theme; title; description; strong: boolean; size: 'default'|'touch' (default 12 x 16, min 56; touch 12 x 16, min 64, 44 control lane; touch was 12 all round until the second review pass of 18 Dec 2026, so phone rows now start on the panel title's 16 edge); disabled: boolean; last: boolean; icon: JSX slot; children: control slot (default Switch Ca1K)"
+  },
+  {
+   "id": "CcAE",
+   "name": "KeyBar",
+   "purpose": "Raised bar for a secret: key glyph, mono value (masked or full, or an empty sentence in text3), end slot for eye or copy IconButtons. Can wrap (break anywhere) so a key is never cut in the middle.",
+   "props": "theme; value: string (masked API key by default); empty: boolean; textSize: 12|14; wrap: boolean; icon: boolean; height = 44; end: JSX slot (default IconButton 32 eye) (wrap with height >= 44 gives a 44 lane: value padded to centre, end slot at 44)"
+  },
+  {
+   "id": "CcAF",
+   "name": "PasswordChecklist",
+   "purpose": "Profile's five password rules with Profile's own labels ('8+ chars', 'A-Z', 'a-z', '0-9', 'Special (@#$%^&*)'): circle-check in profit when met, x in text3 when not. Replaces PasswordRequirements Ca5D whose labels are Setup's.",
+   "props": "theme; met: boolean[5]; columns: 1|2"
+  },
+  {
+   "id": "CcAH",
+   "name": "ProfileAccountTab",
+   "purpose": "Account tab body: Change Password (three fields, match line, Strength block with Progress Ca11 and PasswordChecklist, primary Change Password) beside a 320 Account Information aside (Username disabled, Account Type tag).",
+   "props": "theme; state: 'empty'|'mismatch'|'match'|'changing'; layout: 'split'|'stack'; username = 'trader'; size: 36|44; padding: 0|16|24 = 0 (Change Password body; 0 = 16 on every device, so the form starts on the panel title's edge like the Account Information aside; was 24 on desktop until the review pass of 18 Dec 2026). The form fills the panel to its 16 right edge, like the SMTP form (second review pass 18 Dec 2026: it was capped at 560 and left a 62 gutter on desktop, about 72 on tablet)."
+  },
+  {
+   "id": "CcAI",
+   "name": "PageProfile",
+   "purpose": "/profile page: AccountShell + SettingsSectionList + the open tab body, toasts and the Restart Required dialog as overlays. Frame height per state is measured (tab body + 76), so every board shows the whole page. The Theme tab shows the Navigation section on every device (desktop since 18 Dec 2026, CcAO navigation). Desktop frame height for Theme = 1418 + NAV 416 (Live) or 1418 + 4 tape + 122 notice + 20 Analyze note + 416 (Analyzer).",
+   "props": "theme; device: 'desktop'|'tablet'|'phone' = 'desktop' (desktop, tablet and phone drawn); state: 'account'|'account-mismatch'|'account-changed'|'broker'|'broker-pre'|'broker-changed'|'broker-restart'|'broker-error'|'alerts'|'alerts-power'|'alerts-off'|'system'|'system-issues'|'system-loading'|'system-unchecked'|'theme'|'smtp'|'smtp-debug'|'totp'|'totp-on'|'totp-missing'|'loading' = 'account'; fold: number|null = 900; fits: boolean = false. Tablet and phone: back band (tablet 48 with IconButton 36, phone 52 with IconButton 44) and a 44 tab strip (Account, Broker, Alerts, System, Theme, SMTP, TOTP; current tab 600 with a 2px accent underline; phone strip scrolled to keep the current tab in view, no fade (the spec has no gradients): the first label sits on the panel titles' 16 edge and the next label is cut at the screen edge to show that it scrolls; tablet labels start on the 16 edge too (second review pass 18 Dec 2026, they were 4 in)); tab props per device (tablet layout split/wide, controls 36, Account form body at 16; phone stack/narrow, controls 44); Theme tab gets the Navigation section on tablet and phone; Restart Required dialog centred 400 on tablet, bottom-anchored 358 with a stretched 44 Got it on phone; toasts under the top bar. broker-restart draws ProfileBrokerTab state 'saved' behind the dialog (no Changed badges, Save disabled; review pass 18 Dec 2026). Desktop heights: smtp-debug 1030 (was 1062 before the SMTP panels moved to 16 padding); loading skeleton bodies at 16. Phone top bar title is 'Profile Settings', as on desktop and tablet (it read 'Profile' until the second review pass). Small-screen loading skeleton inset 16 on phone; desktop loading skeleton fields fill the panel like the form."
+  },
+  {
+   "id": "CcAJ",
+   "name": "SettingsLead",
+   "purpose": "The source's intro Alerts (Broker API Credentials, Toast Notification Settings, File Permissions Monitor, TOTP Authentication) drawn as a quiet lead band: title 14/600 and one line 14/20 text2 on surface, bottom hairline.",
+   "props": "theme; title; text; padding: 12|16; end: JSX slot"
+  },
+  {
+   "id": "CcAK",
+   "name": "ProfileBrokerTab",
+   "purpose": "Broker tab body, structure fixed by the standing rule: lead, Brokers (Logged in, Configured brokers, Select Broker and Broker Configuration), Server Status (three Running pills with addresses), Server Configuration (Enable Ngrok Tunnel, Host Server URL, WebSocket URL, Save Ngrok Settings).",
+   "props": "theme; state: 'default'|'changed'|'saving'|'saved'|'error'; layout: 'wide'|'narrow'; loggedIn = 'Zerodha' ('' shows No broker logged in); configured: string[]; size: 36|44; touch: boolean (36/44 broker buttons; narrow layout stacks services as rows with the pill at the right and moves the Changed from tag under the Host field). saved (review pass 18 Dec 2026): just after a successful save, the Restart Required moment; ngrok on and the new Host Server URL are now the saved values (Profile.tsx handleNgrokSave updates brokerCredentials), so no Changed badges and Save Ngrok Settings is disabled. Bodies inset 16 in both layouts, on the panel titles' edge; narrow lead, panels and service rows were 12 until the second review pass of 18 Dec 2026."
+  },
+  {
+   "id": "CcAL",
+   "name": "ProfileAlertsTab",
+   "purpose": "Alerts tab body: Master Controls, Display Settings, Actions with Current Configuration, Tips for Power Users in the left column; the four category panels in the right; Understanding Notification Categories full width below.",
+   "props": "theme; state: 'default'|'power'|'off'; layout: 'wide'|'narrow'; size: 36|44; touch: boolean (44 rows are 64 touch rows inset 16, Toast Position select 176, 44 action buttons). Bodies inset 16 on every device (phone was 12 until the second review pass of 18 Dec 2026)."
+  },
+  {
+   "id": "CcAM",
+   "name": "PermissionRow",
+   "purpose": "One file permission check: status icon, mono path with Sensitive and Directory tags, description, Expected and Actual modes (mono, rwx in text3); an issue band with the chmod fix on lossSoft, or a warning band on warningSoft. Rows tint only when something is wrong.",
+   "props": "theme; status: 'ok'|'wrong'|'missing'; path; description; sensitive; directory; expected; expectedRwx; actual ('' hides it); actualRwx; issue; fix; warning; layout: 'row'|'stacked' (stacked inset 12 x 16 with the issue and warning bands starting on the path at 40; was 12 all round with bands at 48 until the second review pass of 18 Dec 2026); last"
+  },
+  {
+   "id": "CcAN",
+   "name": "ProfileSystemTab",
+   "purpose": "System tab body: lead, System Status band (All OK or Issues Found, Platform, Refresh, Fix Issues), Permission Details with the 14 checks of blueprints/system_permissions.py, Understanding Permissions.",
+   "props": "theme; state: 'default'|'issues'|'fixing'|'loading'|'unchecked'; layout: 'wide'|'stacked'; platform = 'Linux'; controlSize: 28|36|44 = 28 (status band wraps when stacked, padding 12 x 16; Refresh and fix buttons stretch). Lead, description and help inset 16 in both layouts (stacked was 12 until the second review pass of 18 Dec 2026)."
+  },
+  {
+   "id": "CcAO",
+   "name": "ProfileThemeSection",
+   "purpose": "Theme tab body at any content width, composed from ThemeModeTile Ca1U and AccentTile Ca2O with Ca36's copy and states: Current Theme with swatches and Reset, Theme Mode tiles, Accent Color tiles with the accent proposal note, Navigation (owner request 18 Dec 2026), About Themes; Analyzer locks the colour controls with Theme Changes Disabled while Navigation stays available. The Navigation section is drawn as this tab's own SectionPanel ('Navigation' header band, 'Choose where the menu sits', in Analyzer 'Stays available in Analyze mode.', two NavStyleOption CaCW options with Side rail selected and tagged Default, the rule 'Applies on desktop and tablet. Phones keep the bottom bar.'). Same words, options and states as NavStyleSection CaCX inside ThemeTab Ca36; CaCX itself is not used because its 18/600 heading and 24 padding break this tab's 40 header bands. Desktop and tablet: two cards side by side, 16 apart, aligned to the tile grid, rule below. Phone: rule first, then two option rows.",
+   "props": "theme (dark selects Dark, light selects Light, analyzer locks); width = 960; columns: 1|2|3; size: 32|36|44 (Reset); navigation: boolean = false (Navigation section between Accent Color and About Themes); device: 'desktop'|'tablet'|'phone' (Navigation layout); nav: 'rail'|'top' = 'rail' (selected style). Under 700 wide: Current Theme stacks, mapping table 136 wide with wrapping rows. Navigation cards: each (tile grid width - 16) / 2, so the pair ends exactly on the mode and accent tile grid (was 2 wider on desktop until the review pass of 18 Dec 2026). Bodies inset 16 at every width (phone was 12 until the second review pass of 18 Dec 2026). Tile widths share out the last pixels (tile i = floor((avail + i) / columns)), so the mode and accent rows end exactly on the panel's 16 right edge (they stopped 2 short at 960 and 1 short at 968)."
+  },
+  {
+   "id": "CcAP",
+   "name": "ProfileSmtpTab",
+   "purpose": "SMTP tab body: SMTP Configuration form (fields in pairs on desktop), Use TLS/SSL, Save SMTP Settings; Test Configuration with Send Test and Debug and the Debug result; Gmail Configuration Tips in a 320 aside.",
+   "props": "theme; state: 'default'|'debug'|'saving'; layout: 'split'|'stack'; size: 36|44; padding: 16|24 = 16 (split only; was 24 on desktop until the first review pass of 18 Dec 2026). Stack uses 16 too, Gmail tips included (was 12 until the second review pass). Stack: checkbox row at the control size, Send Test and Debug side by side, stretched."
+  },
+  {
+   "id": "CcAR",
+   "name": "QrTile",
+   "purpose": "192 QR placeholder on a white tile (light tokens in every look, scanners need dark on light): three finder squares, timing lines and a seeded random module field. Never a scannable secret.",
+   "props": "size = 192; seed = 7"
+  },
+  {
+   "id": "CcAS",
+   "name": "ProfileTotpTab",
+   "purpose": "TOTP tab body: lead, 2FA Enforcement (Enable 2FA, Apply 2FA to with three purposes, Confirm with TOTP code using CodeEntry Ca5F, Last TOTP verification), About TOTP Authentication, and the Your TOTP QR Code aside (QrTile, Manual Entry KeyBar with copy, Setup Instructions) or TOTP Not Available.",
+   "props": "theme; state: 'off'|'on'|'missing'|'loading'; layout: 'split'|'stack'; secret = random sample; size: 36|44; touch: boolean (Select all link and Apply 2FA to rows at the control size, confirm actions stretched when stacked, Copy at the control size; tablet QR panel inset 12 so the 32-character secret stays on one line). Lead, rows, description and panels inset 16 on every device (phone was 12 until the second review pass of 18 Dec 2026); the Confirm with TOTP code box keeps 12 inside on phone."
+  },
+  {
+   "id": "CcB4",
+   "name": "PageApiKey",
+   "purpose": "/apikey page: left 800 column with API Key Management (KeyBar, primary Copy, Regenerate) and Order Execution Mode (Segmented Auto Mode / Semi-Auto with captions, current-mode line drawn locally), right 400 API Playground; Regenerate dialog with devices; toasts.",
+   "props": "theme; device = 'desktop' (desktop, tablet and phone drawn); state: 'default'|'revealed'|'nokey'|'semi'|'dialog'|'loading'|'toasts' = 'default'; fold: number|null = 900; fits: boolean = false. tablet: left 608, key mono 12, eye 36, buttons 36, dialog centred 400. phone: one column, key wraps with eye 44, Copy and Regenerate side by side 44, Segmented 44 full width, Open Playground stretched 44, dialog bottom-anchored 358 with Cancel and Regenerate side by side 44. Panel bodies at 16 on every device, on the SectionPanel titles' edge (desktop was 24 until the first review pass of 18 Dec 2026; phone was 12 until the second)."
+  },
+  {
+   "id": "CcB5",
+   "name": "DeviceRow",
+   "purpose": "Connected devices row. Active: identity 360 (smartphone or tv glyph, curly-quoted name, New tag, client, one Tag per permission), history sentences with mono addresses, outline Sign out. Ended: 56 high at 60% opacity with the reason and date, text stepped up to text and text2.",
+   "props": "theme; kind: 'active'|'ended'; name; client: 'OpenAlgo Mobile'|'OpenAlgo TV'; isNew; scopes: string[]; lines: string[]; reason; date; layout: 'row'|'stacked'; size: 28|36|44; last; identityWidth = 360 (tablet 300). Stacked ended rows put the reason under the client. Ended rows in the row layout give the name block identityWidth - 20, so the reason starts on the active rows' history column (was - 32, 12 short, until the review pass of 18 Dec 2026). Stacked rows (phone) are inset 16, active and ended, so they line up with the panel title and the band's Sign out all devices (were 12 until the second review pass of 18 Dec 2026)."
+  },
+  {
+   "id": "CcB7",
+   "name": "PageDevices",
+   "purpose": "/devices page: page band with the description and danger-outline Sign out all devices, alerts strip (sign-in off, no API key, trading off, error), Signed in panel with DeviceRows or the empty state, Signed out in the last 30 days, the two sign-out dialogs and the toast.",
+   "props": "theme; device = 'desktop' (desktop, tablet and phone drawn); state: 'default'|'empty'|'signin-off'|'trading-off'|'error'|'loading'|'signout'|'signout-all'|'toast' = 'default'; broker = 'zerodha' ('' before a broker login); fold: number|null = 900; fits: boolean = false. tablet: rows 36 with identity 300; phone: stacked rows 44, band stacks with Sign out all devices stretched 44; dialogs as on API Key; toasts under the top bar. Phone: band, Signed in description, alerts strip, empty state and skeleton rows inset 16 (were 12 until the second review pass of 18 Dec 2026)."
+  },
+  {
+   "id": "CcBA",
+   "name": "PageLeverage",
+   "purpose": "/leverage page, crypto brokers only: one Leverage Configuration panel with the description and a Default Leverage row (label column 320, SelectTrigger 256, Set or Retry); Menu Ca1H open list; toasts.",
+   "props": "theme; device = 'desktop' (desktop, tablet and phone drawn); market: 'crypto' (the only market this page exists for); state: 'default'|'modified'|'menu'|'saving'|'saved'|'error'|'loading' = 'default'; broker = 'deltaexchange'; fold: number|null = 900. tablet: label column 280, controls 36, open list drawn locally with 36 rows. phone: label, select (flex) plus Set 88 on one 44 row, hint; open list drawn locally at 270 with 44 rows. Desktop keeps Menu Ca1H. Small boards always fit the viewport. Phone: description and Default Leverage row inset 16 (were 12 until the second review pass of 18 Dec 2026)."
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a4ZM",
+   "name": "Profile Settings / tablet / Live dark",
+   "page": "PaI"
+  },
+  {
+   "id": "a500",
+   "name": "Profile Settings / tablet / Live light",
+   "page": "PaI"
+  },
+  {
+   "id": "a502",
+   "name": "Profile Settings / tablet / Analyzer",
+   "page": "PaI"
+  },
+  {
+   "id": "a504",
+   "name": "Profile Settings / tablet / Live dark / Broker",
+   "page": "PaI"
+  },
+  {
+   "id": "a506",
+   "name": "Profile Settings / tablet / Live light / Broker",
+   "page": "PaI"
+  },
+  {
+   "id": "a508",
+   "name": "Profile Settings / tablet / Analyzer / Broker",
+   "page": "PaI"
+  },
+  {
+   "id": "a50A",
+   "name": "Profile Settings / tablet / Live dark / Alerts",
+   "page": "PaI"
+  },
+  {
+   "id": "a50C",
+   "name": "Profile Settings / tablet / Live light / Alerts",
+   "page": "PaI"
+  },
+  {
+   "id": "a50E",
+   "name": "Profile Settings / tablet / Analyzer / Alerts",
+   "page": "PaI"
+  },
+  {
+   "id": "a50G",
+   "name": "Profile Settings / tablet / Live dark / System",
+   "page": "PaI"
+  },
+  {
+   "id": "a50I",
+   "name": "Profile Settings / tablet / Live light / System",
+   "page": "PaI"
+  },
+  {
+   "id": "a50K",
+   "name": "Profile Settings / tablet / Analyzer / System",
+   "page": "PaI"
+  },
+  {
+   "id": "a50M",
+   "name": "Profile Settings / tablet / Live dark / Theme",
+   "page": "PaI"
+  },
+  {
+   "id": "a50O",
+   "name": "Profile Settings / tablet / Live light / Theme",
+   "page": "PaI"
+  },
+  {
+   "id": "a50Q",
+   "name": "Profile Settings / tablet / Analyzer / Theme",
+   "page": "PaI"
+  },
+  {
+   "id": "a50S",
+   "name": "Profile Settings / tablet / Live dark / SMTP",
+   "page": "PaI"
+  },
+  {
+   "id": "a50U",
+   "name": "Profile Settings / tablet / Live light / SMTP",
+   "page": "PaI"
+  },
+  {
+   "id": "a50W",
+   "name": "Profile Settings / tablet / Analyzer / SMTP",
+   "page": "PaI"
+  },
+  {
+   "id": "a50Y",
+   "name": "Profile Settings / tablet / Live dark / TOTP",
+   "page": "PaI"
+  },
+  {
+   "id": "a510",
+   "name": "Profile Settings / tablet / Live light / TOTP",
+   "page": "PaI"
+  },
+  {
+   "id": "a512",
+   "name": "Profile Settings / tablet / Analyzer / TOTP",
+   "page": "PaI"
+  },
+  {
+   "id": "a514",
+   "name": "API Key / tablet / Live dark",
+   "page": "PaI"
+  },
+  {
+   "id": "a51P",
+   "name": "API Key / tablet / Live light",
+   "page": "PaI"
+  },
+  {
+   "id": "a51R",
+   "name": "API Key / tablet / Analyzer",
+   "page": "PaI"
+  },
+  {
+   "id": "a51E",
+   "name": "Connected devices / tablet / Live dark",
+   "page": "PaI"
+  },
+  {
+   "id": "a525",
+   "name": "Connected devices / tablet / Live light",
+   "page": "PaI"
+  },
+  {
+   "id": "a527",
+   "name": "Connected devices / tablet / Analyzer",
+   "page": "PaI"
+  },
+  {
+   "id": "a51I",
+   "name": "Leverage / tablet / Live dark / Crypto broker",
+   "page": "PaI"
+  },
+  {
+   "id": "a52P",
+   "name": "Leverage / tablet / Live light / Crypto broker",
+   "page": "PaI"
+  },
+  {
+   "id": "a52R",
+   "name": "Leverage / tablet / Analyzer / Crypto broker",
+   "page": "PaI"
+  },
+  {
+   "id": "a53C",
+   "name": "Profile Settings / tablet / Live dark / Loading",
+   "page": "PaI"
+  },
+  {
+   "id": "a53E",
+   "name": "Profile Settings / tablet / Live light / Password mismatch",
+   "page": "PaI"
+  },
+  {
+   "id": "a53G",
+   "name": "Profile Settings / tablet / Analyzer / Password changed",
+   "page": "PaI"
+  },
+  {
+   "id": "a53I",
+   "name": "Profile Settings / tablet / Live dark / Broker, before a broker login",
+   "page": "PaI"
+  },
+  {
+   "id": "a53K",
+   "name": "Profile Settings / tablet / Live light / Ngrok changed",
+   "page": "PaI"
+  },
+  {
+   "id": "a53M",
+   "name": "Profile Settings / tablet / Analyzer / Restart Required",
+   "page": "PaI"
+  },
+  {
+   "id": "a53O",
+   "name": "Profile Settings / tablet / Live dark / Alerts, power user with test toast",
+   "page": "PaI"
+  },
+  {
+   "id": "a53Q",
+   "name": "Profile Settings / tablet / Live light / Alerts, toasts off",
+   "page": "PaI"
+  },
+  {
+   "id": "a53S",
+   "name": "Profile Settings / tablet / Analyzer / System, checking permissions",
+   "page": "PaI"
+  },
+  {
+   "id": "a53U",
+   "name": "Profile Settings / tablet / Live dark / System, issues found",
+   "page": "PaI"
+  },
+  {
+   "id": "a53W",
+   "name": "Profile Settings / tablet / Live light / SMTP debug result",
+   "page": "PaI"
+  },
+  {
+   "id": "a53Y",
+   "name": "Profile Settings / tablet / Analyzer / 2FA on, confirm with code",
+   "page": "PaI"
+  },
+  {
+   "id": "a540",
+   "name": "Profile Settings / tablet / Live dark / TOTP Not Available",
+   "page": "PaI"
+  },
+  {
+   "id": "a51T",
+   "name": "API Key / tablet / Live light / No API key yet",
+   "page": "PaI"
+  },
+  {
+   "id": "a51V",
+   "name": "API Key / tablet / Analyzer / Key shown",
+   "page": "PaI"
+  },
+  {
+   "id": "a51X",
+   "name": "API Key / tablet / Live dark / Semi-Auto mode",
+   "page": "PaI"
+  },
+  {
+   "id": "a51Z",
+   "name": "API Key / tablet / Live light / Regenerate API Key?",
+   "page": "PaI"
+  },
+  {
+   "id": "a521",
+   "name": "API Key / tablet / Analyzer / Loading",
+   "page": "PaI"
+  },
+  {
+   "id": "a523",
+   "name": "API Key / tablet / Live dark / Toasts",
+   "page": "PaI"
+  },
+  {
+   "id": "a529",
+   "name": "Connected devices / tablet / Live light / No devices",
+   "page": "PaI"
+  },
+  {
+   "id": "a52B",
+   "name": "Connected devices / tablet / Analyzer / Device sign-in off",
+   "page": "PaI"
+  },
+  {
+   "id": "a52D",
+   "name": "Connected devices / tablet / Live dark / Trading off for devices",
+   "page": "PaI"
+  },
+  {
+   "id": "a52F",
+   "name": "Connected devices / tablet / Live light / Load error",
+   "page": "PaI"
+  },
+  {
+   "id": "a52H",
+   "name": "Connected devices / tablet / Analyzer / Loading",
+   "page": "PaI"
+  },
+  {
+   "id": "a52J",
+   "name": "Connected devices / tablet / Live dark / Sign out one device",
+   "page": "PaI"
+  },
+  {
+   "id": "a52L",
+   "name": "Connected devices / tablet / Live light / Sign out all devices",
+   "page": "PaI"
+  },
+  {
+   "id": "a52N",
+   "name": "Connected devices / tablet / Analyzer / Signed out toast",
+   "page": "PaI"
+  },
+  {
+   "id": "a52T",
+   "name": "Leverage / tablet / Live dark / Crypto broker / Changed, not set",
+   "page": "PaI"
+  },
+  {
+   "id": "a52V",
+   "name": "Leverage / tablet / Live light / Crypto broker / Menu open",
+   "page": "PaI"
+  },
+  {
+   "id": "a52X",
+   "name": "Leverage / tablet / Analyzer / Crypto broker / Saving",
+   "page": "PaI"
+  },
+  {
+   "id": "a52Z",
+   "name": "Leverage / tablet / Live dark / Crypto broker / Saved",
+   "page": "PaI"
+  },
+  {
+   "id": "a531",
+   "name": "Leverage / tablet / Live light / Crypto broker / Read failed",
+   "page": "PaI"
+  },
+  {
+   "id": "a533",
+   "name": "Leverage / tablet / Analyzer / Crypto broker / Loading",
+   "page": "PaI"
+  },
+  {
+   "id": "a4ZY",
+   "name": "Profile Settings / phone / Live dark",
+   "page": "PaO"
+  },
+  {
+   "id": "a56U",
+   "name": "Profile Settings / phone / Live light",
+   "page": "PaO"
+  },
+  {
+   "id": "a56W",
+   "name": "Profile Settings / phone / Analyzer",
+   "page": "PaO"
+  },
+  {
+   "id": "a56Y",
+   "name": "Profile Settings / phone / Live dark / Broker",
+   "page": "PaO"
+  },
+  {
+   "id": "a570",
+   "name": "Profile Settings / phone / Live light / Broker",
+   "page": "PaO"
+  },
+  {
+   "id": "a572",
+   "name": "Profile Settings / phone / Analyzer / Broker",
+   "page": "PaO"
+  },
+  {
+   "id": "a574",
+   "name": "Profile Settings / phone / Live dark / Alerts",
+   "page": "PaO"
+  },
+  {
+   "id": "a576",
+   "name": "Profile Settings / phone / Live light / Alerts",
+   "page": "PaO"
+  },
+  {
+   "id": "a578",
+   "name": "Profile Settings / phone / Analyzer / Alerts",
+   "page": "PaO"
+  },
+  {
+   "id": "a57A",
+   "name": "Profile Settings / phone / Live dark / System",
+   "page": "PaO"
+  },
+  {
+   "id": "a57C",
+   "name": "Profile Settings / phone / Live light / System",
+   "page": "PaO"
+  },
+  {
+   "id": "a57E",
+   "name": "Profile Settings / phone / Analyzer / System",
+   "page": "PaO"
+  },
+  {
+   "id": "a57G",
+   "name": "Profile Settings / phone / Live dark / Theme",
+   "page": "PaO"
+  },
+  {
+   "id": "a57I",
+   "name": "Profile Settings / phone / Live light / Theme",
+   "page": "PaO"
+  },
+  {
+   "id": "a57K",
+   "name": "Profile Settings / phone / Analyzer / Theme",
+   "page": "PaO"
+  },
+  {
+   "id": "a57M",
+   "name": "Profile Settings / phone / Live dark / SMTP",
+   "page": "PaO"
+  },
+  {
+   "id": "a57O",
+   "name": "Profile Settings / phone / Live light / SMTP",
+   "page": "PaO"
+  },
+  {
+   "id": "a57Q",
+   "name": "Profile Settings / phone / Analyzer / SMTP",
+   "page": "PaO"
+  },
+  {
+   "id": "a57S",
+   "name": "Profile Settings / phone / Live dark / TOTP",
+   "page": "PaO"
+  },
+  {
+   "id": "a57U",
+   "name": "Profile Settings / phone / Live light / TOTP",
+   "page": "PaO"
+  },
+  {
+   "id": "a57W",
+   "name": "Profile Settings / phone / Analyzer / TOTP",
+   "page": "PaO"
+  },
+  {
+   "id": "a54T",
+   "name": "API Key / phone / Live dark",
+   "page": "PaO"
+  },
+  {
+   "id": "a55B",
+   "name": "API Key / phone / Live light",
+   "page": "PaO"
+  },
+  {
+   "id": "a55D",
+   "name": "API Key / phone / Analyzer",
+   "page": "PaO"
+  },
+  {
+   "id": "a54Z",
+   "name": "Connected devices / phone / Live dark",
+   "page": "PaO"
+  },
+  {
+   "id": "a55R",
+   "name": "Connected devices / phone / Live light",
+   "page": "PaO"
+  },
+  {
+   "id": "a55T",
+   "name": "Connected devices / phone / Analyzer",
+   "page": "PaO"
+  },
+  {
+   "id": "a553",
+   "name": "Leverage / phone / Live dark / Crypto broker",
+   "page": "PaO"
+  },
+  {
+   "id": "a56B",
+   "name": "Leverage / phone / Live light / Crypto broker",
+   "page": "PaO"
+  },
+  {
+   "id": "a56D",
+   "name": "Leverage / phone / Analyzer / Crypto broker",
+   "page": "PaO"
+  },
+  {
+   "id": "a57Y",
+   "name": "Profile Settings / phone / Live dark / Loading",
+   "page": "PaO"
+  },
+  {
+   "id": "a580",
+   "name": "Profile Settings / phone / Live light / Password mismatch",
+   "page": "PaO"
+  },
+  {
+   "id": "a582",
+   "name": "Profile Settings / phone / Analyzer / Password changed",
+   "page": "PaO"
+  },
+  {
+   "id": "a584",
+   "name": "Profile Settings / phone / Live dark / Broker, before a broker login",
+   "page": "PaO"
+  },
+  {
+   "id": "a586",
+   "name": "Profile Settings / phone / Live light / Ngrok changed",
+   "page": "PaO"
+  },
+  {
+   "id": "a588",
+   "name": "Profile Settings / phone / Analyzer / Restart Required",
+   "page": "PaO"
+  },
+  {
+   "id": "a58A",
+   "name": "Profile Settings / phone / Live dark / Alerts, power user with test toast",
+   "page": "PaO"
+  },
+  {
+   "id": "a58C",
+   "name": "Profile Settings / phone / Live light / Alerts, toasts off",
+   "page": "PaO"
+  },
+  {
+   "id": "a58E",
+   "name": "Profile Settings / phone / Analyzer / System, checking permissions",
+   "page": "PaO"
+  },
+  {
+   "id": "a58G",
+   "name": "Profile Settings / phone / Live dark / System, issues found",
+   "page": "PaO"
+  },
+  {
+   "id": "a58I",
+   "name": "Profile Settings / phone / Live light / SMTP debug result",
+   "page": "PaO"
+  },
+  {
+   "id": "a58K",
+   "name": "Profile Settings / phone / Analyzer / 2FA on, confirm with code",
+   "page": "PaO"
+  },
+  {
+   "id": "a58M",
+   "name": "Profile Settings / phone / Live dark / TOTP Not Available",
+   "page": "PaO"
+  },
+  {
+   "id": "a55F",
+   "name": "API Key / phone / Live light / No API key yet",
+   "page": "PaO"
+  },
+  {
+   "id": "a55H",
+   "name": "API Key / phone / Analyzer / Key shown",
+   "page": "PaO"
+  },
+  {
+   "id": "a55J",
+   "name": "API Key / phone / Live dark / Semi-Auto mode",
+   "page": "PaO"
+  },
+  {
+   "id": "a55L",
+   "name": "API Key / phone / Live light / Regenerate API Key?",
+   "page": "PaO"
+  },
+  {
+   "id": "a55N",
+   "name": "API Key / phone / Analyzer / Loading",
+   "page": "PaO"
+  },
+  {
+   "id": "a55P",
+   "name": "API Key / phone / Live dark / Toasts",
+   "page": "PaO"
+  },
+  {
+   "id": "a55V",
+   "name": "Connected devices / phone / Live light / No devices",
+   "page": "PaO"
+  },
+  {
+   "id": "a55X",
+   "name": "Connected devices / phone / Analyzer / Device sign-in off",
+   "page": "PaO"
+  },
+  {
+   "id": "a55Z",
+   "name": "Connected devices / phone / Live dark / Trading off for devices",
+   "page": "PaO"
+  },
+  {
+   "id": "a561",
+   "name": "Connected devices / phone / Live light / Load error",
+   "page": "PaO"
+  },
+  {
+   "id": "a563",
+   "name": "Connected devices / phone / Analyzer / Loading",
+   "page": "PaO"
+  },
+  {
+   "id": "a565",
+   "name": "Connected devices / phone / Live dark / Sign out one device",
+   "page": "PaO"
+  },
+  {
+   "id": "a567",
+   "name": "Connected devices / phone / Live light / Sign out all devices",
+   "page": "PaO"
+  },
+  {
+   "id": "a569",
+   "name": "Connected devices / phone / Analyzer / Signed out toast",
+   "page": "PaO"
+  },
+  {
+   "id": "a56F",
+   "name": "Leverage / phone / Live dark / Crypto broker / Changed, not set",
+   "page": "PaO"
+  },
+  {
+   "id": "a56H",
+   "name": "Leverage / phone / Live light / Crypto broker / Menu open",
+   "page": "PaO"
+  },
+  {
+   "id": "a56J",
+   "name": "Leverage / phone / Analyzer / Crypto broker / Saving",
+   "page": "PaO"
+  },
+  {
+   "id": "a56L",
+   "name": "Leverage / phone / Live dark / Crypto broker / Saved",
+   "page": "PaO"
+  },
+  {
+   "id": "a56N",
+   "name": "Leverage / phone / Live light / Crypto broker / Read failed",
+   "page": "PaO"
+  },
+  {
+   "id": "a56P",
+   "name": "Leverage / phone / Analyzer / Crypto broker / Loading",
+   "page": "PaO"
+  }
+ ],
+ "notes": "DONE. Account and settings family, tablet and phone finishing pass of 18 Dec 2026 (evening). Nothing is owed for tablet or phone. 126 boards: 63 tablet on PaI and 63 phone on PaO, every desktop route, look and state, the Leverage crypto row and all 33 states. The 63 desktop boards on PaC (registry/pages-account.json) were not edited and still render as before (c25B and a2E7 screenshotted after the last component write).\n\nOWED ITEM (pending-updates.json, Navigation on the Theme tab): done on every device. ProfileThemeSection CcAO draws the Navigation section between Accent Color and About Themes with the words, options, order and states of NavStyleSection CaCX: 'Navigation', 'Choose where the menu sits', in Analyzer 'Stays available in Analyze mode.', NavStyleOption CaCW Side rail (Default, selected) and Top bar, 'Applies on desktop and tablet. Phones keep the bottom bar.'. Tablet: two cards with the rule below. Phone: the rule first, then two option rows, as CaCX does on phone. The section stays at full strength in Analyzer while the colour controls are locked. Checked this pass: tablet Analyzer a50Q (full board) and phone Analyzer a57K (full board); earlier: phone Live light a57I at scale 2. The Navigation choice has no source yet (Profile.tsx at 00414338 has Theme Mode, Accent Color, About Themes and Theme Changes Disabled only): an approved owner request drawn ahead of the code.\n\nLANE CHECK: get_basic_info once on PaI (278 artboards) and once on PaO (274); both lists truncate at 100, so the check was done by count. Every artboard id listed for PaI and PaO across all registry files adds up to exactly 278 and 274 unique ids, and get_node_info found all 126 account boards with their names at grid places. So no duplicate, leftover or scratch account boards exist; nothing was deleted.\n\nTHIS PASS, FIXES\n1. Tablet rows: the Theme row's tallest board (Analyzer a50Q) measures 2077 (was 2084 before the Navigation restyle), so the SMTP row and every row below moved up 7 to keep exactly 400 between rows.\n2. Phone crypto row: the tallest Indian board (Theme Analyzer a57K) measures 3801, so the Leverage crypto row moved from 124400 to 124401 (600 below it) and the states row from 125844 to 125845 (600 below the 844 crypto boards).\n3. Tablet Account tab: ProfileAccountTab CcAH has a new padding prop (0|16|24, 0 keeps 24 on desktop and 16 in stack); PageProfile CcAI passes 16 on tablet, so the Change Password form now lines up with its panel header and the Account Information aside (it sat 8 in from the header at 24). Desktop keeps 24 and is unchanged. Boards: a4ZM, a500, a502, a53E, a53G (all stay 768).\n4. Fold label (AccountShell CcA9): on tablet pages that grow past 768 the 'Fold 768' tag sat at the right edge and covered content (a53Y covered 'Save your backup codes in a safe place'). It now sits in the empty rail ground under the line, on two lines in the 56 rail. On phone the upright tab is 12 wide (was 14) so it stays in the 12 gutter, and it sits just above the line instead of straddling it (it was clipped on boards a few px over 844 and touched pills and boxes at the right edge). Desktop and fixed-height frames keep the old tag.\n5. Phone 'TOTP Not Available' (a58M) is 853 high, 9 over the viewport: it now passes fits, like the phone API Key Loading board.\n\nCHECKS THIS PASS (32 screenshots, one look per screen, looks rotated): tablet Account (dark), Password mismatch (light), SMTP (Analyzer), Theme (Analyzer), Leverage Menu open with 36 rows (light, owed from the last pass), System issues found (dark), 2FA on with confirm (Analyzer), Regenerate API Key? (light), Broker before a broker login (dark), SMTP debug result (light), Signed out toast (Analyzer), TOTP Not Available (dark), Sign out all devices (light, scrim checked in a region), Alerts power user toast (dark); phone Theme (Analyzer), System issues found (dark), 2FA on (Analyzer), Ngrok changed (light), Device sign-in off (Analyzer), Leverage read failed (light), Semi-Auto mode (dark), TOTP Not Available (dark), Alerts toasts off (light), Password changed toasts (Analyzer); region checks after each fix; one Sandbox Charges tablet board (a4ZO) because AccountShell is shared (see below); desktop c25B and a2E7. Earlier passes covered the other routes and states.\n\nSHARED COMPONENT NOTE: AccountShell CcA9 is also used by the sandbox family (PageSandboxCharges CaBY, PageSandboxCalculator CaC3 and others). The tablet change only applies when the frame grows with the page (height 0 and not fits); a4ZO passes its own height and is unchanged. Their phone boards get the narrower fold tab above the line, same as ours.\n\nTABLET LAYOUT (PaI, 1024 wide, padding 0, fit-content, looks at lefts 0 / 1144 / 2288, 400 between rows): Account 120000 (768), Broker 121168 (914), Alerts 122482 (1772), System 124654 (1244), Theme 126298 (2077), SMTP 128775 (782), TOTP 129957 (842), API Key 131199 (768), Connected devices 132367 (768), Leverage crypto 133535 (768); states row at 134703, lefts 0 to 36608 in steps of 1144, in the desktop order. Lowest board (Alerts power user, about 1790) ends near 136490.\nPHONE LAYOUT (PaO, 390 wide, padding 0, fit-content): Indian row at 120000, route r at left r * 1770 (Account 0, Broker 1770, Alerts 3540, System 5310, Theme 7080, SMTP 8850, TOTP 10620, API Key 12390, Connected devices 14160), looks at +0 / +510 / +1020. Leverage crypto row at left 15930, top 124401. States row at 125845, lefts 0 to 16320 in steps of 510. Lowest board (Alerts toasts off, 3481) ends near 129330. Nothing at or below 175000; nothing above 120000 touched.\n\nDRAWN LOCALLY (no library piece fits): the phone frame inside AccountShell (status bar Ca55 and bottom bar Ca33 from the library); the Profile back band and 44 tab strip; bottom-anchored phone dialogs with stretched footers; toast placement under the top bar; the 36 / 44 Leverage option list.\nLIBRARY GAPS: SectionPanel Ca29's header inset is fixed at 16 (phone bodies were 12, 4 left of their titles; the family moved every phone body to 16 in the second review pass, so this no longer shows). Menu Ca1H has only 32 and 28 rows (no 36 / 44 touch size). Tabs Ca1J tops out at 40 (no 44). Dialog Ca15's footer has no stretch option. No library bottom sheet. AppShell Ca39 and TopBar Ca2I take no broker or initial. Rail Ca25 has no market prop (Holdings shows on the crypto Leverage boards). NavStyleSection CaCX has no panel variant (18/600 heading, 24 padding). get_node_info returns null heights for fit-content boards on an inactive page, so heights come from screenshot sizes.\nWORDING: WORDS-BY-MARKET.md records CoinDCX (leverage_config true). The owner approved on 18 Dec 2026 that the Leverage sentences name the logged-in broker instead of 'Delta Exchange' at implementation; the boards show the deltaexchange sample, so they read 'Delta Exchange'.\nPAPER: 0 timeouts; get_basic_info once on PaI and once on PaO; 32 screenshots; Paper calls one at a time.\n\nREVIEW PASS, 18 Dec 2026 (design director, whole family, 189 boards)\nFixed:\n- Desktop fold label: on long desktop pages the 'Fold 900' tag sat at the right of the page and covered content (Python Strategy switch on Alerts, Ink accent tile on Theme). AccountShell CcA9 now puts it at the right edge of the rail, above the line. Boards that end at 900 keep it above the status strip. Tablet, phone and the Sandbox family's fixed-height frames are unchanged.\n- Panel bodies at 24 started 8 right of their 16 SectionPanel titles on desktop: Account (Change Password), SMTP (Configuration, Test Configuration), API Key (Key Management, Order Execution Mode) and the desktop loading skeleton. All now at 16. smtp-debug board height 1062 -> 1030, checked flush.\n- Connected devices: ended rows' reason started 12 left of the active rows' history column. DeviceRow CcB5 ended name block is now identityWidth - 20, so both start at x 640 on desktop (340 in on tablet).\n- Theme Navigation cards were 2 wider than the tile grid on desktop. ProfileThemeSection CcAO sizes them from the grid width.\n- Restart Required boards (desktop Analyzer, tablet Analyzer, phone Analyzer) showed Changed badges and an enabled Save behind the dialog. Profile.tsx handleNgrokSave writes the new values back into brokerCredentials on success, so nothing is changed any more. ProfileBrokerTab CcAK has a new 'saved' state; PageProfile broker-restart uses it.\n- Leverage board note (desktop Live dark) was out of date: CoinDCX now has leverage_config, and the owner approved on 18 Dec that the Leverage sentences name the logged-in broker at implementation. Updated D1 and D3; D2 now cites Leverage.tsx:129-131 (Set disabled while saving).\nConfirmed in source, no change: the toast 'Settings updated successfully. Updated: NGROK_ALLOW, HOST_SERVER, WEBSOCKET_URL' (handleNgrokSave sends ngrok_allow always and both URLs when not empty); Password changed board with empty fields (handleChangePassword clears them); Leverage option list and Set variants; API Key, Connected devices and Leverage strings spot-checked.\nOpen (library or judgement, not edited): SectionPanel Ca29 header inset fixed at 16, so phone panel bodies at 12 start 4 left of their titles; ThemeModeTile Ca1U miniatures print avatar 'R'; the third 'Analyze mode' tile in ThemeTab and ThemeModeTile is not in source; Rail Ca25 has no market prop (Holdings on crypto Leverage boards); the other gaps listed above stand.\nPaper: 1 call failed with 'Paper Desktop isn't running' and succeeded on retry after about 2 minutes; get_basic_info once on PaC; 28 screenshots this pass; Paper calls one at a time. The registry lists all 189 boards: 63 desktop here, 126 tablet and phone in pages-account-small.json.\n\nSECOND REVIEW PASS, 18 Dec 2026 (design director, whole family, 189 boards)\nFixed:\n- Account: the Change Password form was capped at 560, so it stopped 62 short of the panel's right edge on desktop (about 72 on tablet) while SMTP and every other form fill to the 16 edge. ProfileAccountTab CcAH drops the cap; the desktop loading skeleton fields follow (PageProfile CcAI, 560 -> 100%). Checked on c29R.\n- Theme: the mode and accent tile rows stopped 2 short of the right edge at 960 (1 short at 968 on tablet) because each tile was floored. ProfileThemeSection CcAO shares the remainder across the tiles, so the rows end on the 16 edge with Reset and the Navigation cards. Checked on c2B0.\n- Phone top bar title read 'Profile'; the page is 'Profile Settings' on desktop and tablet and in the brief. PageProfile CcAI passes 'Profile Settings' on phone too. Checked on a56U.\n- Phone tab strip used a linear-gradient fade on the cut side; the spec has no gradients inside a page. Removed: the cut label at the screen edge is the scroll hint. The first label now sits on the 16 edge of the panel titles (was 12), the underline follows it, and the Theme/SMTP/TOTP boards scroll the strip by 110 so TOTP shows in full. Tablet labels started 4 right of the content edge; the strip padding is now 0. Checked on a56U, a57G, a57S.\n- Phone panel bodies sat at 12 under SectionPanel titles fixed at 16, so every phone body started 4 left of its heading (noted as a library gap last pass). Fixed in the family instead of waiting for Ca29: every phone body is now inset 16. Components: PageApiKey CcB4, PageDevices CcB7 with DeviceRow CcB5 (band, description, rows and Sign out buttons share the 16 edges, so the band's Sign out all devices and the rows' Sign out end on the same line), PageLeverage CcBA, ProfileThemeSection CcAO, ProfileSmtpTab CcAP, ProfileTotpTab CcAS, ProfileAlertsTab CcAL, SettingRow CcAD (touch rows 12 x 16), ProfileSystemTab CcAN with PermissionRow CcAM (issue and warning bands now start on the path at 40 in stacked rows, they were 8 right of it), ProfileBrokerTab CcAK, PageProfile CcAI (phone loading skeleton and back band). Checked on a55D (API Key), a54Z (Connected devices), a57S (TOTP), a58G (System issues), a57I (Theme), a56B (Leverage). Desktop and tablet are unchanged by this item (they were already at 16).\nConfirmed, no change: the Navigation section is on the Theme tab on every device; the Restart Required toast reads 'Settings updated successfully. Updated: NGROK_ALLOW, HOST_SERVER, WEBSOCKET_URL' because Profile.tsx prefills hostServer and websocketUrl from /api/broker/credentials, so the save sends all three (blueprints/broker_credentials.py update_credentials echoes the keys); the 'Delta Exchange' wording on Leverage is Approved (WORDS-BY-MARKET.md owner decision 1, 18 Dec 2026: name the logged-in broker at implementation; the boards keep the deltaexchange sample), so the older 'not approved' wording no longer applies; source line counts match the brief (Profile.tsx 2154, ApiKey.tsx 446, ConnectedDevices.tsx 403, Leverage.tsx 152) and no account route changed in the 18 Dec syncs (main 596b22fa).\nLooked at and passed: Broker, Alerts, System, Theme with Navigation, SMTP, TOTP, API Key, Connected devices, Leverage, Restart Required dialog (toast top right, dialog centred), 2FA confirm box, Regenerate dialog (danger), tablet Devices, API Key and Alerts, phone Devices and API Key.\nOpen (library or judgement, not edited): SectionPanel Ca29 actions end 12 from the right (header padding 8 + 4), so System Status Refresh ends 4 right of the 16 edge the bodies use; Ca29 still has no header inset prop (the family now matches its fixed 16). Desktop Connected devices: the first history sentence of 'Android phone' wraps to leave 'network).' alone on a line at identity 360; realistic content, left. API Key Segmented stays 480 wide on desktop and tablet (not stretched), a deliberate width. Alerts desktop: the left column ends about 196 above the right one (masonry of real content). ThemeModeTile Ca1U miniatures print avatar 'R' and an Indian sample (RELIANCE NSE) in every market. The library gaps listed above stand (Rail Ca25 market prop, Ca6A/Ca39/TopBar broker and initial, Ca5D labels, Ca15 title icon, Ca14 plain text, Ca17 curated icons, Ca36 third tile, CaCX panel variant, Ca1H touch rows, Ca1J 44 tabs, Ca15 footer stretch, no bottom sheet).\nPaper: 0 timeouts; get_basic_info once on PaC; 37 screenshots this pass, one board or region at a time; Paper calls one at a time. Phone boards may have grown a few px where text now wraps in 358 instead of 366; the 600 gaps on PaO absorb it (tallest Indian board a57K was 3801, the crypto row starts 4401 below the Indian row top). No board was created, moved or deleted. The registry lists all 189 boards: 63 desktop here, 126 tablet and phone in pages-account-small.json."
 }

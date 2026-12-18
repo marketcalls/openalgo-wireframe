@@ -14,6 +14,7 @@ import Dialog from 'paper:components/Ca15';
 import Toast from 'paper:components/Ca13';
 import Spinner from 'paper:components/CaZ';
 import ErrorState from 'paper:components/Ca18';
+import StrategyWizardSmall from 'paper:components/CaDS';
 
 const T = {
   dark: { canvas: 'var(--color-dark-canvas)', surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', pressed: 'var(--color-dark-pressed)', overlay: 'var(--color-dark-overlay)', line: 'var(--color-dark-line)', lineStrong: 'var(--color-dark-line-strong)', edge: 'var(--color-dark-edge)', grid: 'var(--color-dark-grid)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', ink: 'var(--color-dark-ink)', onInk: 'var(--color-dark-on-ink)', accent: 'var(--color-dark-accent)', onAccent: 'var(--color-dark-on-accent)', accentSoft: 'var(--color-dark-accent-soft)', profit: 'var(--color-dark-profit)', loss: 'var(--color-dark-loss)', buy: 'var(--color-dark-buy)', sell: 'var(--color-dark-sell)', warning: 'var(--color-dark-warning)', info: 'var(--color-dark-info)', onFill: 'var(--color-dark-on-fill)', profitSoft: 'var(--color-dark-profit-soft)', lossSoft: 'var(--color-dark-loss-soft)', buySoft: 'var(--color-dark-buy-soft)', sellSoft: 'var(--color-dark-sell-soft)', warningSoft: 'var(--color-dark-warning-soft)', rule: 'solid', shadow: '0 16px 40px rgba(0, 0, 0, 0.6)', scrim: 'rgba(0, 0, 0, 0.6)' },
@@ -22,6 +23,9 @@ const T = {
 };
 
 const MICRO = { fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', fontStretch: '90%', whiteSpace: 'nowrap' };
+
+// The leg helpers as Wizard.tsx prints them: the risk-unit sentence, then the Trail X and Trail Y helpers, always visible.
+const LEG_HELP = 'Stop, target and trail are absolute point distances. Advance the stop by Y points for every X points the leg moves in your favour. Both halves are required together. Leave both at 0 for a leg with no trailing stop.';
 
 // Label over a control. width 100% takes an equal share of its row (flex 1).
 function Lbl({ theme, c, label, width, children }) {
@@ -39,11 +43,11 @@ function LegBatch({ theme, c, n, leg, desk = false, exp = 'date' }) {
   const pct = leg.unit === '%';
   // Desktop only: the line under the expiry rank says what the rank resolved to.
   const expLine = exp === 'error' ? (
-    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.loss, whiteSpace: 'nowrap' }}>could not resolve</div>
+    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.loss, whiteSpace: 'nowrap' }} $id="kY">could not resolve</div>
   ) : exp === 'unlisted' ? (
-    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.warning, whiteSpace: 'nowrap' }}>not listed</div>
+    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.warning, whiteSpace: 'nowrap' }} $id="kZ">not listed</div>
   ) : (
-    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3, whiteSpace: 'nowrap' }}>29-DEC-26</div>
+    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3, whiteSpace: 'nowrap' }} $id="la">29-DEC-26</div>
   );
   return (
     <div layer-name={'Leg ' + n} style={{ display: 'flex', flexDirection: 'column', gap: 12, boxSizing: 'border-box', padding: 16, borderBottom: '1px solid ' + c.line }} $id="cr">
@@ -68,35 +72,6 @@ function LegBatch({ theme, c, n, leg, desk = false, exp = 'date' }) {
         <Lbl theme={theme} c={c} label="Trail SL — Y (step)" width={desk ? 112 : 96} $id="cT"><Input theme={theme} kind="number" value={leg.ty} mono $id="cU" /></Lbl>
       </div>
       <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="cV">{leg.help}</div>
-    </div>
-  );
-}
-
-// Phone leg: controls at 44, two to a row, wrapping. Same fields as LegBatch.
-function LegPhone({ theme, c, n, leg }) {
-  const pct = leg.unit === '%';
-  const w = 170;
-  return (
-    <div layer-name={'Leg ' + n} style={{ display: 'flex', flexDirection: 'column', gap: 12, boxSizing: 'border-box', padding: 12, borderBottom: '1px solid ' + c.line }} $id="fF">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 44 }} $id="fG">
-        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', fontWeight: 600, color: c.text }} $id="fH">{'Leg ' + n}</div>
-        <Button theme={theme} variant="ghost" size={44} label="Remove" $id="fI" />
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }} $id="fJ">
-        <Lbl theme={theme} c={c} label="Segment" width={w} $id="fK"><SelectTrigger theme={theme} value="options" size={44} $id="fL" /></Lbl>
-        <Lbl theme={theme} c={c} label="Expiry" width={w} $id="fM"><SelectTrigger theme={theme} value="Current Month" size={44} $id="fN" /></Lbl>
-        <Lbl theme={theme} c={c} label="Lots" width={w} $id="fO"><Input theme={theme} kind="number" size={44} value={leg.lots} mono stepper $id="fP" /></Lbl>
-        <Lbl theme={theme} c={c} label="Position" width={w} $id="fQ"><Segmented theme={theme} options={['B', 'S']} selected={leg.pos === 'B' ? 0 : 1} mono size={44} stretch $id="fR" /></Lbl>
-        <Lbl theme={theme} c={c} label="Option Type" width={w} $id="fS"><Segmented theme={theme} options={['CE', 'PE']} selected={leg.type === 'PE' ? 1 : 0} mono size={44} stretch $id="fT" /></Lbl>
-        <Lbl theme={theme} c={c} label="Strike mode" width={w} $id="fU"><Segmented theme={theme} options={['ATM-relative', 'Direct strike']} selected={0} mono={false} size={44} stretch $id="fV" /></Lbl>
-        <Lbl theme={theme} c={c} label="Strike offset" width={w} $id="fW"><SelectTrigger theme={theme} value={leg.off} mono size={44} $id="fX" /></Lbl>
-        <Lbl theme={theme} c={c} label="Risk measured in" width={w} $id="fY"><Segmented theme={theme} options={['Points', '% of entry']} selected={pct ? 1 : 0} mono={false} size={44} stretch $id="fZ" /></Lbl>
-        <Lbl theme={theme} c={c} label={pct ? 'Stop Loss (%)' : 'Stop Loss (pts)'} width={w} $id="ga"><Input theme={theme} kind="number" size={44} value={leg.sl} mono suffix={pct ? '%' : 'pts'} $id="gb" /></Lbl>
-        <Lbl theme={theme} c={c} label={pct ? 'Target (%)' : 'Target (pts)'} width={w} $id="gc"><Input theme={theme} kind="number" size={44} value={leg.tg} mono suffix={pct ? '%' : 'pts'} $id="gd" /></Lbl>
-        <Lbl theme={theme} c={c} label="Trail SL — X (pts)" width={w} $id="ge"><Input theme={theme} kind="number" size={44} value={leg.tx} mono suffix="pts" $id="gf" /></Lbl>
-        <Lbl theme={theme} c={c} label="Trail SL — Y (step)" width={w} $id="gg"><Input theme={theme} kind="number" size={44} value={leg.ty} mono $id="gh" /></Lbl>
-      </div>
-      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="gi">{leg.help}</div>
     </div>
   );
 }
@@ -129,7 +104,7 @@ export default function PageStrategyWizard({
   kind?: 'batch' | 'signal';
   /** Edit: kind is locked, title is Edit "{name}", footer says Save changes. */
   editing?: boolean;
-  /** default | strike (strike picker dialog) | token (webhook token dialog, new only) | validation (error toast). Desktop only: partlot (signal) | expiryerror (batch) | nomatch (batch, underlying search) | editloading | editfailed | editrunning (Edit route states) */
+  /** default | strike (strike picker dialog) | token (webhook token dialog, new only) | validation (error toast) | partlot (signal) | expiryerror (batch) | nomatch (batch, underlying search) | editloading | editfailed | editrunning (Edit route states) */
   state?: 'default' | 'strike' | 'token' | 'validation' | 'partlot' | 'expiryerror' | 'nomatch' | 'editloading' | 'editfailed' | 'editrunning';
   fold?: number | null;
 }) {
@@ -137,10 +112,10 @@ export default function PageStrategyWizard({
   const hair = '1px ' + c.rule + ' ' + c.line;
   const sig = kind === 'signal';
   const legs = sig ? [] : [
-    { n: 1, pos: 'S', type: 'CE', off: 'OTM6', lots: '1', sl: '40', tg: '50', tx: '10', ty: '5', help: 'Stop, target and trail are absolute point distances. Advance the stop by 5 points for every 10 points the leg moves in your favour.' },
-    { n: 2, pos: 'B', type: 'CE', off: 'OTM10', lots: '1', sl: '0', tg: '0', tx: '0', ty: '0', help: 'Leave both at 0 for a leg with no trailing stop.' },
-    { n: 3, pos: 'S', type: 'PE', off: 'OTM6', lots: '1', sl: '40', tg: '50', tx: '10', ty: '5', help: 'Stop, target and trail are absolute point distances. Advance the stop by 5 points for every 10 points the leg moves in your favour.' },
-    { n: 4, pos: 'B', type: 'PE', off: 'OTM10', lots: '1', sl: '0', tg: '0', tx: '0', ty: '0', help: 'Leave both at 0 for a leg with no trailing stop.' },
+    { n: 1, pos: 'S', type: 'CE', off: 'OTM6', lots: '1', sl: '40', tg: '50', tx: '10', ty: '5', help: LEG_HELP },
+    { n: 2, pos: 'B', type: 'CE', off: 'OTM10', lots: '1', sl: '0', tg: '0', tx: '0', ty: '0', help: LEG_HELP },
+    { n: 3, pos: 'S', type: 'PE', off: 'OTM6', lots: '1', sl: '40', tg: '50', tx: '10', ty: '5', help: LEG_HELP },
+    { n: 4, pos: 'B', type: 'PE', off: 'OTM10', lots: '1', sl: '0', tg: '0', tx: '0', ty: '0', help: LEG_HELP },
   ];
   const title = editing ? 'Edit "NIFTY iron condor"' : 'New strategy';
   const descr = editing ? 'Edits are committed immediately. The webhook token is preserved - rotate it from the Webhook tab if needed.' : 'Configure legs and risk. Sandbox-only until you explicitly enable live mode on the detail page.';
@@ -191,17 +166,17 @@ export default function PageStrategyWizard({
         {sig ? (
           <InlineAlert theme={theme} tone="info" text="Signal mode: each leg picks its own symbol below. The strategy row shows the first leg's symbol as its label." $id="dw" />
         ) : stocks ? (
-          <div layer-name="Field Underlying" style={{ position: 'relative', zIndex: 5, display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <div style={{ ...MICRO, color: c.text3 }}>Underlying</div>
-            <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
-              <Input theme={theme} value="ABCD" mono state="focus" placeholder="Search RELIANCE…" />
-              <div layer-name="Search results" style={{ position: 'absolute', left: 0, right: 0, top: 36, display: 'flex', justifyContent: 'center', boxSizing: 'border-box', padding: 12, background: c.overlay, border: '1px solid ' + c.line, borderRadius: 6, boxShadow: c.shadow }}>
-                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2, textAlign: 'center' }}>No underlying matches “ABCD” on NSE.</div>
+          <div layer-name="Field Underlying" style={{ position: 'relative', zIndex: 5, display: 'flex', flexDirection: 'column', gap: 4 }} $id="lb">
+            <div style={{ ...MICRO, color: c.text3 }} $id="lc">Underlying</div>
+            <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }} $id="ld">
+              <Input theme={theme} value="ABCD" mono state="focus" placeholder="Search RELIANCE…" $id="le" />
+              <div layer-name="Search results" style={{ position: 'absolute', left: 0, right: 0, top: 36, display: 'flex', justifyContent: 'center', boxSizing: 'border-box', padding: 12, background: c.overlay, border: '1px solid ' + c.line, borderRadius: 6, boxShadow: c.shadow }} $id="lf">
+                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2, textAlign: 'center' }} $id="lg">No underlying matches “ABCD” on NSE.</div>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingTop: 2 }}>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }}>Exchange</div>
-              <div style={{ display: 'flex', width: 112 }}><SelectTrigger theme={theme} value="NSE" mono /></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingTop: 2 }} $id="lh">
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="li">Exchange</div>
+              <div style={{ display: 'flex', width: 112 }} $id="lj"><SelectTrigger theme={theme} value="NSE" mono $id="lk" /></div>
             </div>
           </div>
         ) : (
@@ -232,30 +207,30 @@ export default function PageStrategyWizard({
         <Lbl theme={theme} c={c} label="Symbol" width="100%" $id="dQ"><Input theme={theme} value="RELIANCE" mono placeholder={sigFut ? 'e.g. CRUDEOIL' : 'e.g. RELIANCE'} $id="dR" /></Lbl>
         <Lbl theme={theme} c={c} label="Exchange" width="100%" $id="dS"><SelectTrigger theme={theme} value={sigFut ? 'NFO' : 'NSE'} mono $id="dT" /></Lbl>
       </div>
-      <div layer-name="Segment, side and quantity" style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+      <div layer-name="Segment, side and quantity" style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }} $id="ll">
         <Lbl theme={theme} c={c} label="Segment" width={sigFut ? 120 : 160} $id="dU"><SelectTrigger theme={theme} value={sigFut ? 'futures' : 'cash'} $id="dV" /></Lbl>
         {sigFut && (
-          <Lbl theme={theme} c={c} label="Expiry" width={160}>
-            <SelectTrigger theme={theme} value="Current Month" />
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3 }}>29-DEC-26</div>
+          <Lbl theme={theme} c={c} label="Expiry" width={160} $id="lm">
+            <SelectTrigger theme={theme} value="Current Month" $id="ln" />
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3 }} $id="lo">29-DEC-26</div>
           </Lbl>
         )}
         <Lbl theme={theme} c={c} label="Side" width={sigFut ? 152 : 200} $id="dW"><SelectTrigger theme={theme} value="Both" $id="dX" /></Lbl>
-        <div layer-name="Field Quantity" style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, height: 16 }}>
-            <div style={{ ...MICRO, color: c.text3 }}>{sigFut ? 'Quantity (units)' : 'Quantity (shares)'}</div>
-            <div layer-name="Quantity mode" style={{ display: 'flex', height: 16, boxSizing: 'border-box', border: '1px solid ' + c.line, borderRadius: 4, overflow: 'hidden' }}>
-              <div style={{ display: 'flex', alignItems: 'center', padding: '0 6px', ...MICRO, lineHeight: '14px', color: c.text2, opacity: sigFut ? 1 : 0.4 }}>lots</div>
-              <div style={{ display: 'flex', alignItems: 'center', padding: '0 6px', ...MICRO, lineHeight: '14px', background: c.ink, color: c.onInk }}>{sigFut ? 'units' : 'shares'}</div>
+        <div layer-name="Field Quantity" style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1, minWidth: 0 }} $id="lp">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, height: 16 }} $id="lq">
+            <div style={{ ...MICRO, color: c.text3 }} $id="lr">{sigFut ? 'Quantity (units)' : 'Quantity (shares)'}</div>
+            <div layer-name="Quantity mode" style={{ display: 'flex', height: 16, boxSizing: 'border-box', border: '1px solid ' + c.line, borderRadius: 4, overflow: 'hidden' }} $id="ls">
+              <div style={{ display: 'flex', alignItems: 'center', padding: '0 6px', ...MICRO, lineHeight: '14px', color: c.text2, opacity: sigFut ? 1 : 0.4 }} $id="lt">lots</div>
+              <div style={{ display: 'flex', alignItems: 'center', padding: '0 6px', ...MICRO, lineHeight: '14px', background: c.ink, color: c.onInk }} $id="lu">{sigFut ? 'units' : 'shares'}</div>
             </div>
           </div>
-          <div style={{ display: 'flex', borderRadius: 6, boxShadow: sigFut ? '0 0 0 1px ' + c.warning : 'none' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}><Input theme={theme} kind="number" value={sigFut ? '300' : '250'} mono $id="dZ" /></div>
+          <div style={{ display: 'flex', borderRadius: 6, boxShadow: sigFut ? '0 0 0 1px ' + c.warning : 'none' }} $id="lv">
+            <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }} $id="lw"><Input theme={theme} kind="number" value={sigFut ? '300' : '250'} mono $id="dZ" /></div>
           </div>
           {sigFut ? (
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.warning }}><span style={{ fontFamily: 'var(--font-mono)' }}>300</span> is not a whole number of lots (lot size 500). The broker refuses a part lot.</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.warning }} $id="lx"><span style={{ fontFamily: 'var(--font-mono)' }} $id="ly">300</span> is not a whole number of lots (lot size 500). The broker refuses a part lot.</div>
           ) : (
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }}>Shares, sent as-is.</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="lz">Shares, sent as-is.</div>
           )}
         </div>
       </div>
@@ -267,7 +242,7 @@ export default function PageStrategyWizard({
         <Lbl theme={theme} c={c} label="Trail SL — X (pts)" width={112} $id="ei"><Input theme={theme} kind="number" value="8" mono suffix="pts" $id="ej" /></Lbl>
         <Lbl theme={theme} c={c} label="Trail SL — Y (step)" width={112} $id="ek"><Input theme={theme} kind="number" value="4" mono $id="el" /></Lbl>
       </div>
-      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="em">Stop, target and trail are absolute point distances. Advance the stop by 4 points for every 8 points the leg moves in your favour.</div>
+      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="em">{LEG_HELP}</div>
     </div>
   );
 
@@ -327,9 +302,12 @@ export default function PageStrategyWizard({
     </div>
   );
 
+  // Desktop overlays get the frame size outright: an absolute box pinned top and bottom does not stretch inside the flex-start root.
+  const deskH = sig ? 1480 : 1624;
   const strikeRows = [25900, 25950, 26000, 26050, 26100, 26150, 26200, 26250, 26300, 26350];
   const strike = state === 'strike' ? (
-    <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, background: c.scrim, display: 'flex', alignItems: 'center', justifyContent: 'center' }} $id="eZ">
+    <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, width: 1440, height: deskH, zIndex: 8, background: c.scrim, display: 'flex', flexDirection: 'column' }} $id="eZ">
+      <div layer-name="Viewport" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 900, flexShrink: 0 }}>
       <Dialog theme={theme} title="Pick strike — NIFTY monthly CE" width={448} $id="fa">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="fb">
           {body('121 strikes available · resolved expiry: 29-DEC-26 on NFO')}
@@ -344,11 +322,13 @@ export default function PageStrategyWizard({
           </div>
         </div>
       </Dialog>
+      </div>
     </div>
   ) : null;
 
   const token = state === 'token' ? (
-    <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, background: c.scrim, display: 'flex', alignItems: 'center', justifyContent: 'center' }} $id="fh">
+    <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, width: 1440, height: deskH, zIndex: 8, background: c.scrim, display: 'flex', flexDirection: 'column' }} $id="fh">
+      <div layer-name="Viewport" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 900, flexShrink: 0 }}>
       <Dialog theme={theme} title="Strategy created — copy your webhook token" width={672} footer={<Button theme={theme} variant="primary" size={32} label="I've copied it — continue" $id="fj" />} $id="fi">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="fk">
           {body('This token is stored as a hash and cannot be shown again. If you lose it, rotate the token from the Webhook tab.')}
@@ -364,33 +344,36 @@ export default function PageStrategyWizard({
           </div>
         </div>
       </Dialog>
+      </div>
     </div>
   ) : null;
 
+  // Desktop overlays sit over the whole frame and are placed in the first 1440 x 900 viewport: dialogs centred, the toast at the app's top-right toaster position under the top bar.
   const toast = state === 'validation' ? (
-    <div style={{ position: 'absolute', right: 16, bottom: 72 }} $id="fu"><Toast theme={theme} kind="error" title="Leg 3: pick a strike, or switch the leg to ATM-relative" $id="fv" /></div>
+    <div layer-name="Toast position" style={{ position: 'absolute', zIndex: 8, top: theme === 'analyzer' ? 68 : 64, right: 64 }} $id="fu"><Toast theme={theme} kind="error" title="Leg 3: pick a strike, or switch the leg to ATM-relative" $id="fv" /></div>
   ) : null;
 
   const editState = isDesk && ['editloading', 'editfailed', 'editrunning'].includes(state);
   const editBody = state === 'editloading' ? (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 48 }}>
-      <Spinner size={16} color={c.text2} />
-      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }}>Loading strategy…</div>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 48 }} $id="lA">
+      <Spinner size={16} color={c.text2} $id="lB" />
+      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }} $id="lC">Loading strategy…</div>
     </div>
   ) : state === 'editfailed' ? (
-    <div style={{ display: 'flex', padding: 48 }}>
-      <ErrorState theme={theme} message="Failed to load strategy." detail="" action="Back to list" />
+    <div style={{ display: 'flex', padding: 48 }} $id="lD">
+      <ErrorState theme={theme} message="Failed to load strategy." detail="" action="Back to list" $id="lE" />
     </div>
   ) : (
-    <div style={{ display: 'flex', padding: 16 }}>
-      <div layer-name="Refusal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, flex: 1, boxSizing: 'border-box', padding: 24, background: c.surface, border: hair }}>
-        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text }}>This strategy is currently <span style={{ fontFamily: 'var(--font-mono)' }}>running</span>. Stop it before editing.</div>
-        <Button theme={theme} variant="outline" size={32} label="Back to detail" />
+    // Edge to edge: the refusal is a band on the body hairline, not a floating card.
+    <div style={{ display: 'flex', padding: 0 }} $id="lF">
+      <div layer-name="Refusal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, flex: 1, boxSizing: 'border-box', padding: '48px 16px', background: c.surface, borderBottom: hair }} $id="lG">
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text }} $id="lH">This strategy is currently <span style={{ fontFamily: 'var(--font-mono)' }} $id="lI">running</span>. Stop it before editing.</div>
+        <Button theme={theme} variant="outline" size={32} label="Back to detail" $id="lJ" />
       </div>
     </div>
   );
   const page = editState ? (
-    <div layer-name="Page body" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, position: 'relative' }}>{editBody}</div>
+    <div layer-name="Page body" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, position: 'relative' }} $id="lK">{editBody}</div>
   ) : (
     <div layer-name="Page body" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, position: 'relative' }} $id="fw">
       <PageHeader theme={theme} title={title} sub={descr} $id="fx" />
@@ -409,227 +392,29 @@ export default function PageStrategyWizard({
         </div>
       </div>
       {footer}
-      {strike}
-      {token}
-      {toast}
     </div>
   );
 
-  // ---- Tablet (1024 landscape: one column, kind and universe side by side) and phone (390) ----
-  const phone = device === 'phone';
-  const tabletOrPhone = !phone;
-  const cap = { fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 };
-  const timingSmall = (
-    <SectionPanel theme={theme} title="Index and Timings" padding={phone ? 12 : 16} $id="gj">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="gk">
-        <Lbl theme={theme} c={c} label="Strategy name" width="100%" $id="gl"><Input theme={theme} size={phone ? 44 : 32} value={sig ? 'RELIANCE trend' : 'NIFTY iron condor'} placeholder="e.g. Iron condor weekly" $id="gm" /></Lbl>
-        {sig ? (
-          <InlineAlert theme={theme} tone="info" text="Signal mode: each leg picks its own symbol below. The strategy row shows the first leg's symbol as its label." $id="gn" />
-        ) : (
-          <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', flexWrap: phone ? 'wrap' : 'nowrap' }} $id="go">
-            <Lbl theme={theme} c={c} label="Underlying" width="100%" $id="gp"><SelectTrigger theme={theme} value="NIFTY — Nifty 50" size={phone ? 44 : 32} $id="gq" /></Lbl>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text2, whiteSpace: 'nowrap', paddingBottom: 8 }} $id="gr">Exchange: NSE_INDEX</div>
-          </div>
-        )}
-        <div style={{ display: 'flex', gap: 12, flexWrap: tabletOrPhone ? 'nowrap' : 'wrap' }} $id="gs">
-          <Lbl theme={theme} c={c} label="Strategy type" width="100%" $id="gt"><Segmented theme={theme} options={['intraday', 'positional']} selected={0} mono={false} stretch size={phone ? 44 : 32} $id="gu" /></Lbl>
-          <Lbl theme={theme} c={c} label="Entry time (IST)" width="100%" $id="gv"><Input theme={theme} size={phone ? 44 : 32} value="09:35" mono $id="gw" /></Lbl>
-          <Lbl theme={theme} c={c} label="Exit time (IST)" width="100%" $id="gx"><Input theme={theme} size={phone ? 44 : 32} value="15:15" mono $id="gy" /></Lbl>
-        </div>
-        <InlineAlert theme={theme} tone="info" text="Intraday signals only execute after your entry time and auto-exit at exit time." $id="gz" />
-        <Lbl theme={theme} c={c} label="Product" width="100%" $id="gA"><SelectTrigger theme={theme} value="MIS" size={phone ? 44 : 32} $id="gB" /></Lbl>
-        <div style={cap} $id="gC">{sig ? 'Cash equity: CNC takes delivery, MIS is intraday.' : 'Intraday on every leg, squared off the same day.'}</div>
-      </div>
-    </SectionPanel>
-  );
-  const overallSmall = (
-    <SectionPanel theme={theme} title="Overall Strategy Settings" meta="Strategy-level risk applied across all legs. Evaluated against total MTM (realized + unrealized)." padding={phone ? 12 : 16} $id="gD">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="gE">
-        <div style={{ display: 'flex', gap: 12, flexDirection: phone ? 'column' : 'row' }} $id="gF">
-          <Lbl theme={theme} c={c} label="Overall SL (₹ MTM)" width="100%" $id="gG"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="3000" mono prefix="₹" $id="gH" /></Lbl>
-          <Lbl theme={theme} c={c} label="Overall Target (₹ MTM)" width="100%" $id="gI"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="2500" mono prefix="₹" $id="gJ" /></Lbl>
-          <Lbl theme={theme} c={c} label="Daily loss limit (₹)" width="100%" $id="gK"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="5000" mono prefix="₹" $id="gL" /></Lbl>
-        </div>
-        <Checkbox theme={theme} checked label="Enable Lock-Profit" $id="gM" />
-        <div layer-name="Lock-profit box" style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: 12, background: c.pressed, border: '1px solid ' + c.line }} $id="gN">
-          <Segmented theme={theme} options={['Lock (static floor)', 'Lock + Trail (rising floor)']} selected={1} mono={false} stretch size={phone ? 44 : 32} $id="gO" />
-          <div style={{ display: 'flex', gap: 12, flexDirection: phone ? 'column' : 'row' }} $id="gP">
-            <Lbl theme={theme} c={c} label="If profit reaches (₹)" width="100%" $id="gQ"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="1500" mono prefix="₹" $id="gR" /></Lbl>
-            <Lbl theme={theme} c={c} label="Lock floor (₹)" width="100%" $id="gS"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="750" mono prefix="₹" $id="gT" /></Lbl>
-            <Lbl theme={theme} c={c} label="Trail step (₹)" width="100%" $id="gU"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="250" mono prefix="₹" $id="gV" /></Lbl>
-          </div>
-        </div>
-        <Checkbox theme={theme} checked={false} label="Trail SL to entry price" $id="gW" />
-        <div style={cap} $id="gX">When ANY leg's SL fires, every other open leg's SL moves to its entry.</div>
-      </div>
-    </SectionPanel>
-  );
-  const legsSmall = (
-    <SectionPanel theme={theme} title="Leg Builder" meta="Up to 10 legs. Add as many as you need; remove the rest." actions={<Button theme={theme} variant="outline" size={phone ? 44 : 36} label="+ Add leg" $id="gZ" />} divide="none" padding={0} $id="gY">
-      <div style={{ display: 'flex', flexDirection: 'column' }} $id="ha">
-        {sig ? (
-          <div layer-name="Leg 1" style={{ display: 'flex', flexDirection: 'column', gap: 12, boxSizing: 'border-box', padding: phone ? 12 : 16 }} $id="hb">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: phone ? 44 : 24 }} $id="hc">
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', fontWeight: 600, color: c.text }} $id="hd">Leg 1</div>
-              <Button theme={theme} variant="ghost" size={phone ? 44 : 24} label="Remove" $id="he" />
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }} $id="hf">
-              <Lbl theme={theme} c={c} label="Symbol" width={phone ? 170 : 200} $id="hg"><Input theme={theme} size={phone ? 44 : 32} value="RELIANCE" mono placeholder="e.g. RELIANCE" $id="hh" /></Lbl>
-              <Lbl theme={theme} c={c} label="Exchange" width={phone ? 170 : 96} $id="hi"><SelectTrigger theme={theme} value="NSE" mono size={phone ? 44 : 32} $id="hj" /></Lbl>
-              <Lbl theme={theme} c={c} label="Segment" width={phone ? 170 : 96} $id="hk"><SelectTrigger theme={theme} value="cash" size={phone ? 44 : 32} $id="hl" /></Lbl>
-              <Lbl theme={theme} c={c} label="Side" width={phone ? 170 : 96} $id="hm"><SelectTrigger theme={theme} value="Both" size={phone ? 44 : 32} $id="hn" /></Lbl>
-              <Lbl theme={theme} c={c} label="Quantity (shares)" width={phone ? 170 : 136} $id="ho"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="250" mono $id="hp" /></Lbl>
-              <Lbl theme={theme} c={c} label="Risk measured in" width={phone ? 170 : 160} $id="hq"><Segmented theme={theme} options={['Points', '% of entry']} selected={0} mono={false} stretch size={phone ? 44 : 32} $id="hr" /></Lbl>
-              <Lbl theme={theme} c={c} label="Stop Loss (pts)" width={phone ? 170 : 96} $id="hs"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="12" mono suffix="pts" $id="ht" /></Lbl>
-              <Lbl theme={theme} c={c} label="Target (pts)" width={phone ? 170 : 96} $id="hu"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="30" mono suffix="pts" $id="hv" /></Lbl>
-              <Lbl theme={theme} c={c} label="Trail SL — X (pts)" width={phone ? 170 : 96} $id="hw"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="8" mono suffix="pts" $id="hx" /></Lbl>
-              <Lbl theme={theme} c={c} label="Trail SL — Y (step)" width={phone ? 170 : 96} $id="hy"><Input theme={theme} kind="number" size={phone ? 44 : 32} value="4" mono $id="hz" /></Lbl>
-            </div>
-            <div style={cap} $id="hA">Which signals this leg accepts, not the side it is held. Both takes all four actions; whichever signal opens the leg decides whether it is long or short. Shares, sent as-is.</div>
-          </div>
-        ) : legs.map((l) => (phone ? <LegPhone key={l.n} theme={theme} c={c} n={l.n} leg={l} $id="hB" /> : <LegBatch key={l.n} theme={theme} c={c} n={l.n} leg={l} $id="hC" />))}
-      </div>
-    </SectionPanel>
-  );
-  const strikeSmall = state === 'strike' ? (
-    phone ? (
-      <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, background: c.scrim }} $id="hD">
-        <div layer-name="Strike sheet" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', flexDirection: 'column', gap: 12, boxSizing: 'border-box', padding: '8px 12px 12px', background: c.overlay, borderRadius: '12px 12px 0 0', boxShadow: c.shadow }} $id="hE">
-          <div style={{ display: 'flex', justifyContent: 'center' }} $id="hF"><div style={{ width: 36, height: 4, borderRadius: 2, background: c.lineStrong }} $id="hG" /></div>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, lineHeight: '24px', fontWeight: 600, color: c.text }} $id="hH">Pick strike — NIFTY monthly CE</div>
-          <div style={cap} $id="hI">121 strikes available · resolved expiry: 29-DEC-26 on NFO</div>
-          <Input theme={theme} kind="search" size={44} placeholder="Filter (e.g. 24000)…" $id="hJ" />
-          <div style={{ display: 'flex', flexDirection: 'column' }} $id="hK">
-            {strikeRows.slice(0, 5).map((s) => (
-              <div key={s} layer-name={s === 26300 ? 'Strike, selected' : 'Strike'} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 44, padding: '0 12px', background: s === 26300 ? c.pressed : 'transparent', borderLeft: s === 26300 ? '2px solid ' + c.accent : '2px solid transparent', fontFamily: 'var(--font-mono)', fontSize: 14, lineHeight: '20px', color: c.text }} $id="hL">
-                <div $id="hM">{String(s)}</div>
-                {s === 26300 && <Tag theme={theme} label="selected" tone="accent" variant="soft" mono={false} $id="hN" />}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    ) : (
-      <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, background: c.scrim, display: 'flex', alignItems: 'center', justifyContent: 'center' }} $id="hO">
-        <Dialog theme={theme} title="Pick strike — NIFTY monthly CE" width={448} $id="hP">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="hQ">
-            {body('121 strikes available · resolved expiry: 29-DEC-26 on NFO')}
-            <Input theme={theme} kind="search" placeholder="Filter (e.g. 24000)…" $id="hR" />
-            <div style={{ display: 'flex', flexDirection: 'column' }} $id="hS">
-              {strikeRows.slice(0, 6).map((s) => (
-                <div key={s} layer-name={s === 26300 ? 'Strike, selected' : 'Strike'} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 32, padding: '0 8px', background: s === 26300 ? c.pressed : 'transparent', borderLeft: s === 26300 ? '2px solid ' + c.accent : '2px solid transparent', fontFamily: 'var(--font-mono)', fontSize: 14, lineHeight: '20px', color: c.text }} $id="hT">
-                  <div $id="hU">{String(s)}</div>
-                  {s === 26300 && <Tag theme={theme} label="selected" tone="accent" variant="soft" mono={false} $id="hV" />}
-                </div>
-              ))}
-            </div>
-          </div>
-        </Dialog>
-      </div>
-    )
-  ) : null;
-  const tokenSmall = state === 'token' ? (
-    <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, background: c.scrim, display: 'flex', alignItems: 'center', justifyContent: 'center' }} $id="hW">
-      <Dialog theme={theme} title="Strategy created — copy your webhook token" width={phone ? 358 : 672} footer={<Button theme={theme} variant="primary" size={phone ? 44 : 32} label="I've copied it — continue" $id="hY" />} $id="hX">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="hZ">
-          {body('This token is stored as a hash and cannot be shown again. If you lose it, rotate the token from the Webhook tab.')}
-          {phone ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} $id="ia">
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text, wordBreak: 'break-all' }} $id="ib">https://algo.example.com/strategy/webhook/oaws_sample-token-for-design-only-00000000000000</div>
-              <Button theme={theme} variant="secondary" size={44} label="Copy" $id="ic" />
-            </div>
-          ) : (
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }} $id="id">
-              <div style={{ flex: 1, minWidth: 0 }} $id="ie"><Input theme={theme} value="https://algo.example.com/strategy/webhook/oaws_sample-token-for-design-only-00000000000000" mono $id="if" /></div>
-              <Button theme={theme} variant="secondary" size={32} label="Copy" $id="ig" />
-            </div>
-          )}
-          <div style={{ ...MICRO, color: c.text3 }} $id="ih">TradingView alert message body</div>
-          <div style={{ overflowX: 'auto', fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text, background: c.pressed, padding: 12, whiteSpace: 'nowrap' }} $id="ii">{'{"action":"start","mode":"sandbox"}'}</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }} $id="ij">
-            <div style={cap} $id="ik">Token:</div>
-            <Tag theme={theme} label="oaws_sample-token-for-design-only-00000000000000" tone="neutral" variant="outline" $id="il" />
-          </div>
-        </div>
-      </Dialog>
-    </div>
-  ) : null;
-  const toastSmall = state === 'validation' ? (
-    <div style={{ position: 'absolute', left: phone ? 12 : undefined, right: 16, bottom: phone ? 84 : 72 }} $id="im"><Toast theme={theme} kind="error" title="Leg 3: pick a strike, or switch the leg to ATM-relative" $id="in" /></div>
-  ) : null;
-  const footerSmall = (
-    <div layer-name="Sticky footer" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, boxSizing: 'border-box', height: phone ? 68 : 56, padding: '0 16px', background: c.surface, borderTop: hair }} $id="io">
-      <Button theme={theme} variant="outline" size={phone ? 44 : 36} label="Cancel" $id="ip" />
-      <Button theme={theme} variant="primary" size={phone ? 44 : 36} label={editing ? 'Save changes' : 'Save and Continue'} $id="iq" />
-    </div>
-  );
-  const kindSmall = (
-    <SectionPanel theme={theme} title="Strategy kind" padding={phone ? 12 : 16} $id="ir">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} $id="is">
-        {body(editing ? 'Kind is locked after the strategy is created.' : 'Pick how the strategy is driven. This cannot be changed later.')}
-        <Tile theme={theme} c={c} radio label="Multi-leg (batch)" hint="All legs entered together on start; exited together on stop. Best for option spreads." on={!sig} disabled={editing && sig} $id="it" />
-        <Tile theme={theme} c={c} radio label="Signal-driven (TradingView)" hint="Each leg reacts to long_entry / long_exit / short_entry / short_exit signals." on={sig} disabled={editing && !sig} $id="iu" />
-      </div>
-    </SectionPanel>
-  );
-  const universeSmall = (
-    <div layer-name="Universe" style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: phone ? 12 : 16, background: c.surface, borderBottom: hair, flex: 1, minWidth: 0 }} $id="iv">
-      <div style={{ ...MICRO, color: c.text3 }} $id="iw">Universe</div>
-      <div style={{ display: 'flex', gap: 8 }} $id="ix">
-        <Tile theme={theme} c={c} label="Weekly & Monthly Expiries" hint="NIFTY, SENSEX" on={!sig} disabled={sig} note={sig ? 'not available in signal mode' : ''} $id="iy" />
-        <Tile theme={theme} c={c} label="Monthly Only Expiry" hint="MIDCPNIFTY, BANKNIFTY, FINNIFTY, BANKEX" disabled={sig} note={sig ? 'not available in signal mode' : ''} $id="iz" />
-      </div>
-      <div style={{ display: 'flex', gap: 8 }} $id="iA">
-        <Tile theme={theme} c={c} label="Stocks – Cash / F&O" hint="Any NSE or BSE stock" on={sig} $id="iB" />
-        <Tile theme={theme} c={c} label="Commodities (MCX)" hint="CRUDEOIL, NATURALGAS, GOLD, SILVER, …" $id="iC" />
-      </div>
-    </div>
-  );
-  const smallHead = tabletOrPhone ? (
-    <PageHeader theme={theme} title={title} sub={descr} $id="iD" />
-  ) : (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: 12 }} $id="iE"><div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }} $id="iF">{descr}</div></div>
-  );
-  const smallPage = (
-    <div layer-name="Page body" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, position: 'relative' }} $id="iG">
-      {smallHead}
-      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', padding: phone ? 12 : 12, paddingBottom: phone ? 84 : 72, boxSizing: 'border-box', gap: 12 }} $id="iH">
-        {tabletOrPhone ? (
-          <div style={{ display: 'flex', alignItems: 'stretch', borderBottom: hair }} $id="iI">
-            <div style={{ display: 'flex', flex: 1, minWidth: 0, borderRight: hair }} $id="iJ">{kindSmall}</div>
-            <div style={{ display: 'flex', flex: 1, minWidth: 0 }} $id="iK">{universeSmall}</div>
-          </div>
-        ) : (
-          <>
-            {kindSmall}
-            {universeSmall}
-          </>
-        )}
-        {direction}
-        {timingSmall}
-        {legsSmall}
-        {overallSmall}
-        {scheduler}
-      </div>
-      {footerSmall}
-      {strikeSmall}
-      {tokenSmall}
-      {toastSmall}
-    </div>
-  );
-
-  const W = isDesk ? 1440 : phone ? 390 : 1024;
-  // Desktop: batch puts Scheduler under the setup column so both columns end together; four batch legs need 1560, the signal setup column 1480.
-  const H = isDesk ? (editState ? 900 : sig ? 1480 : 1560) : phone ? 844 : 768;
-  const foldAt = isDesk ? fold : phone ? 844 : 768;
+  // ---- Tablet (1024) and phone (390): drawn by StrategyWizardSmall (CaDS), which takes the page's
+  // natural height (the board grows past the fold) and places the scrim, sheet and toast at the frame root.
+  const W = isDesk ? 1440 : device === 'phone' ? 390 : 1024;
+  // Desktop: four batch legs with their full helper paragraphs need 1624; the signal setup column needs 1480.
+  const H = editState ? 900 : deskH;
+  const foldAt = fold;
   // Desktop pages one viewport tall (the Edit route states) put the fold label in a 20px note band under the page.
   const below = isDesk && fold !== null && foldAt >= H;
+  // The refusal knows which strategy it refuses (the query already returned it), so the top bar names it.
+  const barTitle = editState ? (state === 'editrunning' ? 'Edit' : 'Edit strategy') : editing ? 'Edit' : 'New strategy';
+  const barCrumb = editing && !editState ? 'Strategies / NIFTY iron condor' : state === 'editrunning' && editState ? 'Strategies / RELIANCE trend' : 'Strategies';
   return (
-    <div layer-name={isDesk ? 'Strategy wizard page' : 'Strategy wizard page, ' + device} style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', width: W, height: below ? H + 20 : H, flexShrink: 0, background: c.canvas }} $id="fB">
-      <AppShell theme={theme} device={device} current="strategy" title={editState ? 'Edit strategy' : editing ? (isDesk ? 'Edit' : 'Edit "NIFTY iron condor"') : 'New strategy'} breadcrumb={editing && !editState ? 'Strategies / NIFTY iron condor' : 'Strategies'} width={W} height={H} $id="fC">{isDesk ? page : smallPage}</AppShell>
-      {fold !== null && (
+    <div layer-name={isDesk ? 'Strategy wizard page' : 'Strategy wizard page, ' + device} style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', width: W, height: isDesk ? (below ? H + 20 : H) : undefined, flexShrink: 0, background: c.canvas }} $id="fB">
+      {isDesk ? <AppShell theme={theme} device={device} current="strategy" title={barTitle} breadcrumb={barCrumb} width={W} height={H} $id="fC">{page}</AppShell> : <StrategyWizardSmall theme={theme} device={device} kind={kind} editing={editing} state={state} fold={fold !== null} />}
+      {isDesk && strike}
+      {isDesk && token}
+      {isDesk && toast}
+      {isDesk && fold !== null && (
         <div layer-name="Fold line" style={{ position: 'absolute', zIndex: 10, left: 0, right: 0, top: below ? foldAt - 1 : foldAt - 17, height: below ? 21 : 17, boxSizing: 'border-box', borderTop: below ? '1px dashed ' + c.text3 : undefined, borderBottom: below ? undefined : '1px dashed ' + c.text3, pointerEvents: 'none', display: 'flex', justifyContent: 'flex-end', alignItems: below ? 'flex-end' : 'flex-start' }} $id="fD">
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3, background: c.canvas, padding: '0 8px' }} $id="fE">{isDesk ? 'Fold 900' : 'Fold ' + foldAt}</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3, background: c.canvas, padding: '0 8px' }} $id="fE">{below ? 'Fold 900' : 'Fold 900 · footer is sticky'}</div>
         </div>
       )}
     </div>

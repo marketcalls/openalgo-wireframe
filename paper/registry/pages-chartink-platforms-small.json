@@ -1,581 +1,581 @@
 {
- "components": [
-  {
-   "id": "CbD7",
-   "name": "PlatformsPanel",
-   "purpose": "NEW, local to this family. A section panel for tablet and phone that replaces SectionPanel Ca29 off desktop: SectionPanel's 40 header cannot hold 36 (tablet) or 44 (phone) actions and it truncates the meta line. Tiled edge to edge on 1px hairlines (rule solid in Live, dashed in Analyzer). Tablet header 48 high, padding 0 12; title 14/600 with meta 12 text3 inline on the baseline, or stacked under the title when the panel has actions and meta. Phone header is a column: heading row (min 44 when actions sit at the side), meta wraps; actionsBelow puts the actions on their own row. Used by WebhookBuilder (Configuration, Webhook URL, Generated JSON), the Chartink list (Alert Keywords Reference), View (Webhook Configuration, Symbol Mappings, Strategy Details) and Configure (Add Symbols, Current Symbol Mappings).",
-   "props": "theme dark|light|analyzer; device tablet|phone; title; meta (optional caption); padding 0|12; divide none|bottom|right|both (hairlines); actionsBelow (phone: actions on their own row, stretched); fill (grow to the column height on tablet); actions (slot); children (slot)."
-  },
-  {
-   "id": "CbD8",
-   "name": "MappingRows",
-   "purpose": "NEW, local to this family. Symbol mappings list for tablet and phone, used by View Chartink Strategy and Configure Symbols. Replaces DataTable Ca2Z off desktop because its row actions are fixed at 24. Tablet: 32 raised header in micro caps (Chartink Symbol flex, Exchange 88, Quantity 96 right-aligned mono, Product 88, Added 112 right-aligned when shown, actions 52), 44 rows, IconButton 36 trash-2 in the loss colour. Phone: two-line rows, symbol mono 14/500 on line one; exchange and product tags, 'Quantity' + mono value and 'Added' + date on line two; IconButton 44 trash at the right; no sideways scroll.",
-   "props": "theme; device tablet|phone; rows [{symbol, exchange, quantity, product, added}]; added (show the Added column, true on Configure, false on View); exchangeVariant / productVariant (tag variants, soft and outline on View); hover (row index drawn hovered, -1 none)."
-  },
-  {
-   "id": "Cc9B",
-   "name": "PlatformsShell",
-   "purpose": "EDITED in place (all $ids kept; desktop path unchanged). Family frame. Added height -1 (auto: the frame grows with the body, never shorter than one screen; on tablet the Rail sits in a 'Rail column' with a run-on hairline). Tablet 1024: Rail collapsed 56, title block keeps its width (flexShrink 0, min 200), Jump to 36 high with no Ctrl+K hint (touch), AccountControls Ca1Y touch variant with broker, StatusStrip compact, fold 768. Phone 390 (local frame, AppShell Ca39 has no initial or broker slot): PhoneStatusBar Ca55 (14:35), Analyzer tape, 48 top bar (IconButton 44 menu, phone title 18/600, AccountControls touch with initial only), body, then a 'Bottom bar layer' with PhoneBottomBar Ca33 (current Menu) painted over the fold mark; the phone 'Fold 844' label stands upright in the 12 right gutter (12 x 60, canvas ground) so it never covers controls.",
-   "props": "theme; device desktop|tablet|phone; current='platforms'; title; breadcrumb; phoneTitle; broker='zerodha' (deltaexchange on crypto rows); initial='T'; width (0 = device width); height (0 = viewport 900/768/844, n = fixed, -1 = grow with the body); fold (number or null); overlay (slot); children (slot)."
-  },
-  {
-   "id": "Cc9C",
-   "name": "PlatformsPageBand",
-   "purpose": "EDITED in place. Page heading band. Tablet: back link 36 high, padding 0 12 (0 12 0 6 with back). Phone: back row, heading 18/600, status pill and description in one wrapping row when a status is given, actions row (gap 8, padding 0 12 12) whose buttons the pages stretch to 44.",
-   "props": "unchanged names: theme, device, back, heading, status, description, actions (slot)."
-  },
-  {
-   "id": "Cc9I",
-   "name": "PagePlatforms",
-   "purpose": "EDITED in place. /platforms. Off desktop the shell height is -1 and the body no longer flexes; the View Documentation button is 44 on phone, 36 on tablet (32 on desktop as before).",
-   "props": "theme; device; fold."
-  },
-  {
-   "id": "Cc9K",
-   "name": "WebhookBuilder",
-   "purpose": "EDITED in place. The shared TradingView and GoCharting builder. Off desktop it uses PlatformsPanel for Configuration, Webhook URL and Generated JSON. Tablet: two columns, inputs 400 | outputs flex (Generated JSON fills). Phone: one column in the order band, localhost warning, Webhook URL, Configuration, Generated JSON, Need Help? (links stacked, buttons stretched 44); the webhook URL CodeField wraps instead of truncating. Controls 44/36/32 by device; JSON Copy primary 44/36/28; the JSON pane wraps off desktop; symbol autocomplete width 366 phone, 376 tablet, 424 desktop.",
-   "props": "unchanged names; device drives the layout."
-  },
-  {
-   "id": "Cc9L",
-   "name": "PageTradingView",
-   "purpose": "EDITED in place. /tradingview. Height is computed on desktop as before and -1 (grow) off desktop. Copy toast at top 70 right 17 on phone, 64/64 elsewhere.",
-   "props": "theme; device; market india|crypto; state default|line-alert|autocomplete|localhost|copied; fold."
-  },
-  {
-   "id": "Cc9M",
-   "name": "PageGoCharting",
-   "purpose": "EDITED in place. /gocharting. Same height and toast rules as PageTradingView.",
-   "props": "theme; device; market india|crypto; state default|localhost|...; fold."
-  },
-  {
-   "id": "Cc9N",
-   "name": "StrategyTable",
-   "purpose": "EDITED in place. Chartink strategy list. New layout prop. tablet: rows min 68, padding 12, gap 16: name over caption ('Chartink' + Type tag + 'NSE/BSE Only'), Status 88, hours mono 216, then CopyChip 36, Symbols outline 36, View secondary 36. phone: name + StatusPill, caption with Type tag, hours mono, then an actions row (CopyChip 44 stretching, Symbols 44, View 44). Row skeletons for Loading in both. The desktop table is unchanged.",
-   "props": "adds layout table|tablet|phone (default table)."
-  },
-  {
-   "id": "Cc9O",
-   "name": "KeywordReference",
-   "purpose": "EDITED in place. Alert Keywords Reference. New layout 'wide' (tablet: the four keywords BUY, SELL, SHORT, COVER across with a bottom hairline, Example Alert Names under, padding 12); 'stack' now pads 12 (phone: two-by-two grid).",
-   "props": "adds layout wide; stack padding 12."
-  },
-  {
-   "id": "Cc9P",
-   "name": "PageChartinkIndex",
-   "purpose": "EDITED in place. /chartink. Controls 44/36/32; phone band actions (Refresh, New Strategy) share the row, stretched. Empty state off desktop: EmptyState Ca17 is drawn with no action and a separate secondary 'Create Strategy' Button at control size (the library action is fixed at 28). StrategyTable layout follows the device; Alert Keywords Reference goes in a PlatformsPanel (wide on tablet, stack on phone). On phone the Chartink Webhook notice sits below the list. Phone toast at 70/17. Height -1 off desktop.",
-   "props": "theme; device; state default|loading|empty|localhost|copied; fold."
-  },
-  {
-   "id": "Cc9Q",
-   "name": "PageChartinkNew",
-   "purpose": "EDITED in place. /chartink/new. Tablet: section descriptions in a 280 column with a right hairline, fields flex; footer 64 with Cancel and Create Strategy right-aligned. Phone: one column, Cancel and Create Strategy share the footer row at 44. Toast at the phone position. Height -1 off desktop.",
-   "props": "theme; device; state default|errors|positional|creating; fold."
-  },
-  {
-   "id": "Cc9R",
-   "name": "PageChartinkView",
-   "purpose": "EDITED in place. /chartink/:id. Tablet: columns 584 | flex; PlatformsPanels for Webhook Configuration, Symbol Mappings (Configure Symbols primary 36) and Strategy Details; MappingRows without Added (exchange soft, product outline). Phone: Deactivate/Activate and Delete share the band row at 44; Configure Symbols primary 44 on its own row; the Chartink Setup notice moves after Strategy Details. Delete Strategy dialog is drawn at viewport height (scrim padding 0 16 and dialog width 358 on phone, buttons at control size).",
-   "props": "theme; device; state default|inactive|delete-dialog|empty-mappings; fold."
-  },
-  {
-   "id": "Cc9S",
-   "name": "PageChartinkConfigure",
-   "purpose": "EDITED in place. /chartink/:id/configure. Tablet: columns 384 (Add Symbols) | flex (Current Symbol Mappings, MappingRows with Added). Phone: one column; Single Symbol / Bulk Import as a local 44 underline tab strip with a 2px accent bar on the current tab (Tabs Ca1J tops out at 40); Exchange and Quantity side by side (gap 12); bulk buttons share the row; CSV textarea 8 rows. Search popover width 366 phone, 360 tablet, 300 desktop. Remove Symbol dialog and Failed load are drawn at viewport height; dialog buttons 44/36/32; toasts at the phone position.",
-   "props": "theme; device; state default|bulk|search|remove-dialog|empty|failed|bulk-imported; fold."
-  }
- ],
- "artboards": [
-  {
-   "id": "b4C8",
-   "name": "Trading Platforms / tablet / Live dark",
-   "page": "PaG"
-  },
-  {
-   "id": "b4CC",
-   "name": "Trading Platforms / tablet / Live light",
-   "page": "PaG"
-  },
-  {
-   "id": "b4CE",
-   "name": "Trading Platforms / tablet / Analyzer",
-   "page": "PaG"
-  },
-  {
-   "id": "b4CJ",
-   "name": "TradingView Configuration / tablet / Live dark",
-   "page": "PaG"
-  },
-  {
-   "id": "b4E6",
-   "name": "TradingView Configuration / tablet / Live light",
-   "page": "PaG"
-  },
-  {
-   "id": "b4E8",
-   "name": "TradingView Configuration / tablet / Analyzer",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EA",
-   "name": "TradingView Configuration / tablet / Live dark / Crypto broker",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EC",
-   "name": "TradingView Configuration / tablet / Live light / Crypto broker",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EE",
-   "name": "TradingView Configuration / tablet / Analyzer / Crypto broker",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EG",
-   "name": "GoCharting Configuration / tablet / Live dark",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EI",
-   "name": "GoCharting Configuration / tablet / Live light",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EK",
-   "name": "GoCharting Configuration / tablet / Analyzer",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EM",
-   "name": "GoCharting Configuration / tablet / Live dark / Crypto broker",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EO",
-   "name": "GoCharting Configuration / tablet / Live light / Crypto broker",
-   "page": "PaG"
-  },
-  {
-   "id": "b4EQ",
-   "name": "GoCharting Configuration / tablet / Analyzer / Crypto broker",
-   "page": "PaG"
-  },
-  {
-   "id": "b4ES",
-   "name": "Chartink Strategies / tablet / Live dark",
-   "page": "PaG"
-  },
-  {
-   "id": "a4EU",
-   "name": "Chartink Strategies / tablet / Live light",
-   "page": "PaG"
-  },
-  {
-   "id": "a4EW",
-   "name": "Chartink Strategies / tablet / Analyzer",
-   "page": "PaG"
-  },
-  {
-   "id": "a4EY",
-   "name": "Create Chartink Strategy / tablet / Live dark",
-   "page": "PaG"
-  },
-  {
-   "id": "a4F0",
-   "name": "Create Chartink Strategy / tablet / Live light",
-   "page": "PaG"
-  },
-  {
-   "id": "a4F2",
-   "name": "Create Chartink Strategy / tablet / Analyzer",
-   "page": "PaG"
-  },
-  {
-   "id": "a4F4",
-   "name": "View Chartink Strategy / tablet / Live dark",
-   "page": "PaG"
-  },
-  {
-   "id": "a4GU",
-   "name": "View Chartink Strategy / tablet / Live light",
-   "page": "PaG"
-  },
-  {
-   "id": "a4GW",
-   "name": "View Chartink Strategy / tablet / Analyzer",
-   "page": "PaG"
-  },
-  {
-   "id": "a4GY",
-   "name": "Configure Symbols / tablet / Live dark",
-   "page": "PaG"
-  },
-  {
-   "id": "a4H0",
-   "name": "Configure Symbols / tablet / Live light",
-   "page": "PaG"
-  },
-  {
-   "id": "a4H2",
-   "name": "Configure Symbols / tablet / Analyzer",
-   "page": "PaG"
-  },
-  {
-   "id": "a4H4",
-   "name": "TradingView Configuration / tablet / Live dark / Line Alert",
-   "page": "PaG"
-  },
-  {
-   "id": "a4H6",
-   "name": "TradingView Configuration / tablet / Live light / Autocomplete open",
-   "page": "PaG"
-  },
-  {
-   "id": "a4H8",
-   "name": "TradingView Configuration / tablet / Analyzer / Localhost warning, no API key",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HA",
-   "name": "TradingView Configuration / tablet / Live dark / Copy toast",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HC",
-   "name": "TradingView Configuration / tablet / Live light / Crypto broker / Autocomplete open",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HE",
-   "name": "GoCharting Configuration / tablet / Analyzer / Localhost warning, no API key",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HG",
-   "name": "Chartink Strategies / tablet / Live dark / Loading",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HI",
-   "name": "Chartink Strategies / tablet / Live light / Empty",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HK",
-   "name": "Chartink Strategies / tablet / Analyzer / Localhost warning",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HM",
-   "name": "Chartink Strategies / tablet / Live dark / Webhook copied",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HO",
-   "name": "Create Chartink Strategy / tablet / Live light / Errors",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HQ",
-   "name": "Create Chartink Strategy / tablet / Analyzer / Positional",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HS",
-   "name": "Create Chartink Strategy / tablet / Live dark / Creating",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HU",
-   "name": "View Chartink Strategy / tablet / Live light / Inactive",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HW",
-   "name": "View Chartink Strategy / tablet / Analyzer / Delete Strategy dialog",
-   "page": "PaG"
-  },
-  {
-   "id": "a4HY",
-   "name": "View Chartink Strategy / tablet / Live dark / Empty mappings",
-   "page": "PaG"
-  },
-  {
-   "id": "a4I0",
-   "name": "Configure Symbols / tablet / Live light / Bulk Import",
-   "page": "PaG"
-  },
-  {
-   "id": "a4I2",
-   "name": "Configure Symbols / tablet / Analyzer / Search popover",
-   "page": "PaG"
-  },
-  {
-   "id": "a4I4",
-   "name": "Configure Symbols / tablet / Live dark / Remove Symbol dialog",
-   "page": "PaG"
-  },
-  {
-   "id": "a4I6",
-   "name": "Configure Symbols / tablet / Live light / Empty",
-   "page": "PaG"
-  },
-  {
-   "id": "a4I8",
-   "name": "Configure Symbols / tablet / Analyzer / Failed load",
-   "page": "PaG"
-  },
-  {
-   "id": "a4IA",
-   "name": "Configure Symbols / tablet / Live dark / Bulk imported",
-   "page": "PaG"
-  },
-  {
-   "id": "a4IC",
-   "name": "Trading Platforms / phone / Live dark",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IE",
-   "name": "Trading Platforms / phone / Live light",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IG",
-   "name": "Trading Platforms / phone / Analyzer",
-   "page": "PaM"
-  },
-  {
-   "id": "a4II",
-   "name": "TradingView Configuration / phone / Live dark",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IK",
-   "name": "TradingView Configuration / phone / Live light",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IM",
-   "name": "TradingView Configuration / phone / Analyzer",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IO",
-   "name": "TradingView Configuration / phone / Live dark / Crypto broker",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IQ",
-   "name": "TradingView Configuration / phone / Live light / Crypto broker",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IS",
-   "name": "TradingView Configuration / phone / Analyzer / Crypto broker",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IU",
-   "name": "GoCharting Configuration / phone / Live dark",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IW",
-   "name": "GoCharting Configuration / phone / Live light",
-   "page": "PaM"
-  },
-  {
-   "id": "a4IY",
-   "name": "GoCharting Configuration / phone / Analyzer",
-   "page": "PaM"
-  },
-  {
-   "id": "a4J0",
-   "name": "GoCharting Configuration / phone / Live dark / Crypto broker",
-   "page": "PaM"
-  },
-  {
-   "id": "a4J2",
-   "name": "GoCharting Configuration / phone / Live light / Crypto broker",
-   "page": "PaM"
-  },
-  {
-   "id": "a4J4",
-   "name": "GoCharting Configuration / phone / Analyzer / Crypto broker",
-   "page": "PaM"
-  },
-  {
-   "id": "a4J6",
-   "name": "Chartink Strategies / phone / Live dark",
-   "page": "PaM"
-  },
-  {
-   "id": "a4J8",
-   "name": "Chartink Strategies / phone / Live light",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JA",
-   "name": "Chartink Strategies / phone / Analyzer",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JC",
-   "name": "Create Chartink Strategy / phone / Live dark",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JE",
-   "name": "Create Chartink Strategy / phone / Live light",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JG",
-   "name": "Create Chartink Strategy / phone / Analyzer",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JI",
-   "name": "View Chartink Strategy / phone / Live dark",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JK",
-   "name": "View Chartink Strategy / phone / Live light",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JM",
-   "name": "View Chartink Strategy / phone / Analyzer",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JO",
-   "name": "Configure Symbols / phone / Live dark",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JQ",
-   "name": "Configure Symbols / phone / Live light",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JS",
-   "name": "Configure Symbols / phone / Analyzer",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JU",
-   "name": "TradingView Configuration / phone / Live dark / Line Alert",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JW",
-   "name": "TradingView Configuration / phone / Live light / Autocomplete open",
-   "page": "PaM"
-  },
-  {
-   "id": "a4JY",
-   "name": "TradingView Configuration / phone / Analyzer / Localhost warning, no API key",
-   "page": "PaM"
-  },
-  {
-   "id": "a4K0",
-   "name": "TradingView Configuration / phone / Live dark / Copy toast",
-   "page": "PaM"
-  },
-  {
-   "id": "a4K2",
-   "name": "TradingView Configuration / phone / Live light / Crypto broker / Autocomplete open",
-   "page": "PaM"
-  },
-  {
-   "id": "a4K4",
-   "name": "GoCharting Configuration / phone / Analyzer / Localhost warning, no API key",
-   "page": "PaM"
-  },
-  {
-   "id": "a4K6",
-   "name": "Chartink Strategies / phone / Live dark / Loading",
-   "page": "PaM"
-  },
-  {
-   "id": "a4K8",
-   "name": "Chartink Strategies / phone / Live light / Empty",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KA",
-   "name": "Chartink Strategies / phone / Analyzer / Localhost warning",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KC",
-   "name": "Chartink Strategies / phone / Live dark / Webhook copied",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KE",
-   "name": "Create Chartink Strategy / phone / Live light / Errors",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KG",
-   "name": "Create Chartink Strategy / phone / Analyzer / Positional",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KI",
-   "name": "Create Chartink Strategy / phone / Live dark / Creating",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KK",
-   "name": "View Chartink Strategy / phone / Live light / Inactive",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KM",
-   "name": "View Chartink Strategy / phone / Analyzer / Delete Strategy dialog",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KO",
-   "name": "View Chartink Strategy / phone / Live dark / Empty mappings",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KQ",
-   "name": "Configure Symbols / phone / Live light / Bulk Import",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KS",
-   "name": "Configure Symbols / phone / Analyzer / Search popover",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KU",
-   "name": "Configure Symbols / phone / Live dark / Remove Symbol dialog",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KW",
-   "name": "Configure Symbols / phone / Live light / Empty",
-   "page": "PaM"
-  },
-  {
-   "id": "a4KY",
-   "name": "Configure Symbols / phone / Analyzer / Failed load",
-   "page": "PaM"
-  },
-  {
-   "id": "a4L0",
-   "name": "Configure Symbols / phone / Live dark / Bulk imported",
-   "page": "PaM"
-  }
- ],
- "notes": "Chartink and platforms family, tablet (PaG) and phone (PaM). Finishing pass complete: 49 tablet boards and 49 phone boards, 98 in all: the 7 routes (/platforms, /tradingview, /gocharting, /chartink, /chartink/new, /chartink/:id, /chartink/:id/configure) in Live dark, Live light and Analyzer on both devices; the crypto rows (TradingView and GoCharting with deltaexchange, CRYPTO, NRML, no Product Type field; Chartink is NSE/BSE only, so no crypto row); and a states row with all 22 desktop states, in the desktop's order and looks. Lane check first: PaG and PaM had nothing at top >= 180000 and no earlier small registry existed, so there were no leftovers or duplicates to delete.\n\nSYNC (the relayed request to update to the latest main): tools/last-sync.txt and openalgo/.git/refs/heads/main both read 00414338 (synced 18 Dec 2026 11:02 IST by the harness; read as files, git not run). recon/frontend-changes-2026-12-18-1100.md puts every frontend change of f10bd1c9 -> 00414338 in the Agent family; f10bd1c9 and 026722af were CI-only. The family sources (Platforms.tsx, TradingView.tsx, GoCharting.tsx, pages/chartink/*) are still dated 16 Dec 21:03 and pending-updates.json has no entry for this family, so nothing here needed redrawing for the sync. Nothing under openalgo was edited or run.\n\nLAYOUT\nTablet (PaG): 1024 wide, height fit-content, rows 400 below the tallest board of the row above, looks at lefts 0 / 1144 / 2288. Tops: Platforms 180000; TradingView 181168; TradingView crypto 182336; GoCharting 183504 (tallest 890); GoCharting crypto 184794; Chartink Strategies 186004; Create 187172; View 188340; Configure 189508; states row 190676 (22 boards, lefts 0 to 24024 in steps of 1144). Most tablet boards are 768; GoCharting Indian 886/890; GoCharting crypto 806/810; TradingView localhost about 798.\nPhone (PaM): 390 wide, height fit-content, route r at left r*1770 with looks at +0 / +510 / +1020 (Platforms 0, TradingView 1770, GoCharting 3540, Chartink 5310, Create 7080, View 8850, Configure 10620), Indian boards at top 180000. Crypto rows at 182382 (600 below the tallest Indian board, View Analyzer 1782), lefts TradingView 1770/2280/2790 and GoCharting 3540/4050/4560. States row at 184516 (600 below the tallest crypto board, GoCharting Analyzer crypto 1534), 22 boards at lefts 0 to 10710 in steps of 510. Everything sits between 180000 and about 186400, inside the 235000 limit.\n\nCOMPONENTS: 2 new (PlatformsPanel CbD7, MappingRows CbD8) and 12 edited in place (Cc9B, Cc9C, Cc9I, Cc9K, Cc9L, Cc9M, Cc9N, Cc9O, Cc9P, Cc9Q, Cc9R, Cc9S); every $id kept. Desktop checked after the last shell edit: TradingView Configuration desktop Live dark (c209) and View Chartink Strategy desktop Live dark (c221) render exactly as before.\n\nLIBRARY GAPS (library components are read-only, so these are drawn locally; please consider for the library)\n1. SectionPanel Ca29: 40 header cannot hold 36/44 actions and truncates meta -> PlatformsPanel CbD7.\n2. DataTable Ca2Z: row actions fixed at 24 -> MappingRows CbD8 for touch.\n3. Tabs Ca1J: tops out at 40 -> local 44 underline tab strip on the Configure phone boards.\n4. EmptyState Ca17: action fixed at 28 -> EmptyState with no action plus a separate Button at 44/36.\n5. AppShell Ca39: no initial or broker slot -> local phone frame in PlatformsShell (PhoneStatusBar Ca55, IconButton Ca1D, AccountControls Ca1Y touch, PhoneBottomBar Ca33).\n6. Kbd: the Ctrl+K hint is hidden on tablet (touch device); Jump to stays.\n\nDEPARTURES FROM DESKTOP ORDER (layout only, no new words)\n- Phone /chartink: the Chartink Webhook notice moves below the strategy list.\n- Phone /chartink/:id: the Chartink Setup notice moves after Strategy Details; Configure Symbols sits on its own row in Symbol Mappings.\n- Phone /tradingview and /gocharting: Webhook URL comes before Configuration, the localhost warning first.\n- Dialog states (Delete Strategy, Remove Symbol) and Failed load are drawn at viewport height (844/768), since a scrim covers the screen.\n- The phone Fold 844 label stands upright in the right gutter and the bottom bar paints over the fold line; on boards that are only a little taller than a screen (Platforms phone 904) the line is hidden under the bar.\nEvery label, field, tab, option, dialog and state comes from the desktop boards, which follow the source wording (Approved product words: MIS · Intraday, NRML · Overnight, CNC · Delivery). Sample data: user 'trader', initial T, fake API key 0123456789abcdef x4, host https://algo.example.com (localhost states http://127.0.0.1:5000).\n\nPAPER: file 01M9ZQK67DPVAG0T5M81QT0ZKG. 7 timeouts (one duplicate_nodes, one find_nodes, five get_node_info, about 10:58 to 11:29 IST), each followed by a 2-minute wait; Paper answered again on the 8th try and every call after that. The failed duplicate had not run (checked) and was redone. paper_down false. finish_working_on_nodes called with all 98 board ids."
+  "components": [
+    {
+      "id": "CbD7",
+      "name": "PlatformsPanel",
+      "purpose": "NEW, local to this family. A section panel for tablet and phone that replaces SectionPanel Ca29 off desktop: SectionPanel's 40 header cannot hold 36 (tablet) or 44 (phone) actions and it truncates the meta line. Tiled edge to edge on 1px hairlines (rule solid in Live, dashed in Analyzer). Tablet header 48 high, padding 0 12; title 14/600 with meta 12 text3 inline on the baseline, or stacked under the title when the panel has actions and meta. Phone header is a column: heading row (min 44 when actions sit at the side), meta wraps; actionsBelow puts the actions on their own row. Used by WebhookBuilder (Configuration, Webhook URL, Generated JSON), the Chartink list (Alert Keywords Reference), View (Webhook Configuration, Symbol Mappings, Strategy Details) and Configure (Add Symbols, Current Symbol Mappings).",
+      "props": "theme dark|light|analyzer; device tablet|phone; title; meta (optional caption); padding 0|12; divide none|bottom|right|both (hairlines); actionsBelow (phone: actions on their own row, stretched); fill (grow to the column height on tablet); actions (slot); children (slot)."
+    },
+    {
+      "id": "CbD8",
+      "name": "MappingRows",
+      "purpose": "NEW, local to this family. Symbol mappings list for tablet and phone, used by View Chartink Strategy and Configure Symbols. Replaces DataTable Ca2Z off desktop because its row actions are fixed at 24. Tablet: 32 raised header in micro caps (Chartink Symbol flex, Exchange 88, Quantity 96 right-aligned mono, Product 88, Added 112 right-aligned when shown, actions 52), 44 rows, IconButton 36 trash-2 in the loss colour. Phone: two-line rows, symbol mono 14/500 on line one; exchange and product tags, 'Quantity' + mono value and 'Added' + date on line two; IconButton 44 trash at the right; no sideways scroll.",
+      "props": "theme; device tablet|phone; rows [{symbol, exchange, quantity, product, added}]; added (show the Added column, true on Configure, false on View); exchangeVariant / productVariant (tag variants, soft and outline on View); hover (row index drawn hovered, -1 none)."
+    },
+    {
+      "id": "Cc9B",
+      "name": "PlatformsShell",
+      "purpose": "EDITED in place (all $ids kept; desktop path unchanged). Family frame. Added height -1 (auto: the frame grows with the body, never shorter than one screen; on tablet the Rail sits in a 'Rail column' with a run-on hairline). Tablet 1024: Rail collapsed 56, title block keeps its width (flexShrink 0, min 200), Jump to 36 high with no Ctrl+K hint (touch), AccountControls Ca1Y touch variant with broker, StatusStrip compact, fold 768. Phone 390 (local frame, AppShell Ca39 has no initial or broker slot): PhoneStatusBar Ca55 (14:35), Analyzer tape, 48 top bar (IconButton 44 menu, phone title 18/600, AccountControls touch with initial only), body, then a 'Bottom bar layer' with PhoneBottomBar Ca33 (current Menu) painted over the fold mark; the phone 'Fold 844' label stands upright in the 12 right gutter (12 x 60, canvas ground) so it never covers controls. Review 18 Dec: the fold label sits above the status strip whenever the fold is the viewport edge, auto height included.",
+      "props": "theme; device desktop|tablet|phone; current='platforms'; title; breadcrumb; phoneTitle; broker='zerodha' (deltaexchange on crypto rows); initial='T'; width (0 = device width); height (0 = viewport 900/768/844, n = fixed, -1 = grow with the body); fold (number or null); overlay (slot); children (slot)."
+    },
+    {
+      "id": "Cc9C",
+      "name": "PlatformsPageBand",
+      "purpose": "EDITED in place. Page heading band. Tablet: back link 36 high, padding 0 12 (0 12 0 6 with back). Phone: back row, heading 18/600, status pill and description in one wrapping row when a status is given, actions row (gap 8, padding 0 12 12) whose buttons the pages stretch to 44.",
+      "props": "unchanged names: theme, device, back, heading, status, description, actions (slot)."
+    },
+    {
+      "id": "Cc9I",
+      "name": "PagePlatforms",
+      "purpose": "EDITED in place. /platforms. Off desktop the shell height is -1 and the body no longer flexes; the View Documentation button is 44 on phone, 36 on tablet (32 on desktop as before).",
+      "props": "theme; device; fold."
+    },
+    {
+      "id": "Cc9K",
+      "name": "WebhookBuilder",
+      "purpose": "EDITED in place. The shared TradingView and GoCharting builder. Off desktop it uses PlatformsPanel for Configuration, Webhook URL and Generated JSON. Tablet: two columns, inputs 400 | outputs flex (Generated JSON fills). Phone: one column in the order band, localhost warning, Webhook URL, Configuration, Generated JSON, Need Help? (links stacked, buttons stretched 44); the webhook URL CodeField wraps instead of truncating. Controls 44/36/32 by device; JSON Copy primary 44/36/28; the JSON pane wraps off desktop; symbol autocomplete width 366 phone, 376 tablet, 424 desktop.",
+      "props": "unchanged names; device drives the layout."
+    },
+    {
+      "id": "Cc9L",
+      "name": "PageTradingView",
+      "purpose": "EDITED in place. /tradingview. Height is computed on desktop as before and -1 (grow) off desktop. Copy toast at top 70 right 17 on phone, 64/64 elsewhere.",
+      "props": "theme; device; market india|crypto; state default|line-alert|autocomplete|localhost|copied; fold."
+    },
+    {
+      "id": "Cc9M",
+      "name": "PageGoCharting",
+      "purpose": "EDITED in place. /gocharting. Same height and toast rules as PageTradingView.",
+      "props": "theme; device; market india|crypto; state default|localhost|...; fold."
+    },
+    {
+      "id": "Cc9N",
+      "name": "StrategyTable",
+      "purpose": "EDITED in place. Chartink strategy list. New layout prop. tablet: rows min 68, padding 12, gap 16: name over caption ('Chartink' + Type tag + 'NSE/BSE Only'), Status 88, hours mono 216, then CopyChip 36, Symbols outline 36, View secondary 36. phone: name + StatusPill, caption with Type tag, hours mono, then an actions row (CopyChip 44 stretching, Symbols 44, View 44). Row skeletons for Loading in both. The desktop table is unchanged.",
+      "props": "adds layout table|tablet|phone (default table)."
+    },
+    {
+      "id": "Cc9O",
+      "name": "KeywordReference",
+      "purpose": "EDITED in place. Alert Keywords Reference. New layout 'wide' (tablet: the four keywords BUY, SELL, SHORT, COVER across with a bottom hairline, Example Alert Names under, padding 12); 'stack' now pads 12 (phone: two-by-two grid).",
+      "props": "adds layout wide; stack padding 12."
+    },
+    {
+      "id": "Cc9P",
+      "name": "PageChartinkIndex",
+      "purpose": "EDITED in place. /chartink. Controls 44/36/32; phone band actions (Refresh, New Strategy) share the row, stretched. Empty state off desktop: EmptyState Ca17 is drawn with no action and a separate secondary 'Create Strategy' Button at control size (the library action is fixed at 28). StrategyTable layout follows the device; Alert Keywords Reference goes in a PlatformsPanel (wide on tablet, stack on phone). On phone the Chartink Webhook notice sits below the list. Phone toast at 70/17. Height -1 off desktop. Review 18 Dec: keyword commas sit on their chips.",
+      "props": "theme; device; state default|loading|empty|localhost|copied; fold."
+    },
+    {
+      "id": "Cc9Q",
+      "name": "PageChartinkNew",
+      "purpose": "EDITED in place. /chartink/new. Tablet: section descriptions in a 280 column with a right hairline, fields flex; footer 64 with Cancel and Create Strategy right-aligned. Phone: one column, Cancel and Create Strategy share the footer row at 44. Toast at the phone position. Height -1 off desktop. Review 18 Dec: error lines 12/16 loss.",
+      "props": "theme; device; state default|errors|positional|creating; fold."
+    },
+    {
+      "id": "Cc9R",
+      "name": "PageChartinkView",
+      "purpose": "EDITED in place. /chartink/:id. Tablet: columns 584 | flex; PlatformsPanels for Webhook Configuration, Symbol Mappings (Configure Symbols primary 36) and Strategy Details; MappingRows without Added (exchange soft, product outline). Phone: Deactivate/Activate and Delete share the band row at 44; Configure Symbols primary 44 on its own row; the Chartink Setup notice moves after Strategy Details. Delete Strategy dialog is drawn at viewport height (scrim padding 0 16 and dialog width 358 on phone, buttons at control size). Review 18 Dec: on tablet the columns fill the body to the status strip, as on desktop.",
+      "props": "theme; device; state default|inactive|delete-dialog|empty-mappings; fold."
+    },
+    {
+      "id": "Cc9S",
+      "name": "PageChartinkConfigure",
+      "purpose": "EDITED in place. /chartink/:id/configure. Tablet: columns 384 (Add Symbols) | flex (Current Symbol Mappings, MappingRows with Added). Phone: one column; Single Symbol / Bulk Import as a local 44 underline tab strip with a 2px accent bar on the current tab (Tabs Ca1J tops out at 40); Exchange and Quantity side by side (gap 12); bulk buttons share the row; CSV textarea 8 rows. Search popover width 366 phone, 360 tablet, 300 desktop. Remove Symbol dialog and Failed load are drawn at viewport height; dialog buttons 44/36/32; toasts at the phone position. Review 18 Dec: on tablet the columns fill the body to the status strip, as on desktop.",
+      "props": "theme; device; state default|bulk|search|remove-dialog|empty|failed|bulk-imported; fold."
+    }
+  ],
+  "artboards": [
+    {
+      "id": "b4C8",
+      "name": "Trading Platforms / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "b4CC",
+      "name": "Trading Platforms / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "b4CE",
+      "name": "Trading Platforms / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "b4CJ",
+      "name": "TradingView Configuration / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "b4E6",
+      "name": "TradingView Configuration / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "b4E8",
+      "name": "TradingView Configuration / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EA",
+      "name": "TradingView Configuration / tablet / Live dark / Crypto broker",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EC",
+      "name": "TradingView Configuration / tablet / Live light / Crypto broker",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EE",
+      "name": "TradingView Configuration / tablet / Analyzer / Crypto broker",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EG",
+      "name": "GoCharting Configuration / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EI",
+      "name": "GoCharting Configuration / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EK",
+      "name": "GoCharting Configuration / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EM",
+      "name": "GoCharting Configuration / tablet / Live dark / Crypto broker",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EO",
+      "name": "GoCharting Configuration / tablet / Live light / Crypto broker",
+      "page": "PaG"
+    },
+    {
+      "id": "b4EQ",
+      "name": "GoCharting Configuration / tablet / Analyzer / Crypto broker",
+      "page": "PaG"
+    },
+    {
+      "id": "b4ES",
+      "name": "Chartink Strategies / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "a4EU",
+      "name": "Chartink Strategies / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "a4EW",
+      "name": "Chartink Strategies / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "a4EY",
+      "name": "Create Chartink Strategy / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "a4F0",
+      "name": "Create Chartink Strategy / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "a4F2",
+      "name": "Create Chartink Strategy / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "a4F4",
+      "name": "View Chartink Strategy / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "a4GU",
+      "name": "View Chartink Strategy / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "a4GW",
+      "name": "View Chartink Strategy / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "a4GY",
+      "name": "Configure Symbols / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "a4H0",
+      "name": "Configure Symbols / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "a4H2",
+      "name": "Configure Symbols / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "a4H4",
+      "name": "TradingView Configuration / tablet / Live dark / Line Alert",
+      "page": "PaG"
+    },
+    {
+      "id": "a4H6",
+      "name": "TradingView Configuration / tablet / Live light / Autocomplete open",
+      "page": "PaG"
+    },
+    {
+      "id": "a4H8",
+      "name": "TradingView Configuration / tablet / Analyzer / Localhost warning, no API key",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HA",
+      "name": "TradingView Configuration / tablet / Live dark / Copy toast",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HC",
+      "name": "TradingView Configuration / tablet / Live light / Crypto broker / Autocomplete open",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HE",
+      "name": "GoCharting Configuration / tablet / Analyzer / Localhost warning, no API key",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HG",
+      "name": "Chartink Strategies / tablet / Live dark / Loading",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HI",
+      "name": "Chartink Strategies / tablet / Live light / Empty",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HK",
+      "name": "Chartink Strategies / tablet / Analyzer / Localhost warning",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HM",
+      "name": "Chartink Strategies / tablet / Live dark / Webhook copied",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HO",
+      "name": "Create Chartink Strategy / tablet / Live light / Errors",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HQ",
+      "name": "Create Chartink Strategy / tablet / Analyzer / Positional",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HS",
+      "name": "Create Chartink Strategy / tablet / Live dark / Creating",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HU",
+      "name": "View Chartink Strategy / tablet / Live light / Inactive",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HW",
+      "name": "View Chartink Strategy / tablet / Analyzer / Delete Strategy dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a4HY",
+      "name": "View Chartink Strategy / tablet / Live dark / Empty mappings",
+      "page": "PaG"
+    },
+    {
+      "id": "a4I0",
+      "name": "Configure Symbols / tablet / Live light / Bulk Import",
+      "page": "PaG"
+    },
+    {
+      "id": "a4I2",
+      "name": "Configure Symbols / tablet / Analyzer / Search popover",
+      "page": "PaG"
+    },
+    {
+      "id": "a4I4",
+      "name": "Configure Symbols / tablet / Live dark / Remove Symbol dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a4I6",
+      "name": "Configure Symbols / tablet / Live light / Empty",
+      "page": "PaG"
+    },
+    {
+      "id": "a4I8",
+      "name": "Configure Symbols / tablet / Analyzer / Failed load",
+      "page": "PaG"
+    },
+    {
+      "id": "a4IA",
+      "name": "Configure Symbols / tablet / Live dark / Bulk imported",
+      "page": "PaG"
+    },
+    {
+      "id": "a4IC",
+      "name": "Trading Platforms / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IE",
+      "name": "Trading Platforms / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IG",
+      "name": "Trading Platforms / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a4II",
+      "name": "TradingView Configuration / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IK",
+      "name": "TradingView Configuration / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IM",
+      "name": "TradingView Configuration / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IO",
+      "name": "TradingView Configuration / phone / Live dark / Crypto broker",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IQ",
+      "name": "TradingView Configuration / phone / Live light / Crypto broker",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IS",
+      "name": "TradingView Configuration / phone / Analyzer / Crypto broker",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IU",
+      "name": "GoCharting Configuration / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IW",
+      "name": "GoCharting Configuration / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a4IY",
+      "name": "GoCharting Configuration / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a4J0",
+      "name": "GoCharting Configuration / phone / Live dark / Crypto broker",
+      "page": "PaM"
+    },
+    {
+      "id": "a4J2",
+      "name": "GoCharting Configuration / phone / Live light / Crypto broker",
+      "page": "PaM"
+    },
+    {
+      "id": "a4J4",
+      "name": "GoCharting Configuration / phone / Analyzer / Crypto broker",
+      "page": "PaM"
+    },
+    {
+      "id": "a4J6",
+      "name": "Chartink Strategies / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a4J8",
+      "name": "Chartink Strategies / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JA",
+      "name": "Chartink Strategies / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JC",
+      "name": "Create Chartink Strategy / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JE",
+      "name": "Create Chartink Strategy / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JG",
+      "name": "Create Chartink Strategy / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JI",
+      "name": "View Chartink Strategy / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JK",
+      "name": "View Chartink Strategy / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JM",
+      "name": "View Chartink Strategy / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JO",
+      "name": "Configure Symbols / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JQ",
+      "name": "Configure Symbols / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JS",
+      "name": "Configure Symbols / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JU",
+      "name": "TradingView Configuration / phone / Live dark / Line Alert",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JW",
+      "name": "TradingView Configuration / phone / Live light / Autocomplete open",
+      "page": "PaM"
+    },
+    {
+      "id": "a4JY",
+      "name": "TradingView Configuration / phone / Analyzer / Localhost warning, no API key",
+      "page": "PaM"
+    },
+    {
+      "id": "a4K0",
+      "name": "TradingView Configuration / phone / Live dark / Copy toast",
+      "page": "PaM"
+    },
+    {
+      "id": "a4K2",
+      "name": "TradingView Configuration / phone / Live light / Crypto broker / Autocomplete open",
+      "page": "PaM"
+    },
+    {
+      "id": "a4K4",
+      "name": "GoCharting Configuration / phone / Analyzer / Localhost warning, no API key",
+      "page": "PaM"
+    },
+    {
+      "id": "a4K6",
+      "name": "Chartink Strategies / phone / Live dark / Loading",
+      "page": "PaM"
+    },
+    {
+      "id": "a4K8",
+      "name": "Chartink Strategies / phone / Live light / Empty",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KA",
+      "name": "Chartink Strategies / phone / Analyzer / Localhost warning",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KC",
+      "name": "Chartink Strategies / phone / Live dark / Webhook copied",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KE",
+      "name": "Create Chartink Strategy / phone / Live light / Errors",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KG",
+      "name": "Create Chartink Strategy / phone / Analyzer / Positional",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KI",
+      "name": "Create Chartink Strategy / phone / Live dark / Creating",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KK",
+      "name": "View Chartink Strategy / phone / Live light / Inactive",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KM",
+      "name": "View Chartink Strategy / phone / Analyzer / Delete Strategy dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KO",
+      "name": "View Chartink Strategy / phone / Live dark / Empty mappings",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KQ",
+      "name": "Configure Symbols / phone / Live light / Bulk Import",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KS",
+      "name": "Configure Symbols / phone / Analyzer / Search popover",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KU",
+      "name": "Configure Symbols / phone / Live dark / Remove Symbol dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KW",
+      "name": "Configure Symbols / phone / Live light / Empty",
+      "page": "PaM"
+    },
+    {
+      "id": "a4KY",
+      "name": "Configure Symbols / phone / Analyzer / Failed load",
+      "page": "PaM"
+    },
+    {
+      "id": "a4L0",
+      "name": "Configure Symbols / phone / Live dark / Bulk imported",
+      "page": "PaM"
+    }
+  ],
+  "notes": "Chartink and platforms family, tablet (PaG) and phone (PaM). Finishing pass complete: 49 tablet boards and 49 phone boards, 98 in all: the 7 routes (/platforms, /tradingview, /gocharting, /chartink, /chartink/new, /chartink/:id, /chartink/:id/configure) in Live dark, Live light and Analyzer on both devices; the crypto rows (TradingView and GoCharting with deltaexchange, CRYPTO, NRML, no Product Type field; Chartink is NSE/BSE only, so no crypto row); and a states row with all 22 desktop states, in the desktop's order and looks. Lane check first: PaG and PaM had nothing at top >= 180000 and no earlier small registry existed, so there were no leftovers or duplicates to delete.\n\nSYNC (the relayed request to update to the latest main): tools/last-sync.txt and openalgo/.git/refs/heads/main both read 00414338 (synced 18 Dec 2026 11:02 IST by the harness; read as files, git not run). recon/frontend-changes-2026-12-18-1100.md puts every frontend change of f10bd1c9 -> 00414338 in the Agent family; f10bd1c9 and 026722af were CI-only. The family sources (Platforms.tsx, TradingView.tsx, GoCharting.tsx, pages/chartink/*) are still dated 16 Dec 21:03 and pending-updates.json has no entry for this family, so nothing here needed redrawing for the sync. Nothing under openalgo was edited or run.\n\nLAYOUT\nTablet (PaG): 1024 wide, height fit-content, rows 400 below the tallest board of the row above, looks at lefts 0 / 1144 / 2288. Tops: Platforms 180000; TradingView 181168; TradingView crypto 182336; GoCharting 183504 (tallest 890); GoCharting crypto 184794; Chartink Strategies 186004; Create 187172; View 188340; Configure 189508; states row 190676 (22 boards, lefts 0 to 24024 in steps of 1144). Most tablet boards are 768; GoCharting Indian 886/890; GoCharting crypto 806/810; TradingView localhost about 798.\nPhone (PaM): 390 wide, height fit-content, route r at left r*1770 with looks at +0 / +510 / +1020 (Platforms 0, TradingView 1770, GoCharting 3540, Chartink 5310, Create 7080, View 8850, Configure 10620), Indian boards at top 180000. Crypto rows at 182382 (600 below the tallest Indian board, View Analyzer 1782), lefts TradingView 1770/2280/2790 and GoCharting 3540/4050/4560. States row at 184516 (600 below the tallest crypto board, GoCharting Analyzer crypto 1534), 22 boards at lefts 0 to 10710 in steps of 510. Everything sits between 180000 and about 186400, inside the 235000 limit.\n\nCOMPONENTS: 2 new (PlatformsPanel CbD7, MappingRows CbD8) and 12 edited in place (Cc9B, Cc9C, Cc9I, Cc9K, Cc9L, Cc9M, Cc9N, Cc9O, Cc9P, Cc9Q, Cc9R, Cc9S); every $id kept. Desktop checked after the last shell edit: TradingView Configuration desktop Live dark (c209) and View Chartink Strategy desktop Live dark (c221) render exactly as before.\n\nLIBRARY GAPS (library components are read-only, so these are drawn locally; please consider for the library)\n1. SectionPanel Ca29: 40 header cannot hold 36/44 actions and truncates meta -> PlatformsPanel CbD7.\n2. DataTable Ca2Z: row actions fixed at 24 -> MappingRows CbD8 for touch.\n3. Tabs Ca1J: tops out at 40 -> local 44 underline tab strip on the Configure phone boards.\n4. EmptyState Ca17: action fixed at 28 -> EmptyState with no action plus a separate Button at 44/36.\n5. AppShell Ca39: no initial or broker slot -> local phone frame in PlatformsShell (PhoneStatusBar Ca55, IconButton Ca1D, AccountControls Ca1Y touch, PhoneBottomBar Ca33).\n6. Kbd: the Ctrl+K hint is hidden on tablet (touch device); Jump to stays.\n\nDEPARTURES FROM DESKTOP ORDER (layout only, no new words)\n- Phone /chartink: the Chartink Webhook notice moves below the strategy list.\n- Phone /chartink/:id: the Chartink Setup notice moves after Strategy Details; Configure Symbols sits on its own row in Symbol Mappings.\n- Phone /tradingview and /gocharting: Webhook URL comes before Configuration, the localhost warning first.\n- Dialog states (Delete Strategy, Remove Symbol) and Failed load are drawn at viewport height (844/768), since a scrim covers the screen.\n- The phone Fold 844 label stands upright in the right gutter and the bottom bar paints over the fold line; on boards that are only a little taller than a screen (Platforms phone 904) the line is hidden under the bar.\nEvery label, field, tab, option, dialog and state comes from the desktop boards, which follow the source wording (Approved product words: MIS · Intraday, NRML · Overnight, CNC · Delivery). Sample data: user 'trader', initial T, fake API key 0123456789abcdef x4, host https://algo.example.com (localhost states http://127.0.0.1:5000).\n\nPAPER: file 01M9ZQK67DPVAG0T5M81QT0ZKG. 7 timeouts (one duplicate_nodes, one find_nodes, five get_node_info, about 10:58 to 11:29 IST), each followed by a 2-minute wait; Paper answered again on the 8th try and every call after that. The failed duplicate had not run (checked) and was redone. paper_down false. finish_working_on_nodes called with all 98 board ids.\n\nREVIEW (design director, 18 Dec 2026, finishing pass). All 147 boards were checked in place: 49 desktop on PaA, 49 tablet on PaG and 49 phone on PaM, every one at its lane position with one child. No duplicates, leftovers or scratch boards were found, so nothing was deleted or moved. About 38 screenshots were taken, one look per screen, rotating Live dark, Live light and Analyzer.\nFixed in the page components (every $id kept; library and tokens untouched):\n1. PlatformsShell Cc9B: on tablet boards that grow with the page (height -1), the 'Fold 768' label sat on the status strip and hid the version text. The label now sits 50 above the fold whenever the fold is the viewport edge, as on desktop. This affects about 45 tablet boards.\n2. PageChartinkConfigure Cc9S, tablet: the two columns stopped at the end of the Add Symbols form, leaving a blank band with a stray hairline above the status strip. The body and columns now fill to the strip, Current Symbol Mappings fills its column, and the column hairline runs down, as on desktop.\n3. PageChartinkView Cc9R, tablet: same defect. It was worst on Empty mappings and Inactive. Columns now fill, Symbol Mappings fills its column, and Important Notes has no closing hairline, as on desktop.\n4. PageChartinkIndex Cc9P: the Chartink Webhook keywords read 'BUY , SELL , SHORT , COVER' with a space before each comma. Each comma now sits on its code chip ('BUY, SELL, SHORT, COVER', as in the source), on all devices.\n5. PageChartinkNew Cc9Q: the Strategy Name and time error lines were 14/20. They are now 12/16 loss, matching the Input anatomy (spec 4). The wording is unchanged.\nChecked and left as they are: the JsonPane gutter line stays solid in Analyzer, because it is inside the code viewer like a table separator, not a panel boundary. The desktop JSON Copy (primary 28 in a SectionPanel header) sits 4px further right than the Webhook URL Copy because of SectionPanel Ca29 header padding (library). The EmptyState Ca17 helper breaks 'screener alerts.' onto a second line with one word (library width). Button CaS link variant ('Add your first symbol') has no link cue until hover (library).\nPaper: 1 'not running' answer during a preventive restart, 2-minute wait, then Paper answered every call. paper_down false. finish_working_on_nodes called with all 147 board ids."
 }

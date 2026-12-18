@@ -55,7 +55,7 @@ One fixed-market detail to keep, not change: device dates are always formatted i
 | --- | --- | --- | --- |
 | 2FA Enforcement description (components/auth/TwoFactorEnforcement.tsx:154) | "Choose where 2FA is required. Default is off — when on, pick which purposes." | em dash | "Choose where 2FA is required. Default is off. When on, pick which purposes." |
 | Theme tab notice and About Themes (Profile.tsx:1716-1718, :1849-1851); Current Theme summary 'Analyzer Mode (Purple Theme)' (:1731) | "purple theme" | Analyzer is a petrol blueprint in v3 | Ca36 already keeps the source words and flags them on its board; follow Ca36 |
-| Leverage description and hint (Leverage.tsx:94-95, :143-144) | names "Delta Exchange" | correct today (one crypto venue); becomes wrong when CoinDCX lands | Keep verbatim now. Note on the board that the venue name is a slot for later |
+| Leverage description and hint (Leverage.tsx:94-95, :143-144) | names "Delta Exchange" | wrong for CoinDCX users since main 596b22fa (CoinDCX has `leverage_config: true`, so it shows this page) | Keep verbatim (the source still says it). Note on the board that the venue name is a slot; approved by the owner 18 Dec 2026: the logged-in broker's name, at implementation |
 | Permission Details description (Profile.tsx:1550) | "Click on items with issues to see recommended fixes" | rows are not clickable; the fix line is always shown under a failing row | Keep verbatim (copy change is the owner's); draw the fix inline as the source does |
 | Password rule pill (Profile.tsx:842) | "Special (@#$%^&*)" | the rule also accepts `!` (:498) | Keep verbatim; note it |
 

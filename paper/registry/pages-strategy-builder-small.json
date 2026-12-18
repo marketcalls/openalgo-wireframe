@@ -1,383 +1,413 @@
 {
- "components": [
-  {
-   "id": "Cc95",
-   "name": "PageStrategyBuilder",
-   "purpose": "The /strategybuilder page on ToolsShell (Ca7J), now on all three devices. Desktop unchanged. Tablet 1024: body 968 x 692 (688 in Analyzer), page band 40, symbol band 96, a 360 side column with a Tabs switch (Positions | Library | Add a Position, CSS-only) beside the 608 analysis column, every dialog as the shell overlay with controls at 36; boards 792 high (fold 768). Phone 390: the page scrolls as stacked sections (symbol band, analysis tabs and current tab, Positions, description, What-If, Library, Add a Position, payoff table) with Execute and Save/Update pinned in a 64 bar above the bottom bar (the part it covers is drawn again under the fold); dialogs become bottom sheets. Full-page phone boards: payoff (and empty); other phone state boards draw the first screen only.",
-   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian' (crypto: deltaexchange, CRYPTO / BTC, fresh Bull Call Spread 26DEC26, Save Strategy, no loaded tag); state?: 'payoff'|'empty'|'loading'|'refreshing'|'stale'|'greeks'|'pnl'|'chart'|'oi'|'closed'|'whatif'|'scrolled'|'template'|'template-error'|'edit'|'save'|'clear'|'execute'|'executed' = 'payoff' (phone scrolled = the page scrolled to its end; phone whatif shows the What-If section); fold?: number|null = 900 (768 tablet, 844 phone)"
-  },
-  {
-   "id": "Cc9A",
-   "name": "PageStrategyPortfolio",
-   "purpose": "The /strategybuilder/portfolio page, now on all three devices (desktop branch and $ids unchanged). Tablet: 968 wide, Updated and Legs folded into a 12px text3 line under the strategy name, rows 52 with View 36 and a 36 trash IconButton, tabs band 41, summary band 88 with Expand All / Collapse All ghost 36, leg table at 8 columns (Ticker flex / Trade Type 88 / Qty 96 / Entry 96 / Current 104 / Exit 88 / P&L 80 / Status 88) on density 32; the frame grows past 768 when the expanded list is longer (fold stays at 768). Phone: page band 52 (Back ghost 44, Live or Connecting pill), the MyTrades / Simulation tabs at 40 in a 44 band (left-aligned), summary 136 (Stat lg in 92 plus a 43 row with n strategies, Expand All and Collapse All ghost 44), strategy rows 80 (44 expand target, name with P&L, tags with StatusPill, Updated line), expanded legs as 76-high three-line rows, then an actions line 60 (View secondary 44, Delete danger-outline 44); Delete strategy? becomes a bottom sheet. Touch empty state: EmptyState without its action plus its own secondary Open Strategy Builder button (36 tablet, 44 phone).",
-   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; state?: 'default'|'simulation'|'loading'|'empty'|'delete' = 'default' (default = MyTrades after Expand All, full page on phone; simulation = Simulation tab collapsed; empty = Simulation with 0; delete = dialog / bottom sheet over MyTrades with the first strategy open); fold?: number|null = 900"
-  },
-  {
-   "id": "Cc8S",
-   "name": "SbSymbolBand",
-   "purpose": "Symbol band. Desktop: one 72 band (unchanged). Tablet: a selectors band 52 (controls 36, feed and Refresh 36) over a 44 figures band with labels inline (96 in all). Phone: Exchange / Underlying / Expiry selects at 44 in a 56 row, then the figures as 3 x 2 cells of 44 on fixed columns 128 / 131 / 131 so both rows line up, the feed and a 44 Refresh in the last cell (144). DTE reads 'n days to expiry'.",
-   "props": "theme; market?: 'indian'|'crypto'; feed?: 'live'|'refreshing'|'stale'|'idle' = 'live'; loading?: boolean (figures --); width?: number = 1200; device?: 'desktop'|'tablet'|'phone' = 'desktop'"
-  },
-  {
-   "id": "Cc8U",
-   "name": "SbLibrary",
-   "purpose": "Strategy Library and Add a Position. Desktop: the 288 column with both tiles (unchanged). Tablet: one tile at a time inside the side column switch, controls 36, template rows 36. Phone: one tile as a page section with a 44 heading, controls 44, rows 44.",
-   "props": "theme; market?: 'indian'|'crypto'; height?: number = 712 (708 Analyzer; tablet: the switch panel height; phone: not used); search?: 'none'|'nomatch'; add?: 'ready'|'resolving'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; width?: number (tablet and phone); part?: 'library'|'add' (tablet and phone: which tile)"
-  },
-  {
-   "id": "Cc92",
-   "name": "SbAnalysis",
-   "purpose": "Analysis column. Desktop unchanged. Tablet: the same column at 608 with Portfolio 36, What-If heading 40 with Reset 36, the payoff plot shortened to fit the panel. Phone: page sections: top = the 44 tab band (tabs scroll sideways as a deliberate chip row, with a fade on the side that has more tabs; Strategy Chart scrolls it part way, Multi Strike OI to the end with a left fade; Portfolio secondary 44 fixed at the right) and the current tab (payoff 404: compact plot 240, scenario 48, summary 72 with the two breakevens stacked; Greeks 232 + 56 a leg in 84 columns; P&L 89 + 60 a leg; Strategy Chart 405 = chart 386 + 18 so its time axis ends above the pinned Execute bar; Multi Strike OI = chart + 1); whatif = the stacked What-If section 321 (sliders in 32 targets, Reset ghost 44); table = the representative payoff table at density 36.",
-   "props": "theme; market?: 'indian'|'crypto'; height?: number = 712 (tablet: 556, 552 Analyzer; phone: not used); tab?: 'payoff'|'greeks'|'pnl'|'chart'|'oi'; whatif?: 'rest'|'moved'; scrolled?: boolean; closed?: boolean; device?: 'desktop'|'tablet'|'phone' = 'desktop'; width?: number = 576 (tablet 608, phone 390); part?: 'top'|'whatif'|'table' (phone)"
-  },
-  {
-   "id": "Cc8V",
-   "name": "SbPositions",
-   "purpose": "Positions. Desktop: the 336 column (unchanged). Tablet: the Positions panel of the side column switch (Select all with Reset 36, legs 48 with 36 edit and remove, a Greeks strip, metrics as a 12px two-column grid, action band). Phone: a page section (heading 44 with the loaded strategy line, legs 56 with 44 targets, Greeks in two columns, metrics in one) or the pinned 64 action bar (Save or Update Strategy secondary, Execute primary), drawn once over the first screen.",
-   "props": "theme; market?: 'indian'|'crypto'; height?: number = 712 (tablet: the switch panel height; phone: not used); saved?: boolean = true; closed?: boolean; margin?: 'ready'|'calculating'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; width?: number (tablet and phone); part?: 'list'|'actions' (phone); loaded?: string (phone: loaded strategy name under the heading, empty hides it)"
-  },
-  {
-   "id": "Cc8P",
-   "name": "SbPayoffPlot",
-   "purpose": "Local payoff plot (At Expiry and T+0 computed in the component, profit and loss fills, 1 and 2 sigma bands, spot tag, sigma captions). Desktop and tablet keep the app's rule (PayoffChart.tsx SIGMA_LABEL_CLEARANCE = 0.07 of the domain). Compact (phone) uses margins 56 / 12 / 56 / 52, about four ticks a side, and drops a sigma caption within 60 px of the spot label so labels never touch at 390.",
-   "props": "theme; market?: 'indian'|'crypto'; width?: number = 576; height?: number = 440; horizon?: 'now'|'shifted'; compact?: boolean (phone)"
-  },
-  {
-   "id": "Cc8Z",
-   "name": "SbSeriesTab",
-   "purpose": "Strategy Chart and Multi Strike OI tabs. Desktop unchanged (28 controls, DrawingRail beside the chart). Tablet: 36 controls in a 44 toolbar, checkboxes in a 44 readout, legend rows 36, ChartCanvas at full width with the DrawingRail folded to its tab at the lower left (bottom 40), because the 292-high pane cannot hold the rail's 11 groups and pinned foot. Phone: 44 icon buttons (labels become their accessible names), readout over a 44 checkbox row, no drawing rail, legend one per 44 row, x ticks thinned to three.",
-   "props": "theme; market?: 'indian'|'crypto'; kind?: 'chart'|'oi'; width?: number = 576; height?: number = 540; device?: 'desktop'|'tablet'|'phone' = 'desktop'"
-  },
-  {
-   "id": "Cc94",
-   "name": "SbDialog",
-   "purpose": "Every Builder dialog. Desktop unchanged. Tablet: the same centred dialogs with every control and button at 36. Phone: bottom sheets over the first screen (grabber, 52 heading with a 44 close, controls and stretched footer buttons at 44, 34 home-indicator inset). A sheet is at most the screen height less 120, so a long body (Execute Basket Order) is clipped under the pinned footer and the top stays clear for the Basket partial toast, which sits above the sheet. Phone Execute: the Strategy and Exchange label+tag pairs wrap as units; the Legs list has a 28 header row (Use 44 / Symbol / Lots 64 / Price 104) over 44-high leg rows with Lots and Price inputs at 44.",
-   "props": "theme; market?: 'indian'|'crypto'; kind?: 'template'|'template-error'|'edit'|'save'|'clear'|'execute'|'executed'; width?: number = 1440 (tablet 1024 x board height, phone 390); height?: number = 900 (phone 844); device?: 'desktop'|'tablet'|'phone' = 'desktop'"
-  }
- ],
- "artboards": [
-  {
-   "id": "a3XG",
-   "name": "Strategy Builder / tablet / Live dark",
-   "page": "PaF"
-  },
-  {
-   "id": "a3Z6",
-   "name": "Strategy Builder / tablet / Live light",
-   "page": "PaF"
-  },
-  {
-   "id": "a3Z8",
-   "name": "Strategy Builder / tablet / Analyzer",
-   "page": "PaF"
-  },
-  {
-   "id": "a3ZA",
-   "name": "Strategy Builder / tablet / Live dark / Crypto broker",
-   "page": "PaF"
-  },
-  {
-   "id": "a3ZC",
-   "name": "Strategy Builder / tablet / Live light / Crypto broker",
-   "page": "PaF"
-  },
-  {
-   "id": "a3ZE",
-   "name": "Strategy Builder / tablet / Analyzer / Crypto broker",
-   "page": "PaF"
-  },
-  {
-   "id": "a3ZG",
-   "name": "Strategy Portfolio / tablet / Live dark",
-   "page": "PaF"
-  },
-  {
-   "id": "a3ZI",
-   "name": "Strategy Portfolio / tablet / Live light",
-   "page": "PaF"
-  },
-  {
-   "id": "a3ZK",
-   "name": "Strategy Portfolio / tablet / Analyzer",
-   "page": "PaF"
-  },
-  {
-   "id": "a40W",
-   "name": "Strategy Builder / tablet / Live dark / Empty",
-   "page": "PaF"
-  },
-  {
-   "id": "a40Y",
-   "name": "Strategy Builder / tablet / Live light / Loading",
-   "page": "PaF"
-  },
-  {
-   "id": "a410",
-   "name": "Strategy Builder / tablet / Analyzer / Refreshing",
-   "page": "PaF"
-  },
-  {
-   "id": "a412",
-   "name": "Strategy Builder / tablet / Live dark / Stale",
-   "page": "PaF"
-  },
-  {
-   "id": "a414",
-   "name": "Strategy Builder / tablet / Live light / Greeks",
-   "page": "PaF"
-  },
-  {
-   "id": "a416",
-   "name": "Strategy Builder / tablet / Analyzer / P&L with closed leg",
-   "page": "PaF"
-  },
-  {
-   "id": "a418",
-   "name": "Strategy Builder / tablet / Live dark / Strategy Chart",
-   "page": "PaF"
-  },
-  {
-   "id": "a41A",
-   "name": "Strategy Builder / tablet / Live light / Multi Strike OI",
-   "page": "PaF"
-  },
-  {
-   "id": "a41C",
-   "name": "Strategy Builder / tablet / Analyzer / What-If moved",
-   "page": "PaF"
-  },
-  {
-   "id": "a41E",
-   "name": "Strategy Builder / tablet / Live dark / Payoff scrolled",
-   "page": "PaF"
-  },
-  {
-   "id": "a41G",
-   "name": "Strategy Builder / tablet / Live light / Template",
-   "page": "PaF"
-  },
-  {
-   "id": "a41I",
-   "name": "Strategy Builder / tablet / Analyzer / Template error",
-   "page": "PaF"
-  },
-  {
-   "id": "a41K",
-   "name": "Strategy Builder / tablet / Live dark / Edit Position",
-   "page": "PaF"
-  },
-  {
-   "id": "a41M",
-   "name": "Strategy Builder / tablet / Live light / Update Strategy",
-   "page": "PaF"
-  },
-  {
-   "id": "a41O",
-   "name": "Strategy Builder / tablet / Analyzer / Clear the current strategy?",
-   "page": "PaF"
-  },
-  {
-   "id": "a41Q",
-   "name": "Strategy Builder / tablet / Live dark / Execute Basket Order",
-   "page": "PaF"
-  },
-  {
-   "id": "a41S",
-   "name": "Strategy Builder / tablet / Live light / Basket partial",
-   "page": "PaF"
-  },
-  {
-   "id": "a41U",
-   "name": "Strategy Builder / tablet / Analyzer / Crypto broker / Save Strategy",
-   "page": "PaF"
-  },
-  {
-   "id": "a41W",
-   "name": "Strategy Builder / tablet / Live dark / Crypto broker / Execute Basket Order",
-   "page": "PaF"
-  },
-  {
-   "id": "a41Y",
-   "name": "Strategy Portfolio / tablet / Live light / Simulation",
-   "page": "PaF"
-  },
-  {
-   "id": "a420",
-   "name": "Strategy Portfolio / tablet / Analyzer / Loading",
-   "page": "PaF"
-  },
-  {
-   "id": "a422",
-   "name": "Strategy Portfolio / tablet / Live dark / Empty",
-   "page": "PaF"
-  },
-  {
-   "id": "a424",
-   "name": "Strategy Portfolio / tablet / Live light / Delete strategy?",
-   "page": "PaF"
-  },
-  {
-   "id": "a3XI",
-   "name": "Strategy Builder / phone / Live dark",
-   "page": "PaL"
-  },
-  {
-   "id": "a405",
-   "name": "Strategy Builder / phone / Live light",
-   "page": "PaL"
-  },
-  {
-   "id": "a409",
-   "name": "Strategy Builder / phone / Analyzer",
-   "page": "PaL"
-  },
-  {
-   "id": "a40Q",
-   "name": "Strategy Builder / phone / Live dark / Crypto broker",
-   "page": "PaL"
-  },
-  {
-   "id": "a40S",
-   "name": "Strategy Builder / phone / Live light / Crypto broker",
-   "page": "PaL"
-  },
-  {
-   "id": "a40U",
-   "name": "Strategy Builder / phone / Analyzer / Crypto broker",
-   "page": "PaL"
-  },
-  {
-   "id": "a3ZM",
-   "name": "Strategy Portfolio / phone / Live dark",
-   "page": "PaL"
-  },
-  {
-   "id": "a40D",
-   "name": "Strategy Portfolio / phone / Live light",
-   "page": "PaL"
-  },
-  {
-   "id": "a40H",
-   "name": "Strategy Portfolio / phone / Analyzer",
-   "page": "PaL"
-  },
-  {
-   "id": "a430",
-   "name": "Strategy Builder / phone / Live dark / Empty",
-   "page": "PaL"
-  },
-  {
-   "id": "a432",
-   "name": "Strategy Builder / phone / Live light / Loading",
-   "page": "PaL"
-  },
-  {
-   "id": "a434",
-   "name": "Strategy Builder / phone / Analyzer / Refreshing",
-   "page": "PaL"
-  },
-  {
-   "id": "a436",
-   "name": "Strategy Builder / phone / Live dark / Stale",
-   "page": "PaL"
-  },
-  {
-   "id": "a438",
-   "name": "Strategy Builder / phone / Live light / Greeks",
-   "page": "PaL"
-  },
-  {
-   "id": "a43A",
-   "name": "Strategy Builder / phone / Analyzer / P&L with closed leg",
-   "page": "PaL"
-  },
-  {
-   "id": "a43C",
-   "name": "Strategy Builder / phone / Live dark / Strategy Chart",
-   "page": "PaL"
-  },
-  {
-   "id": "a43E",
-   "name": "Strategy Builder / phone / Live light / Multi Strike OI",
-   "page": "PaL"
-  },
-  {
-   "id": "a43G",
-   "name": "Strategy Builder / phone / Analyzer / What-If moved",
-   "page": "PaL"
-  },
-  {
-   "id": "a43I",
-   "name": "Strategy Builder / phone / Live dark / Payoff scrolled",
-   "page": "PaL"
-  },
-  {
-   "id": "a43L",
-   "name": "Strategy Builder / phone / Live light / Template",
-   "page": "PaL"
-  },
-  {
-   "id": "a43P",
-   "name": "Strategy Builder / phone / Analyzer / Template error",
-   "page": "PaL"
-  },
-  {
-   "id": "a43R",
-   "name": "Strategy Builder / phone / Live dark / Edit Position",
-   "page": "PaL"
-  },
-  {
-   "id": "a43T",
-   "name": "Strategy Builder / phone / Live light / Update Strategy",
-   "page": "PaL"
-  },
-  {
-   "id": "a43V",
-   "name": "Strategy Builder / phone / Analyzer / Clear the current strategy?",
-   "page": "PaL"
-  },
-  {
-   "id": "a43X",
-   "name": "Strategy Builder / phone / Live dark / Execute Basket Order",
-   "page": "PaL"
-  },
-  {
-   "id": "a43Z",
-   "name": "Strategy Builder / phone / Live light / Basket partial",
-   "page": "PaL"
-  },
-  {
-   "id": "a441",
-   "name": "Strategy Builder / phone / Analyzer / Crypto broker / Save Strategy",
-   "page": "PaL"
-  },
-  {
-   "id": "a443",
-   "name": "Strategy Builder / phone / Live dark / Crypto broker / Execute Basket Order",
-   "page": "PaL"
-  },
-  {
-   "id": "a445",
-   "name": "Strategy Portfolio / phone / Live light / Simulation",
-   "page": "PaL"
-  },
-  {
-   "id": "a447",
-   "name": "Strategy Portfolio / phone / Analyzer / Loading",
-   "page": "PaL"
-  },
-  {
-   "id": "a449",
-   "name": "Strategy Portfolio / phone / Live dark / Empty",
-   "page": "PaL"
-  },
-  {
-   "id": "a44B",
-   "name": "Strategy Portfolio / phone / Live light / Delete strategy?",
-   "page": "PaL"
-  }
- ],
- "notes": "COMPLETE: every desktop board of the strategy-builder family (pages-strategy-builder.json: 9 main + 23 states) now has a tablet and a phone counterpart in the same look: 32 on PaF and 32 on PaL, 64 in all. Names and positions confirmed with get_node_info; finish_working_on_nodes called on all 64. SYNC: git was not run (the task forbids it). The recon shows main synced to f10bd1c9 at 07:02 IST on 18 Dec 2026 with CI-only commits after it, and no frontend/src file is newer than recon/frontend-changes-2026-12-18-0700.md. StrategyBuilder.tsx changed at 01:10 on 18 Dec only for the currency-options expiry time (12:30 IST): figures, nothing visual. No redraw was needed because of the sync. LANES: tablet PaF, boards 1024 wide at lefts 0/1144/2288: Builder top 120000, Builder Crypto broker 121192, Portfolio 122384; states in one row at top 123608, lefts n*1144 (n = 0..22) in the desktop order. Builder boards are 792 high (768 + 24 fold band); Portfolio boards grow with the expanded list (about 820, 824 in Analyzer). Phone PaL, boards 390 wide: Builder lefts 0/510/1020 and Portfolio 1770/2280/2790 at top 120000; Builder Crypto broker at top 124000 (lefts 0/510/1020); states in one row at top 127800, lefts n*510. Fit-content heights; folds 768 and 844. There is no crypto Portfolio (the source has no market branch). Lanes held no duplicates or leftovers. STATES ON PHONE: payoff and empty boards draw the whole page (first screen, then the page from under the pinned bar); the other phone state boards draw the first screen only (844), with the state's own section at the top: scrolled = the page at its end; whatif = the What-If section; chart, oi, greeks, closed = that tab; dialogs = bottom sheets. Phone Builder boards run about 3326 to 3366 high (crypto analyzer 3146); phone Portfolio about 1490 to 1750. CHECKS: every one of the 64 boards was screenshot-checked and iterated. Fixed on the way: tablet Portfolio last row clipped (tabs band 41 and expanded borders now counted); phone Portfolio summary cramped (band 92 + 43); tablet Strategy Chart DrawingRail clipped (folded rail); EmptyState action below touch size (own 36/44 Button); phone symbol-band figures misaligned (fixed columns 128/131/131); phone Strategy Chart time axis under the pinned bar (chart 386 + 18); phone Multi Strike OI tab cut by the fade (row scrolled to its end, left fade); phone Execute sheet (Exchange split from its tag, Lots/Price inputs without labels, sheet taller than the screen; now label+tag units, a 28 header row and a sheet capped at the screen less 120 with the toast above it). Desktop c1YB and c1ZF screenshot after all changes: unchanged. DEPARTURES (touch only, desktop unchanged): the side-column switch label reads Library (short for Strategy Library); tablet side column 360 beside a 608 analysis column; tablet metrics as a local 12px two-column grid and a Greeks strip; library Tabs at 40 inside 44 bands on phone (left-aligned, as Ca1J never splits the width); no DrawingRail on phone and a folded rail on tablet; phone chart tools are 44 icon buttons; dialogs become bottom sheets on phone; Execute and Save/Update pinned in a 64 bar above the bottom bar on phone; phone sigma captions use a 60 px pixel rule (compact plot) while tablet keeps the app's 7% value rule, so on tablet What-If moved the +-1 sigma captions abut the spot label box without overlapping, as in the app; touch EmptyState draws its own Open Strategy Builder button; fixed phone figure columns; phone Strategy Chart section 405 = chart 386 + 18; phone Analysis tab row scrolls sideways (the one deliberate chip row). LIBRARY GAPS (read-only, not changed): Tabs Ca1J has sizes 28/36/40 only (no 44) and stretch widens the band without splitting it; KeyValueList two-column truncates long values; EmptyState Ca17's action button has no size prop; DrawingRail Ca3V cannot fit a 292-high pane (no compact or scroll mode). PAPER: 6 failed calls this job: 5 timeouts and 1 'unexpected EOF' (2 early in the job, 4 in one stretch of about 7 minutes near the end); each was followed by a 2-minute wait and a retry, and the one write that did not land (Cc9A doc text) was sent again and confirmed. Sample data only (user 'trader', initial 'T'); no tokens changed; library components untouched.",
- "paper_down": false,
- "paper_timeouts": 6
+  "components": [
+    {
+      "id": "Cc95",
+      "name": "PageStrategyBuilder",
+      "purpose": "The /strategybuilder page on ToolsShell (Ca7J), now on all three devices. Desktop unchanged. Tablet 1024: body 968 x 692 (688 in Analyzer), page band 40, symbol band 96, a 360 side column with a Tabs switch (Positions | Library | Add a Position, CSS-only) beside the 608 analysis column, every dialog as the shell overlay with controls at 36; boards 792 high (fold 768). Phone 390: the page scrolls as stacked sections (symbol band, analysis tabs and current tab, Positions, description, What-If, Library, Add a Position, payoff table) with Execute and Save/Update pinned in a 64 bar above the bottom bar (the part it covers is drawn again under the fold); dialogs become bottom sheets. Full-page phone boards: payoff (and empty); other phone state boards draw the first screen only.",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; market?: 'indian'|'crypto' = 'indian' (crypto: deltaexchange, CRYPTO / BTC, fresh Bull Call Spread 26DEC26, Save Strategy, no loaded tag); state?: 'payoff'|'empty'|'loading'|'refreshing'|'stale'|'greeks'|'pnl'|'chart'|'oi'|'closed'|'whatif'|'scrolled'|'nomatch'|'legerror'|'template'|'template-error'|'edit'|'save'|'clear'|'execute'|'executed' = 'payoff' (nomatch: Strategy Library searched for \"jade\" in Bullish, 0 templates, No strategies match \"jade\" + Clear search; tablet shows Library in the switch, phone scrolls to the Library section. legerror: Add a Position with Strike 26050 OTM1, Segment/Expiry/Strike invalid, \"Contract is not listed for this selection\" in loss, no LTP, Add Buy off; tablet shows Add a Position in the switch, phone scrolls to that section. Phone scrolled = the page scrolled to its end; phone whatif shows the What-If section); fold?: number|null = 900 (768 tablet, 844 phone)"
+    },
+    {
+      "id": "Cc9A",
+      "name": "PageStrategyPortfolio",
+      "purpose": "The /strategybuilder/portfolio page, now on all three devices (desktop branch and $ids unchanged). Tablet: 968 wide, Updated and Legs folded into a 12px text3 line under the strategy name, rows 52 with View 36 and a 36 trash IconButton, tabs band 41, summary band 88 with Expand All / Collapse All ghost 36, leg table at 8 columns (Ticker flex / Trade Type 88 / Qty 96 / Entry 96 / Current 104 / Exit 88 / P&L 80 / Status 88) on density 32; the frame grows past 768 when the expanded list is longer (fold stays at 768). Phone: page band 52 (Back ghost 44, Live or Connecting pill), the MyTrades / Simulation tabs at 40 in a 44 band (left-aligned), summary 136 (Stat lg in 92 plus a 43 row with n strategies, Expand All and Collapse All ghost 44), strategy rows 80 (44 expand target, name with P&L, tags with StatusPill, Updated line), expanded legs as 76-high three-line rows, then an actions line 60 (View secondary 44, Delete danger-outline 44); Delete strategy? becomes a bottom sheet. Touch empty state: EmptyState without its action plus its own secondary Open Strategy Builder button (36 tablet, 44 phone).",
+      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; state?: 'default'|'simulation'|'loading'|'empty'|'delete'|'expired' = 'default' (default = MyTrades after Expand All, full page on phone; simulation = Simulation tab collapsed; empty = Simulation with 0; delete = dialog / bottom sheet over MyTrades with the first strategy open; expired = MyTrades 4 with a fourth strategy NIFTY Short Strangle 15DEC26 (updated 12 Dec 2026, 10:20 am) expanded alone: both legs Expired (StatusPill off), Current/Exit/P&L --, strategy status open, P&L +0 in text3; full page on phone); fold?: number|null = 900"
+    },
+    {
+      "id": "Cc8S",
+      "name": "SbSymbolBand",
+      "purpose": "Symbol band. Desktop: one 72 band (unchanged). Tablet: a selectors band 52 (controls 36, feed and Refresh 36) over a 44 figures band with labels inline (96 in all). Phone: Exchange / Underlying / Expiry selects at 44 in a 56 row, then the figures as 3 x 2 cells of 44 on fixed columns 128 / 131 / 131 so both rows line up, the feed and a 44 Refresh in the last cell (144). DTE reads 'n days to expiry'.",
+      "props": "theme; market?: 'indian'|'crypto'; feed?: 'live'|'refreshing'|'stale'|'idle' = 'live'; loading?: boolean (figures --); width?: number = 1200; device?: 'desktop'|'tablet'|'phone' = 'desktop'"
+    },
+    {
+      "id": "Cc8U",
+      "name": "SbLibrary",
+      "purpose": "Strategy Library and Add a Position. Desktop: the 288 column with both tiles (unchanged). Tablet: one tile at a time inside the side column switch, controls 36, template rows 36. Phone: one tile as a page section with a 44 heading, controls 44, rows 44. Review 18 Dec 2026: the template leg count is plain 12 mono text3 right-aligned in a fixed 44 (touch 48) column instead of a soft Tag, and the 288 rows use a 32 glyph and gap 10, so the longest name (Call Ratio Back Spread) reads in full; the words are the source's ('1 leg' / 'n legs').",
+      "props": "theme; market?: 'indian'|'crypto'; height?: number = 712 (desktop column; tablet switch panel); search?: 'none'|'nomatch' = 'none'; add?: 'ready'|'resolving'|'error' = 'ready' (resolving: Strike placeholder Select in sans, no moneyness tag, Loading expiry strikes…, Add off; error: Strike 26050 (crypto 99000) OTM1 neutral tag, Segment/Expiry/Strike state error, Contract is not listed for this selection in loss, no header LTP, Add off); device?: 'desktop'|'tablet'|'phone' = 'desktop'; width?: number = 336 (tablet/phone); part?: 'library'|'add' (tablet/phone)"
+    },
+    {
+      "id": "Cc92",
+      "name": "SbAnalysis",
+      "purpose": "Analysis column. Desktop unchanged. Tablet: the same column at 608 with Portfolio 36, What-If heading 40 with Reset 36, the payoff plot shortened to fit the panel. Phone: page sections: top = the 44 tab band (tabs scroll sideways as a deliberate chip row, with a fade on the side that has more tabs; Strategy Chart scrolls it part way, Multi Strike OI to the end with a left fade; Portfolio secondary 44 fixed at the right) and the current tab (payoff 404: compact plot 240, scenario 48, summary 72 with the two breakevens stacked; Greeks 232 + 56 a leg in 84 columns; P&L 89 + 60 a leg; Strategy Chart 405 = chart 386 + 18 so its time axis ends above the pinned Execute bar; Multi Strike OI = chart + 1); whatif = the stacked What-If section 321 (sliders in 32 targets, Reset ghost 44); table = the representative payoff table at density 36.",
+      "props": "theme; market?: 'indian'|'crypto'; height?: number = 712 (tablet: 556, 552 Analyzer; phone: not used); tab?: 'payoff'|'greeks'|'pnl'|'chart'|'oi'; whatif?: 'rest'|'moved'; scrolled?: boolean; closed?: boolean; device?: 'desktop'|'tablet'|'phone' = 'desktop'; width?: number = 576 (tablet 608, phone 390); part?: 'top'|'whatif'|'table' (phone)"
+    },
+    {
+      "id": "Cc8V",
+      "name": "SbPositions",
+      "purpose": "Positions. Desktop: the 336 column (unchanged). Tablet: the Positions panel of the side column switch (Select all with Reset 36, legs 48 with 36 edit and remove, a Greeks strip, metrics as a 12px two-column grid, action band). Phone: a page section (heading 44 with the loaded strategy line, legs 56 with 44 targets, Greeks in two columns, metrics in one) or the pinned 64 action bar (Save or Update Strategy secondary, Execute primary), drawn once over the first screen.",
+      "props": "theme; market?: 'indian'|'crypto'; height?: number = 712 (tablet: the switch panel height; phone: not used); saved?: boolean = true; closed?: boolean; margin?: 'ready'|'calculating'; device?: 'desktop'|'tablet'|'phone' = 'desktop'; width?: number (tablet and phone); part?: 'list'|'actions' (phone); loaded?: string (phone: loaded strategy name under the heading, empty hides it)"
+    },
+    {
+      "id": "Cc8P",
+      "name": "SbPayoffPlot",
+      "purpose": "Local payoff plot (At Expiry and T+0 computed in the component, profit and loss fills, 1 and 2 sigma bands, spot tag, sigma captions). Desktop and tablet keep the app's rule (PayoffChart.tsx SIGMA_LABEL_CLEARANCE = 0.07 of the domain). Compact (phone) uses margins 56 / 12 / 56 / 52, about four ticks a side, and drops a sigma caption within 60 px of the spot label so labels never touch at 390. Review 18 Dec 2026: sigma captions use one pixel rule on every device (dropped when the caption text would come within 2px of the spot label box, label width measured from its text), replacing the 7% value rule on desktop/tablet that let the What-If moved captions run under the 26,402.64 label at 576; x tick labels that would cross the plot's left (ML - 8) or right edge are left out (grid line kept), so 29,000 is no longer clipped.",
+      "props": "theme; market?: 'indian'|'crypto'; width?: number = 576; height?: number = 440; horizon?: 'now'|'shifted'; compact?: boolean (phone)"
+    },
+    {
+      "id": "Cc8Z",
+      "name": "SbSeriesTab",
+      "purpose": "Strategy Chart and Multi Strike OI tabs. Desktop unchanged (28 controls, DrawingRail beside the chart). Tablet: 36 controls in a 44 toolbar, checkboxes in a 44 readout, legend rows 36, ChartCanvas at full width with the DrawingRail folded to its tab at the lower left (bottom 40), because the 292-high pane cannot hold the rail's 11 groups and pinned foot. Phone: 44 icon buttons (labels become their accessible names), readout over a 44 checkbox row, no drawing rail, legend one per 44 row, x ticks thinned to three.",
+      "props": "theme; market?: 'indian'|'crypto'; kind?: 'chart'|'oi'; width?: number = 576; height?: number = 540; device?: 'desktop'|'tablet'|'phone' = 'desktop'"
+    },
+    {
+      "id": "Cc94",
+      "name": "SbDialog",
+      "purpose": "Every Builder dialog. Desktop unchanged. Tablet: the same centred dialogs with every control and button at 36. Phone: bottom sheets over the first screen (grabber, 52 heading with a 44 close, controls and stretched footer buttons at 44, 34 home-indicator inset). A sheet is at most the screen height less 120, so a long body (Execute Basket Order) is clipped under the pinned footer and the top stays clear for the Basket partial toast, which sits above the sheet. Phone Execute: the Strategy and Exchange label+tag pairs wrap as units; the Legs list has a 28 header row (Use 44 / Symbol / Lots 64 / Price 104) over 44-high leg rows with Lots and Price inputs at 44.",
+      "props": "theme; market?: 'indian'|'crypto'; kind?: 'template'|'template-error'|'edit'|'save'|'clear'|'execute'|'executed'; width?: number = 1440 (tablet 1024 x board height, phone 390); height?: number = 900 (phone 844); device?: 'desktop'|'tablet'|'phone' = 'desktop'"
+    }
+  ],
+  "artboards": [
+    {
+      "id": "a3XG",
+      "name": "Strategy Builder / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a3Z6",
+      "name": "Strategy Builder / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a3Z8",
+      "name": "Strategy Builder / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZA",
+      "name": "Strategy Builder / tablet / Live dark / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZC",
+      "name": "Strategy Builder / tablet / Live light / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZE",
+      "name": "Strategy Builder / tablet / Analyzer / Crypto broker",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZG",
+      "name": "Strategy Portfolio / tablet / Live dark",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZI",
+      "name": "Strategy Portfolio / tablet / Live light",
+      "page": "PaF"
+    },
+    {
+      "id": "a3ZK",
+      "name": "Strategy Portfolio / tablet / Analyzer",
+      "page": "PaF"
+    },
+    {
+      "id": "a40W",
+      "name": "Strategy Builder / tablet / Live dark / Empty",
+      "page": "PaF"
+    },
+    {
+      "id": "a40Y",
+      "name": "Strategy Builder / tablet / Live light / Loading",
+      "page": "PaF"
+    },
+    {
+      "id": "a410",
+      "name": "Strategy Builder / tablet / Analyzer / Refreshing",
+      "page": "PaF"
+    },
+    {
+      "id": "a412",
+      "name": "Strategy Builder / tablet / Live dark / Stale",
+      "page": "PaF"
+    },
+    {
+      "id": "a414",
+      "name": "Strategy Builder / tablet / Live light / Greeks",
+      "page": "PaF"
+    },
+    {
+      "id": "a416",
+      "name": "Strategy Builder / tablet / Analyzer / P&L with closed leg",
+      "page": "PaF"
+    },
+    {
+      "id": "a418",
+      "name": "Strategy Builder / tablet / Live dark / Strategy Chart",
+      "page": "PaF"
+    },
+    {
+      "id": "a41A",
+      "name": "Strategy Builder / tablet / Live light / Multi Strike OI",
+      "page": "PaF"
+    },
+    {
+      "id": "a41C",
+      "name": "Strategy Builder / tablet / Analyzer / What-If moved",
+      "page": "PaF"
+    },
+    {
+      "id": "a41E",
+      "name": "Strategy Builder / tablet / Live dark / Payoff scrolled",
+      "page": "PaF"
+    },
+    {
+      "id": "a41G",
+      "name": "Strategy Builder / tablet / Live light / Template",
+      "page": "PaF"
+    },
+    {
+      "id": "a41I",
+      "name": "Strategy Builder / tablet / Analyzer / Template error",
+      "page": "PaF"
+    },
+    {
+      "id": "a41K",
+      "name": "Strategy Builder / tablet / Live dark / Edit Position",
+      "page": "PaF"
+    },
+    {
+      "id": "a41M",
+      "name": "Strategy Builder / tablet / Live light / Update Strategy",
+      "page": "PaF"
+    },
+    {
+      "id": "a41O",
+      "name": "Strategy Builder / tablet / Analyzer / Clear the current strategy?",
+      "page": "PaF"
+    },
+    {
+      "id": "a41Q",
+      "name": "Strategy Builder / tablet / Live dark / Execute Basket Order",
+      "page": "PaF"
+    },
+    {
+      "id": "a41S",
+      "name": "Strategy Builder / tablet / Live light / Basket partial",
+      "page": "PaF"
+    },
+    {
+      "id": "a41U",
+      "name": "Strategy Builder / tablet / Analyzer / Crypto broker / Save Strategy",
+      "page": "PaF"
+    },
+    {
+      "id": "a41W",
+      "name": "Strategy Builder / tablet / Live dark / Crypto broker / Execute Basket Order",
+      "page": "PaF"
+    },
+    {
+      "id": "a41Y",
+      "name": "Strategy Portfolio / tablet / Live light / Simulation",
+      "page": "PaF"
+    },
+    {
+      "id": "a420",
+      "name": "Strategy Portfolio / tablet / Analyzer / Loading",
+      "page": "PaF"
+    },
+    {
+      "id": "a422",
+      "name": "Strategy Portfolio / tablet / Live dark / Empty",
+      "page": "PaF"
+    },
+    {
+      "id": "a424",
+      "name": "Strategy Portfolio / tablet / Live light / Delete strategy?",
+      "page": "PaF"
+    },
+    {
+      "id": "a3XI",
+      "name": "Strategy Builder / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a405",
+      "name": "Strategy Builder / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a409",
+      "name": "Strategy Builder / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a40Q",
+      "name": "Strategy Builder / phone / Live dark / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a40S",
+      "name": "Strategy Builder / phone / Live light / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a40U",
+      "name": "Strategy Builder / phone / Analyzer / Crypto broker",
+      "page": "PaL"
+    },
+    {
+      "id": "a3ZM",
+      "name": "Strategy Portfolio / phone / Live dark",
+      "page": "PaL"
+    },
+    {
+      "id": "a40D",
+      "name": "Strategy Portfolio / phone / Live light",
+      "page": "PaL"
+    },
+    {
+      "id": "a40H",
+      "name": "Strategy Portfolio / phone / Analyzer",
+      "page": "PaL"
+    },
+    {
+      "id": "a430",
+      "name": "Strategy Builder / phone / Live dark / Empty",
+      "page": "PaL"
+    },
+    {
+      "id": "a432",
+      "name": "Strategy Builder / phone / Live light / Loading",
+      "page": "PaL"
+    },
+    {
+      "id": "a434",
+      "name": "Strategy Builder / phone / Analyzer / Refreshing",
+      "page": "PaL"
+    },
+    {
+      "id": "a436",
+      "name": "Strategy Builder / phone / Live dark / Stale",
+      "page": "PaL"
+    },
+    {
+      "id": "a438",
+      "name": "Strategy Builder / phone / Live light / Greeks",
+      "page": "PaL"
+    },
+    {
+      "id": "a43A",
+      "name": "Strategy Builder / phone / Analyzer / P&L with closed leg",
+      "page": "PaL"
+    },
+    {
+      "id": "a43C",
+      "name": "Strategy Builder / phone / Live dark / Strategy Chart",
+      "page": "PaL"
+    },
+    {
+      "id": "a43E",
+      "name": "Strategy Builder / phone / Live light / Multi Strike OI",
+      "page": "PaL"
+    },
+    {
+      "id": "a43G",
+      "name": "Strategy Builder / phone / Analyzer / What-If moved",
+      "page": "PaL"
+    },
+    {
+      "id": "a43I",
+      "name": "Strategy Builder / phone / Live dark / Payoff scrolled",
+      "page": "PaL"
+    },
+    {
+      "id": "a43L",
+      "name": "Strategy Builder / phone / Live light / Template",
+      "page": "PaL"
+    },
+    {
+      "id": "a43P",
+      "name": "Strategy Builder / phone / Analyzer / Template error",
+      "page": "PaL"
+    },
+    {
+      "id": "a43R",
+      "name": "Strategy Builder / phone / Live dark / Edit Position",
+      "page": "PaL"
+    },
+    {
+      "id": "a43T",
+      "name": "Strategy Builder / phone / Live light / Update Strategy",
+      "page": "PaL"
+    },
+    {
+      "id": "a43V",
+      "name": "Strategy Builder / phone / Analyzer / Clear the current strategy?",
+      "page": "PaL"
+    },
+    {
+      "id": "a43X",
+      "name": "Strategy Builder / phone / Live dark / Execute Basket Order",
+      "page": "PaL"
+    },
+    {
+      "id": "a43Z",
+      "name": "Strategy Builder / phone / Live light / Basket partial",
+      "page": "PaL"
+    },
+    {
+      "id": "a441",
+      "name": "Strategy Builder / phone / Analyzer / Crypto broker / Save Strategy",
+      "page": "PaL"
+    },
+    {
+      "id": "a443",
+      "name": "Strategy Builder / phone / Live dark / Crypto broker / Execute Basket Order",
+      "page": "PaL"
+    },
+    {
+      "id": "a445",
+      "name": "Strategy Portfolio / phone / Live light / Simulation",
+      "page": "PaL"
+    },
+    {
+      "id": "a447",
+      "name": "Strategy Portfolio / phone / Analyzer / Loading",
+      "page": "PaL"
+    },
+    {
+      "id": "a449",
+      "name": "Strategy Portfolio / phone / Live dark / Empty",
+      "page": "PaL"
+    },
+    {
+      "id": "a44B",
+      "name": "Strategy Portfolio / phone / Live light / Delete strategy?",
+      "page": "PaL"
+    },
+    {
+      "id": "a61U",
+      "name": "Strategy Builder / tablet / Analyzer / Library no match",
+      "page": "PaF"
+    },
+    {
+      "id": "a61W",
+      "name": "Strategy Builder / tablet / Live dark / Manual leg error",
+      "page": "PaF"
+    },
+    {
+      "id": "a61Y",
+      "name": "Strategy Portfolio / tablet / Live light / Expired leg",
+      "page": "PaF"
+    },
+    {
+      "id": "a620",
+      "name": "Strategy Builder / phone / Analyzer / Library no match",
+      "page": "PaL"
+    },
+    {
+      "id": "a622",
+      "name": "Strategy Builder / phone / Live dark / Manual leg error",
+      "page": "PaL"
+    },
+    {
+      "id": "a624",
+      "name": "Strategy Portfolio / phone / Live light / Expired leg",
+      "page": "PaL"
+    }
+  ],
+  "notes": "COMPLETE: every desktop board of the strategy-builder family (pages-strategy-builder.json: 9 main + 23 states) now has a tablet and a phone counterpart in the same look: 32 on PaF and 32 on PaL, 64 in all. Names and positions confirmed with get_node_info; finish_working_on_nodes called on all 64. SYNC: git was not run (the task forbids it). The recon shows main synced to f10bd1c9 at 07:02 IST on 18 Dec 2026 with CI-only commits after it, and no frontend/src file is newer than recon/frontend-changes-2026-12-18-0700.md. StrategyBuilder.tsx changed at 01:10 on 18 Dec only for the currency-options expiry time (12:30 IST): figures, nothing visual. No redraw was needed because of the sync. LANES: tablet PaF, boards 1024 wide at lefts 0/1144/2288: Builder top 120000, Builder Crypto broker 121192, Portfolio 122384; states in one row at top 123608, lefts n*1144 (n = 0..22) in the desktop order. Builder boards are 792 high (768 + 24 fold band); Portfolio boards grow with the expanded list (about 820, 824 in Analyzer). Phone PaL, boards 390 wide: Builder lefts 0/510/1020 and Portfolio 1770/2280/2790 at top 120000; Builder Crypto broker at top 124000 (lefts 0/510/1020); states in one row at top 127800, lefts n*510. Fit-content heights; folds 768 and 844. There is no crypto Portfolio (the source has no market branch). Lanes held no duplicates or leftovers. STATES ON PHONE: payoff and empty boards draw the whole page (first screen, then the page from under the pinned bar); the other phone state boards draw the first screen only (844), with the state's own section at the top: scrolled = the page at its end; whatif = the What-If section; chart, oi, greeks, closed = that tab; dialogs = bottom sheets. Phone Builder boards run about 3326 to 3366 high (crypto analyzer 3146); phone Portfolio about 1490 to 1750. CHECKS: every one of the 64 boards was screenshot-checked and iterated. Fixed on the way: tablet Portfolio last row clipped (tabs band 41 and expanded borders now counted); phone Portfolio summary cramped (band 92 + 43); tablet Strategy Chart DrawingRail clipped (folded rail); EmptyState action below touch size (own 36/44 Button); phone symbol-band figures misaligned (fixed columns 128/131/131); phone Strategy Chart time axis under the pinned bar (chart 386 + 18); phone Multi Strike OI tab cut by the fade (row scrolled to its end, left fade); phone Execute sheet (Exchange split from its tag, Lots/Price inputs without labels, sheet taller than the screen; now label+tag units, a 28 header row and a sheet capped at the screen less 120 with the toast above it). Desktop c1YB and c1ZF screenshot after all changes: unchanged. DEPARTURES (touch only, desktop unchanged): the side-column switch label reads Library (short for Strategy Library); tablet side column 360 beside a 608 analysis column; tablet metrics as a local 12px two-column grid and a Greeks strip; library Tabs at 40 inside 44 bands on phone (left-aligned, as Ca1J never splits the width); no DrawingRail on phone and a folded rail on tablet; phone chart tools are 44 icon buttons; dialogs become bottom sheets on phone; Execute and Save/Update pinned in a 64 bar above the bottom bar on phone; phone sigma captions use a 60 px pixel rule (compact plot) while tablet keeps the app's 7% value rule, so on tablet What-If moved the +-1 sigma captions abut the spot label box without overlapping, as in the app; touch EmptyState draws its own Open Strategy Builder button; fixed phone figure columns; phone Strategy Chart section 405 = chart 386 + 18; phone Analysis tab row scrolls sideways (the one deliberate chip row). LIBRARY GAPS (read-only, not changed): Tabs Ca1J has sizes 28/36/40 only (no 44) and stretch widens the band without splitting it; KeyValueList two-column truncates long values; EmptyState Ca17's action button has no size prop; DrawingRail Ca3V cannot fit a 292-high pane (no compact or scroll mode). PAPER: 6 failed calls this job: 5 timeouts and 1 'unexpected EOF' (2 early in the job, 4 in one stretch of about 7 minutes near the end); each was followed by a 2-minute wait and a retry, and the one write that did not land (Cc9A doc text) was sent again and confirmed. Sample data only (user 'trader', initial 'T'); no tokens changed; library components untouched. REVIEW 18 Dec 2026 (design director pass over all 96 boards, plus 9 new state boards): FIXED: (1) SbLibrary desktop template names truncated ('Call Ratio Back Sp…'): leg count now plain mono text in a fixed column, glyph 32, gap 10; all nine Bullish names read in full on desktop, tablet and phone. (2) Loading state showed Strike 26000 with an ATM tag while 'Loading expiry strikes…': Strike now shows the source placeholder 'Select' (sans) and no moneyness tag. (3) SbPayoffPlot: on What-If moved the -1σ/+1σ captions ran under the spot label (7% rule too small at 576); now a pixel rule on all devices (main boards keep ±1σ with a few px of air, as the app does at its width; What-If moved drops them). (4) SbPayoffPlot: the right-most x tick (29,000) was clipped by the plot edge; edge-crossing tick labels are now omitted. (5) Brief states that were missing are now drawn on all three devices: Builder 'Library no match' (Analyzer), Builder 'Manual leg error' (Live dark), Portfolio 'Expired leg' (Live light). LANES: desktop Pa9 states row continues at top 123972, lefts 35880 / 37440 / 39000; tablet PaF states row top 123608, lefts 26312 / 27456 / 28600; phone PaL states row top 127800, lefts 11730 / 12240 / 12750 (phone Expired leg draws the whole page, like the phone default). STILL OWED / OPEN: tablet portrait 768 x 1024 rows (Builder and Portfolio, three looks each, brief section 3) are not drawn: they need a two-column Positions band in SbPositions and a 712 symbol band in SbSymbolBand, plus the portfolio 'Closed 388.20' Status merge (brief 4.3 item 11); no other family has drawn portrait yet. Strategy Chart 'Futures legs are excluded…' and Multi Strike OI no-OI notices are not drawn (the sample strategy has neither futures legs nor zero-OI legs). Library limits (read-only, not changed): Rail Ca25 has no market prop, so crypto boards still list Holdings and no Leverage; DrawingRail Ca3V clips at the foot of the desktop Strategy Chart pane; the light scrim value is faint on light dialogs; Save/Update dialogs show two accents (focused name field and the selected watchlist card). SYNC: git was not run (this step forbids it). Local checkout HEAD openalgov3 = main = 00414338 (18 Dec 11:02 recon). GitHub main is now ed27fd75, six commits ahead (CoinDCX crypto broker integration 0535289d, evals, Grok Bot skill, dist auto-build, flattrade fix, CoinDCX CI tests). The only frontend/src change is lib/utils.ts makeFormatCurrency: coindcx joins deltaexchange as a USD broker. The Builder already formats through makeFormatCurrency and gates on the CRYPTO exchange, so a CoinDCX trader sees exactly what the deltaexchange crypto boards show (USD, international grouping); no redraw was needed. The sync itself is owed to the workflow's sync step. PAPER: 1 failure this pass ('Paper Desktop isn't running' on one screenshot); waited 2 minutes, retried, it answered. Sample data only (user trader, initial T); no tokens changed; library components untouched.",
+  "paper_down": false,
+  "paper_timeouts": 6
 }

@@ -3,73 +3,699 @@
     {
       "id": "CaCI",
       "name": "PageStrategyList",
-      "purpose": "Strategies list. Desktop branch unchanged. New device branch: tablet (1024x768, fold 768) uses multi-line strategy rows instead of a 10-column table, so no sideways scroll; phone (390x844, fold 844) uses stacked rows with a full-width description, a 44px New strategy button (auto width) and Delete buttons. States: loading, error, empty, delete dialog (tablet 400 wide, phone 358 wide).",
-      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; state: default|loading|error|empty|delete"
+      "purpose": "Strategies list page. Desktop branch unchanged (every $id kept); tablet and phone render StrategyListSmall (CaDR) inside root $id N, whose height is set only on desktop.",
+      "props": "theme 'dark'|'light'|'analyzer'; device 'desktop'|'tablet'|'phone'; state 'default'|'loading'|'error'|'empty'|'delete'|'delete-disabled'; fold number|null (desktop fold 900; on tablet/phone any number shows the fold line at 768/844, null hides it)"
     },
     {
       "id": "CaCJ",
       "name": "PageStrategyWizard",
-      "purpose": "New and edit strategy wizard. Desktop branch unchanged. Tablet (1024x768): PageHeader, kind and universe side by side, 3-column timing row, legs panel, 56px footer with 36px buttons. Phone (390x844): stacked panels, 44px controls, two-per-row leg fields, strike picker as a bottom sheet with a grab handle, token dialog (358 wide, break-all URL, Copy 44px), absolute 68px footer with 44px buttons. Covers the Signal, strike, token, validation and edit (editing=true) states.",
-      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; kind: batch|signal; editing: boolean; state: default|strike|token|validation|lock-profit|expiry|underlying-search"
+      "purpose": "New strategy and Edit strategy page. Desktop branch unchanged; tablet and phone render StrategyWizardSmall (CaDS) inside root $id fB.",
+      "props": "theme; device 'desktop'|'tablet'|'phone'; kind 'batch'|'signal'; editing boolean; state 'default'|'strike'|'token'|'validation'|'partlot'|'expiryerror'|'nomatch'|'editloading'|'editfailed'|'editrunning'; fold number|null"
     },
     {
       "id": "CaCL",
       "name": "PageStrategyDetail",
-      "purpose": "Strategy detail with Live, Setup, Positions, Orders, Trades, Events, Risk, Webhook and History tabs. Desktop branch unchanged. Tablet (1024x768): title line with actions, tags line, meta line, 12-column legs table (density 32), tab bodies with overflow-x containers for Orders, Trades and History. Phone (390x844): header block, type/direction/product line, KILL SWITCH (danger 44), Stop and Close Positions (danger-outline 44), More (secondary 44 Button, not IconButton), Total P&L at 30px, legs as list rows with Close leg 44, phone dialogs 358 wide. Root is one JSX tag; W/H/fold come from the device prop.",
-      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; strategy: nifty|reliance; tab: 0-8 (Live, Setup, Positions, Orders, Trades, Events, Risk, Webhook, History); state: default|start|kill|stopped|polling|locked"
+      "purpose": "Strategy detail page with nine tabs. Desktop branch unchanged; tablet and phone render StrategyDetailSmall (CaDT) inside root $id dI. The old tablet/phone code (SMALL sizes, fixed 768/844 heights) is removed.",
+      "props": "theme; device 'desktop'|'tablet'|'phone'; strategy 'nifty'|'reliance'; tab 0-8 (Live, Setup, Positions, Orders, Trades, Events, Risk, Webhook, History); state 'default'|'stopped'|'locked'|'polling'|'error'|'loading'|'failed'|'start'|'kill'|'enable'|'stop'|'delete'|'token'|'sigstopped'|'editdisabled'|'rejected'|'norun'|'unavailable'|'ordersempty'|'ordersloading'|'brokerdown'|'historyempty'|'invalid'|'toasts' (all states now render on every device); fold number|null; height number (desktop only)"
+    },
+    {
+      "id": "CaDO",
+      "name": "StratFrame",
+      "purpose": "Local fit-content page frame for tablet (1024, rail collapsed 56, TopBar with titleWidth 320, StatusStrip compact) and phone (390, PhoneStatusBar 9:41, PhoneTopBar, PhoneBottomBar). Minimum height 768/844; overlays (dialog scrim, sheet, toast stack) sit at the frame root over the bars; fold line at 768/844, label centred on tablet and right-aligned on phone.",
+      "props": "theme; device 'tablet'|'phone'; title string; breadcrumb string; fixed boolean (frame is one viewport tall: dialogs, sheets); overlayMode 'none'|'dialog'|'sheet'|'toast'; fold boolean; children; overlay"
+    },
+    {
+      "id": "CaDP",
+      "name": "StratPanel",
+      "purpose": "SectionPanel look whose meta line wraps (the library SectionPanel truncates it); header 40 tablet, 44 phone.",
+      "props": "theme; title; meta; device 'tablet'|'phone'; padding 0|12|16; divide 'none'|'bottom'|'right'|'both'; actions; children"
+    },
+    {
+      "id": "CaDQ",
+      "name": "StratTable",
+      "purpose": "Touch table for tablet: stacked two-label headers and two-line cells so ten to twelve desktop columns fit 968 with no sideways scroll; tags and pills hug their label; missing values (-- and -- / --) in text3; tone auto signs the colour.",
+      "props": "theme; columns {label, label2?, w?, r?, kind 'sym'|'mono'|'text', wrap?}[]; rows of cells: string | {v, tone, mono, after} | {two:[a,b]} | {tag, tone, variant, mono} | {pill, tone} | {btn, variant, disabled, tip}; rowH (default 44); size 12|14; inset; head"
+    },
+    {
+      "id": "CaDR",
+      "name": "StrategyListSmall",
+      "purpose": "Strategies list on tablet (two-line table rows, 36 targets) and phone (stacked rows, 44 targets, reason text visible for rows that cannot be deleted); loading, error, empty, delete dialog, delete-disabled (tooltip on tablet only).",
+      "props": "theme; device 'tablet'|'phone'; state 'default'|'loading'|'error'|'empty'|'delete'|'delete-disabled'; fold boolean"
+    },
+    {
+      "id": "CaDS",
+      "name": "StrategyWizardSmall",
+      "purpose": "New strategy / Edit strategy on tablet (two-column top, leg cards) and phone (single column, 44 targets, sticky-free footer at page end); strike picker is a dialog on tablet and a bottom sheet on phone; validation toast; edit loading, failed and running refusal.",
+      "props": "theme; device 'tablet'|'phone'; kind 'batch'|'signal'; editing boolean; state 'default'|'strike'|'token'|'validation'|'partlot'|'expiryerror'|'nomatch'|'editloading'|'editfailed'|'editrunning'; fold boolean"
+    },
+    {
+      "id": "CaDT",
+      "name": "StrategyDetailSmall",
+      "purpose": "Strategy detail on tablet (StratTable two-line tables, tabs 40) and phone (tables become two-line list rows, header actions KILL SWITCH + More menu with visible reasons, Stop & Close full width, tab row scrolls sideways as a deliberate chip row); every desktop state incl. dialogs, toasts, orders/positions/history states.",
+      "props": "theme; device 'tablet'|'phone'; strategy 'nifty'|'reliance'; tab 0-8; state (same 24 values as CaCL); fold boolean"
     }
   ],
   "artboards": [
-    {"id": "a3AM", "name": "Strategies / tablet / Live dark", "page": "PaG"},
-    {"id": "a3AQ", "name": "Strategies / tablet / Live light", "page": "PaG"},
-    {"id": "a3AV", "name": "Strategies / tablet / Analyzer", "page": "PaG"},
-    {"id": "a3BA", "name": "New strategy / tablet / Live dark", "page": "PaG"},
-    {"id": "a3BC", "name": "New strategy / tablet / Live light", "page": "PaG"},
-    {"id": "a3BE", "name": "New strategy / tablet / Analyzer", "page": "PaG"},
-    {"id": "a3BM", "name": "New strategy / tablet / Live dark / Signal", "page": "PaG"},
-    {"id": "a3BO", "name": "New strategy / tablet / Live light / Signal", "page": "PaG"},
-    {"id": "a3BQ", "name": "New strategy / tablet / Analyzer / Signal", "page": "PaG"},
-    {"id": "a3BY", "name": "Strategy detail / tablet / Live dark / Live tab NIFTY", "page": "PaG"},
-    {"id": "a3CQ", "name": "Strategy detail / tablet / Live light / Live tab NIFTY", "page": "PaG"},
-    {"id": "a3CS", "name": "Strategy detail / tablet / Analyzer / Live tab NIFTY", "page": "PaG"},
-    {"id": "a3CU", "name": "Strategy detail / tablet / Live dark / Live tab RELIANCE", "page": "PaG"},
-    {"id": "a3CX", "name": "Strategy detail / tablet / Live light / Live tab RELIANCE", "page": "PaG"},
-    {"id": "a3D0", "name": "Strategy detail / tablet / Analyzer / Live tab RELIANCE", "page": "PaG"},
-    {"id": "a3D4", "name": "Strategy detail / tablet / Live dark / Setup tab", "page": "PaG"},
-    {"id": "a3D6", "name": "Strategy detail / tablet / Live light / Positions tab", "page": "PaG"},
-    {"id": "a3D8", "name": "Strategy detail / tablet / Analyzer / Orders tab", "page": "PaG"},
-    {"id": "a3EE", "name": "Strategy detail / tablet / Live dark / Trades tab", "page": "PaG"},
-    {"id": "a3EG", "name": "Strategy detail / tablet / Live light / Events tab", "page": "PaG"},
-    {"id": "a3EI", "name": "Strategy detail / tablet / Analyzer / Risk tab", "page": "PaG"},
-    {"id": "a3EK", "name": "Strategy detail / tablet / Live dark / Webhook, signal, locked", "page": "PaG"},
-    {"id": "a3EM", "name": "Strategy detail / tablet / Light / Webhook, batch", "page": "PaG"},
-    {"id": "a3EO", "name": "Strategy detail / tablet / Analyzer / History tab", "page": "PaG"},
-    {"id": "a3EQ", "name": "Edit strategy / tablet / Live dark", "page": "PaG"},
-    {"id": "a3ET", "name": "Edit strategy / tablet / Live light", "page": "PaG"},
-    {"id": "a3EW", "name": "Edit strategy / tablet / Analyzer", "page": "PaG"},
-    {"id": "a3F1", "name": "Strategies / tablet / Live dark / Loading", "page": "PaG"},
-    {"id": "a3F4", "name": "Strategies / tablet / Live light / Error", "page": "PaG"},
-    {"id": "a3F9", "name": "Strategies / tablet / Analyzer / Empty", "page": "PaG"},
-    {"id": "a3FD", "name": "Strategies / tablet / Live dark / Delete this strategy dialog", "page": "PaG"},
-    {"id": "a3FF", "name": "New strategy / tablet / Analyzer / Strike picker", "page": "PaG"},
-    {"id": "a3FJ", "name": "New strategy / tablet / Live dark / Token dialog", "page": "PaG"},
-    {"id": "a3FL", "name": "New strategy / tablet / Live light / Validation toast", "page": "PaG"},
-    {"id": "a3FO", "name": "Strategy detail / tablet / Analyzer / Start run dialog", "page": "PaG"},
-    {"id": "a3FS", "name": "Strategy detail / tablet / Live dark / Activate kill switch", "page": "PaG"},
-    {"id": "a3FU", "name": "Strategy detail / tablet / Live light / Stopped run", "page": "PaG"},
-    {"id": "a3FW", "name": "Strategy detail / tablet / Analyzer / Live polling", "page": "PaG"},
-    {"id": "a3B0", "name": "Strategies / phone / Live dark", "page": "PaM"},
-    {"id": "a3B2", "name": "Strategies / phone / Live light", "page": "PaM"},
-    {"id": "a3B5", "name": "Strategies / phone / Analyzer", "page": "PaM"},
-    {"id": "a3BG", "name": "New strategy / phone / Live dark", "page": "PaM"},
-    {"id": "a3BI", "name": "New strategy / phone / Live light", "page": "PaM"},
-    {"id": "a3BK", "name": "New strategy / phone / Analyzer", "page": "PaM"},
-    {"id": "a3BS", "name": "New strategy / phone / Live dark / Signal", "page": "PaM"},
-    {"id": "a3BU", "name": "New strategy / phone / Live light / Signal", "page": "PaM"},
-    {"id": "a3BW", "name": "New strategy / phone / Analyzer / Signal", "page": "PaM"},
-    {"id": "a3FY", "name": "Strategy detail / phone / Live dark / Live tab NIFTY", "page": "PaM"},
-    {"id": "a3G0", "name": "Strategy detail / phone / Live light / Live tab NIFTY", "page": "PaM"},
-    {"id": "a3G2", "name": "Strategy detail / phone / Analyzer / Live tab NIFTY", "page": "PaM"}
+    {
+      "id": "a3AM",
+      "name": "Strategies / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "a3AQ",
+      "name": "Strategies / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "a3AV",
+      "name": "Strategies / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "a3BA",
+      "name": "New strategy / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "a3BC",
+      "name": "New strategy / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "a3BE",
+      "name": "New strategy / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "a3BM",
+      "name": "New strategy / tablet / Live dark / Signal",
+      "page": "PaG"
+    },
+    {
+      "id": "a3BO",
+      "name": "New strategy / tablet / Live light / Signal",
+      "page": "PaG"
+    },
+    {
+      "id": "a3BQ",
+      "name": "New strategy / tablet / Analyzer / Signal",
+      "page": "PaG"
+    },
+    {
+      "id": "a3BY",
+      "name": "Strategy detail / tablet / Live dark / Live tab NIFTY",
+      "page": "PaG"
+    },
+    {
+      "id": "a3CQ",
+      "name": "Strategy detail / tablet / Live light / Live tab NIFTY",
+      "page": "PaG"
+    },
+    {
+      "id": "a3CS",
+      "name": "Strategy detail / tablet / Analyzer / Live tab NIFTY",
+      "page": "PaG"
+    },
+    {
+      "id": "a3CU",
+      "name": "Strategy detail / tablet / Live dark / Live tab RELIANCE",
+      "page": "PaG"
+    },
+    {
+      "id": "a3CX",
+      "name": "Strategy detail / tablet / Live light / Live tab RELIANCE",
+      "page": "PaG"
+    },
+    {
+      "id": "a3D0",
+      "name": "Strategy detail / tablet / Analyzer / Live tab RELIANCE",
+      "page": "PaG"
+    },
+    {
+      "id": "a3D4",
+      "name": "Strategy detail / tablet / Live dark / Setup tab",
+      "page": "PaG"
+    },
+    {
+      "id": "a3D6",
+      "name": "Strategy detail / tablet / Live light / Positions tab",
+      "page": "PaG"
+    },
+    {
+      "id": "a3D8",
+      "name": "Strategy detail / tablet / Analyzer / Orders tab",
+      "page": "PaG"
+    },
+    {
+      "id": "a3EE",
+      "name": "Strategy detail / tablet / Live dark / Trades tab",
+      "page": "PaG"
+    },
+    {
+      "id": "a3EG",
+      "name": "Strategy detail / tablet / Live light / Events tab",
+      "page": "PaG"
+    },
+    {
+      "id": "a3EI",
+      "name": "Strategy detail / tablet / Analyzer / Risk tab",
+      "page": "PaG"
+    },
+    {
+      "id": "a3EK",
+      "name": "Strategy detail / tablet / Live dark / Webhook, signal, locked",
+      "page": "PaG"
+    },
+    {
+      "id": "a3EM",
+      "name": "Strategy detail / tablet / Live light / Webhook, batch",
+      "page": "PaG"
+    },
+    {
+      "id": "a3EO",
+      "name": "Strategy detail / tablet / Analyzer / History tab",
+      "page": "PaG"
+    },
+    {
+      "id": "a3EQ",
+      "name": "Edit strategy / tablet / Live dark",
+      "page": "PaG"
+    },
+    {
+      "id": "a3ET",
+      "name": "Edit strategy / tablet / Live light",
+      "page": "PaG"
+    },
+    {
+      "id": "a3EW",
+      "name": "Edit strategy / tablet / Analyzer",
+      "page": "PaG"
+    },
+    {
+      "id": "a3F1",
+      "name": "Strategies / tablet / Live dark / Loading",
+      "page": "PaG"
+    },
+    {
+      "id": "a3F4",
+      "name": "Strategies / tablet / Live light / Error",
+      "page": "PaG"
+    },
+    {
+      "id": "a3F9",
+      "name": "Strategies / tablet / Analyzer / Empty",
+      "page": "PaG"
+    },
+    {
+      "id": "a3FD",
+      "name": "Strategies / tablet / Live dark / Delete this strategy dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a3FF",
+      "name": "New strategy / tablet / Analyzer / Strike picker",
+      "page": "PaG"
+    },
+    {
+      "id": "a3FJ",
+      "name": "New strategy / tablet / Live dark / Token dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a3FL",
+      "name": "New strategy / tablet / Live light / Validation toast",
+      "page": "PaG"
+    },
+    {
+      "id": "a3FO",
+      "name": "Strategy detail / tablet / Analyzer / Start run dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a3FS",
+      "name": "Strategy detail / tablet / Live dark / Activate kill switch",
+      "page": "PaG"
+    },
+    {
+      "id": "a3FU",
+      "name": "Strategy detail / tablet / Live light / Stopped run",
+      "page": "PaG"
+    },
+    {
+      "id": "a3FW",
+      "name": "Strategy detail / tablet / Analyzer / Live polling",
+      "page": "PaG"
+    },
+    {
+      "id": "a3B0",
+      "name": "Strategies / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a3B2",
+      "name": "Strategies / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a3B5",
+      "name": "Strategies / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a3BG",
+      "name": "New strategy / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a3BI",
+      "name": "New strategy / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a3BK",
+      "name": "New strategy / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a3BS",
+      "name": "New strategy / phone / Live dark / Signal",
+      "page": "PaM"
+    },
+    {
+      "id": "a3BU",
+      "name": "New strategy / phone / Live light / Signal",
+      "page": "PaM"
+    },
+    {
+      "id": "a3BW",
+      "name": "New strategy / phone / Analyzer / Signal",
+      "page": "PaM"
+    },
+    {
+      "id": "a3FY",
+      "name": "Strategy detail / phone / Live dark / Live tab NIFTY",
+      "page": "PaM"
+    },
+    {
+      "id": "a3G0",
+      "name": "Strategy detail / phone / Live light / Live tab NIFTY",
+      "page": "PaM"
+    },
+    {
+      "id": "a3G2",
+      "name": "Strategy detail / phone / Analyzer / Live tab NIFTY",
+      "page": "PaM"
+    },
+    {
+      "id": "a62Z",
+      "name": "Strategy detail / tablet / Live light / Enable LIVE dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a631",
+      "name": "Strategy detail / tablet / Analyzer / Stop and close positions dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a633",
+      "name": "Strategy detail / tablet / Live dark / Delete this strategy dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a635",
+      "name": "Strategy detail / tablet / Live light / New webhook token dialog",
+      "page": "PaG"
+    },
+    {
+      "id": "a637",
+      "name": "Strategy detail / tablet / Analyzer / Signal strategy stopped",
+      "page": "PaG"
+    },
+    {
+      "id": "a639",
+      "name": "Strategy detail / tablet / Live dark / Live error",
+      "page": "PaG"
+    },
+    {
+      "id": "a63B",
+      "name": "Strategy detail / tablet / Live light / Edit disabled while running",
+      "page": "PaG"
+    },
+    {
+      "id": "a63D",
+      "name": "Strategy detail / tablet / Analyzer / Leg rejected",
+      "page": "PaG"
+    },
+    {
+      "id": "a63F",
+      "name": "Strategy detail / tablet / Live dark / Leg rejected, Events tab",
+      "page": "PaG"
+    },
+    {
+      "id": "a63H",
+      "name": "Strategy detail / tablet / Live light / Orders, no run",
+      "page": "PaG"
+    },
+    {
+      "id": "a63J",
+      "name": "Strategy detail / tablet / Analyzer / Orders, broker unavailable",
+      "page": "PaG"
+    },
+    {
+      "id": "a63L",
+      "name": "Strategy detail / tablet / Live dark / Orders, broker reports no orders",
+      "page": "PaG"
+    },
+    {
+      "id": "a63N",
+      "name": "Strategy detail / tablet / Live light / Orders, loading broker orderbook",
+      "page": "PaG"
+    },
+    {
+      "id": "a63P",
+      "name": "Strategy detail / tablet / Analyzer / Positions, broker did not answer",
+      "page": "PaG"
+    },
+    {
+      "id": "a63R",
+      "name": "Strategy detail / tablet / Live dark / History empty",
+      "page": "PaG"
+    },
+    {
+      "id": "a63T",
+      "name": "Strategy detail / tablet / Live light / Invalid strategy id",
+      "page": "PaG"
+    },
+    {
+      "id": "a63V",
+      "name": "Strategy detail / tablet / Analyzer / Loading",
+      "page": "PaG"
+    },
+    {
+      "id": "a63X",
+      "name": "Strategy detail / tablet / Live dark / Failed to load strategy",
+      "page": "PaG"
+    },
+    {
+      "id": "a63Z",
+      "name": "Strategy detail / tablet / Live light / Toasts",
+      "page": "PaG"
+    },
+    {
+      "id": "a641",
+      "name": "Strategies / tablet / Live light / Delete disabled while running",
+      "page": "PaG"
+    },
+    {
+      "id": "a643",
+      "name": "New strategy / tablet / Live dark / Signal leg part-lot warning",
+      "page": "PaG"
+    },
+    {
+      "id": "a645",
+      "name": "New strategy / tablet / Live light / Expiry could not resolve",
+      "page": "PaG"
+    },
+    {
+      "id": "a647",
+      "name": "New strategy / tablet / Analyzer / No underlying matches",
+      "page": "PaG"
+    },
+    {
+      "id": "a649",
+      "name": "Edit strategy / tablet / Live light / Running, editing refused",
+      "page": "PaG"
+    },
+    {
+      "id": "a64B",
+      "name": "Edit strategy / tablet / Analyzer / Failed to load strategy",
+      "page": "PaG"
+    },
+    {
+      "id": "a64D",
+      "name": "Edit strategy / tablet / Live dark / Loading strategy",
+      "page": "PaG"
+    },
+    {
+      "id": "a64K",
+      "name": "Strategy detail / phone / Live dark / Live tab RELIANCE",
+      "page": "PaM"
+    },
+    {
+      "id": "a64M",
+      "name": "Strategy detail / phone / Live light / Live tab RELIANCE",
+      "page": "PaM"
+    },
+    {
+      "id": "a64O",
+      "name": "Strategy detail / phone / Analyzer / Live tab RELIANCE",
+      "page": "PaM"
+    },
+    {
+      "id": "a64Q",
+      "name": "Strategy detail / phone / Live dark / Setup tab",
+      "page": "PaM"
+    },
+    {
+      "id": "a64S",
+      "name": "Strategy detail / phone / Live light / Positions tab",
+      "page": "PaM"
+    },
+    {
+      "id": "a64U",
+      "name": "Strategy detail / phone / Analyzer / Orders tab",
+      "page": "PaM"
+    },
+    {
+      "id": "a64W",
+      "name": "Strategy detail / phone / Live dark / Trades tab",
+      "page": "PaM"
+    },
+    {
+      "id": "a64Y",
+      "name": "Strategy detail / phone / Live light / Events tab",
+      "page": "PaM"
+    },
+    {
+      "id": "a650",
+      "name": "Strategy detail / phone / Analyzer / Risk tab",
+      "page": "PaM"
+    },
+    {
+      "id": "a652",
+      "name": "Strategy detail / phone / Live dark / Webhook, signal, locked",
+      "page": "PaM"
+    },
+    {
+      "id": "a654",
+      "name": "Strategy detail / phone / Live light / Webhook, batch",
+      "page": "PaM"
+    },
+    {
+      "id": "a656",
+      "name": "Strategy detail / phone / Analyzer / History tab",
+      "page": "PaM"
+    },
+    {
+      "id": "a658",
+      "name": "Strategy detail / phone / Analyzer / Start run dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a65A",
+      "name": "Strategy detail / phone / Live dark / Activate kill switch",
+      "page": "PaM"
+    },
+    {
+      "id": "a65C",
+      "name": "Strategy detail / phone / Live light / Stopped run",
+      "page": "PaM"
+    },
+    {
+      "id": "a65E",
+      "name": "Strategy detail / phone / Analyzer / Live polling",
+      "page": "PaM"
+    },
+    {
+      "id": "a65G",
+      "name": "Strategy detail / phone / Live light / Enable LIVE dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a65I",
+      "name": "Strategy detail / phone / Analyzer / Stop and close positions dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a65K",
+      "name": "Strategy detail / phone / Live dark / Delete this strategy dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a65M",
+      "name": "Strategy detail / phone / Live light / New webhook token dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a65O",
+      "name": "Strategy detail / phone / Analyzer / Signal strategy stopped",
+      "page": "PaM"
+    },
+    {
+      "id": "a65Q",
+      "name": "Strategy detail / phone / Live dark / Live error",
+      "page": "PaM"
+    },
+    {
+      "id": "a65S",
+      "name": "Strategy detail / phone / Live light / Edit disabled while running",
+      "page": "PaM"
+    },
+    {
+      "id": "a65U",
+      "name": "Strategy detail / phone / Analyzer / Leg rejected",
+      "page": "PaM"
+    },
+    {
+      "id": "a65W",
+      "name": "Strategy detail / phone / Live dark / Leg rejected, Events tab",
+      "page": "PaM"
+    },
+    {
+      "id": "a65Y",
+      "name": "Strategy detail / phone / Live light / Orders, no run",
+      "page": "PaM"
+    },
+    {
+      "id": "a660",
+      "name": "Strategy detail / phone / Analyzer / Orders, broker unavailable",
+      "page": "PaM"
+    },
+    {
+      "id": "a662",
+      "name": "Strategy detail / phone / Live dark / Orders, broker reports no orders",
+      "page": "PaM"
+    },
+    {
+      "id": "a664",
+      "name": "Strategy detail / phone / Live light / Orders, loading broker orderbook",
+      "page": "PaM"
+    },
+    {
+      "id": "a666",
+      "name": "Strategy detail / phone / Analyzer / Positions, broker did not answer",
+      "page": "PaM"
+    },
+    {
+      "id": "a668",
+      "name": "Strategy detail / phone / Live dark / History empty",
+      "page": "PaM"
+    },
+    {
+      "id": "a66A",
+      "name": "Strategy detail / phone / Live light / Invalid strategy id",
+      "page": "PaM"
+    },
+    {
+      "id": "a66C",
+      "name": "Strategy detail / phone / Analyzer / Loading",
+      "page": "PaM"
+    },
+    {
+      "id": "a66E",
+      "name": "Strategy detail / phone / Live dark / Failed to load strategy",
+      "page": "PaM"
+    },
+    {
+      "id": "a66G",
+      "name": "Strategy detail / phone / Live light / Toasts",
+      "page": "PaM"
+    },
+    {
+      "id": "a66J",
+      "name": "Edit strategy / phone / Live dark",
+      "page": "PaM"
+    },
+    {
+      "id": "a66L",
+      "name": "Edit strategy / phone / Live light",
+      "page": "PaM"
+    },
+    {
+      "id": "a66N",
+      "name": "Edit strategy / phone / Analyzer",
+      "page": "PaM"
+    },
+    {
+      "id": "a66P",
+      "name": "New strategy / phone / Analyzer / Strike picker",
+      "page": "PaM"
+    },
+    {
+      "id": "a66R",
+      "name": "New strategy / phone / Live dark / Token dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a66T",
+      "name": "New strategy / phone / Live light / Validation toast",
+      "page": "PaM"
+    },
+    {
+      "id": "a66V",
+      "name": "New strategy / phone / Live dark / Signal leg part-lot warning",
+      "page": "PaM"
+    },
+    {
+      "id": "a66X",
+      "name": "New strategy / phone / Live light / Expiry could not resolve",
+      "page": "PaM"
+    },
+    {
+      "id": "a66Z",
+      "name": "New strategy / phone / Analyzer / No underlying matches",
+      "page": "PaM"
+    },
+    {
+      "id": "a671",
+      "name": "Edit strategy / phone / Live light / Running, editing refused",
+      "page": "PaM"
+    },
+    {
+      "id": "a673",
+      "name": "Edit strategy / phone / Analyzer / Failed to load strategy",
+      "page": "PaM"
+    },
+    {
+      "id": "a675",
+      "name": "Edit strategy / phone / Live dark / Loading strategy",
+      "page": "PaM"
+    },
+    {
+      "id": "a677",
+      "name": "Strategies / phone / Live dark / Loading",
+      "page": "PaM"
+    },
+    {
+      "id": "a679",
+      "name": "Strategies / phone / Live light / Error",
+      "page": "PaM"
+    },
+    {
+      "id": "a67B",
+      "name": "Strategies / phone / Analyzer / Empty",
+      "page": "PaM"
+    },
+    {
+      "id": "a67D",
+      "name": "Strategies / phone / Live dark / Delete this strategy dialog",
+      "page": "PaM"
+    },
+    {
+      "id": "a67F",
+      "name": "Strategies / phone / Live light / Delete disabled while running",
+      "page": "PaM"
+    }
   ],
-  "notes": "DRAWN: tablet Strategies list (3 looks), New strategy (3 looks, batch) with Signal variants, detail Live NIFTY and RELIANCE (3 looks each), detail tabs Setup, Positions, Orders, Trades, Events, Risk, Webhook, History, Edit (3 looks), list states (loading, error, empty, delete dialog), wizard strike picker and token dialog, validation toast, detail start, kill and stopped-run and polling states. Phone Strategies list, New strategy (3 looks) with Signal, detail Live NIFTY (3 looks). Phone route columns at left r*1770 with looks at +0/+510/+1020; tablet rows at top 0 to 14016 with lefts 0/1144/2288; desktop boards on PaA untouched. Artboard height is the device viewport (768 tablet, 844 phone) because AppShell is fixed-height, not fit-content; fold lines at 767/843. Crypto rows: none, because no strategy screen reaches a crypto instrument (spec 0.4). SCREENSHOT-CHECKED OK: a3AM, a3AQ, a3AV, a3B0, a3B5, a3BA, a3BE, a3BM, a3BS, a3BY, a3CU (checked with defects below), a3D8 (checked with defects below), a3FY. DEFECTS FOUND, NOT FIXED: (1) a3D4 Setup tab shows the library 'Panel body' placeholder in the Strategy setup and Legs panels on tablet, so the tablet Setup body is not populated; (2) a3D8 Orders tab: the broker alert text does not wrap and runs past the right edge; the table's right columns (Qty and beyond) clip at 1024 with no visible scroll affordance; (3) a3CU RELIANCE legs table: Entry, LTP and MTM values truncate with an ellipsis at 968 width; trail cell truncated (also seen on a3BY); (4) PageHeader subtitle truncates with an ellipsis on tablet instead of wrapping (noted in a3AM). NOT SCREENSHOT-CHECKED YET: a3B2, a3BC, a3BI, a3BK, a3BO, a3BQ, a3BU, a3BW, a3CQ, a3CS, a3CX, a3D0, a3D6, a3EE to a3FW (tab, edit, and state boards), a3G0, a3G2. OWED, NOT DRAWN: phone detail boards for the RELIANCE strategy, Positions, Orders, Trades, Events, Risk, Webhook and History tabs, phone Edit, and phone state boards (list loading/error/empty/delete, detail kill/stopped/polling); the phone route columns at r=3 onward beyond the NIFTY Live row are not placed. Edit refusal, loading and failed states are not drawn on desktop or on either small device. Orders, Trades and History on tablet and phone use overflow-x scroll containers rather than wrapping. On phone, sticky footers and action rows are drawn at the viewport bottom (fixed AppShell height). Desktop: boards on PaA were not edited; the desktop branch of each component is unchanged, but two desktop boards were not screenshot-confirmed in this pass. The paper MCP server was reported as failed to connect by a system notice at the end of the run, but all Paper calls (including finish_working_on_nodes) succeeded, so paper_down is false. paper_timeouts: 0. No commits made."
+  "notes": "DONE: the tablet and phone pass for the strategy module (Strategies list, New strategy batch and signal, Strategy detail with 9 tabs, Edit strategy, and every desktop state) in 3 looks. 128 boards: 64 tablet on PaG (38 earlier boards reworked + 26 new state boards) and 64 phone on PaM (12 earlier + 52 new: RELIANCE x3, Edit x3, 9 tabs, 37 states). No crypto row: no strategy screen reaches a crypto instrument.\n\nHOW: CaCI, CaCJ and CaCL keep their desktop code byte for byte (every $id kept). Their tablet/phone branch now renders one new component inside the root (CaDR, CaDS, CaDT), and the root height is set only on desktop, so tablet and phone boards are fit-content. New local components: StratFrame CaDO, StratPanel CaDP, StratTable CaDQ, StrategyListSmall CaDR, StrategyWizardSmall CaDS, StrategyDetailSmall CaDT. Drafts of all nine are in registry/drafts/strategy-module/.\n\nOWED ITEMS CLOSED: missing per-leg risk prints '--' and '-- / --' in text3 (checked on a3EI); dialog and sheet scrims sit at the frame root over rail, bars and status strip (checked a65A, a66P); tablet toasts sit top right under the top bar, phone toasts centred under it (checked a63Z, a66G); a3D4 Setup is populated, no 'Panel body' placeholder (checked); a3D8 Orders alert wraps and every column fits 968 (checked, also a63J); legs Entry, LTP, MTM and Trail no longer truncate (a3BY, a3CX); the page subtitle wraps (local page band instead of PageHeader); boards are fit-content with min height 768/844; phone RELIANCE, phone tabs, phone Edit, phone states, the remaining tablet states and the Edit states are drawn. a3EM renamed to 'Live light'.\n\nGRID: tablet rows at lefts 0/1144/2288, tops 0 list, 1168 new batch, 4072 new signal, 6442 Live NIFTY, 7610 Live RELIANCE, 8778 Edit, 11738 Setup/Positions/Orders, 13223 Trades/Events/Risk, 14705 Webhook locked/Webhook batch/History, then 13 state rows of 3 from 17443 to 35803 (list, wizard, edit, then detail states in desktop order). Phone: routes at left r*1770 (+0/+510/+1020) at top 0 (r0 list, r1 new batch, r2 new signal, r3 Live NIFTY, r4 Live RELIANCE, r5 Edit); tabs row at top 5517 (step 510); list, wizard and edit states at top 9573; detail states at top 15223 (23 boards, step 510). Everything stays above 37000 on PaG and 18000 on PaM; the nearest other family seen (Python Strategies) starts at top 60000. Paper does not report fit-content heights for a page that is not open, so row spacing uses heights measured from screenshots (tablet: list 768, new batch 2504, new signal 1970, Live 768, Setup 791, Orders 1085, Trades 1082, Events 768, Risk 768, Webhook about 787, History 2338, Orders broker unavailable about 992; phone: list 1144, new batch 5089, Edit 5117, Live 1514, Orders 2130, History 3656) and estimates set high elsewhere (tablet Edit 2560, the state rows, phone state rows 5250 and 2400), so some gaps are wider than 400.\n\nCHECKS: 33 screenshots in the job (4 before a context break, 29 after), looks rotated: a3AM, a3B2, a3BC, a3BW (earlier), then a3BY, a3CX, a3D8, a3FY, a3D4, a3BE, a3EO, a3EE, a3EG, a3BQ, a3BK, a656, a64U, a66J, a63Z, a65A, a66P, a3EI, a64Q, a64O, a3EK, a63J, a66G, a65S (region), a67F, a641 (region), a652, and the desktop boards a33N and a32W, both unchanged (desktop fold band, columns and copy as before). Fixes made from these looks: the merged-sibling bug in the wizard (keys added), tablet Expiry and Strike mode widths, the top bar title widened to 320 so 'Strategies / NIFTY iron condor' does not truncate, the tablet fold label centred so it clears the status strip text, table tags and pills hug their label instead of stretching to the column, and the phone 'delete disabled' state drops its tooltip (phone has no hover; the reason is visible text in the row). Not screenshot-checked: the remaining state boards and the light/analyzer twins of checked screens; they reuse the checked parts.\n\nPAPER: 1 outage ('Paper Desktop isn't running' on one write); waited 2 minutes, retried, and it answered. paper_timeouts 1. get_basic_info called once on PaM this pass (and once on PaG earlier). No scratch boards left; the duplicates used to make the new boards were all renamed, re-propped and placed. finish_working_on_nodes called on all 128 boards. Nothing under openalgo was edited or run; no app, server, browser or git; no token or library component changed.\n\nLIBRARY GAPS (reported, not edited): SectionPanel Ca29 truncates its meta line (hence StratPanel); PageHeader Ca2S truncates its subtitle (hence a local page band); TopBar Ca2I shows a fixed avatar letter 'R' where the brief wants 'T' for the user 'trader', and its title truncates at titleWidth; Menu Ca1H has no reason line under a disabled item (the phone More menu is drawn locally with visible reasons); DataTable Ca2Z has no stacked header or two-line cell (hence StratTable).\n\nDEPARTURES: tablet tables use stacked two-label headers and two-line cells instead of the desktop frozen columns and sideways scroll; on phone every table becomes two-line list rows; the phone tab list wraps into two rows of 44 (five-column grid), as the source's flex-wrap TabsList does (before 2026-12-18 it scrolled sideways); phone header actions are KILL SWITCH plus More (Edit, Delete, Back, each disabled item with its reason as text) and a full-width Stop & Close or Start run; the strike picker is a bottom sheet on phone; on tablet the delete-disabled state keeps the desktop tooltip as well as the visible reason; the phone delete-disabled board looks like the default list because the reason is always shown as text; the fold line is an annotation and its label can sit over content (centred on tablet, right on phone). CaCL's prop comment still says some states are 'Desktop only'; they now render on every device (comment only, rendering unaffected).\n\nREVIEW PASS 2026-12-18 (design director review before owner hand-off; all 128 tablet and phone boards in scope, board list unchanged). FIXED: CaDS (via CaCJ, 54 instances): the leg helpers were invented copy; they are now the source text under every leg (LEG_HELP, as in CaCJ); the phone Lock-profit mode used shortened labels 'Lock (static)' / 'Lock + Trail (rising)' and now shows the source labels 'Lock (static floor)' / 'Lock + Trail (rising floor)' as two stacked 44 radio rows (tablet keeps the Segmented); the Edit running refusal is an edge-to-edge band instead of a bordered card in a 12px gutter (phone: full-width 44 'Back to detail'), and the tablet top bar reads 'Strategies / RELIANCE trend / Edit'. CaDT (via CaCL, 114 instances): the phone tab strip no longer scrolls sideways: it wraps into two rows of 44 targets (Live, Setup, Positions, Orders, Trades / Events, Risk, Webhook, History) on a five-column grid, as the source's flex-wrap TabsList; the phone More menu item 'Back to strategies' is now 'Back', the source label. Checked after the fix: a671 phone refusal, a649 tablet refusal, a3BG phone lock box, a65S phone More menu, a656 phone History tabs. OPEN: fold labels are annotations and can sit over content (a3BM tablet signal, a3G2 phone Live); library gaps above unchanged. Drafts updated: CaDS-StrategyWizardSmall.draft.tsx, CaDT-StrategyDetailSmall.draft.tsx (small drafts carry no $ids). paper_timeouts 0, paper_down false."
 }
