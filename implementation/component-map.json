@@ -1,0 +1,6432 @@
+{
+ "about": "Every Paper component in openalgov3-design/registry, deduplicated by id, with the app file(s) it reskins. Paths are relative to openalgo/frontend/src and were checked to exist on 19 Dec 2026.",
+ "counts": {
+  "ui-primitive": 46,
+  "shell": 31,
+  "shared-trading": 81,
+  "family-component": 144,
+  "page": 119,
+  "board-furniture": 82,
+  "total": 503
+ },
+ "components": [
+  {
+   "id": "Ca1D",
+   "name": "IconButton",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/button.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Icon-only size of the same button."
+  },
+  {
+   "id": "Ca1E",
+   "name": "Input",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/input.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1F",
+   "name": "Textarea",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/textarea.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1G",
+   "name": "SelectTrigger",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/select.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1H",
+   "name": "Menu",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/dropdown-menu.tsx",
+    "components/ui/select.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Menu surface for dropdowns and select lists."
+  },
+  {
+   "id": "Ca1I",
+   "name": "Segmented",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [],
+   "app_files_text": "new primitive, no existing file",
+   "note": "No segmented control exists; pages build one from ui/tabs.tsx or button groups. Add it as a new ui primitive with the same roles the pages use today."
+  },
+  {
+   "id": "Ca1J",
+   "name": "Tabs",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/tabs.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1K",
+   "name": "Switch",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/switch.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1L",
+   "name": "Checkbox",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/checkbox.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1M",
+   "name": "Radio",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/dropdown-menu.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Radio items live in dropdown-menu.tsx; there is no radio-group ui file. Native radios (EditLegDialog, BoxChartSettingsDialog, agent config) keep their markup with the token styles."
+  },
+  {
+   "id": "Ca1N",
+   "name": "Slider",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/chart/ChartReplayBar.tsx",
+    "components/strategy-builder/Simulators.tsx",
+    "components/trading/DrawingStyleBar.tsx",
+    "components/trading/PlotStyleRow.tsx"
+   ],
+   "app_files_text": null,
+   "note": "No slider ui file; sliders are hand-built in these files."
+  },
+  {
+   "id": "Ca1O",
+   "name": "Field",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/label.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Label, helper and error line around a control."
+  },
+  {
+   "id": "CaS",
+   "name": "Button",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "controls",
+   "app_files": [
+    "components/ui/button.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1V",
+   "name": "Sparkline",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [
+    "components/agent/viz/live.tsx",
+    "components/agent/viz/LiveComboCard.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Used only by agent cards today."
+  },
+  {
+   "id": "Ca1W",
+   "name": "SignedValue",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [
+    "lib/utils.ts"
+   ],
+   "app_files_text": null,
+   "note": "No component today: pages print signed figures inline with makeFormatCurrency. Restyle the inline spans; the formatter stays."
+  },
+  {
+   "id": "Ca1X",
+   "name": "SymbolCell",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [
+    "components/trading/ChartSymbolLink.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca26",
+   "name": "Stat",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [
+    "components/ui/card.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca27",
+   "name": "KeyValueList",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [],
+   "app_files_text": "new layout wrapper, no existing file",
+   "note": ""
+  },
+  {
+   "id": "Ca28",
+   "name": "Pagination",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [
+    "pages/Logs.tsx",
+    "pages/Search.tsx"
+   ],
+   "app_files_text": null,
+   "note": "No ui file; pagination is inline in these pages."
+  },
+  {
+   "id": "Ca29",
+   "name": "SectionPanel",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [
+    "components/ui/card.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2Z",
+   "name": "DataTable",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [
+    "components/ui/table.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tables stay real table, tr and td elements (tests pin them)."
+  },
+  {
+   "id": "Ca30",
+   "name": "StatStrip",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [
+    "components/ui/card.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Replaces the count-card rows that pages build from Card."
+  },
+  {
+   "id": "Ca31",
+   "name": "FilterBar",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "data",
+   "app_files": [],
+   "app_files_text": "new layout wrapper, no existing file",
+   "note": ""
+  },
+  {
+   "id": "Ca10",
+   "name": "Skeleton",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/skeleton.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca11",
+   "name": "Progress",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/progress.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca12",
+   "name": "Tooltip",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/tooltip.tsx",
+    "components/trading/Tip.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca13",
+   "name": "Toast",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/sonner.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Restyle only. Position, offset and categories stay in app/providers.tsx and utils/toast.ts."
+  },
+  {
+   "id": "Ca14",
+   "name": "InlineAlert",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/alert.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca15",
+   "name": "Dialog",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/dialog.tsx",
+    "components/ui/alert-dialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Footers stack below 640 as the app does today."
+  },
+  {
+   "id": "Ca16",
+   "name": "Popover",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/popover.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca17",
+   "name": "EmptyState",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/empty-state.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca18",
+   "name": "ErrorState",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ErrorBoundary.tsx"
+   ],
+   "app_files_text": null,
+   "note": "No ui file; pages draw error states inline and ErrorBoundary draws the crash state."
+  },
+  {
+   "id": "CaT",
+   "name": "Tag",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/badge.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaV",
+   "name": "StatusPill",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/badge.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Status words print as the server sends them unless a page passes a case."
+  },
+  {
+   "id": "CaW",
+   "name": "CountPill",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/badge.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaX",
+   "name": "Kbd",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "pages/flow/FlowKeyboardShortcuts.tsx",
+    "pages/python-strategy/EditPythonStrategy.tsx",
+    "components/agent/ContextRing.tsx"
+   ],
+   "app_files_text": null,
+   "note": "No ui file; kbd elements are inline."
+  },
+  {
+   "id": "CaY",
+   "name": "Avatar",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/avatar.tsx",
+    "components/layout/AccountControls.tsx"
+   ],
+   "app_files_text": null,
+   "note": "ui/avatar.tsx is unused today; the profile initial is drawn in AccountControls."
+  },
+  {
+   "id": "CaZ",
+   "name": "Spinner",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "feedback",
+   "app_files": [
+    "components/ui/page-loader.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6",
+   "name": "Glyph",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "icons",
+   "app_files": [
+    "lib/trading/glyphs.tsx",
+    "lib/trading/chromeIcons.ts"
+   ],
+   "app_files_text": null,
+   "note": "chromeIcons.ts is generated by scripts/generate-chrome-icons.mjs: never edit or format it by hand."
+  },
+  {
+   "id": "Ca8",
+   "name": "ToolGlyph",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "icons",
+   "app_files": [
+    "lib/trading/drawingToolMetadata.ts",
+    "lib/trading/glyphs.tsx"
+   ],
+   "app_files_text": null,
+   "note": "drawingToolMetadata.ts is generated: never edit or format it by hand."
+  },
+  {
+   "id": "CaB",
+   "name": "Icon",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "icons",
+   "app_files": [],
+   "app_files_text": "the lucide-react package, no app file",
+   "note": "Icons come from the package at the version the app pins."
+  },
+  {
+   "id": "tokens",
+   "name": "Design tokens",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "libfix-chart",
+   "app_files": [
+    "index.css",
+    "lib/trading/chartTheme.ts",
+    "lib/trading/comparisonColors.ts"
+   ],
+   "app_files_text": null,
+   "note": "Design tokens, not a component. Token names stay; only values change."
+  },
+  {
+   "id": "CaDY",
+   "name": "ListSortHeader",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "libfix-gaps",
+   "app_files": [
+    "components/ui/dropdown-menu.tsx",
+    "pages/Positions.tsx",
+    "pages/OrderBook.tsx",
+    "pages/TradeBook.tsx",
+    "pages/Search.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone header that drives the page's existing sort state; only where the desktop table sorts (decision 46)."
+  },
+  {
+   "id": "Cc9G",
+   "name": "JsonPane",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "libfix-gaps",
+   "app_files": [
+    "components/ui/json-editor.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7S",
+   "name": "PyCodeView",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "pages-python-small",
+   "app_files": [
+    "components/ui/python-editor.tsx",
+    "components/ui/log-viewer.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Drawn in the python family."
+  },
+  {
+   "id": "Ca5F",
+   "name": "CodeEntry",
+   "other_names": [],
+   "kind": "ui-primitive",
+   "lane": "pages-sign-in",
+   "app_files": [
+    "components/ui/code-boxes.tsx",
+    "pages/BrokerTOTP.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Box form is ui/code-boxes.tsx (DeviceApprove); field form is the TOTP input."
+  },
+  {
+   "id": "CaU",
+   "name": "ModePlate",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "feedback",
+   "app_files": [
+    "components/layout/AccountControls.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Live / Analyze plate inside AccountControls."
+  },
+  {
+   "id": "Ca1Y",
+   "name": "AccountControls",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/AccountControls.tsx"
+   ],
+   "app_files_text": null,
+   "note": "One component in the top bar and the /trading toolbar; never fork it."
+  },
+  {
+   "id": "Ca25",
+   "name": "Rail",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Navbar.tsx",
+    "config/navigation.ts",
+    "hooks/useProfileMenuItems.ts"
+   ],
+   "app_files_text": null,
+   "note": "Same items and routes; only where they sit changes. Capability filtering stays in useProfileMenuItems.ts."
+  },
+  {
+   "id": "Ca2I",
+   "name": "TopBar",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Navbar.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca32",
+   "name": "PhoneTopBar",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Navbar.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca34",
+   "name": "PhoneMenuSheet",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Navbar.tsx",
+    "components/ui/sheet.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Today's mobile Navigation Menu sheet."
+  },
+  {
+   "id": "Ca39",
+   "name": "AppShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Navbar.test pins `container mx-auto`; update that test in the shell commit, nothing else."
+  },
+  {
+   "id": "Ca5B",
+   "name": "SignInFrame",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [],
+   "app_files_text": "new layout wrapper, no existing file",
+   "note": "Sign-in and system pages have no shell today."
+  },
+  {
+   "id": "Ca6A",
+   "name": "BooksShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for books-a and developer boards."
+  },
+  {
+   "id": "Ca6X",
+   "name": "AgentShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "pages/agent/AgentIndex.tsx",
+    "pages/agent/AgentConfig.tsx",
+    "pages/agent/AgentAutomations.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Agent routes stay in FullWidthLayout and render the shell parts themselves."
+  },
+  {
+   "id": "Ca70",
+   "name": "ScalpingShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Scalping keeps the app rail (decision 11)."
+  },
+  {
+   "id": "Ca7J",
+   "name": "ToolsShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for the tools families."
+  },
+  {
+   "id": "Ca7Q",
+   "name": "PythonShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for python and sandbox touch boards."
+  },
+  {
+   "id": "Ca7V",
+   "name": "FlowShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for /flow and /flow/shortcuts."
+  },
+  {
+   "id": "CaCY",
+   "name": "TopNavBar",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Navbar.tsx"
+   ],
+   "app_files_text": null,
+   "note": "The Top bar navigation style."
+  },
+  {
+   "id": "CaCZ",
+   "name": "TopBarShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "App frame when Top bar is the chosen style."
+  },
+  {
+   "id": "CaDO",
+   "name": "StratFrame",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for strategy-module touch boards."
+  },
+  {
+   "id": "Cc9B",
+   "name": "PlatformsShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for chartink and platforms."
+  },
+  {
+   "id": "Cc9T",
+   "name": "AlertsShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for alerts."
+  },
+  {
+   "id": "Cc9U",
+   "name": "DataShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx",
+    "pages/Historify.tsx",
+    "pages/HistorifyCharts.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for data. /historify and /historify/charts stay in FullWidthLayout and render the shell parts themselves."
+  },
+  {
+   "id": "CcA9",
+   "name": "AccountShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for account."
+  },
+  {
+   "id": "CcAV",
+   "name": "LogsShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for logs."
+  },
+  {
+   "id": "CcBB",
+   "name": "AdminShell",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for admin."
+  },
+  {
+   "id": "CcC5",
+   "name": "BooksBFrame",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "libfix-shell",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper copy of AppShell for books-b tablet and phone boards."
+  },
+  {
+   "id": "CaBF",
+   "name": "SandboxFrame",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "components/layout/Layout.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Paper frame for the sandbox pages."
+  },
+  {
+   "id": "Ca2C",
+   "name": "UpdateBadge",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "shell",
+   "app_files": [
+    "components/layout/UpdateBadge.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2K",
+   "name": "StatusStrip",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "shell",
+   "app_files": [
+    "components/layout/Footer.tsx"
+   ],
+   "app_files_text": null,
+   "note": "The status strip absorbs today's footer."
+  },
+  {
+   "id": "Ca2Q",
+   "name": "ProfileMenu",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "shell",
+   "app_files": [
+    "components/layout/AccountControls.tsx",
+    "hooks/useProfileMenuItems.ts",
+    "config/navigation.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2R",
+   "name": "CommandPalette",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "shell",
+   "app_files": [],
+   "app_files_text": "no existing file; left out of the build (decision 89)",
+   "note": ""
+  },
+  {
+   "id": "Ca2S",
+   "name": "PageHeader",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "shell",
+   "app_files": [],
+   "app_files_text": "new layout wrapper, no existing file",
+   "note": ""
+  },
+  {
+   "id": "Ca33",
+   "name": "PhoneBottomBar",
+   "other_names": [],
+   "kind": "shell",
+   "lane": "shell",
+   "app_files": [
+    "components/layout/MobileBottomNav.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1",
+   "name": "ChartCanvas",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-canvas-2",
+   "app_files": [
+    "components/chart/OpenAlgoChart.tsx",
+    "lib/trading/chartTheme.ts"
+   ],
+   "app_files_text": null,
+   "note": "The openalgo-charts engine draws the canvas; the app skins it only through chartTheme.ts and the index.css tokens."
+  },
+  {
+   "id": "Ca63",
+   "name": "ChartTimeNavigator",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-canvas-2",
+   "app_files": [
+    "components/chart/OpenAlgoChart.tsx",
+    "lib/trading/chartTheme.ts"
+   ],
+   "app_files_text": null,
+   "note": "Engine time navigator: themed, not rebuilt."
+  },
+  {
+   "id": "Ca66",
+   "name": "ChartReplayCanvas",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-canvas-2",
+   "app_files": [
+    "components/chart/ChartReplayBar.tsx",
+    "components/chart/useChartReplay.ts",
+    "lib/trading/chartTheme.ts"
+   ],
+   "app_files_text": null,
+   "note": "Bar replay pick and wash: the bar is app markup, the wash is the engine's."
+  },
+  {
+   "id": "Ca69",
+   "name": "ChartDrawingStates",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-canvas-2",
+   "app_files": [
+    "lib/trading/chartTheme.ts",
+    "lib/trading/drawTools.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Engine drawing states in the theme's drawing colour."
+  },
+  {
+   "id": "Ca6C",
+   "name": "ChartProfileCanvas",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-canvas-2",
+   "app_files": [
+    "lib/trading/profileLayer.ts",
+    "lib/trading/profileSettings.ts",
+    "lib/trading/chartTheme.ts"
+   ],
+   "app_files_text": null,
+   "note": "Profile chart types (TPO, session volume profile)."
+  },
+  {
+   "id": "Ca22",
+   "name": "PaneLegend",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/ChartPane.tsx",
+    "lib/trading/legend.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca23",
+   "name": "QuickEntry",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/QuickEntry.tsx",
+    "lib/trading/quickEntry.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca24",
+   "name": "StudyLegendRow",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/ChartPane.tsx",
+    "lib/trading/legend.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2G",
+   "name": "PaneStateOverlay",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/ChartStateOverlay.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2H",
+   "name": "ConfirmOverlay",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/ChartPane.tsx"
+   ],
+   "app_files_text": null,
+   "note": "The confirm words come from components/trading/dock/chartOrderRows.ts and stay as they are."
+  },
+  {
+   "id": "Ca2P",
+   "name": "ChartPane",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/ChartPane.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca35",
+   "name": "ChartGrid",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/WorkspaceGrid.tsx",
+    "components/trading/GridDividers.tsx",
+    "components/chart/ChartGrid.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3D",
+   "name": "ChartContextMenu",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/chart/ChartContextMenu.tsx",
+    "components/chart/menuIcons.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3G",
+   "name": "DrawingStyleBar",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/DrawingStyleBar.tsx",
+    "components/trading/DrawingLevelsEditor.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3P",
+   "name": "WorkspaceReplayBar",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/WorkspaceReplayBar.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3Q",
+   "name": "QuickIntervalBox",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "chart-pane",
+   "app_files": [
+    "components/trading/QuickEntry.tsx",
+    "lib/trading/quickEntry.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2N",
+   "name": "TerminalToolbar",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-chart",
+   "app_files": [
+    "components/trading/ChartToolbar.tsx",
+    "components/trading/toolbarStyles.tsx",
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3F",
+   "name": "AlertsPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-chart",
+   "app_files": [
+    "components/trading/AlertsPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3V",
+   "name": "DrawingRail",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-gaps",
+   "app_files": [
+    "components/trading/DrawingRail.tsx",
+    "components/trading/railStyles.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3W",
+   "name": "DrawingFlyout",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-gaps",
+   "app_files": [
+    "components/trading/DrawingRail.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca4Z",
+   "name": "PhoneChartBottomBar",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-gaps",
+   "app_files": [
+    "components/trading/ChartBottomBar.tsx",
+    "lib/trading/bottomBar.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca1Z",
+   "name": "DockTabs",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/dock/DockShell.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca20",
+   "name": "DockPnlStrip",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/dock/PnlStrip.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca21",
+   "name": "DockOrdersTable",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/dock/OrdersTable.tsx",
+    "components/trading/dock/cells.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2B",
+   "name": "MarketDepth",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/MarketDepthPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2F",
+   "name": "DockGttTable",
+   "other_names": [
+    "DockGttTable (edited)"
+   ],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/GttTab.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2J",
+   "name": "Dock",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/dock/DockShell.tsx",
+    "components/trading/dock/TradingDock.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2Y",
+   "name": "PlaceOrderDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/PlaceOrderDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3A",
+   "name": "OrderSheet",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/PlaceOrderDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca52",
+   "name": "PhoneListRow",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/dock/OrdersTable.tsx",
+    "components/trading/dock/PositionsTable.tsx",
+    "components/trading/dock/TradesTable.tsx",
+    "pages/Scalping.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone row form of the existing book tables."
+  },
+  {
+   "id": "Ca53",
+   "name": "PhoneOrderTicket",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-orders",
+   "app_files": [
+    "components/trading/PlaceOrderDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone form of the same dialog, one ticket for both markets (decision 28)."
+  },
+  {
+   "id": "Ca4W",
+   "name": "PhoneTerminalBand",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "libfix-shell",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2L",
+   "name": "PanelShell",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "library-fixes",
+   "app_files": [
+    "components/trading/panelShell.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca38",
+   "name": "OptionChainPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "library-fixes",
+   "app_files": [
+    "components/trading/OptionChainPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca4X",
+   "name": "PhoneChipRow",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "screen-phone",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca50",
+   "name": "PhoneTradeBar",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "screen-phone",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca51",
+   "name": "PhoneTabBar",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "screen-phone",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3K",
+   "name": "ChartTypeMenu",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "components/trading/ChartToolbar.tsx",
+    "lib/trading/chartTypes.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3M",
+   "name": "LayoutPicker",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3N",
+   "name": "ChartSyncMenu",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3O",
+   "name": "SnapshotMenu",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "components/trading/ChartPane.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3U",
+   "name": "ComparePopover",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "components/trading/ComparisonMenu.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3X",
+   "name": "MagnetFlyout",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "components/trading/DrawingRail.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3Y",
+   "name": "RightRail",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "components/trading/RightRail.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca43",
+   "name": "ReplayPill",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "components/trading/WorkspaceReplayBar.tsx",
+    "components/chart/ChartReplayBar.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca44",
+   "name": "TerminalTip",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome",
+   "app_files": [
+    "components/trading/Tip.tsx",
+    "lib/trading/tipPlacement.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3I",
+   "name": "TimeframeMenu",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome-2",
+   "app_files": [
+    "components/trading/TimeframeMenu.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca42",
+   "name": "ChartBottomBar",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome-2",
+   "app_files": [
+    "components/trading/ChartBottomBar.tsx",
+    "lib/trading/bottomBar.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6P",
+   "name": "PriceScaleMenu",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome-2",
+   "app_files": [
+    "components/trading/PriceScaleMenu.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6R",
+   "name": "TerminalBootStates",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-chrome-2",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2A",
+   "name": "QuoteHeader",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs",
+   "app_files": [
+    "components/trading/QuoteHeader.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3R",
+   "name": "SymbolSearchDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs",
+   "app_files": [
+    "components/trading/SymbolSearchDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3S",
+   "name": "IndicatorPickerDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs",
+   "app_files": [
+    "components/trading/IndicatorPickerDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca4J",
+   "name": "CustomIntervalDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs",
+   "app_files": [
+    "components/trading/TimeframeMenu.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca4K",
+   "name": "WorkspacesDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs",
+   "app_files": [
+    "components/trading/WorkspaceMenu.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca4L",
+   "name": "IndicatorTemplatesDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs",
+   "app_files": [
+    "components/trading/IndicatorTemplates.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca4I",
+   "name": "ChartSettingsDialog",
+   "other_names": [
+    "ChartSettingsDialog"
+   ],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/ChartSettingsDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca56",
+   "name": "AlertEditorDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/AlertsDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca57",
+   "name": "PlotStylePopover",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/PlotStyleRow.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca58",
+   "name": "IndicatorSettingsDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/IndicatorSettingsDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5C",
+   "name": "IndicatorPickState",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/IndicatorSettingsDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5H",
+   "name": "BoxChartSettingsDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/BoxChartSettingsDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5L",
+   "name": "ChartDataDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/ChartDataDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5N",
+   "name": "DrawingTextDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/DrawingTextDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5O",
+   "name": "GoToDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/ChartBottomBar.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5Q",
+   "name": "TimezoneMenu",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/ChartBottomBar.tsx",
+    "lib/trading/chartTheme.ts"
+   ],
+   "app_files_text": null,
+   "note": "The zone list is the engine's menu, opened from the bottom bar clock; theme it, do not rebuild it."
+  },
+  {
+   "id": "Ca5R",
+   "name": "ModifyGttDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dialogs-2",
+   "app_files": [
+    "components/trading/GttTab.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2D",
+   "name": "DockPositionsTable",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dock",
+   "app_files": [
+    "components/trading/dock/PositionsTable.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2E",
+   "name": "DockTradesTable",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dock",
+   "app_files": [
+    "components/trading/dock/TradesTable.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2U",
+   "name": "DockModifyOrderDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dock",
+   "app_files": [
+    "components/trading/dock/ModifyOrderDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2V",
+   "name": "DockCancelAllDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dock",
+   "app_files": [
+    "components/trading/dock/PnlStrip.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2W",
+   "name": "DockCloseAllDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dock",
+   "app_files": [
+    "components/trading/dock/PnlStrip.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2X",
+   "name": "DockClosePositionDialog",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-dock",
+   "app_files": [
+    "components/trading/dock/PositionsTable.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2M",
+   "name": "WatchlistListMenu",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-panels",
+   "app_files": [
+    "components/trading/WatchlistPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2T",
+   "name": "WatchlistPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-panels",
+   "app_files": [
+    "components/trading/WatchlistPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3J",
+   "name": "ObjectsPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-panels",
+   "app_files": [
+    "components/trading/ObjectsPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3L",
+   "name": "DataWindowPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-panels",
+   "app_files": [
+    "components/trading/DataWindowPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca3Z",
+   "name": "ScriptPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-panels",
+   "app_files": [
+    "components/trading/ScriptPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca48",
+   "name": "BacktestPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-panels",
+   "app_files": [
+    "components/trading/BacktestPanel.tsx",
+    "components/trading/BacktestResultTabs.tsx",
+    "components/trading/BacktestChart.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca4B",
+   "name": "StrategiesPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-panels",
+   "app_files": [
+    "components/trading/StrategiesPanel.tsx",
+    "components/trading/StrategyBooks.tsx",
+    "components/trading/StrategyInputs.tsx",
+    "components/trading/ConfirmStop.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca4E",
+   "name": "AgentPanel",
+   "other_names": [],
+   "kind": "shared-trading",
+   "lane": "terminal-panels",
+   "app_files": [
+    "components/trading/AgentPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5A",
+   "name": "PublicFooter",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "libfix-controls",
+   "app_files": [
+    "components/layout/Footer.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Footer of / and /faq. Inside the app shell the same file becomes StatusStrip Ca2K."
+  },
+  {
+   "id": "Ca5D",
+   "name": "PasswordRequirements",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "libfix-gaps",
+   "app_files": [
+    "pages/Setup.tsx",
+    "pages/ResetPassword.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCX",
+   "name": "NavStyleSection",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "libfix-gaps",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": "New Navigation section of the Theme tab (decision 3)."
+  },
+  {
+   "id": "Ca1U",
+   "name": "ThemeModeTile",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "libfix-shell",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca36",
+   "name": "ThemeTab",
+   "other_names": [
+    "ThemeTab (changed)"
+   ],
+   "kind": "family-component",
+   "lane": "libfix-shell",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCW",
+   "name": "NavStyleOption",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "nav-style",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAB",
+   "name": "AccountGlyph",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx",
+    "pages/ConnectedDevices.tsx"
+   ],
+   "app_files_text": null,
+   "note": "lucide-react glyphs the curated set lacks."
+  },
+  {
+   "id": "CcAC",
+   "name": "SettingsSectionList",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAD",
+   "name": "SettingRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAE",
+   "name": "KeyBar",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/ApiKey.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAF",
+   "name": "PasswordChecklist",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAH",
+   "name": "ProfileAccountTab",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAJ",
+   "name": "SettingsLead",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAK",
+   "name": "ProfileBrokerTab",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAL",
+   "name": "ProfileAlertsTab",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAM",
+   "name": "PermissionRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAN",
+   "name": "ProfileSystemTab",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAO",
+   "name": "ProfileThemeSection",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAP",
+   "name": "ProfileSmtpTab",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAR",
+   "name": "QrTile",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAS",
+   "name": "ProfileTotpTab",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx",
+    "components/auth/TwoFactorEnforcement.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB5",
+   "name": "DeviceRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/ConnectedDevices.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBH",
+   "name": "AdminTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/FreezeQty.tsx",
+    "pages/admin/Holidays.tsx",
+    "pages/admin/MarketTimings.tsx",
+    "pages/admin/Diagnostics.tsx",
+    "pages/admin/RemoteMcp.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBJ",
+   "name": "AdminSummaryStrip",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/FreezeQty.tsx",
+    "pages/admin/Holidays.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBK",
+   "name": "AdminTile",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/AdminIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBZ",
+   "name": "AdminSettingRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/DeviceSignIn.tsx",
+    "pages/admin/RemoteMcp.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaC0",
+   "name": "AdminMcpClient",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/RemoteMcp.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcBC",
+   "name": "AdminBand",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/AdminIndex.tsx",
+    "pages/admin/FreezeQty.tsx",
+    "pages/admin/Holidays.tsx",
+    "pages/admin/MarketTimings.tsx",
+    "pages/admin/Diagnostics.tsx",
+    "pages/admin/RemoteMcp.tsx",
+    "pages/admin/DeviceSignIn.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6Y",
+   "name": "AgentMascot",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent",
+   "app_files": [
+    "components/agent/Mascot.tsx",
+    "components/agent/BotAvatar.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6Z",
+   "name": "AgentConversations",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/ConversationSidebar.tsx",
+    "components/agent/SidebarTopRow.tsx",
+    "components/agent/BotHistory.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca72",
+   "name": "AgentApproval",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/ApprovalParts.tsx",
+    "components/agent/Message.tsx",
+    "components/agent/EngineRequestCard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca78",
+   "name": "AgentChat",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "pages/agent/AgentChat.tsx",
+    "components/agent/Composer.tsx",
+    "components/agent/Message.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7A",
+   "name": "AgentInbox",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/Inbox.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7D",
+   "name": "AgentConfigNav",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "pages/agent/AgentConfig.tsx",
+    "components/agent/config/sections.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7E",
+   "name": "AgentModels",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/config/RegisteredModelsTable.tsx",
+    "components/agent/config/ProviderCatalogPanel.tsx",
+    "components/agent/config/AddModelDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7F",
+   "name": "AgentSettingsGroups",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/config/SettingsList.tsx",
+    "components/agent/config/SettingSwitchRow.tsx",
+    "components/agent/config/SpendLimitRow.tsx",
+    "components/agent/config/TradingRow.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7H",
+   "name": "AgentAutomations",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/automations/AutomationsPage.tsx",
+    "components/agent/automations/AutomationList.tsx",
+    "components/agent/automations/LimitWarnings.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCS",
+   "name": "AgentEngines",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/config/EngineChats.tsx",
+    "components/agent/config/EngineKeys.tsx",
+    "components/agent/config/EnginesPanel.tsx",
+    "components/agent/config/EngineRetestRow.tsx",
+    "components/agent/config/BackupModelRow.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCT",
+   "name": "AgentSettingsMore",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/config/ChatAppsGroup.tsx",
+    "components/agent/config/DirectFetchSwitch.tsx",
+    "components/agent/config/McpConnectorCard.tsx",
+    "components/agent/config/McpPanel.tsx",
+    "components/agent/config/VoicePanel.tsx",
+    "components/agent/config/WebSearchPanel.tsx",
+    "components/agent/transfer/MoveAgentSection.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCU",
+   "name": "AgentAutomationsMore",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/automations/AutomationsCalendar.tsx",
+    "components/agent/automations/AutomationsPage.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCV",
+   "name": "AgentConnectorPage",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/config/McpConnectorPage.tsx",
+    "components/agent/config/McpOverview.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDM",
+   "name": "AgentModelMenu",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/ModelPicker.tsx",
+    "lib/agent/typedModel.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDN",
+   "name": "AgentViewCard",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "components/agent/mcpApps/McpAppCard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDL",
+   "name": "AlertsPanel",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/alerts/AlertsIndex.tsx",
+    "pages/alerts/WebhookChannelSetup.tsx",
+    "pages/telegram/TelegramIndex.tsx",
+    "pages/telegram/TelegramConfig.tsx",
+    "pages/telegram/TelegramUsers.tsx",
+    "pages/telegram/TelegramAnalytics.tsx",
+    "pages/whatsapp/WhatsAppIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tablet and phone panel."
+  },
+  {
+   "id": "Cc9V",
+   "name": "AlertsPageBand",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/alerts/AlertsIndex.tsx",
+    "pages/alerts/WebhookChannelSetup.tsx",
+    "pages/telegram/TelegramIndex.tsx",
+    "pages/telegram/TelegramConfig.tsx",
+    "pages/telegram/TelegramUsers.tsx",
+    "pages/telegram/TelegramAnalytics.tsx",
+    "pages/whatsapp/WhatsAppIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9W",
+   "name": "AlertChannelCell",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/alerts/AlertsIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9X",
+   "name": "AlertRoutingGrid",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/alerts/AlertsIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcA0",
+   "name": "AlertsStepList",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/alerts/WebhookChannelSetup.tsx",
+    "pages/telegram/TelegramConfig.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcA2",
+   "name": "TelegramCommandBars",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/telegram/TelegramAnalytics.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcA6",
+   "name": "TelegramUserTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/telegram/TelegramUsers.tsx",
+    "pages/telegram/TelegramAnalytics.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaD3",
+   "name": "BooksATable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-books-a-small",
+   "app_files": [
+    "pages/Positions.tsx",
+    "pages/Holdings.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tablet table."
+  },
+  {
+   "id": "CaD4",
+   "name": "BooksPhoneRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-books-a-small",
+   "app_files": [
+    "pages/Positions.tsx",
+    "pages/Holdings.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone row."
+  },
+  {
+   "id": "Ca6F",
+   "name": "BooksBFilters",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-books-b-small",
+   "app_files": [
+    "pages/OrderBook.tsx",
+    "pages/TradeBook.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6I",
+   "name": "BooksBTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-books-b-small",
+   "app_files": [
+    "pages/OrderBook.tsx",
+    "pages/TradeBook.tsx",
+    "pages/ActionCenter.tsx",
+    "components/trading/GttTab.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6N",
+   "name": "BooksBSummary",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-books-b-small",
+   "app_files": [
+    "pages/OrderBook.tsx",
+    "pages/TradeBook.tsx",
+    "pages/ActionCenter.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcC6",
+   "name": "BooksBSheet",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-books-b-small",
+   "app_files": [
+    "pages/OrderBook.tsx",
+    "pages/TradeBook.tsx",
+    "components/trading/GttTab.tsx",
+    "pages/Positions.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Build on the app's Dialog (follow-up results)."
+  },
+  {
+   "id": "Cc9D",
+   "name": "PlatformsNotice",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms",
+   "app_files": [
+    "pages/TradingView.tsx",
+    "pages/GoCharting.tsx",
+    "pages/chartink/ChartinkIndex.tsx",
+    "pages/chartink/ViewChartinkStrategy.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9E",
+   "name": "CodeField",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms",
+   "app_files": [
+    "pages/TradingView.tsx",
+    "pages/GoCharting.tsx",
+    "pages/chartink/ViewChartinkStrategy.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9F",
+   "name": "CopyChip",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms",
+   "app_files": [
+    "pages/chartink/ChartinkIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9H",
+   "name": "PlatformTile",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms",
+   "app_files": [
+    "pages/Platforms.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9J",
+   "name": "SymbolResults",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms",
+   "app_files": [
+    "components/ui/command.tsx",
+    "pages/TradingView.tsx",
+    "pages/GoCharting.tsx",
+    "pages/chartink/ConfigureChartinkSymbols.tsx"
+   ],
+   "app_files_text": null,
+   "note": "The command variant is the ui/command.tsx popover."
+  },
+  {
+   "id": "CbD7",
+   "name": "PlatformsPanel",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/TradingView.tsx",
+    "pages/GoCharting.tsx",
+    "pages/chartink/ChartinkIndex.tsx",
+    "pages/chartink/NewChartinkStrategy.tsx",
+    "pages/chartink/ViewChartinkStrategy.tsx",
+    "pages/chartink/ConfigureChartinkSymbols.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tablet and phone panel."
+  },
+  {
+   "id": "CbD8",
+   "name": "MappingRows",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/chartink/ViewChartinkStrategy.tsx",
+    "pages/chartink/ConfigureChartinkSymbols.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9C",
+   "name": "PlatformsPageBand",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/Platforms.tsx",
+    "pages/TradingView.tsx",
+    "pages/GoCharting.tsx",
+    "pages/chartink/ChartinkIndex.tsx",
+    "pages/chartink/NewChartinkStrategy.tsx",
+    "pages/chartink/ViewChartinkStrategy.tsx",
+    "pages/chartink/ConfigureChartinkSymbols.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9K",
+   "name": "WebhookBuilder",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/TradingView.tsx",
+    "pages/GoCharting.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9N",
+   "name": "StrategyTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/chartink/ChartinkIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9O",
+   "name": "KeywordReference",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/chartink/ChartinkIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9Y",
+   "name": "DataGrid",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/Historify.tsx",
+    "pages/Search.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7W",
+   "name": "FlowWorkflowRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "pages/flow/FlowIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7X",
+   "name": "FlowWebhookDialog",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "pages/flow/FlowIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc81",
+   "name": "FlowNode",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "components/flow/nodes/BaseNode.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Every node file in components/flow/nodes renders through BaseNode."
+  },
+  {
+   "id": "Cc83",
+   "name": "FlowPalette",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "components/flow/panels/NodePalette.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc85",
+   "name": "FlowCanvas",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "pages/flow/FlowEditor.tsx",
+    "components/flow/edges/InsertableEdge.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc88",
+   "name": "FlowInspector",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "components/flow/panels/ConfigPanel.tsx",
+    "components/flow/panels/OrderFields.tsx",
+    "components/flow/panels/TemplatableField.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8B",
+   "name": "FlowLogDock",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "components/flow/panels/ExecutionLogPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcC9",
+   "name": "FlowSheet",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "pages/flow/FlowIndex.tsx",
+    "pages/flow/FlowEditor.tsx",
+    "pages/Historify.tsx",
+    "pages/HistorifyCharts.tsx",
+    "pages/Token.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Build on the app's Dialog and Sheet (follow-up results)."
+  },
+  {
+   "id": "CcCA",
+   "name": "FlowTouchMenu",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "pages/flow/FlowIndex.tsx",
+    "pages/flow/FlowEditor.tsx",
+    "components/ui/dropdown-menu.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBT",
+   "name": "MetricLineChart",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs",
+   "app_files": [
+    "pages/HealthMonitor.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB1",
+   "name": "HubTile",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs",
+   "app_files": [
+    "pages/LogsIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDA",
+   "name": "LogListRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Logs.tsx",
+    "pages/Analyzer.tsx",
+    "pages/monitoring/SecurityDashboard.tsx",
+    "pages/monitoring/TrafficDashboard.tsx",
+    "pages/monitoring/LatencyDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone row."
+  },
+  {
+   "id": "CaDB",
+   "name": "LogsPanel",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Logs.tsx",
+    "pages/Analyzer.tsx",
+    "pages/monitoring/SecurityDashboard.tsx",
+    "pages/monitoring/TrafficDashboard.tsx",
+    "pages/monitoring/LatencyDashboard.tsx",
+    "pages/HealthMonitor.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone panel."
+  },
+  {
+   "id": "CaDC",
+   "name": "LogsSheet",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "components/ui/sheet.tsx",
+    "pages/Logs.tsx",
+    "pages/Analyzer.tsx",
+    "pages/monitoring/LatencyDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone bottom sheet."
+  },
+  {
+   "id": "CaDD",
+   "name": "LogsTabStrip",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/monitoring/SecurityDashboard.tsx",
+    "pages/monitoring/TrafficDashboard.tsx",
+    "pages/monitoring/LatencyDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAW",
+   "name": "LogsPageBand",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Logs.tsx",
+    "pages/Analyzer.tsx",
+    "pages/monitoring/SecurityDashboard.tsx",
+    "pages/monitoring/TrafficDashboard.tsx",
+    "pages/monitoring/LatencyDashboard.tsx",
+    "pages/HealthMonitor.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAX",
+   "name": "DateField",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Logs.tsx",
+    "pages/Analyzer.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAY",
+   "name": "LogsFilterBand",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Logs.tsx",
+    "pages/Analyzer.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAZ",
+   "name": "LogTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Logs.tsx",
+    "pages/Analyzer.tsx",
+    "pages/monitoring/SecurityDashboard.tsx",
+    "pages/monitoring/TrafficDashboard.tsx",
+    "pages/monitoring/LatencyDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB0",
+   "name": "JsonPair",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Logs.tsx",
+    "pages/Analyzer.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB6",
+   "name": "LogsStatStrip",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Analyzer.tsx",
+    "pages/monitoring/SecurityDashboard.tsx",
+    "pages/monitoring/TrafficDashboard.tsx",
+    "pages/monitoring/LatencyDashboard.tsx",
+    "pages/HealthMonitor.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB9",
+   "name": "InfoDialog",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "components/ui/dialog.tsx",
+    "pages/Analyzer.tsx",
+    "pages/monitoring/LatencyDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7K",
+   "name": "ToolTile",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/Tools.tsx",
+    "lib/tools.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7M",
+   "name": "OptionChainTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/OptionChain.tsx",
+    "components/option-chain/ColumnConfigDropdown.tsx",
+    "components/option-chain/ColumnReorderPanel.tsx",
+    "components/option-chain/BarSettingsDropdown.tsx",
+    "components/option-chain/ViewModeToggle.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaD5",
+   "name": "ToolFigureScroll",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/OptionChain.tsx",
+    "pages/OITracker.tsx",
+    "pages/OIRange.tsx",
+    "pages/MaxPain.tsx",
+    "pages/GammaDensity.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc82",
+   "name": "ToolPlot",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/OITracker.tsx",
+    "pages/OIRange.tsx",
+    "pages/MaxPain.tsx",
+    "pages/IVChart.tsx",
+    "pages/GammaDensity.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc86",
+   "name": "ToolControlBand",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/StraddleChart.tsx",
+    "pages/GEXDashboard.tsx",
+    "pages/StrikeProfile.tsx",
+    "pages/IVSmile.tsx",
+    "pages/OIProfile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCN",
+   "name": "IvSmilePlot",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/IVSmile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCP",
+   "name": "OiProfileFigure",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/OIProfile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaD6",
+   "name": "ToolSheet",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "components/ui/sheet.tsx",
+    "pages/StrikeProfile.tsx",
+    "pages/StraddleChart.tsx",
+    "pages/Arbitrage.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone bottom sheet."
+  },
+  {
+   "id": "CbCB",
+   "name": "StrikeProfilePane",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/StrikeProfile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8J",
+   "name": "ToolAutoToggle",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/StrikeProfile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8K",
+   "name": "SeriesLegendItem",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/StraddleChart.tsx",
+    "pages/CustomStraddle.tsx",
+    "pages/GEXDashboard.tsx",
+    "pages/IVSmile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8M",
+   "name": "ToolTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/GEXDashboard.tsx",
+    "pages/IVSmile.tsx",
+    "pages/Arbitrage.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8Q",
+   "name": "StraddlePlot",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/StraddleChart.tsx",
+    "pages/CustomStraddle.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc96",
+   "name": "ToolStatStrip",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/GEXDashboard.tsx",
+    "pages/IVSmile.tsx",
+    "pages/OIProfile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc97",
+   "name": "GexBars",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/GEXDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDU",
+   "name": "BacktestReportTabs",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-portfolio-tools",
+   "app_files": [
+    "pages/PortfolioBacktesterResults.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8N",
+   "name": "PortfolioToolHeader",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-portfolio-tools",
+   "app_files": [
+    "pages/PortfolioBacktester.tsx",
+    "pages/PortfolioBacktesterResults.tsx",
+    "pages/SipBacktester.tsx",
+    "pages/SipBacktesterResults.tsx",
+    "pages/PortfolioAnalyzer.tsx",
+    "pages/SectorRotation.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8X",
+   "name": "ResultChart",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-portfolio-tools",
+   "app_files": [
+    "components/portfolio/PortfolioLineChart.tsx",
+    "components/portfolio/EoyChart.tsx",
+    "pages/SipBacktesterResults.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc93",
+   "name": "HeadlineStrip",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-portfolio-tools",
+   "app_files": [
+    "pages/PortfolioBacktesterResults.tsx",
+    "pages/SipBacktesterResults.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8O",
+   "name": "PortfolioCostsPanel",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-portfolio-tools-small",
+   "app_files": [
+    "components/portfolio/ChargeControls.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8Y",
+   "name": "ReturnsHeatmap",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-portfolio-tools-small",
+   "app_files": [
+    "components/portfolio/MonthlyReturnsHeatmap.tsx",
+    "components/portfolio/WeeklyReturnsHeatmap.tsx",
+    "pages/SipBacktesterResults.tsx",
+    "pages/PortfolioAnalyzer.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca59",
+   "name": "PublicHeader",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-public-site-small",
+   "app_files": [
+    "pages/Home.tsx",
+    "pages/Faq.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6Q",
+   "name": "PublicMenuSheet",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-public-site-small",
+   "app_files": [
+    "pages/Home.tsx",
+    "pages/Faq.tsx",
+    "components/ui/sheet.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7R",
+   "name": "PyStatusPill",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/PythonStrategyIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Retired: no board places it. Build StatusPill CaV instead."
+  },
+  {
+   "id": "Ca7T",
+   "name": "PyRunAllDayRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/RunAllDaySwitch.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7U",
+   "name": "PyDayChips",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/SchedulePythonStrategy.tsx",
+    "pages/python-strategy/NewPythonStrategy.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBD",
+   "name": "SandboxSectionNav",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/Sandbox.tsx",
+    "pages/SandboxPnL.tsx",
+    "pages/SandboxCommissions.tsx",
+    "pages/SandboxCalculator.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Replaces the header link buttons; same links."
+  },
+  {
+   "id": "CaBG",
+   "name": "SandboxPageBand",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/Sandbox.tsx",
+    "pages/SandboxPnL.tsx",
+    "pages/SandboxCommissions.tsx",
+    "pages/SandboxCalculator.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBI",
+   "name": "SandboxSettingRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/Sandbox.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBV",
+   "name": "SandboxChargesPlan",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/SandboxCommissions.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBW",
+   "name": "SandboxChargesReport",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/SandboxCommissions.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaC2",
+   "name": "SandboxCalcCard",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/SandboxCalculator.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDI",
+   "name": "SandboxPanel",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/Sandbox.tsx",
+    "pages/SandboxPnL.tsx",
+    "pages/SandboxCommissions.tsx",
+    "pages/SandboxCalculator.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tablet and phone panel."
+  },
+  {
+   "id": "CaDJ",
+   "name": "SandboxTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/SandboxPnL.tsx",
+    "pages/SandboxCommissions.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDK",
+   "name": "SandboxListRow",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/SandboxPnL.tsx",
+    "pages/SandboxCommissions.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca71",
+   "name": "ScalpRangeBar",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-scalping",
+   "app_files": [
+    "pages/Scalping.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca74",
+   "name": "ScalpOrderButton",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-scalping",
+   "app_files": [
+    "pages/Scalping.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca73",
+   "name": "LegQuote",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-scalping-small",
+   "app_files": [
+    "pages/Scalping.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca75",
+   "name": "ScalpChartPane",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-scalping-small",
+   "app_files": [
+    "components/scalping/ScalpChart.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca77",
+   "name": "ScalpBooks",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-scalping-small",
+   "app_files": [
+    "pages/Scalping.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca79",
+   "name": "ScalpSetSLDialog",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-scalping-small",
+   "app_files": [
+    "components/scalping/SetSLDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5G",
+   "name": "QuickLinkList",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sign-in",
+   "app_files": [
+    "pages/ServerError.tsx",
+    "pages/NotFound.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5S",
+   "name": "BrokerCard",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/BrokerSelect.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDV",
+   "name": "WarningDialog",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "components/auth/BrokerSwitchConfirm.tsx",
+    "pages/BrokerConfig.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8P",
+   "name": "SbPayoffPlot",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "components/strategy-builder/PayoffChart.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8S",
+   "name": "SbSymbolBand",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "components/strategy-builder/SymbolHeader.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8U",
+   "name": "SbLibrary",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "components/strategy-builder/TemplateGrid.tsx",
+    "components/strategy-builder/ManualLegBuilder.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8V",
+   "name": "SbPositions",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "components/strategy-builder/PositionsPanel.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8Z",
+   "name": "SbSeriesTab",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "components/strategy-builder/StrategyChartTab.tsx",
+    "components/strategy-builder/StrategyChartShell.tsx",
+    "components/strategy-builder/MultiStrikeOITab.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc92",
+   "name": "SbAnalysis",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "pages/StrategyBuilder.tsx",
+    "components/strategy-builder/GreeksTab.tsx",
+    "components/strategy-builder/PnLTab.tsx",
+    "components/strategy-builder/Simulators.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc94",
+   "name": "SbDialog",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "components/strategy-builder/TemplateDialog.tsx",
+    "components/strategy-builder/EditLegDialog.tsx",
+    "components/strategy-builder/SaveStrategyDialog.tsx",
+    "components/trading/ExecuteBasketDialog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDP",
+   "name": "StratPanel",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-module-small",
+   "app_files": [
+    "pages/strategy/List.tsx",
+    "pages/strategy/Wizard.tsx",
+    "pages/strategy/Detail.tsx",
+    "pages/strategy/Edit.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDQ",
+   "name": "StratTable",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "pages-strategy-module-small",
+   "app_files": [
+    "pages/strategy/List.tsx",
+    "pages/strategy/Detail.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca2O",
+   "name": "AccentTile",
+   "other_names": [],
+   "kind": "family-component",
+   "lane": "theme-tab",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDG",
+   "name": "SearchResultsTouch",
+   "other_names": [],
+   "kind": "page",
+   "lane": "libfix-gaps",
+   "app_files": [
+    "pages/Search.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Touch body of /search."
+  },
+  {
+   "id": "CcAI",
+   "name": "PageProfile",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Profile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB4",
+   "name": "PageApiKey",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/ApiKey.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB7",
+   "name": "PageDevices",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/ConnectedDevices.tsx",
+    "components/devices/SignInOff.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcBA",
+   "name": "PageLeverage",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-account-small",
+   "app_files": [
+    "pages/Leverage.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBL",
+   "name": "PageAdmin",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/AdminIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBO",
+   "name": "PageFreezeQty",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/FreezeQty.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBQ",
+   "name": "PageHolidays",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/Holidays.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBS",
+   "name": "PageMarketTimings",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/MarketTimings.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBX",
+   "name": "PageDiagnostics",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/Diagnostics.tsx",
+    "pages/admin/webServerSummary.ts"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaC1",
+   "name": "PageRemoteMcp",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/RemoteMcp.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaC4",
+   "name": "PageDeviceSignIn",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-admin-small",
+   "app_files": [
+    "pages/admin/DeviceSignIn.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7B",
+   "name": "PageAgent",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "pages/agent/AgentIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7G",
+   "name": "PageAgentConfig",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "pages/agent/AgentConfig.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7I",
+   "name": "PageAgentAutomations",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-agent-small",
+   "app_files": [
+    "pages/agent/AgentAutomations.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9Z",
+   "name": "PageAlerts",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/alerts/AlertsIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcA1",
+   "name": "PageWebhookChannel",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/alerts/WebhookChannelSetup.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcA4",
+   "name": "PageTelegram",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/telegram/TelegramIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcA5",
+   "name": "PageTelegramConfig",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/telegram/TelegramConfig.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcA7",
+   "name": "PageTelegramUsers",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/telegram/TelegramUsers.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcA8",
+   "name": "PageTelegramAnalytics",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/telegram/TelegramAnalytics.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAA",
+   "name": "PageWhatsApp",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-alerts-small",
+   "app_files": [
+    "pages/whatsapp/WhatsAppIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6B",
+   "name": "PagePositions",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-books-a-small",
+   "app_files": [
+    "pages/Positions.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6D",
+   "name": "PageHoldings",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-books-a-small",
+   "app_files": [
+    "pages/Holdings.tsx"
+   ],
+   "app_files_text": null,
+   "note": "The HoldingsRoute guard in App.tsx stays."
+  },
+  {
+   "id": "Ca6E",
+   "name": "PageDashboard",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-books-a-small",
+   "app_files": [
+    "pages/Dashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6H",
+   "name": "PagePnlTracker",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-books-a-small",
+   "app_files": [
+    "pages/PnLTracker.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca6O",
+   "name": "PageOrderBook",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-books-b-small",
+   "app_files": [
+    "pages/OrderBook.tsx",
+    "components/trading/GttTab.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7N",
+   "name": "PageTradeBook",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-books-b-small",
+   "app_files": [
+    "pages/TradeBook.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7O",
+   "name": "PageActionCenter",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-books-b-small",
+   "app_files": [
+    "pages/ActionCenter.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9I",
+   "name": "PagePlatforms",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/Platforms.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9L",
+   "name": "PageTradingView",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/TradingView.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9M",
+   "name": "PageGoCharting",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/GoCharting.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9P",
+   "name": "PageChartinkIndex",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/chartink/ChartinkIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9Q",
+   "name": "PageChartinkNew",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/chartink/NewChartinkStrategy.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9R",
+   "name": "PageChartinkView",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/chartink/ViewChartinkStrategy.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9S",
+   "name": "PageChartinkConfigure",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-chartink-platforms-small",
+   "app_files": [
+    "pages/chartink/ConfigureChartinkSymbols.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaD9",
+   "name": "HistorifyTouch",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/Historify.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Touch body of /historify."
+  },
+  {
+   "id": "CaDE",
+   "name": "HistorifyChartsTouch",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/HistorifyCharts.tsx",
+    "components/historify/HistorifyChartPane.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Touch body of /historify/charts."
+  },
+  {
+   "id": "CaDF",
+   "name": "SymbolSearchTouch",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/Token.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Touch body of the Symbol Search form (/search/token)."
+  },
+  {
+   "id": "CaDH",
+   "name": "MasterContractTouch",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/MasterContract.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Touch body of /master-contract."
+  },
+  {
+   "id": "CcA3",
+   "name": "PageHistorify",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/Historify.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAG",
+   "name": "PageHistorifyCharts",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/HistorifyCharts.tsx",
+    "components/historify/HistorifyChartPane.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAQ",
+   "name": "PageSymbolSearch",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/Token.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAT",
+   "name": "PageSearchResults",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/Search.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcAU",
+   "name": "PageMasterContract",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-data-small",
+   "app_files": [
+    "pages/MasterContract.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCK",
+   "name": "PageChartTest",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-developer-small",
+   "app_files": [
+    "pages/ChartTest.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCM",
+   "name": "PageWebsocketOrder",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-developer-small",
+   "app_files": [
+    "pages/WebSocketOrder.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCO",
+   "name": "PageWebsocketTest",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-developer-small",
+   "app_files": [
+    "pages/WebSocketTest.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCQ",
+   "name": "PagePlayground",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-developer-small",
+   "app_files": [
+    "pages/Playground.tsx",
+    "components/playground/WebSocketTesterPanel.tsx",
+    "components/playground/ConnectionPanel.tsx",
+    "components/playground/MessageComposer.tsx",
+    "components/playground/MessageLog.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7Z",
+   "name": "PageFlowIndex",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "pages/flow/FlowIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8H",
+   "name": "PageFlowEditor",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "pages/flow/FlowEditor.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8I",
+   "name": "PageFlowShortcuts",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-flow-small",
+   "app_files": [
+    "pages/flow/FlowKeyboardShortcuts.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBE",
+   "name": "PageSecurity",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/monitoring/SecurityDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBN",
+   "name": "PageTraffic",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/monitoring/TrafficDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBR",
+   "name": "PageLatency",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/monitoring/LatencyDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBU",
+   "name": "PageHealth",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/HealthMonitor.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB2",
+   "name": "PageLogsIndex",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/LogsIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB3",
+   "name": "PageLiveLogs",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Logs.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcB8",
+   "name": "PageSandboxLogs",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-logs-small",
+   "app_files": [
+    "pages/Analyzer.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7L",
+   "name": "PageTools",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/Tools.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7P",
+   "name": "PageOptionChain",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/OptionChain.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc87",
+   "name": "PageOITracker",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/OITracker.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc89",
+   "name": "PageOIRange",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/OIRange.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8A",
+   "name": "PageMaxPain",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/MaxPain.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8C",
+   "name": "PageOptionGreeks",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/IVChart.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8F",
+   "name": "PageGammaDensity",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-a-small",
+   "app_files": [
+    "pages/GammaDensity.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CbCC",
+   "name": "PageStrikeProfile",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/StrikeProfile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CbCE",
+   "name": "PageIvSmile",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/IVSmile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CbCF",
+   "name": "PageOiProfile",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/OIProfile.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CbCH",
+   "name": "PageArbitrage",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/Arbitrage.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8T",
+   "name": "PageStraddleChart",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/StraddleChart.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8W",
+   "name": "PageStraddlePnl",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/CustomStraddle.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc91",
+   "name": "PageVolSurface",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/VolSurface.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc98",
+   "name": "PageGexDashboard",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-options-b-small",
+   "app_files": [
+    "pages/GEXDashboard.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCR",
+   "name": "PageSectorRotation",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-portfolio-tools-small",
+   "app_files": [
+    "pages/SectorRotation.tsx",
+    "components/sector-rotation/InstrumentSearch.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CbCD",
+   "name": "PageSipBacktesterResults",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-portfolio-tools-small",
+   "app_files": [
+    "pages/SipBacktesterResults.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CbCG",
+   "name": "PagePortfolioAnalyzer",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-portfolio-tools-small",
+   "app_files": [
+    "pages/PortfolioAnalyzer.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8R",
+   "name": "PagePortfolioBacktester",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-portfolio-tools-small",
+   "app_files": [
+    "pages/PortfolioBacktester.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc90",
+   "name": "PagePortfolioBacktesterResults",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-portfolio-tools-small",
+   "app_files": [
+    "pages/PortfolioBacktesterResults.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc99",
+   "name": "PageSipBacktester",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-portfolio-tools-small",
+   "app_files": [
+    "pages/SipBacktester.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5E",
+   "name": "PageHome",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-public-site-small",
+   "app_files": [
+    "pages/Home.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5K",
+   "name": "PageFaq",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-public-site-small",
+   "app_files": [
+    "pages/Faq.tsx",
+    "components/ui/accordion.tsx"
+   ],
+   "app_files_text": null,
+   "note": "The questions are ui/accordion.tsx items."
+  },
+  {
+   "id": "Ca5T",
+   "name": "PageDownload",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-public-site-small",
+   "app_files": [
+    "pages/Download.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7Y",
+   "name": "PagePythonStrategies",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/PythonStrategyIndex.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc80",
+   "name": "PagePythonNew",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/NewPythonStrategy.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc84",
+   "name": "PagePythonEdit",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/EditPythonStrategy.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8D",
+   "name": "PagePythonLogs",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/PythonStrategyLogs.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8E",
+   "name": "PagePythonSchedule",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/SchedulePythonStrategy.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc8G",
+   "name": "PagePythonGuide",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-python-small",
+   "app_files": [
+    "pages/python-strategy/PythonStrategyGuide.tsx",
+    "components/ui/accordion.tsx"
+   ],
+   "app_files_text": null,
+   "note": "The FAQ is ui/accordion.tsx items."
+  },
+  {
+   "id": "CaBM",
+   "name": "PageSandboxConfig",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/Sandbox.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBP",
+   "name": "PageSandboxPnl",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/SandboxPnL.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaBY",
+   "name": "PageSandboxCharges",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/SandboxCommissions.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaC3",
+   "name": "PageSandboxCalculator",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sandbox-small",
+   "app_files": [
+    "pages/SandboxCalculator.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca7C",
+   "name": "PageScalping",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-scalping-small",
+   "app_files": [
+    "pages/Scalping.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CcC7",
+   "name": "ScalpTablet",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-scalping-small",
+   "app_files": [
+    "pages/Scalping.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tablet body of /scalping."
+  },
+  {
+   "id": "CcC8",
+   "name": "ScalpPhone",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-scalping-small",
+   "app_files": [
+    "pages/Scalping.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Phone body of /scalping."
+  },
+  {
+   "id": "Ca5I",
+   "name": "PageLogin",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/Login.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5J",
+   "name": "PageSetup",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/Setup.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5M",
+   "name": "PageResetPassword",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/ResetPassword.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5P",
+   "name": "PageDeviceApprove",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/DeviceApprove.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5U",
+   "name": "PageBrokerSelect",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/BrokerSelect.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5V",
+   "name": "PageBrokerConfig",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/BrokerConfig.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5W",
+   "name": "PageBrokerTOTP",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/BrokerTOTP.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5X",
+   "name": "PageSamcoAuth",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/SamcoAuth.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5Y",
+   "name": "PageServerError",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/ServerError.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca5Z",
+   "name": "PageNotFound",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/NotFound.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Ca60",
+   "name": "PageRateLimited",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-sign-in-small",
+   "app_files": [
+    "pages/RateLimited.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc95",
+   "name": "PageStrategyBuilder",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "pages/StrategyBuilder.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "Cc9A",
+   "name": "PageStrategyPortfolio",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-strategy-builder-small",
+   "app_files": [
+    "pages/StrategyPortfolio.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCI",
+   "name": "PageStrategyList",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-strategy-module-small",
+   "app_files": [
+    "pages/strategy/List.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCJ",
+   "name": "PageStrategyWizard",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-strategy-module-small",
+   "app_files": [
+    "pages/strategy/Wizard.tsx",
+    "pages/strategy/Edit.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaCL",
+   "name": "PageStrategyDetail",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-strategy-module-small",
+   "app_files": [
+    "pages/strategy/Detail.tsx"
+   ],
+   "app_files_text": null,
+   "note": ""
+  },
+  {
+   "id": "CaDR",
+   "name": "StrategyListSmall",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-strategy-module-small",
+   "app_files": [
+    "pages/strategy/List.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tablet and phone body of /strategy."
+  },
+  {
+   "id": "CaDS",
+   "name": "StrategyWizardSmall",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-strategy-module-small",
+   "app_files": [
+    "pages/strategy/Wizard.tsx",
+    "pages/strategy/Edit.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tablet and phone body of the wizard."
+  },
+  {
+   "id": "CaDT",
+   "name": "StrategyDetailSmall",
+   "other_names": [],
+   "kind": "page",
+   "lane": "pages-strategy-module-small",
+   "app_files": [
+    "pages/strategy/Detail.tsx"
+   ],
+   "app_files_text": null,
+   "note": "Tablet and phone body of /strategy/:strategyId."
+  },
+  {
+   "id": "Ca4V",
+   "name": "TradingDesktop",
+   "other_names": [],
+   "kind": "page",
+   "lane": "screen-crypto",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": "/trading at 1440, Indian and crypto."
+  },
+  {
+   "id": "Ca54",
+   "name": "TradingPhone",
+   "other_names": [],
+   "kind": "page",
+   "lane": "screen-crypto",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": "/trading on phone."
+  },
+  {
+   "id": "Ca4U",
+   "name": "TradingDesktopWide",
+   "other_names": [],
+   "kind": "page",
+   "lane": "screen-desktop-1920",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": "/trading at 1920."
+  },
+  {
+   "id": "Ca4Y",
+   "name": "TradingTablet",
+   "other_names": [],
+   "kind": "page",
+   "lane": "screen-tablet",
+   "app_files": [
+    "pages/Trading.tsx"
+   ],
+   "app_files_text": null,
+   "note": "/trading on tablet."
+  },
+  {
+   "id": "Ca6G",
+   "name": "ChartCanvasSheetLines",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-canvas-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6J",
+   "name": "ChartCanvasSheetLevels",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-canvas-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6K",
+   "name": "ChartCanvasSheetOverlays",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-canvas-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6L",
+   "name": "ChartCanvasSheetDrawings",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-canvas-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6M",
+   "name": "ChartCanvasSheetProfiles",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-canvas-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca40",
+   "name": "ChartPaneSheetPane",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-pane",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca45",
+   "name": "ChartPaneSheetGrid",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-pane",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4A",
+   "name": "ChartPaneSheetMenus",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-pane",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4F",
+   "name": "ChartPaneSheetConfirm",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "chart-pane",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca1Q",
+   "name": "ControlsButtonsSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "controls",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca1S",
+   "name": "ControlsInputsSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "controls",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca1T",
+   "name": "ControlsSelectionSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "controls",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca3E",
+   "name": "DataTablesSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "data",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca41",
+   "name": "DataDisplaySheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "data",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca1P",
+   "name": "LabelsSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "feedback",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca1R",
+   "name": "FeedbackSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "feedback",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4",
+   "name": "ModeVignette",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-a",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca7",
+   "name": "PrincipleFigure",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-a",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaA",
+   "name": "PrinciplesSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-a",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaD",
+   "name": "ModeIdentitySheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-a",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca19",
+   "name": "ColourSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca1A",
+   "name": "TypeSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca1B",
+   "name": "SpaceSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca1C",
+   "name": "FrameSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca5",
+   "name": "SpecColourSurfaces",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca9",
+   "name": "SpecColourLinesText",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaC",
+   "name": "SpecColourAccent",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaE",
+   "name": "SpecColourMoney",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaG",
+   "name": "SpecColourRules",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaJ",
+   "name": "SpecTypeVoices",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaK",
+   "name": "SpecTypeScale",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaL",
+   "name": "SpecTypeRoles",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaM",
+   "name": "SpecTypeNumbers",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaN",
+   "name": "SpecSpaceScaleRadius",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaO",
+   "name": "SpecSpaceDensity",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaP",
+   "name": "SpecSpaceDetails",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaQ",
+   "name": "SpecSpaceIcons",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaR",
+   "name": "SpecFrameBreakpoints",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "foundations-b",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaF",
+   "name": "IconsEngineSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "icons",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaH",
+   "name": "IconsToolSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "icons",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaI",
+   "name": "IconsAppSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "icons",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca3",
+   "name": "ImagerySheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "imagery",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6T",
+   "name": "LibraryFixesSheetB",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "libfix-chart",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6V",
+   "name": "TerminalChromeLegendsGridsSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "libfix-chart",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaDX",
+   "name": "ControlsFixesSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "libfix-controls",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca37",
+   "name": "DockSheetBooks",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "libfix-orders",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca3H",
+   "name": "ThemeTabSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "libfix-shell",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca2",
+   "name": "Board",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "library-fixes",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6S",
+   "name": "LibraryFixesSheetA",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "library-fixes",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaD0",
+   "name": "NavStyleBodyDashboard",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "nav-style",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaD1",
+   "name": "NavStyleBodyOrderBook",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "nav-style",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaD2",
+   "name": "NavStyleBodyOptionChain",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "nav-style",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Cc8L",
+   "name": "BoardNote",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "pages-options-b-small",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "CaDW",
+   "name": "SignInToastSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "pages-sign-in",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca55",
+   "name": "PhoneStatusBar",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "screen-phone",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": "Device status bar on phone boards."
+  },
+  {
+   "id": "Ca3T",
+   "name": "ShellSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "shell",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca49",
+   "name": "NavMapSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "shell",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4D",
+   "name": "LayoutFrameSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "shell",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4G",
+   "name": "PageTemplatesSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "shell",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca46",
+   "name": "TerminalChromeToolbarSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-chrome",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca47",
+   "name": "TerminalChromeMenusSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-chrome",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4C",
+   "name": "TerminalChromeRailsSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-chrome",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6U",
+   "name": "TerminalChromeBarsMenusSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-chrome-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca6W",
+   "name": "OrderTicketByMarketSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-chrome-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca76",
+   "name": "OrderTicketGlobalSheet",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-chrome-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4M",
+   "name": "TerminalDialogsSheetOrder",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4N",
+   "name": "TerminalDialogsSheetPhone",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4O",
+   "name": "TerminalDialogsSheetSearch",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4Q",
+   "name": "TerminalDialogsSheetSettings",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4S",
+   "name": "TerminalDialogsSheetWorkspaces",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Cb4T",
+   "name": "TerminalDialogsSheetTemplates",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca61",
+   "name": "TerminalDialogsSheetAlertsDataText",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca62",
+   "name": "TerminalDialogsSheetStudies",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca64",
+   "name": "TerminalDialogsSheetChartTabs",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca65",
+   "name": "TerminalDialogsSheetPriceTypes",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca67",
+   "name": "TerminalDialogsSheetBoxGoTo",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca68",
+   "name": "TerminalDialogsSheetZoneGtt",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dialogs-2",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca3B",
+   "name": "DockSheetStates",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dock",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca3C",
+   "name": "DockSheetWide",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-dock",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4H",
+   "name": "TerminalPanelsSheetWatchlist",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-panels",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4P",
+   "name": "TerminalPanelsSheetInspectors",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-panels",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  },
+  {
+   "id": "Ca4R",
+   "name": "TerminalPanelsSheetScripts",
+   "other_names": [],
+   "kind": "board-furniture",
+   "lane": "terminal-panels",
+   "app_files": [],
+   "app_files_text": "Paper only",
+   "note": ""
+  }
+ ],
+ "ui_coverage": [
+  {
+   "file": "components/ui/accordion.tsx",
+   "paper_components": [
+    "Ca5K PageFaq",
+    "Cc8G PagePythonGuide"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/alert-dialog.tsx",
+   "paper_components": [
+    "Ca15 Dialog"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/alert.tsx",
+   "paper_components": [
+    "Ca14 InlineAlert"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/avatar.tsx",
+   "paper_components": [
+    "CaY Avatar"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/badge.tsx",
+   "paper_components": [
+    "CaT Tag",
+    "CaV StatusPill",
+    "CaW CountPill"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/button.test.tsx",
+   "paper_components": [],
+   "note": "Test file. Keep it passing; it pins the button roles and variants."
+  },
+  {
+   "file": "components/ui/button.tsx",
+   "paper_components": [
+    "CaS Button",
+    "Ca1D IconButton"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/card.tsx",
+   "paper_components": [
+    "Ca26 Stat",
+    "Ca30 StatStrip",
+    "Ca29 SectionPanel"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/checkbox.tsx",
+   "paper_components": [
+    "Ca1L Checkbox"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/code-boxes.test.tsx",
+   "paper_components": [],
+   "note": "Test file. Keep it passing."
+  },
+  {
+   "file": "components/ui/code-boxes.tsx",
+   "paper_components": [
+    "Ca5F CodeEntry"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/collapsible.tsx",
+   "paper_components": [],
+   "note": "No visuals of its own (open and close only). Its triggers and panels take the token styles of the part they sit in: Logs, ActionCenter, admin DeviceSignIn, NewPythonStrategy, SecurityDashboard, MarketDepthPanel, agent Message and CompactionNote."
+  },
+  {
+   "file": "components/ui/command.tsx",
+   "paper_components": [
+    "Cc9J SymbolResults"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/dialog.tsx",
+   "paper_components": [
+    "Ca15 Dialog",
+    "CcB9 InfoDialog"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/dropdown-menu.tsx",
+   "paper_components": [
+    "Ca1H Menu",
+    "Ca1M Radio",
+    "CaDY ListSortHeader",
+    "CcCA FlowTouchMenu"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/empty-state.tsx",
+   "paper_components": [
+    "Ca17 EmptyState"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/input.tsx",
+   "paper_components": [
+    "Ca1E Input"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/json-editor.tsx",
+   "paper_components": [
+    "Cc9G JsonPane"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/label.tsx",
+   "paper_components": [
+    "Ca1O Field"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/log-viewer.tsx",
+   "paper_components": [
+    "Ca7S PyCodeView"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/page-loader.test.tsx",
+   "paper_components": [],
+   "note": "Test file. Keep it passing."
+  },
+  {
+   "file": "components/ui/page-loader.tsx",
+   "paper_components": [
+    "CaZ Spinner"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/popover.tsx",
+   "paper_components": [
+    "Ca16 Popover"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/progress.tsx",
+   "paper_components": [
+    "Ca11 Progress"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/python-editor.tsx",
+   "paper_components": [
+    "Ca7S PyCodeView"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/resizable.tsx",
+   "paper_components": [],
+   "note": "Not used by any page today. Leave it as it is."
+  },
+  {
+   "file": "components/ui/scroll-area.tsx",
+   "paper_components": [],
+   "note": "No Paper part. Restyle the thumb and track with the line and text-3 tokens; used by Playground, Historify, PythonStrategyLogs, the Flow panels and the option chain column panel."
+  },
+  {
+   "file": "components/ui/select.tsx",
+   "paper_components": [
+    "Ca1G SelectTrigger",
+    "Ca1H Menu"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/separator.tsx",
+   "paper_components": [],
+   "note": "No Paper part. It becomes the 1px line token (hairline, dashed in Analyzer where the boards dash it)."
+  },
+  {
+   "file": "components/ui/sheet.tsx",
+   "paper_components": [
+    "Ca34 PhoneMenuSheet",
+    "CaDC LogsSheet",
+    "CaD6 ToolSheet",
+    "Ca6Q PublicMenuSheet"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/sidebar.tsx",
+   "paper_components": [],
+   "note": "Not used by any page today; the rail is built in components/layout. Leave it as it is."
+  },
+  {
+   "file": "components/ui/skeleton.tsx",
+   "paper_components": [
+    "Ca10 Skeleton"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/sonner.tsx",
+   "paper_components": [
+    "Ca13 Toast"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/switch.tsx",
+   "paper_components": [
+    "Ca1K Switch"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/table.tsx",
+   "paper_components": [
+    "Ca2Z DataTable"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/tabs.tsx",
+   "paper_components": [
+    "Ca1J Tabs"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/textarea.tsx",
+   "paper_components": [
+    "Ca1F Textarea"
+   ],
+   "note": ""
+  },
+  {
+   "file": "components/ui/tooltip.tsx",
+   "paper_components": [
+    "Ca12 Tooltip"
+   ],
+   "note": ""
+  }
+ ],
+ "ui_without_paper_component": [
+  "components/ui/button.test.tsx",
+  "components/ui/code-boxes.test.tsx",
+  "components/ui/collapsible.tsx",
+  "components/ui/page-loader.test.tsx",
+  "components/ui/resizable.tsx",
+  "components/ui/scroll-area.tsx",
+  "components/ui/separator.tsx",
+  "components/ui/sidebar.tsx"
+ ]
+}

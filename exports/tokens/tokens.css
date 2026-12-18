@@ -1,0 +1,172 @@
+/*
+  OpenAlgo v3 design tokens, exported from the Paper file "OpenAlgo v3 design system" (18 Dec 2026).
+  Three looks: Live light (:root), Live dark (.dark) and Analyzer (.analyzer), the classes the app already sets.
+  Colours are plain hex so they can be used alone or in color-mix(); the app maps its shadcn names onto these in step 1.
+  Fonts are self-hosted (the app's CSP forbids remote fonts): Mona Sans for words, Geist Mono for figures.
+*/
+
+:root {
+  --v3-canvas: #F5F5F5;
+  --v3-surface: #FFFFFF;
+  --v3-raised: #F6F6F6;
+  --v3-pressed: #EBEBEB;
+  --v3-overlay: #FFFFFF;
+  --v3-line: #E3E3E3;
+  --v3-line-strong: #CACACA;
+  --v3-edge: #808080;
+  --v3-grid: #F0F0F0;
+  --v3-text: #0F0F0F;
+  --v3-text-2: #525252;
+  --v3-text-3: #6E6E6E;
+  --v3-ink: #0F0F0F;
+  --v3-on-ink: #FCFCFC;
+  --v3-accent: #C003A0;
+  --v3-on-accent: #FFFFFF;
+  --v3-accent-soft: #FFE6F7;
+  --v3-profit: #007A34;
+  --v3-loss: #CD1622;
+  --v3-buy: #1957D2;
+  --v3-sell: #C14900;
+  --v3-warning: #976200;
+  --v3-info: #006C9D;
+  --v3-on-fill: #FFFFFF;
+  --v3-profit-soft: #DCF7E2;
+  --v3-loss-soft: #FFE7E5;
+  --v3-buy-soft: #E4EFFF;
+  --v3-sell-soft: #FFE9D5;
+  --v3-warning-soft: #FBEEC9;
+  --v3-scrim: rgba(15, 15, 15, 0.5);
+  --v3-shadow: 0 16px 40px rgba(15, 15, 15, 0.14);
+  --v3-rule-style: solid;
+}
+
+.dark {
+  --v3-canvas: #040404;
+  --v3-surface: #0A0A0A;
+  --v3-raised: #131313;
+  --v3-pressed: #242424;
+  --v3-overlay: #171717;
+  --v3-line: #1E1E1E;
+  --v3-line-strong: #3D3D3D;
+  --v3-edge: #636363;
+  --v3-grid: #141414;
+  --v3-text: #F3F3F3;
+  --v3-text-2: #ABABAB;
+  --v3-text-3: #828282;
+  --v3-ink: #F3F3F3;
+  --v3-on-ink: #0A0A0A;
+  --v3-accent: #F94AD3;
+  --v3-on-accent: #0A0A0A;
+  --v3-accent-soft: #401035;
+  --v3-profit: #3DDF7D;
+  --v3-loss: #FF5E5E;
+  --v3-buy: #5EA1FF;
+  --v3-sell: #FE973B;
+  --v3-warning: #F9C635;
+  --v3-info: #6EC3EB;
+  --v3-on-fill: #0A0A0A;
+  --v3-profit-soft: #0A371B;
+  --v3-loss-soft: #491414;
+  --v3-buy-soft: #0E2648;
+  --v3-sell-soft: #412308;
+  --v3-warning-soft: #3A2C01;
+  --v3-scrim: rgba(0, 0, 0, 0.6);
+  --v3-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --v3-rule-style: solid;
+}
+
+.analyzer {
+  --v3-canvas: #001C28;
+  --v3-surface: #002532;
+  --v3-raised: #00313F;
+  --v3-pressed: #063E4E;
+  --v3-overlay: #003442;
+  --v3-line: #1B5361;
+  --v3-line-strong: #286472;
+  --v3-edge: #448C9B;
+  --v3-grid: #164A58;
+  --v3-text: #E6F7FA;
+  --v3-text-2: #A2D1D9;
+  --v3-text-3: #6CA3AE;
+  --v3-ink: #E6F7FA;
+  --v3-on-ink: #001C28;
+  --v3-accent: #6CE6F1;
+  --v3-on-accent: #001C28;
+  --v3-accent-soft: #003E44;
+  --v3-profit: #57E88B;
+  --v3-loss: #FF7C7C;
+  --v3-buy: #94B4FF;
+  --v3-sell: #FFA351;
+  --v3-warning: #FACF4E;
+  --v3-info: #4DB0F7;
+  --v3-on-fill: #001C28;
+  --v3-profit-soft: #03432F;
+  --v3-loss-soft: #53242D;
+  --v3-buy-soft: #1E345E;
+  --v3-sell-soft: #4F2F16;
+  --v3-warning-soft: #443A10;
+  --v3-scrim: rgba(0, 12, 18, 0.62);
+  --v3-shadow: 0 16px 40px rgba(0, 10, 16, 0.6);
+  --v3-rule-style: dashed;
+}
+
+:root {
+  --v3-series-amber: #F5A623;
+  --v3-series-lime: #A3E635;
+  --v3-series-cyan: #22D3EE;
+  --v3-series-violet: #A78BFA;
+  --v3-series-pink: #F472B6;
+  --v3-font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --v3-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --v3-text-xs: 12px;
+  --v3-text-sm: 14px;
+  --v3-text-base: 16px;
+  --v3-text-lg: 18px;
+  --v3-text-2xl: 24px;
+  --v3-text-3xl: 30px;
+  --v3-text-display: 48px;
+  --v3-leading-xs: 16px;
+  --v3-leading-sm: 20px;
+  --v3-leading-base: 24px;
+  --v3-leading-lg: 28px;
+  --v3-leading-2xl: 32px;
+  --v3-leading-3xl: 36px;
+  --v3-font-weight-regular: 400;
+  --v3-font-weight-medium: 500;
+  --v3-font-weight-semibold: 600;
+  --v3-tracking-tight: -0.02em;
+  --v3-tracking-normal: 0em;
+  --v3-tracking-label: 0.06em;
+  --v3-spacing-0-5: 2px;
+  --v3-spacing-1: 4px;
+  --v3-spacing-2: 8px;
+  --v3-spacing-3: 12px;
+  --v3-spacing-4: 16px;
+  --v3-spacing-5: 20px;
+  --v3-spacing-6: 24px;
+  --v3-spacing-8: 32px;
+  --v3-spacing-10: 40px;
+  --v3-spacing-12: 48px;
+  --v3-spacing-16: 64px;
+  --v3-radius-sm: 4px;
+  --v3-radius-md: 6px;
+  --v3-radius-lg: 8px;
+  --v3-radius-xl: 12px;
+  --v3-radius-full: 9999px;
+  --v3-container-status: 28px;
+  --v3-container-row-sm: 28px;
+  --v3-container-row: 32px;
+  --v3-container-row-lg: 36px;
+  --v3-container-toolbar: 40px;
+  --v3-container-tool-rail: 42px;
+  --v3-container-touch: 44px;
+  --v3-container-topbar: 48px;
+  --v3-container-rail: 56px;
+  --v3-container-rail-open: 240px;
+  --v3-container-dock: 340px;
+  --v3-breakpoint-md: 768px;
+  --v3-breakpoint-lg: 1024px;
+  --v3-breakpoint-xl: 1280px;
+  --v3-breakpoint-2xl: 1536px;
+  --v3-opacity-disabled: 50%;
+}
