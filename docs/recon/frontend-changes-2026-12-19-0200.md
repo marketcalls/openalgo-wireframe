@@ -25,3 +25,12 @@ These apply when the reskin is built on `openalgov3`:
 - **CODEOWNERS** puts `frontend/package.json`, `CLAUDE.md` and `.claude/` under the maintainer's review. Self-hosting the fonts by adding a package would need that review and a licence note in the pull request; copying the font files into `frontend/public` would not.
 - **Definition of done** for a frontend change: `npm run lint`, `npm run test:run` and `npm run build` pass, and the `react-audit` skill has run (that skill is in the repo's `.claude/skills/`).
 - **REVIEW.md**: reviewers check the Semi-Auto gate, sandbox routing and that a broker error is never shown as success whenever order screens change. A skin-only change leaves those paths alone, and the pull request should say so.
+
+## Update, 19 Dec 2026 about 04:40 IST
+
+The first and third build points above are fixed upstream by #2858 (485aba2b), now merged:
+
+- `scripts/check.sh` no longer uses `mapfile`, and a new test (`test/test_claude_setup_portable.py`, run in CI) fails if a bash 4 feature comes back. Run on this Mac with the system bash (`/bin/bash scripts/check.sh`, bash 3.2), every step passes, on the pull request branch and again on the merged `main`.
+- CLAUDE.md now says to check a build into a scratch folder, and to leave restoring `frontend/dist/` after an in-place build to a person.
+
+The change touches no frontend file, so the designs are unaffected. `main` and `openalgov3` are at 485aba2b. The local install is upgraded to 2.0.4.3: all 50 migrations ran, with the databases backed up first.
