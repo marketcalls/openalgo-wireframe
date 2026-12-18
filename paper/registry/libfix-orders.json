@@ -1,106 +1,106 @@
 {
-  "components": [
-    {
-      "id": "CaV",
-      "name": "StatusPill",
-      "purpose": "EDITED 18 Dec 2026 (owner decisions 19 and 26, library fix item 2). New case prop: raw (default) prints the label exactly as passed, as the page gets it from the server; sentence, upper and lower recase it. New warning tone (warning dot) for words that need attention, such as trigger pending. The working dot is text2 in every look (was info, which is the accent cyan in Analyzer). An empty label still prints Unknown. $ids a, b, c kept. DEFAULTS CHANGED EVERYWHERE: the label is no longer capitalised by default (it was always sentence case); the working dot moved from info to text2.",
-      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; label?: string = 'open'; tone?: 'working'|'done'|'failed'|'warning'|'off'|'unknown' = 'working'; plate?: boolean = false; case?: 'raw'|'sentence'|'upper'|'lower' = 'raw'",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca21",
-      "name": "DockOrdersTable",
-      "purpose": "EDITED 18 Dec 2026. The status cell passes case='sentence' to StatusPill, because the terminal dock's StatusBadge (components/trading/dock/cells.tsx) uses CSS capitalize. Nothing else changed, so the dock still reads Open, Trigger pending, Complete.",
-      "props": "unchanged",
-      "default_changed_everywhere": false
-    },
-    {
-      "id": "Ca2F",
-      "name": "DockGttTable",
-      "purpose": "EDITED 18 Dec 2026. Its StatusPill passes case='sentence', because GttTab.tsx capitalises (Badge className 'capitalize'). Nothing else changed.",
-      "props": "unchanged",
-      "default_changed_everywhere": false
-    },
-    {
-      "id": "Ca52",
-      "name": "PhoneListRow",
-      "purpose": "EDITED 18 Dec 2026. New statusCase prop, passed to StatusPill as case. The default is sentence, so every phone list keeps today's drawing. statusTone gains warning. Pages whose source prints the raw status (Order Book, Scalping) should pass statusCase='raw'.",
-      "props": "adds statusCase?: 'raw'|'sentence'|'upper'|'lower' = 'sentence'; statusTone adds 'warning'",
-      "default_changed_everywhere": false
-    },
-    {
-      "id": "Ca1I",
-      "name": "Segmented",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 31, library fix item 11). New tone prop. neutral is the default and draws as before. buy or sell tints the selected segment (buy-soft or sell-soft ground, side text, side edge at 40%). sides reads option 0 as buy and option 1 as sell, so B / S follows selected. The ground='overlay' rule (from 17 Dec) is kept and documented: on an overlay the selected segment is always lighter than its track. Live dark and Analyzer use a surface track, a pressed segment and a lineStrong edge. Live light uses a raised track, a surface segment and a line edge. PlaceOrderDialog and PhoneOrderTicket now pass ground='overlay' (see those entries).",
-      "props": "adds tone?: 'neutral'|'buy'|'sell'|'sides' = 'neutral'",
-      "default_changed_everywhere": false
-    },
-    {
-      "id": "Ca2B",
-      "name": "MarketDepth",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 34, library fix item 13). The bars sit in the quantity column only. Each side's quantity figure and its bar track are grouped in one 'Quantity column' (bids: qty then track; asks: track then qty). The price stays outside it, so a bar never runs under a price and no digit is split across two grounds. The look matches the 17 Dec layout. The toggle reads 'Show Market Depth' / 'Hide Market Depth', the source's capitalisation. All $ids kept. DEFAULT CHANGED EVERYWHERE: the toggle capitalisation.",
-      "props": "unchanged",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca2J",
-      "name": "Dock",
-      "purpose": "EDITED 18 Dec 2026 (owner decisions 18 and 33, library fix item 12). New gtt prop (default '0'), passed to DockTabs, so the GTT tab has a count pill like the other tabs; empty books show 0 there too. Cancel all and Close all in danger-outline, and the P&L currency as a quiet text3 slot, already came from DockPnlStrip Ca20 (17 Dec) and are unchanged. Net qty keeps its side colour. CODE NOTE: the app gives GTT no count today (DockShell counts has no gtt), so the implementation must add the GTT trigger count to DockShell's counts. DEFAULT CHANGED EVERYWHERE: the GTT count pill.",
-      "props": "adds gtt?: string = '0'",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca1Z",
-      "name": "DockTabs",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 33). The gtt default moved from '' (no pill) to '0'. The tablet and desktop /trading screens that place DockTabs directly (TradingTablet Ca4Y, TradingDesktop Ca4V, TradingDesktopWide Ca4U) now show the GTT pill too. The doc says GTT counts like the other tabs. DEFAULT CHANGED EVERYWHERE.",
-      "props": "gtt?: string = '0' (was '')",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca20",
-      "name": "DockPnlStrip",
-      "purpose": "NOT EDITED in this job. Checked against decision 33: Cancel all and Close all are already danger-outline at 24, and the currency is a quiet slot ('INR'|'USD'|'none', text3 symbol before the signed figure) from the 17 Dec library fix pass.",
-      "props": "unchanged",
-      "default_changed_everywhere": false
-    },
-    {
-      "id": "Ca2Y",
-      "name": "PlaceOrderDialog",
-      "purpose": "EDITED 18 Dec 2026 (owner decisions 23 and 25, library fix item 3). Changes: (1) The title is the source's 'Place Order -' with the side word in its colour and then the symbol. The BUY / SELL Tag ($id aP) is gone, and no overrides were dropped. The title wraps, so a long option symbol takes its own line. (2) New symbol prop (empty uses the instrument's sample symbol); it reaches QuoteHeader too. (3) New instrument 'crypto-option' (BTC26DEC2698000CE on CRYPTO, Contracts, tick 0.5). (4) New venue prop, 'delta' (default) or 'coindcx'. Crypto counts Contracts on Delta and the coin on CoinDCX and on all spot, fractional, with the 'Fractions of a coin' note. The coin word is read from the symbol (BTCUSDFUT, BTCINR to BTC). (5) In LIMIT the price prefill is the LTP rounded to the tick (the source's roundToTick). (6) Product shows the code plus a plain word on Indian symbols (CNC · Delivery, MIS · Intraday, NRML · Overnight), with no Product control on crypto. The local Product picker uses the overlay look. (7) Every Segmented passes ground='overlay' (price type, exchange, Lots / Units, margin mode, TIF). (8) The labels are 'Price Type' and 'Trigger Price', and the button is 'Place BUY Order' / 'Place SELL Order' / 'Placing...'. The desktop quantity keeps the native number spinner; the sheet form has none. DEFAULTS CHANGED EVERYWHERE: the title, the button capitalisation, and the overlay ground on its segmented controls.",
-      "props": "adds symbol?: string = ''; venue?: 'delta'|'coindcx' = 'delta'; instrument adds 'crypto-option'",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca53",
-      "name": "PhoneOrderTicket",
-      "purpose": "REWRITTEN 18 Dec 2026 as the one phone ticket for both markets (owner decision 28, library fix item 4). New props: instrument (equity, fno, perpetual, spot, crypto-option), priceType, depth, placing, market, qtyMode, product, venue, symbol, and currency (empty follows the quote: ₹ on Indian and rupee pairs, $ on USD contracts). Header: 'Place Order - BUY {symbol}', which wraps for long symbols. The Tag $id o is gone; every other $id is kept. The Last figure has a quiet text3 currency symbol before it. Quantity is a plain 44 number input with its unit word (Shares, Lots or Units, Contracts, or the coin with the fraction note), with no steppers. On F&O a Lots / Units Segmented (32, overlay) sits in the label row. NSE / BSE shows on cash only. Price Type uses an overlay Segmented. Product (code plus a plain word) shows on Indian symbols only. Price and Trigger Price inputs carry the quiet currency prefix; the price keeps its tick stepper and 'Tick size'. The footer has an outline Cancel 44 beside 'Place BUY Order' (or 'Placing...'). DEFAULTS CHANGED EVERYWHERE (on the Indian phone boards): the source title, 'Place BUY Order', and the quiet ₹ before the Last and Price figures.",
-      "props": "theme, side, instrument?: 'equity'|'fno'|'perpetual'|'spot'|'crypto-option' = 'equity', priceType = 'LIMIT', depth = true, placing = false, market?: 'indian'|'crypto' = 'indian', qtyMode?: 'lots'|'units' = 'lots', product = '', venue?: 'delta'|'coindcx' = 'delta', symbol = '', currency?: ''|'INR'|'USD'|'none' = ''",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca3A",
-      "name": "OrderSheet",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 28). It now renders PhoneOrderTicket Ca53 instead of the sheet form of PlaceOrderDialog, so there is one phone ticket for both markets. All props pass through; venue, symbol and currency are added, and the instrument enum gains 'crypto-option'. The root $id a is kept. The inner instance is new, and Paper reported no dropped overrides. Users: PageOptionChain Ca7P x53, TradingPhone Ca54 x21, PageHoldings Ca6D x18, OrderTicketByMarketSheet Ca6W x9, TerminalDialogsSheetPhone Ca4N x3. DEFAULT CHANGED EVERYWHERE: every phone sheet now shows the merged ticket (outline Cancel, plain quantity, quiet currency, the source's capitalisation).",
-      "props": "theme, side, instrument (adds 'crypto-option'), priceType, depth = false, placing, market, qtyMode, product, plus venue?: 'delta'|'coindcx' = 'delta', symbol?: string = '', currency?: ''|'INR'|'USD'|'none' = ''",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca37",
-      "name": "DockSheetBooks",
-      "purpose": "EDITED 18 Dec 2026, captions only. The Dock tabs specimen 'Empty books' now passes gtt '0' and reads 'Zero is a count on every tab, GTT included' (it said GTT has none). The section text mentions GTT. The P&L strip text names the quiet currency symbol and danger-outline.",
-      "props": "unchanged",
-      "default_changed_everywhere": false
-    }
-  ],
-  "artboards": [
-    {
-      "id": "a6BS",
-      "name": "Components / Order lane fixes, 18 Dec 2026 / Three looks",
-      "page": "Pa2",
-      "purpose": "NEW sheet at left 2000, top 300000, 1440 wide, height fit-content (Board Ca2 instance a6BT). Each section draws Live dark, Live light and Analyzer side by side, showing decided states that no other board draws: 01 the desktop PlaceOrderDialog on a crypto option on Delta (Contracts, no Product control, Limit at LTP); 02 PhoneOrderTicket on crypto: BTCINR spot on CoinDCX in BTC with the ₹ prefix, a perpetual on CoinDCX in BTC, and an option on Delta with SL-L; 03 StatusPill as sent, with case sentence and upper, the warning tone and the plate; 04 Segmented on an overlay (lighter selection) and tone sides for B / S."
-    }
-  ],
-  "notes": "WHAT THIS JOB DID (orders lane, library fix pass, 18 Dec 2026). The owner approved every recommendation ('i do by your recommendations', about 20:35 IST). This job applied library fix items 2, 3, 4, 11, 12 and 13, and decisions 18, 19, 23, 25, 26, 28, 31, 33 and 34 where they name the orders components. Edited: StatusPill CaV, PlaceOrderDialog Ca2Y, PhoneOrderTicket Ca53, OrderSheet Ca3A, Segmented Ca1I, Dock Ca2J, MarketDepth Ca2B. Edited to keep their look or follow a decision: DockTabs Ca1Z, DockOrdersTable Ca21, DockGttTable Ca2F, PhoneListRow Ca52, DockSheetBooks Ca37. DockPnlStrip Ca20 was already compliant and was not edited. Every $id was kept, except two: the side Tag in PlaceOrderDialog (aP) and the one in PhoneOrderTicket (o) are gone because the source has no tag there. Paper reported no dropped overrides.\n\nDEFAULTS CHANGED EVERYWHERE ON PURPOSE:\n- StatusPill raw case, and the working dot on text2.\n- MarketDepth 'Show/Hide Market Depth'.\n- The PlaceOrderDialog title, button and overlay segments.\n- The PhoneOrderTicket title, button and quiet currency.\n- OrderSheet now renders PhoneOrderTicket.\n- Dock and DockTabs show the GTT count pill '0'.\n\nCODE NOTES FOR THE IMPLEMENTATION:\n(1) The GTT count: DockShell's counts carry no GTT today, so the GTT trigger count must be added.\n(2) StatusPill case: Order Book prints lowercase (statusConfig). Order Stream uses uppercase. The dock StatusBadge, GttTab.tsx and MasterContract.tsx capitalise. Scalping and the strategy pages print raw.\n(3) The desktop ticket keeps the browser's number spinner on Quantity. The phone ticket has a plain number input.\n(4) Crypto quantity words follow WORDS-BY-MARKET: Contracts on Delta, the coin on CoinDCX and on spot, and no Product picker.\n\nLAYOUT. One new sheet, a6BS, on page Pa2 at left 2000, top 300000, 1440 wide, height fit-content. It is the only new board, because these states (a crypto option on the desktop ticket, crypto phone tickets on CoinDCX and spot, the StatusPill case and warning, Segmented sides) were on no board. get_basic_info, get_tree_summary and get_children were never called on Pa2.\n\nCHECKED (24 screenshots):\n- aQD, aQH: desktop Place order, Live dark and Analyzer.\n- aS0, c2NX: phone Place order, Indian and crypto.\n- a3SD: Holdings phone Exit.\n- a5XN: Option Chain phone order.\n- aNP: phone order sheet specimens.\n- a1BQ, a1BU, a1BV: order ticket by market.\n- aQ9: 1440 dock.\n- aDQ, aE9, aEA: dock specimens.\n- aR7: tablet dock strip.\n- a13V, c2SS: Order Book, desktop and phone.\n- a1LN: Order Book GTT.\n- a33U: Order Stream.\n- a2HX: Sandbox Charges.\n- c2AX: Profile.\n- a344: Strategy detail.\n- a6BS: the new sheet.\n\nTwo boards are not right yet and are left to the page fix:\n- Order Book GTT (a1LN) now prints 'active' and 'triggered' lowercase, but GttTab.tsx capitalises.\n- Order Stream (a33U) prints lowercase, but the decision says uppercase.\n\nPAPER. No Paper call timed out. paper_timeouts = 0.\n\nWHAT OTHER OWNERS MUST DO (page fix and other lanes; these components are not mine to edit):\n1. screens, TradingPhone Ca54 (crypto boards c2NR, c2NX, c2NZ): the crypto branch now gets the merged PhoneOrderTicket through OrderSheet. On c2NX it reads right: Contracts, $, no Product. The page fix should pass venue, symbol and currency explicitly, and re-check the fit on all three.\n2. screens, the crypto desktop boards c2NJ, c2NL, c2NN: their locally drawn collapsed dock strip needs the GTT count pill '0'.\n3. screen-tablet, TradingTablet Ca4Y: its local order sheet should:\n   - drop the quantity steppers;\n   - take 'Place Order - BUY {symbol}', 'Place BUY Order' and 'Show/Hide Market Depth';\n   - use overlay Segmented and the quiet currency before money figures, with an outline Cancel beside Place.\n   Its local portrait dock needs the GTT pill.\n4. books-b, PageOrderBook Ca6O with BooksBTable Ca6I:\n   - GTT statuses should be sentence case, because GttTab.tsx capitalises. Add a case field to BooksBTable's status cell, pass case 'sentence' on the GTT rows (a1LL to a1MD, phone c2XD to c2XL), and keep Orders raw.\n   - BooksBTable's STATUS map gives 'trigger pending' the working tone. OrderBook.tsx draws it amber, so it should be tone 'warning'.\n5. developer, PageWebsocketOrder CaCM: Order Stream statuses should read uppercase (decision 26). The desktop table goes through DataTable Ca2Z status cells (gaps lane: needs a case pass-through); the phone rows ($id bL) can pass case='upper'.\n6. data, PageMasterContract CcAU: pass case='sentence' to StatusPill, because MasterContract.tsx capitalises.\n7. scalping, PageScalping Ca7C: pass statusCase='raw' to PhoneListRow, because Scalping.tsx prints order_status raw.\n8. admin and python: retire the local warning pills (AdminTable pills, PyStatusPill Ca7R) for StatusPill tone='warning' with case 'raw'.\n9. strategy-module: the wizard legs' Position B / S should use Segmented tone='sides'.\n10. options-a, PageOptionChain Ca7P (board a62U): replace the local crypto ticket with PlaceOrderDialog market='crypto' instrument='crypto-option' symbol='{option}'.\n11. Components, OrderTicketByMarketSheet Ca6W (boards a1BV to a1BX): its note says the phone terminal ticket draws its own copy. It is now the same PhoneOrderTicket; only the tablet sheet is still a copy.",
-  "paper_down": false,
-  "paper_timeouts": 0
+ "components": [
+  {
+   "id": "CaV",
+   "name": "StatusPill",
+   "purpose": "EDITED 18 Dec 2026 (owner decisions 19 and 26, library fix item 2). New case prop: raw (default) prints the label exactly as passed, as the page gets it from the server; sentence, upper and lower recase it. New warning tone (warning dot) for words that need attention, such as trigger pending. The working dot is text2 in every look (was info, which is the accent cyan in Analyzer). An empty label still prints Unknown. $ids a, b, c kept. DEFAULTS CHANGED EVERYWHERE: the label is no longer capitalised by default (it was always sentence case); the working dot moved from info to text2.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'; label?: string = 'open'; tone?: 'working'|'done'|'failed'|'warning'|'off'|'unknown' = 'working'; plate?: boolean = false; case?: 'raw'|'sentence'|'upper'|'lower' = 'raw'",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca21",
+   "name": "DockOrdersTable",
+   "purpose": "EDITED 18 Dec 2026. The status cell passes case='sentence' to StatusPill, because the terminal dock's StatusBadge (components/trading/dock/cells.tsx) uses CSS capitalize. Nothing else changed, so the dock still reads Open, Trigger pending, Complete.",
+   "props": "unchanged",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca2F",
+   "name": "DockGttTable",
+   "purpose": "EDITED 18 Dec 2026. Its StatusPill passes case='sentence', because GttTab.tsx capitalises (Badge className 'capitalize'). Nothing else changed.",
+   "props": "unchanged",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca52",
+   "name": "PhoneListRow",
+   "purpose": "EDITED 18 Dec 2026. New statusCase prop, passed to StatusPill as case. The default is sentence, so every phone list keeps today's drawing. statusTone gains warning. Pages whose source prints the raw status (Order Book, Scalping) should pass statusCase='raw'.",
+   "props": "adds statusCase?: 'raw'|'sentence'|'upper'|'lower' = 'sentence'; statusTone adds 'warning'",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca1I",
+   "name": "Segmented",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 31, library fix item 11). New tone prop. neutral is the default and draws as before. buy or sell tints the selected segment (buy-soft or sell-soft ground, side text, side edge at 40%). sides reads option 0 as buy and option 1 as sell, so B / S follows selected. The ground='overlay' rule (from 17 Dec) is kept and documented: on an overlay the selected segment is always lighter than its track. Live dark and Analyzer use a surface track, a pressed segment and a lineStrong edge. Live light uses a raised track, a surface segment and a line edge. PlaceOrderDialog and PhoneOrderTicket now pass ground='overlay' (see those entries).",
+   "props": "adds tone?: 'neutral'|'buy'|'sell'|'sides' = 'neutral'",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca2B",
+   "name": "MarketDepth",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 34, library fix item 13). The bars sit in the quantity column only. Each side's quantity figure and its bar track are grouped in one 'Quantity column' (bids: qty then track; asks: track then qty). The price stays outside it, so a bar never runs under a price and no digit is split across two grounds. The look matches the 17 Dec layout. The toggle reads 'Show Market Depth' / 'Hide Market Depth', the source's capitalisation. All $ids kept. DEFAULT CHANGED EVERYWHERE: the toggle capitalisation.",
+   "props": "unchanged",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca2J",
+   "name": "Dock",
+   "purpose": "EDITED 18 Dec 2026 (owner decisions 18 and 33, library fix item 12). New gtt prop (default '0'), passed to DockTabs, so the GTT tab has a count pill like the other tabs; empty books show 0 there too. Cancel all and Close all in danger-outline, and the P&L currency as a quiet text3 slot, already came from DockPnlStrip Ca20 (17 Dec) and are unchanged. Net qty keeps its side colour. CODE NOTE: the app gives GTT no count today (DockShell counts has no gtt), so the implementation must add the GTT trigger count to DockShell's counts. DEFAULT CHANGED EVERYWHERE: the GTT count pill.",
+   "props": "adds gtt?: string = '0'",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca1Z",
+   "name": "DockTabs",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 33). The gtt default moved from '' (no pill) to '0'. The tablet and desktop /trading screens that place DockTabs directly (TradingTablet Ca4Y, TradingDesktop Ca4V, TradingDesktopWide Ca4U) now show the GTT pill too. The doc says GTT counts like the other tabs. DEFAULT CHANGED EVERYWHERE.",
+   "props": "gtt?: string = '0' (was '')",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca20",
+   "name": "DockPnlStrip",
+   "purpose": "NOT EDITED in this job. Checked against decision 33: Cancel all and Close all are already danger-outline at 24, and the currency is a quiet slot ('INR'|'USD'|'none', text3 symbol before the signed figure) from the 17 Dec library fix pass.",
+   "props": "unchanged",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca2Y",
+   "name": "PlaceOrderDialog",
+   "purpose": "EDITED 18 Dec 2026 (owner decisions 23 and 25, library fix item 3). Changes: (1) The title is the source's 'Place Order -' with the side word in its colour and then the symbol. The BUY / SELL Tag ($id aP) is gone, and no overrides were dropped. The title wraps, so a long option symbol takes its own line. (2) New symbol prop (empty uses the instrument's sample symbol); it reaches QuoteHeader too. (3) New instrument 'crypto-option' (BTC26DEC2698000CE on CRYPTO, Contracts, tick 0.5). (4) New venue prop, 'delta' (default) or 'coindcx'. Crypto counts Contracts on Delta and the coin on CoinDCX and on all spot, fractional, with the 'Fractions of a coin' note. The coin word is read from the symbol (BTCUSDFUT, BTCINR to BTC). (5) In LIMIT the price prefill is the LTP rounded to the tick (the source's roundToTick). (6) Product shows the code plus a plain word on Indian symbols (CNC · Delivery, MIS · Intraday, NRML · Overnight), with no Product control on crypto. The local Product picker uses the overlay look. (7) Every Segmented passes ground='overlay' (price type, exchange, Lots / Units, margin mode, TIF). (8) The labels are 'Price Type' and 'Trigger Price', and the button is 'Place BUY Order' / 'Place SELL Order' / 'Placing...'. The desktop quantity keeps the native number spinner; the sheet form has none. DEFAULTS CHANGED EVERYWHERE: the title, the button capitalisation, and the overlay ground on its segmented controls.",
+   "props": "adds symbol?: string = ''; venue?: 'delta'|'coindcx' = 'delta'; instrument adds 'crypto-option'",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca53",
+   "name": "PhoneOrderTicket",
+   "purpose": "REWRITTEN 18 Dec 2026 as the one phone ticket for both markets (owner decision 28, library fix item 4). New props: instrument (equity, fno, perpetual, spot, crypto-option), priceType, depth, placing, market, qtyMode, product, venue, symbol, and currency (empty follows the quote: ₹ on Indian and rupee pairs, $ on USD contracts). Header: 'Place Order - BUY {symbol}', which wraps for long symbols. The Tag $id o is gone; every other $id is kept. The Last figure has a quiet text3 currency symbol before it. Quantity is a plain 44 number input with its unit word (Shares, Lots or Units, Contracts, or the coin with the fraction note), with no steppers. On F&O a Lots / Units Segmented (32, overlay) sits in the label row. NSE / BSE shows on cash only. Price Type uses an overlay Segmented. Product (code plus a plain word) shows on Indian symbols only. Price and Trigger Price inputs carry the quiet currency prefix; the price keeps its tick stepper and 'Tick size'. The footer has an outline Cancel 44 beside 'Place BUY Order' (or 'Placing...'). DEFAULTS CHANGED EVERYWHERE (on the Indian phone boards): the source title, 'Place BUY Order', and the quiet ₹ before the Last and Price figures.",
+   "props": "theme, side, instrument?: 'equity'|'fno'|'perpetual'|'spot'|'crypto-option' = 'equity', priceType = 'LIMIT', depth = true, placing = false, market?: 'indian'|'crypto' = 'indian', qtyMode?: 'lots'|'units' = 'lots', product = '', venue?: 'delta'|'coindcx' = 'delta', symbol = '', currency?: ''|'INR'|'USD'|'none' = ''",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca3A",
+   "name": "OrderSheet",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 28). It now renders PhoneOrderTicket Ca53 instead of the sheet form of PlaceOrderDialog, so there is one phone ticket for both markets. All props pass through; venue, symbol and currency are added, and the instrument enum gains 'crypto-option'. The root $id a is kept. The inner instance is new, and Paper reported no dropped overrides. Users: PageOptionChain Ca7P x53, TradingPhone Ca54 x21, PageHoldings Ca6D x18, OrderTicketByMarketSheet Ca6W x9, TerminalDialogsSheetPhone Ca4N x3. DEFAULT CHANGED EVERYWHERE: every phone sheet now shows the merged ticket (outline Cancel, plain quantity, quiet currency, the source's capitalisation).",
+   "props": "theme, side, instrument (adds 'crypto-option'), priceType, depth = false, placing, market, qtyMode, product, plus venue?: 'delta'|'coindcx' = 'delta', symbol?: string = '', currency?: ''|'INR'|'USD'|'none' = ''",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca37",
+   "name": "DockSheetBooks",
+   "purpose": "EDITED 18 Dec 2026, captions only. The Dock tabs specimen 'Empty books' now passes gtt '0' and reads 'Zero is a count on every tab, GTT included' (it said GTT has none). The section text mentions GTT. The P&L strip text names the quiet currency symbol and danger-outline.",
+   "props": "unchanged",
+   "default_changed_everywhere": false
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a6BS",
+   "name": "Components / Order lane fixes, 18 Dec 2026 / Three looks",
+   "page": "Pa2",
+   "purpose": "NEW sheet at left 2000, top 300000, 1440 wide, height fit-content (Board Ca2 instance a6BT). Each section draws Live dark, Live light and Analyzer side by side, showing decided states that no other board draws: 01 the desktop PlaceOrderDialog on a crypto option on Delta (Contracts, no Product control, Limit at LTP); 02 PhoneOrderTicket on crypto: BTCINR spot on CoinDCX in BTC with the ₹ prefix, a perpetual on CoinDCX in BTC, and an option on Delta with SL-L; 03 StatusPill as sent, with case sentence and upper, the warning tone and the plate; 04 Segmented on an overlay (lighter selection) and tone sides for B / S."
+  }
+ ],
+ "notes": "WHAT THIS JOB DID (orders lane, library fix pass, 18 Dec 2026). The owner approved every recommendation ('i do by your recommendations', about 20:35 IST). This job applied library fix items 2, 3, 4, 11, 12 and 13, and decisions 18, 19, 23, 25, 26, 28, 31, 33 and 34 where they name the orders components. Edited: StatusPill CaV, PlaceOrderDialog Ca2Y, PhoneOrderTicket Ca53, OrderSheet Ca3A, Segmented Ca1I, Dock Ca2J, MarketDepth Ca2B. Edited to keep their look or follow a decision: DockTabs Ca1Z, DockOrdersTable Ca21, DockGttTable Ca2F, PhoneListRow Ca52, DockSheetBooks Ca37. DockPnlStrip Ca20 was already compliant and was not edited. Every $id was kept, except two: the side Tag in PlaceOrderDialog (aP) and the one in PhoneOrderTicket (o) are gone because the source has no tag there. Paper reported no dropped overrides.\n\nDEFAULTS CHANGED EVERYWHERE ON PURPOSE:\n- StatusPill raw case, and the working dot on text2.\n- MarketDepth 'Show/Hide Market Depth'.\n- The PlaceOrderDialog title, button and overlay segments.\n- The PhoneOrderTicket title, button and quiet currency.\n- OrderSheet now renders PhoneOrderTicket.\n- Dock and DockTabs show the GTT count pill '0'.\n\nCODE NOTES FOR THE IMPLEMENTATION:\n(1) The GTT count: DockShell's counts carry no GTT today, so the GTT trigger count must be added.\n(2) StatusPill case: Order Book prints lowercase (statusConfig). Order Stream uses uppercase. The dock StatusBadge, GttTab.tsx and MasterContract.tsx capitalise. Scalping and the strategy pages print raw.\n(3) The desktop ticket keeps the browser's number spinner on Quantity. The phone ticket has a plain number input.\n(4) Crypto quantity words follow WORDS-BY-MARKET: Contracts on Delta, the coin on CoinDCX and on spot, and no Product picker.\n\nLAYOUT. One new sheet, a6BS, on page Pa2 at left 2000, top 300000, 1440 wide, height fit-content. It is the only new board, because these states (a crypto option on the desktop ticket, crypto phone tickets on CoinDCX and spot, the StatusPill case and warning, Segmented sides) were on no board. get_basic_info, get_tree_summary and get_children were never called on Pa2.\n\nCHECKED (24 screenshots):\n- aQD, aQH: desktop Place order, Live dark and Analyzer.\n- aS0, c2NX: phone Place order, Indian and crypto.\n- a3SD: Holdings phone Exit.\n- a5XN: Option Chain phone order.\n- aNP: phone order sheet specimens.\n- a1BQ, a1BU, a1BV: order ticket by market.\n- aQ9: 1440 dock.\n- aDQ, aE9, aEA: dock specimens.\n- aR7: tablet dock strip.\n- a13V, c2SS: Order Book, desktop and phone.\n- a1LN: Order Book GTT.\n- a33U: Order Stream.\n- a2HX: Sandbox Charges.\n- c2AX: Profile.\n- a344: Strategy detail.\n- a6BS: the new sheet.\n\nTwo boards are not right yet and are left to the page fix:\n- Order Book GTT (a1LN) now prints 'active' and 'triggered' lowercase, but GttTab.tsx capitalises.\n- Order Stream (a33U) prints lowercase, but the decision says uppercase.\n\nPAPER. No Paper call timed out. paper_timeouts = 0.\n\nWHAT OTHER OWNERS MUST DO (page fix and other lanes; these components are not mine to edit):\n1. screens, TradingPhone Ca54 (crypto boards c2NR, c2NX, c2NZ): the crypto branch now gets the merged PhoneOrderTicket through OrderSheet. On c2NX it reads right: Contracts, $, no Product. The page fix should pass venue, symbol and currency explicitly, and re-check the fit on all three.\n2. screens, the crypto desktop boards c2NJ, c2NL, c2NN: their locally drawn collapsed dock strip needs the GTT count pill '0'.\n3. screen-tablet, TradingTablet Ca4Y: its local order sheet should:\n   - drop the quantity steppers;\n   - take 'Place Order - BUY {symbol}', 'Place BUY Order' and 'Show/Hide Market Depth';\n   - use overlay Segmented and the quiet currency before money figures, with an outline Cancel beside Place.\n   Its local portrait dock needs the GTT pill.\n4. books-b, PageOrderBook Ca6O with BooksBTable Ca6I:\n   - GTT statuses should be sentence case, because GttTab.tsx capitalises. Add a case field to BooksBTable's status cell, pass case 'sentence' on the GTT rows (a1LL to a1MD, phone c2XD to c2XL), and keep Orders raw.\n   - BooksBTable's STATUS map gives 'trigger pending' the working tone. OrderBook.tsx draws it amber, so it should be tone 'warning'.\n5. developer, PageWebsocketOrder CaCM: Order Stream statuses should read uppercase (decision 26). The desktop table goes through DataTable Ca2Z status cells (gaps lane: needs a case pass-through); the phone rows ($id bL) can pass case='upper'.\n6. data, PageMasterContract CcAU: pass case='sentence' to StatusPill, because MasterContract.tsx capitalises.\n7. scalping, PageScalping Ca7C: pass statusCase='raw' to PhoneListRow, because Scalping.tsx prints order_status raw.\n8. admin and python: retire the local warning pills (AdminTable pills, PyStatusPill Ca7R) for StatusPill tone='warning' with case 'raw'.\n9. strategy-module: the wizard legs' Position B / S should use Segmented tone='sides'.\n10. options-a, PageOptionChain Ca7P (board a62U): replace the local crypto ticket with PlaceOrderDialog market='crypto' instrument='crypto-option' symbol='{option}'.\n11. Components, OrderTicketByMarketSheet Ca6W (boards a1BV to a1BX): its note says the phone terminal ticket draws its own copy. It is now the same PhoneOrderTicket; only the tablet sheet is still a copy.\n\nFollow-up pass, 18 Dec 2026. The orders follow-up (StatusPill CaV working dot on c.info) was already done: the dot map uses c.text2 for working in every look. The unused info key is left in the theme map. Seen on a33W (Order Stream, Analyzer) and on the new DataTable status case specimen in a6FD. No change to any orders component.",
+ "paper_down": false,
+ "paper_timeouts": 0
 }

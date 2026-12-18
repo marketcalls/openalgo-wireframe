@@ -1,114 +1,253 @@
 {
-  "components": [
-    {
-      "id": "Ca29",
-      "name": "SectionPanel",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 36, library fix item 16). The header follows the body: new inset prop, 'auto' by default, puts the title (left) and the actions' right edge on 12 when padding is 12 and on 16 otherwise; 12 or 16 sets it directly (for phone panels whose body is a table or list with a 12 inset). The band now pads 0 inset and the Actions box lost its extra 4 (was 0 8 0 16 plus 4). New divide='top' draws only the hairline above (a console under a band). The meta line is never truncated: it wraps beside the title and the band grows (height is now a minimum, minHeight = header). Title is flexShrink 0. $ids a to i kept. DEFAULTS CHANGED EVERYWHERE: header actions end 16 from the right on every panel whose body is not 12 (was 12); titles sit on 12 where the body pads 12 (was 16); a long meta wraps instead of ending in an ellipsis.",
-      "props": "theme; title = 'Positions'; count = ''; meta = ''; header?: 36|40 = 40 (minimum); padding?: 0|12|16|24 = 0; inset?: 'auto'|12|16 = 'auto' (new); divide?: 'none'|'top'|'right'|'bottom'|'both'|'frame' = 'none' ('top' new); actions?: JSX slot; children?: JSX slot",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca15",
-      "name": "Dialog",
-      "purpose": "EDITED 18 Dec 2026 (owner decisions 21 and 37, library fix item 17). Title: iconName (Icon CaB at 20, gap 8, as the app's DialogTitle 'flex items-center gap-2') or an icon slot; tone 'neutral'|'loss'|'warning'|'info'|'profit' colours the icon, and loss also colours the title (Sandbox.tsx text-destructive); runs wrapped in backticks print in Geist Mono 500 (e.g. 'Delete `3` Symbol(s)'). A title without backticks renders exactly as before. Close button is now an absolutely placed hit area sized by device: 32 desktop, 36 tablet, 44 phone (20 glyph on phone); its glyph centre stays 32 from the top and the right, so title, body and footer do not move. footerAlign 'end' (default, as before), 'stretch' (buttons share the row; pass Buttons with stretch) or 'stack' (column-reverse, full width, primary on top, as DialogFooter below 640). scrim: the root becomes the scrim layer (flex 1, fills its parent, 16 padding, theme-map scrim: dark rgba(0,0,0,0.6), light rgba(15,15,15,0.5) as raised on 18 Dec, Analyzer rgba(0,12,18,0.62)) with the dialog centred on it; default false keeps the dialog as the root. Default footer buttons follow device (32, 36, 44). $ids a to k kept. DEFAULT CHANGED EVERYWHERE: the close hit area is 32 on every existing dialog (was 24); the glyph does not move.",
-      "props": "theme; title = 'Dialog title' (backtick runs in mono); iconName?: string = ''; icon?: JSX slot; tone?: 'neutral'|'loss'|'warning'|'info'|'profit' = 'neutral'; width = 400; device?: 'desktop'|'tablet'|'phone' = 'desktop'; closable = true; footerAlign?: 'end'|'stretch'|'stack' = 'end'; scrim?: boolean = false; children; footer",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca14",
-      "name": "InlineAlert",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 38). New children slot: rich message in place of text, so a sentence can hold a link (style it 14/20, text colour; the link weight 500, underlined, as ConnectedDevices.tsx). When children is empty the text prop draws as before. $ids a to f kept.",
-      "props": "theme; tone = 'warning'; title = ''; text; children?: JSX slot (new, wins over text)",
-      "default_changed_everywhere": false
-    },
-    {
-      "id": "CaS",
-      "name": "Button",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 39). New trailing icon: trailingIconName (Icon CaB, 16, label colour) or a trailingIcon slot, after the label (TradingView.tsx 'View Documentation' + ExternalLink). The link variant is underlined at rest (the line at 45% of the label colour), solid on hover and pressed. stretch now lets the button shrink (flexShrink 1, minHeight = size), so two stretched buttons share one row (stretched dialog footers); a lone stretched button still fills its parent. $ids a to h kept; trailing Icon got $id i. DEFAULTS CHANGED EVERYWHERE: every link button shows its underline at rest; stretched buttons in a row with siblings now share the width instead of overflowing.",
-      "props": "theme; variant; size; state; label; iconName; glyphName; icon; trailingIconName?: string = '' (new); trailingIcon?: JSX slot (new); stretch",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca17",
-      "name": "EmptyState",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 40). helperWidth (default 440, was a fixed 320) so a source helper such as 'Create your first Chartink strategy to receive screener alerts.' stays on one line; glyph slot for any icon (Glyph, ToolGlyph or svg at 24), icon still takes any Icon CaB name; actionSize 28 (default, the old drawing to the pixel), 32, 36 or 44; actionIcon (Icon CaB name, 16, gap 6, e.g. plus). $ids a to f kept. DEFAULT CHANGED EVERYWHERE: helpers wrap at 440 instead of 320.",
-      "props": "theme; icon = 'inbox'; glyph?: JSX slot (new); title; helper = ''; helperWidth?: number = 440 (new); action = ''; actionSize?: 28|32|36|44 = 28 (new); actionIcon?: string = '' (new)",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "Ca1J",
-      "name": "Tabs",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 41). size 44 (touch; each tab at least 44 wide). items[].icon (Icon CaB name, 16, text2, text on the current tab) and an icons slot list (icons[i] wins for tab i) for marks the icon set lacks, such as the Download page's Apple and Linux marks. items[].tone 'neutral'|'profit'|'loss'|'buy'|'sell'|'warning'|'info' tints the count pill (soft ground, tone figure; info uses info at 16%). Untoned tabs draw as before. $ids f to k kept.",
-      "props": "theme; items?: { label; count?; tone?; icon? }[]; current; size?: 28|36|40|44 = 36 (44 new); focusIndex; hairline; stretch; icons?: JSX.Element[] (new)",
-      "default_changed_everywhere": false
-    },
-    {
-      "id": "Ca1H",
-      "name": "Menu",
-      "purpose": "EDITED 18 Dec 2026 (owner decision 42). size 'auto' (default: 32, or 28 when dense, as before), 36 (tablet) or 44 (touch); labels 14 at 36 and 44, section labels 28 and 32 high. items[].reason: a 12/16 text3 line under the label of a disabled item; on such a row the icon, label and shortcut dim to 0.5 and the reason keeps full contrast, the row grows (padding 4 at 32, 6 at 36, 10 at 44) and the icon sits on the label line. Rows without a reason draw as before (whole row at 0.5 when disabled). $ids a to k kept.",
-      "props": "theme; items?: { kind?; label?; icon?; glyph?; shortcut?; selected?; destructive?; disabled?; reason? (new); hover?; mono? }[]; dense = false; size?: 'auto'|36|44 = 'auto' (new); width = 240",
-      "default_changed_everywhere": false
-    },
-    {
-      "id": "Ca5A",
-      "name": "PublicFooter",
-      "purpose": "EDITED 18 Dec 2026 (owner decisions 20 and 45, library fix item 6). The pipe between www.openalgo.in and the tagline is gone, as Footer.tsx (only gap-4 there): the tagline sits 16 after the link (12 gap plus 4). The pipe between Copyright 2026 and the link stays on desktop and tablet (the source hides it below md, and the phone already had none). Both tags already passed ground='canvas'; kept. $ids kept. DEFAULT CHANGED EVERYWHERE: every Home and FAQ footer loses that pipe.",
-      "props": "unchanged: theme; version = '2.0.4.2'; sessions = 0; device = 'desktop'",
-      "default_changed_everywhere": true
-    },
-    {
-      "id": "CaDX",
-      "name": "ControlsFixesSheet",
-      "purpose": "NEW. Specimen sheet for this pass, on Board Ca2: 01 SectionPanel (16 and 12 insets, wrapped meta, divide top), 02 Dialog (icon slot plus loss tone, warning icon without close, mono run, phone stretch with 44 close, phone stack on its own scrim), 03 InlineAlert with a link in children, 04 Button (trailing icon, link at rest, hover, 44), 05 EmptyState (32 and 44 actions with plus), 06 Tabs (Historify icons and toned counts at 40, Download icons slot at 44), 07 Menu (36, 44 with a reason line, 32 with a reason line), 08 PublicFooter (desktop and phone). Every specimen is a live library instance with source words.",
-      "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'",
-      "default_changed_everywhere": false
-    }
-  ],
-  "artboards": [
-    {
-      "id": "a6F9",
-      "name": "Components / Library fixes, controls / Live dark, Live light, Analyzer",
-      "page": "Pa2",
-      "note": "left 6000, top 300000, 1440 wide, height fit-content (about 14800), column with 120 gap. Holds three ControlsFixesSheet instances: a6FA Live dark, a6FB Live light, a6FC Analyzer."
-    }
-  ],
-  "checked": [
-    { "board": "a5BB", "name": "Admin Dashboard / phone / Live light", "component": "Ca29", "result": "About Admin Settings title on 12 with its 12 body" },
-    { "board": "c22F", "name": "TradingView Configuration / desktop / Analyzer / Localhost warning", "component": "Ca29", "result": "Generated JSON Copy and Webhook URL Copy now end on the same 16 edge" },
-    { "board": "a5E3", "name": "Diagnostics / tablet / Live dark", "component": "Ca29", "result": "panel titles and metas unchanged, no clipping" },
-    { "board": "a1LS", "name": "Order Book / desktop / Live dark / Modify Order, SL", "component": "Ca15", "result": "32 close, glyph and title where they were" },
-    { "board": "b4BQ", "name": "Strategy Logs / phone / Live light / Clear All Logs dialog", "component": "Ca15", "result": "unchanged; the family should pass device='phone' for the 44 close" },
-    { "board": "c2WN", "name": "Action Center / tablet / Analyzer / Delete Order?", "component": "Ca15", "result": "unchanged" },
-    { "board": "c22S", "name": "View Chartink Strategy / desktop / Live dark / Empty mappings", "component": "CaS", "result": "'Add your first symbol' underlined at rest" },
-    { "board": "a1FP", "name": "Sign in / phone / Live light", "component": "CaS", "result": "stretched Sign in, GitHub and Discord buttons unchanged" },
-    { "board": "a4ND", "name": "Security Dashboard / phone / Live dark", "component": "CaS", "result": "stretched Ban IP, Ban Host, Save Settings unchanged; View Keys and View Paths links now underlined" },
-    { "board": "c22K", "name": "Chartink Strategies / desktop / Live light / Empty", "component": "Ca17", "result": "helper on one line; action still 28 without plus until the family passes the new props" },
-    { "board": "a430", "name": "Strategy Builder / phone / Live dark / Empty", "component": "Ca17", "result": "helper wraps inside the phone width as before" },
-    { "board": "a5MY", "name": "Agent settings, Chat apps / phone / Live light", "component": "Ca1J", "result": "unchanged" },
-    { "board": "a9Y", "name": "Components / Controls, inputs and menus / Analyzer", "component": "Ca1H", "result": "all four menus unchanged" },
-    { "board": "aT6", "name": "Home / desktop / Live light", "component": "Ca5A", "result": "pipe gone, tagline 16 after the link, version tag keeps its canvas ground" },
-    { "board": "aQ9", "name": "Trading / Desktop 1440 / Default / Live light", "component": "dock band", "result": "dock tabs and buttons unchanged" },
-    { "board": "a6F9", "name": "the new sheet, all three looks", "component": "all", "result": "after one fix (keys on repeated sheet sections, and Button stretch shrinking) every specimen renders; the mono run checked with get_jsx" }
-  ],
-  "followups": [
-    { "family": "every family with a phone or tablet dialog on Ca15 (python, books-b, sandbox, alerts, account, admin, flow, agent, options-a, chartink-platforms)", "component": "their page components", "what": "Pass device='phone' (44 close, 44 default buttons) or device='tablet' (36). Replace local stretched-footer wrappers with footerAlign='stretch' and Buttons with stretch, or footerAlign='stack' for the source's column-reverse below 640. Replace local scrim layers with scrim where the dialog is the only overlay (e.g. b4BQ shows no dimmed page)." },
-    { "family": "sandbox", "component": "PageSandboxConfiguration reset dialog (a2LI and the tablet and phone Reset dialog boards)", "what": "Title 'Reset ALL Sandbox Data' with tone='loss' and a RotateCcw icon in the icon slot (Sandbox.tsx:477-479). Icon CaB has no rotate-ccw yet: the sheet CaDX draws it as an svg (paths in CaDX)." },
-    { "family": "gaps", "component": "Icon CaB", "what": "Consider adding rotate-ccw (Sandbox reset title) and apple (Download macOS tab), both lucide icons the source uses; until then they go in Dialog's icon slot and Tabs' icons slot." },
-    { "family": "account, admin, sign-in", "component": "Restart Required (Profile.tsx:2130), BrokerConfig.tsx:499, RemoteMcp.tsx:842/869, BrokerSwitchConfirm.tsx:54 dialogs", "what": "iconName='triangle-alert' tone='warning' (only the icon takes the tone, as the source's text-yellow-500 icon); the local WarningDialog in the account family can go back to Dialog." },
-    { "family": "scalping", "component": "Ca79 (Set SL dialog on Ca15)", "what": "Put the symbol in backticks so it prints in mono, e.g. 'SL · Target · Trailing: `NIFTY29DEC2626000CE`' (wording still awaiting approval per the board note)." },
-    { "family": "chartink-platforms", "component": "Chartink Strategies empty state; TradingView and GoCharting configuration", "what": "EmptyState actionSize 32 (36 tablet, 44 phone) with actionIcon='plus' for 'Create Strategy'. 'View Documentation' takes trailingIconName='external-link' (TradingView.tsx:463 puts the icon after the label; the board draws it before)." },
-    { "family": "alerts", "component": "PageTelegramConfig local alert box; the local 'Set up' links", "what": "Use InlineAlert with children for the sentence with a link, and Button variant='link' (now underlined at rest) for 'Set up {channel}'." },
-    { "family": "account", "component": "Connected devices and Device approve, no API key state", "what": "InlineAlert tone='warning' with children: 'Create your API key on the <link>API Key page</link> first. Your devices use it on the server and never see it.' (ConnectedDevices.tsx:268-276)." },
-    { "family": "public-site", "component": "PageDownload Ca5T", "what": "Download OS tabs as Tabs with the icons slot (Monitor for Windows, Apple for macOS, the ring svg for Linux, as Download.tsx PlatformLabel) and size 44 on phone instead of Segmented." },
-    { "family": "developer", "component": "Order Stream console; Playground phone tabs", "what": "SectionPanel divide='top' instead of the local hairline above the console; Playground phone Body/Headers and Response/Headers tabs at size 44." },
-    { "family": "data", "component": "Historify tabs", "what": "items with icon (target, refresh-cw, download, database) and count tones: Scheduler 'profit' (bg-green-500), Download Jobs 'info' (bg-blue-500), Watchlist neutral (secondary)." },
-    { "family": "strategy-module", "component": "StratPanel CaDP; the local phone More menu", "what": "SectionPanel now wraps its meta, so StratPanel can go back to SectionPanel where the header is 36 or 40 (SectionPanel offers no 44 header). The phone More menu can be Menu size 44 with reason 'Cannot edit while running' (Detail.tsx:617) under the disabled Edit." },
-    { "family": "account, options-a, python, flow, scalping, strategy-module, agent, logs, sandbox (phone and tablet boards)", "component": "their Menu and Tabs instances", "what": "Menu size 44 on phone and 36 on tablet; Tabs size 44 on phone. Local 36/44 option lists (Leverage) can use Menu size 36/44." },
-    { "family": "admin, account (phone and tablet)", "component": "SectionPanel instances whose body is a table or list (padding 0) with a 12 row inset", "what": "Pass inset={12} so the title and actions sit on the rows' 12 edge; inset='auto' only follows padding 12." },
-    { "family": "gaps", "component": "phone list header Sort pattern", "what": "Build it on Menu size 44 with selected for the current sort." }
-  ],
-  "notes": "LANE: controls. Applied owner decisions 20 (footer tags), 21 (scrim value, already raised in the theme map by the chart lane; Dialog's scrim layer uses it), 36, 37, 38, 39, 40, 41, 42 and 45, and library fix items 16 to 19 plus the PublicFooter part of item 6.\n\nNO BREAKING CHANGES: every prop kept with its type, every $id kept on its element. New props default to today's drawing except the changes listed as default_changed_everywhere: SectionPanel header inset follows the body and meta wraps (decision 36); Dialog close hit area 32 (decision 37); Button link underlined at rest (decision 39) and stretched buttons share a row; EmptyState helper to 440 (decision 40); PublicFooter pipe dropped (decision 45).\n\nWHY THE SCRIM SWITCHES THE ROOT: Paper needs one fixed root element, so Dialog's root ($id a) is the dialog box by default and becomes the scrim layer when scrim is set, with the same header, body and footer elements placed inside a box. Instances without scrim render exactly as before.\n\nWHAT I DID NOT CHANGE: Tabs count pills still fill with raised on canvas bands (the Live light ground problem noted in library-fixes.json); decision 20 names only Tag and the symbol button. SectionPanel has no title icon or title tone and no 44 header; no decision asks for them.\n\nNEW BOARD: one sheet artboard a6F9 on Pa2 at left 6000, top 300000, holding ControlsFixesSheet CaDX in Live dark, Live light and Analyzer, because none of the new states (icon titles, stretched and stacked footers, the scrim layer, toned and iconed tabs, 36/44 menus, reason lines, trailing icons, a link inside an inline alert) was drawn on any board.\n\nPAPER: no get_basic_info, get_tree_summary or get_children call on Pa2 or any page. One find_nodes scoped to the sheet instance. 21 screenshots. Two write_jsx calls went out in parallel once by mistake; both succeeded. No timeouts."
-  ,
-  "paper_down": false,
-  "paper_timeouts": 0
+ "components": [
+  {
+   "id": "Ca29",
+   "name": "SectionPanel",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 36, library fix item 16). The header follows the body: new inset prop, 'auto' by default, puts the title (left) and the actions' right edge on 12 when padding is 12 and on 16 otherwise; 12 or 16 sets it directly (for phone panels whose body is a table or list with a 12 inset). The band now pads 0 inset and the Actions box lost its extra 4 (was 0 8 0 16 plus 4). New divide='top' draws only the hairline above (a console under a band). The meta line is never truncated: it wraps beside the title and the band grows (height is now a minimum, minHeight = header). Title is flexShrink 0. $ids a to i kept. DEFAULTS CHANGED EVERYWHERE: header actions end 16 from the right on every panel whose body is not 12 (was 12); titles sit on 12 where the body pads 12 (was 16); a long meta wraps instead of ending in an ellipsis.",
+   "props": "theme; title = 'Positions'; count = ''; meta = ''; header?: 36|40 = 40 (minimum); padding?: 0|12|16|24 = 0; inset?: 'auto'|12|16 = 'auto' (new); divide?: 'none'|'top'|'right'|'bottom'|'both'|'frame' = 'none' ('top' new); actions?: JSX slot; children?: JSX slot",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca15",
+   "name": "Dialog",
+   "purpose": "EDITED 18 Dec 2026 (owner decisions 21 and 37, library fix item 17). Title: iconName (Icon CaB at 20, gap 8, as the app's DialogTitle 'flex items-center gap-2') or an icon slot; tone 'neutral'|'loss'|'warning'|'info'|'profit' colours the icon, and loss also colours the title (Sandbox.tsx text-destructive); runs wrapped in backticks print in Geist Mono 500 (e.g. 'Delete `3` Symbol(s)'). A title without backticks renders exactly as before. Close button is now an absolutely placed hit area sized by device: 32 desktop, 36 tablet, 44 phone (20 glyph on phone); its glyph centre stays 32 from the top and the right, so title, body and footer do not move. footerAlign 'end' (default, as before), 'stretch' (buttons share the row; pass Buttons with stretch) or 'stack' (column-reverse, full width, primary on top, as DialogFooter below 640). scrim: the root becomes the scrim layer (flex 1, fills its parent, 16 padding, theme-map scrim: dark rgba(0,0,0,0.6), light rgba(15,15,15,0.5) as raised on 18 Dec, Analyzer rgba(0,12,18,0.62)) with the dialog centred on it; default false keeps the dialog as the root. Default footer buttons follow device (32, 36, 44). $ids a to k kept. DEFAULT CHANGED EVERYWHERE: the close hit area is 32 on every existing dialog (was 24); the glyph does not move.",
+   "props": "theme; title = 'Dialog title' (backtick runs in mono); iconName?: string = ''; icon?: JSX slot; tone?: 'neutral'|'loss'|'warning'|'info'|'profit' = 'neutral'; width = 400; device?: 'desktop'|'tablet'|'phone' = 'desktop'; closable = true; footerAlign?: 'end'|'stretch'|'stack' = 'end'; scrim?: boolean = false; children; footer",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca14",
+   "name": "InlineAlert",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 38). New children slot: rich message in place of text, so a sentence can hold a link (style it 14/20, text colour; the link weight 500, underlined, as ConnectedDevices.tsx). When children is empty the text prop draws as before. $ids a to f kept.",
+   "props": "theme; tone = 'warning'; title = ''; text; children?: JSX slot (new, wins over text)",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "CaS",
+   "name": "Button",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 39). New trailing icon: trailingIconName (Icon CaB, 16, label colour) or a trailingIcon slot, after the label (TradingView.tsx 'View Documentation' + ExternalLink). The link variant is underlined at rest (the line at 45% of the label colour), solid on hover and pressed. stretch now lets the button shrink (flexShrink 1, minHeight = size), so two stretched buttons share one row (stretched dialog footers); a lone stretched button still fills its parent. $ids a to h kept; trailing Icon got $id i. DEFAULTS CHANGED EVERYWHERE: every link button shows its underline at rest; stretched buttons in a row with siblings now share the width instead of overflowing.",
+   "props": "theme; variant; size; state; label; iconName; glyphName; icon; trailingIconName?: string = '' (new); trailingIcon?: JSX slot (new); stretch",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca17",
+   "name": "EmptyState",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 40). helperWidth (default 440, was a fixed 320) so a source helper such as 'Create your first Chartink strategy to receive screener alerts.' stays on one line; glyph slot for any icon (Glyph, ToolGlyph or svg at 24), icon still takes any Icon CaB name; actionSize 28 (default, the old drawing to the pixel), 32, 36 or 44; actionIcon (Icon CaB name, 16, gap 6, e.g. plus). $ids a to f kept. DEFAULT CHANGED EVERYWHERE: helpers wrap at 440 instead of 320.",
+   "props": "theme; icon = 'inbox'; glyph?: JSX slot (new); title; helper = ''; helperWidth?: number = 440 (new); action = ''; actionSize?: 28|32|36|44 = 28 (new); actionIcon?: string = '' (new)",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca1J",
+   "name": "Tabs",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 41). size 44 (touch; each tab at least 44 wide). items[].icon (Icon CaB name, 16, text2, text on the current tab) and an icons slot list (icons[i] wins for tab i) for marks the icon set lacks, such as the Download page's Apple and Linux marks. items[].tone 'neutral'|'profit'|'loss'|'buy'|'sell'|'warning'|'info' tints the count pill (soft ground, tone figure; info uses info at 16%). Untoned tabs draw as before. $ids f to k kept.",
+   "props": "theme; items?: { label; count?; tone?; icon? }[]; current; size?: 28|36|40|44 = 36 (44 new); focusIndex; hairline; stretch; icons?: JSX.Element[] (new)",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca1H",
+   "name": "Menu",
+   "purpose": "EDITED 18 Dec 2026 (owner decision 42). size 'auto' (default: 32, or 28 when dense, as before), 36 (tablet) or 44 (touch); labels 14 at 36 and 44, section labels 28 and 32 high. items[].reason: a 12/16 text3 line under the label of a disabled item; on such a row the icon, label and shortcut dim to 0.5 and the reason keeps full contrast, the row grows (padding 4 at 32, 6 at 36, 10 at 44) and the icon sits on the label line. Rows without a reason draw as before (whole row at 0.5 when disabled). $ids a to k kept.",
+   "props": "theme; items?: { kind?; label?; icon?; glyph?; shortcut?; selected?; destructive?; disabled?; reason? (new); hover?; mono? }[]; dense = false; size?: 'auto'|36|44 = 'auto' (new); width = 240",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca5A",
+   "name": "PublicFooter",
+   "purpose": "EDITED 18 Dec 2026 (owner decisions 20 and 45, library fix item 6). The pipe between www.openalgo.in and the tagline is gone, as Footer.tsx (only gap-4 there): the tagline sits 16 after the link (12 gap plus 4). The pipe between Copyright 2026 and the link stays on desktop and tablet (the source hides it below md, and the phone already had none). Both tags already passed ground='canvas'; kept. $ids kept. DEFAULT CHANGED EVERYWHERE: every Home and FAQ footer loses that pipe. FOLLOW-UP 18 Dec 2026: checked again for decisions 20 and 45: both tags pass ground='canvas' and the pipe before the tagline is gone (seen on a6FB, Live light). No change.",
+   "props": "unchanged: theme; version = '2.0.4.2'; sessions = 0; device = 'desktop'",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "CaDX",
+   "name": "ControlsFixesSheet",
+   "purpose": "NEW. Specimen sheet for this pass, on Board Ca2: 01 SectionPanel (16 and 12 insets, wrapped meta, divide top), 02 Dialog (icon slot plus loss tone, warning icon without close, mono run, phone stretch with 44 close, phone stack on its own scrim), 03 InlineAlert with a link in children, 04 Button (trailing icon, link at rest, hover, 44), 05 EmptyState (32 and 44 actions with plus), 06 Tabs (Historify icons and toned counts at 40, Download icons slot at 44), 07 Menu (36, 44 with a reason line, 32 with a reason line), 08 PublicFooter (desktop and phone). Every specimen is a live library instance with source words. FOLLOW-UP 18 Dec 2026: the Reset ALL Sandbox Data title icon and the macOS tab icon are now Icon CaB 'rotate-ccw' and 'apple' (they were local svgs; the apple was the older lucide outline). $ids k to p went with the local svgs; no overrides were on them.",
+   "props": "theme?: 'dark'|'light'|'analyzer' = 'dark'",
+   "default_changed_everywhere": false
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a6F9",
+   "name": "Components / Library fixes, controls / Live dark, Live light, Analyzer",
+   "page": "Pa2",
+   "note": "left 6000, top 300000, 1440 wide, height fit-content (about 14800), column with 120 gap. Holds three ControlsFixesSheet instances: a6FA Live dark, a6FB Live light, a6FC Analyzer."
+  }
+ ],
+ "checked": [
+  {
+   "board": "a5BB",
+   "name": "Admin Dashboard / phone / Live light",
+   "component": "Ca29",
+   "result": "About Admin Settings title on 12 with its 12 body"
+  },
+  {
+   "board": "c22F",
+   "name": "TradingView Configuration / desktop / Analyzer / Localhost warning",
+   "component": "Ca29",
+   "result": "Generated JSON Copy and Webhook URL Copy now end on the same 16 edge"
+  },
+  {
+   "board": "a5E3",
+   "name": "Diagnostics / tablet / Live dark",
+   "component": "Ca29",
+   "result": "panel titles and metas unchanged, no clipping"
+  },
+  {
+   "board": "a1LS",
+   "name": "Order Book / desktop / Live dark / Modify Order, SL",
+   "component": "Ca15",
+   "result": "32 close, glyph and title where they were"
+  },
+  {
+   "board": "b4BQ",
+   "name": "Strategy Logs / phone / Live light / Clear All Logs dialog",
+   "component": "Ca15",
+   "result": "unchanged; the family should pass device='phone' for the 44 close"
+  },
+  {
+   "board": "c2WN",
+   "name": "Action Center / tablet / Analyzer / Delete Order?",
+   "component": "Ca15",
+   "result": "unchanged"
+  },
+  {
+   "board": "c22S",
+   "name": "View Chartink Strategy / desktop / Live dark / Empty mappings",
+   "component": "CaS",
+   "result": "'Add your first symbol' underlined at rest"
+  },
+  {
+   "board": "a1FP",
+   "name": "Sign in / phone / Live light",
+   "component": "CaS",
+   "result": "stretched Sign in, GitHub and Discord buttons unchanged"
+  },
+  {
+   "board": "a4ND",
+   "name": "Security Dashboard / phone / Live dark",
+   "component": "CaS",
+   "result": "stretched Ban IP, Ban Host, Save Settings unchanged; View Keys and View Paths links now underlined"
+  },
+  {
+   "board": "c22K",
+   "name": "Chartink Strategies / desktop / Live light / Empty",
+   "component": "Ca17",
+   "result": "helper on one line; action still 28 without plus until the family passes the new props"
+  },
+  {
+   "board": "a430",
+   "name": "Strategy Builder / phone / Live dark / Empty",
+   "component": "Ca17",
+   "result": "helper wraps inside the phone width as before"
+  },
+  {
+   "board": "a5MY",
+   "name": "Agent settings, Chat apps / phone / Live light",
+   "component": "Ca1J",
+   "result": "unchanged"
+  },
+  {
+   "board": "a9Y",
+   "name": "Components / Controls, inputs and menus / Analyzer",
+   "component": "Ca1H",
+   "result": "all four menus unchanged"
+  },
+  {
+   "board": "aT6",
+   "name": "Home / desktop / Live light",
+   "component": "Ca5A",
+   "result": "pipe gone, tagline 16 after the link, version tag keeps its canvas ground"
+  },
+  {
+   "board": "aQ9",
+   "name": "Trading / Desktop 1440 / Default / Live light",
+   "component": "dock band",
+   "result": "dock tabs and buttons unchanged"
+  },
+  {
+   "board": "a6F9",
+   "name": "the new sheet, all three looks",
+   "component": "all",
+   "result": "after one fix (keys on repeated sheet sections, and Button stretch shrinking) every specimen renders; the mono run checked with get_jsx"
+  }
+ ],
+ "followups": [
+  {
+   "family": "every family with a phone or tablet dialog on Ca15 (python, books-b, sandbox, alerts, account, admin, flow, agent, options-a, chartink-platforms)",
+   "component": "their page components",
+   "what": "Pass device='phone' (44 close, 44 default buttons) or device='tablet' (36). Replace local stretched-footer wrappers with footerAlign='stretch' and Buttons with stretch, or footerAlign='stack' for the source's column-reverse below 640. Replace local scrim layers with scrim where the dialog is the only overlay (e.g. b4BQ shows no dimmed page)."
+  },
+  {
+   "family": "sandbox",
+   "component": "PageSandboxConfiguration reset dialog (a2LI and the tablet and phone Reset dialog boards)",
+   "what": "Title 'Reset ALL Sandbox Data' with tone='loss' and a RotateCcw icon in the icon slot (Sandbox.tsx:477-479). Icon CaB has no rotate-ccw yet: the sheet CaDX draws it as an svg (paths in CaDX)."
+  },
+  {
+   "family": "gaps",
+   "component": "Icon CaB",
+   "what": "Consider adding rotate-ccw (Sandbox reset title) and apple (Download macOS tab), both lucide icons the source uses; until then they go in Dialog's icon slot and Tabs' icons slot."
+  },
+  {
+   "family": "account, admin, sign-in",
+   "component": "Restart Required (Profile.tsx:2130), BrokerConfig.tsx:499, RemoteMcp.tsx:842/869, BrokerSwitchConfirm.tsx:54 dialogs",
+   "what": "iconName='triangle-alert' tone='warning' (only the icon takes the tone, as the source's text-yellow-500 icon); the local WarningDialog in the account family can go back to Dialog."
+  },
+  {
+   "family": "scalping",
+   "component": "Ca79 (Set SL dialog on Ca15)",
+   "what": "Put the symbol in backticks so it prints in mono, e.g. 'SL · Target · Trailing: `NIFTY29DEC2626000CE`' (wording still awaiting approval per the board note)."
+  },
+  {
+   "family": "chartink-platforms",
+   "component": "Chartink Strategies empty state; TradingView and GoCharting configuration",
+   "what": "EmptyState actionSize 32 (36 tablet, 44 phone) with actionIcon='plus' for 'Create Strategy'. 'View Documentation' takes trailingIconName='external-link' (TradingView.tsx:463 puts the icon after the label; the board draws it before)."
+  },
+  {
+   "family": "alerts",
+   "component": "PageTelegramConfig local alert box; the local 'Set up' links",
+   "what": "Use InlineAlert with children for the sentence with a link, and Button variant='link' (now underlined at rest) for 'Set up {channel}'."
+  },
+  {
+   "family": "account",
+   "component": "Connected devices and Device approve, no API key state",
+   "what": "InlineAlert tone='warning' with children: 'Create your API key on the <link>API Key page</link> first. Your devices use it on the server and never see it.' (ConnectedDevices.tsx:268-276)."
+  },
+  {
+   "family": "public-site",
+   "component": "PageDownload Ca5T",
+   "what": "Download OS tabs as Tabs with the icons slot (Monitor for Windows, Apple for macOS, the ring svg for Linux, as Download.tsx PlatformLabel) and size 44 on phone instead of Segmented."
+  },
+  {
+   "family": "developer",
+   "component": "Order Stream console; Playground phone tabs",
+   "what": "SectionPanel divide='top' instead of the local hairline above the console; Playground phone Body/Headers and Response/Headers tabs at size 44."
+  },
+  {
+   "family": "data",
+   "component": "Historify tabs",
+   "what": "items with icon (target, refresh-cw, download, database) and count tones: Scheduler 'profit' (bg-green-500), Download Jobs 'info' (bg-blue-500), Watchlist neutral (secondary)."
+  },
+  {
+   "family": "strategy-module",
+   "component": "StratPanel CaDP; the local phone More menu",
+   "what": "SectionPanel now wraps its meta, so StratPanel can go back to SectionPanel where the header is 36 or 40 (SectionPanel offers no 44 header). The phone More menu can be Menu size 44 with reason 'Cannot edit while running' (Detail.tsx:617) under the disabled Edit."
+  },
+  {
+   "family": "account, options-a, python, flow, scalping, strategy-module, agent, logs, sandbox (phone and tablet boards)",
+   "component": "their Menu and Tabs instances",
+   "what": "Menu size 44 on phone and 36 on tablet; Tabs size 44 on phone. Local 36/44 option lists (Leverage) can use Menu size 36/44."
+  },
+  {
+   "family": "admin, account (phone and tablet)",
+   "component": "SectionPanel instances whose body is a table or list (padding 0) with a 12 row inset",
+   "what": "Pass inset={12} so the title and actions sit on the rows' 12 edge; inset='auto' only follows padding 12."
+  },
+  {
+   "family": "gaps",
+   "component": "phone list header Sort pattern",
+   "what": "Build it on Menu size 44 with selected for the current sort."
+  }
+ ],
+ "notes": "LANE: controls. Applied owner decisions 20 (footer tags), 21 (scrim value, already raised in the theme map by the chart lane; Dialog's scrim layer uses it), 36, 37, 38, 39, 40, 41, 42 and 45, and library fix items 16 to 19 plus the PublicFooter part of item 6.\n\nNO BREAKING CHANGES: every prop kept with its type, every $id kept on its element. New props default to today's drawing except the changes listed as default_changed_everywhere: SectionPanel header inset follows the body and meta wraps (decision 36); Dialog close hit area 32 (decision 37); Button link underlined at rest (decision 39) and stretched buttons share a row; EmptyState helper to 440 (decision 40); PublicFooter pipe dropped (decision 45).\n\nWHY THE SCRIM SWITCHES THE ROOT: Paper needs one fixed root element, so Dialog's root ($id a) is the dialog box by default and becomes the scrim layer when scrim is set, with the same header, body and footer elements placed inside a box. Instances without scrim render exactly as before.\n\nWHAT I DID NOT CHANGE: Tabs count pills still fill with raised on canvas bands (the Live light ground problem noted in library-fixes.json); decision 20 names only Tag and the symbol button. SectionPanel has no title icon or title tone and no 44 header; no decision asks for them.\n\nNEW BOARD: one sheet artboard a6F9 on Pa2 at left 6000, top 300000, holding ControlsFixesSheet CaDX in Live dark, Live light and Analyzer, because none of the new states (icon titles, stretched and stacked footers, the scrim layer, toned and iconed tabs, 36/44 menus, reason lines, trailing icons, a link inside an inline alert) was drawn on any board.\n\nPAPER: no get_basic_info, get_tree_summary or get_children call on Pa2 or any page. One find_nodes scoped to the sheet instance. 21 screenshots. Two write_jsx calls went out in parallel once by mistake; both succeeded. No timeouts.\n\nFollow-up pass, 18 Dec 2026. The controls follow-up (PublicFooter Ca5A: tags on ground='canvas' and no pipe before the tagline, decisions 20 and 45) was already done in this pass; checked in code and on a6FB, Live light, and left as it is. The pipes after Copyright and before the version tag stay, because Footer.tsx has them from md up. ControlsFixesSheet CaDX was edited so its RotateCcw and Apple marks are now the new Icon CaB names, in place of the local svgs. The sheet was checked on a6FB (Live light), including the 44 Download tabs at scale 2.",
+ "paper_down": false,
+ "paper_timeouts": 0
 }

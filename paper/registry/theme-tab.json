@@ -1,17 +1,61 @@
 {
-  "components": [
-    {"id": "Ca36", "name": "ThemeTab", "purpose": "Profile page body at 1440 with the Theme tab open: header 'Profile Settings', the seven real tabs (Account, Broker, Alerts, System, Theme, SMTP, TOTP) with Theme current, Analyzer notice (analyzer only), Current Theme with four swatches and Reset, Theme Mode tiles (Light, Dark, Analyze mode), Accent Color tiles (Magenta, Violet, Ink) beside the proposal mapping note, About Themes. Analyzer shows the locked tab.", "props": "ThemeTab({ theme?: 'dark'|'light'|'analyzer' = 'dark' }) fixed 1440 wide; dark selects Dark, light selects Light (Reset disabled), analyzer locks everything at 50%"},
-    {"id": "Ca1U", "name": "ThemeModeTile", "purpose": "Selectable theme mode tile: miniature terminal (toolbar strip over ChartCanvas Ca1 compact) in the given look, icon chip, label, source description, radio. The analyzer look is the dashed, non-selectable Analyze mode tile.", "props": "ThemeModeTile({ theme?, look?: 'light'|'dark'|'analyzer' = 'light', state?: 'default'|'hover'|'focus'|'selected'|'disabled', width?: number, chartHeight?: number (keep >= 280) }); selected on look analyzer means Analyze mode is on now"},
-    {"id": "Ca2O", "name": "AccentTile", "purpose": "Accent choice tile: the accent drawn on a real fragment (active rail item, tab underline, focus ring on a QTY input, switch, checkbox, slider), then name, hex value and radio. Violet uses #B58CFF dark / #7A3FE0 light as placeholders (no token).", "props": "AccentTile({ theme?, accent?: 'magenta'|'violet'|'ink', state?: 'default'|'hover'|'focus'|'selected'|'disabled', width?: number })"},
-    {"id": "Ca3H", "name": "ThemeTabSheet", "purpose": "Specimen sheet for the Board: part 'page' is ThemeTab with a section head; part 'states' is ThemeModeTile in 7 states, AccentTile in 7 states and Reset in default, focus, disabled.", "props": "ThemeTabSheet({ theme?: 'dark'|'light'|'analyzer', part?: 'page'|'states' = 'page' }) 1440 wide"}
-  ],
-  "artboards": [
-    {"id": "aF5", "name": "Foundations / 07 Theme tab / Live dark", "page": "Pa1"},
-    {"id": "aF6", "name": "Foundations / 07 Theme tab / Live light", "page": "Pa1"},
-    {"id": "aF7", "name": "Foundations / 07 Theme tab / Analyzer", "page": "Pa1"},
-    {"id": "aF8", "name": "Foundations / 07 Theme tab, tiles and states / Live dark", "page": "Pa1"},
-    {"id": "aF9", "name": "Foundations / 07 Theme tab, tiles and states / Live light", "page": "Pa1"},
-    {"id": "aFA", "name": "Foundations / 07 Theme tab, tiles and states / Analyzer", "page": "Pa1"}
-  ],
-  "notes": "Built in an earlier session that hit a usage limit. This session checked it again: all six boards were screenshotted and passed the section 9 self-review, and the components and boards were reused as they were, with nothing deleted or rebuilt. No scratch artboards and no duplicates are left in the lane. Boards are 1568 wide (Board Ca2, width 1568, holding the 1440 ThemeTab) and sit at top 9600, left 0 + n * 1688. Two sheets because one would be too tall: 'page' (about 1830 to 1950 high) and 'tiles and states' (2332 high). The page title is the source's real 'Profile Settings' with its description, not just 'Profile'. Source wording is kept as it is, including title case ('Theme Mode', 'Accent Color', 'About Themes', 'Current Theme') and the summary 'Analyzer Mode (Purple Theme)'. The Analyzer notice and About Themes still say 'purple theme', as the source does. That no longer matches the blueprint look, and the board's 'Copy to review' note flags it for the owner. Accent proposal (Magenta default, Violet, Ink; green, blue and orange retired as profit, buy and sell) is drawn as a proposal with a mapping note. Violet has no token: it uses #B58CFF on dark and analyzer and #7A3FE0 on light, only for the violet swatch and dot. The Current Theme swatches map Primary, Secondary, Accent, Muted to ink, raised, accent, pressed. Reset is enabled in Live dark and disabled in Live light, because Light with the default accent is already the reset target, and in Analyzer. The mode tile miniatures render ChartCanvas at about 420 x 290 rather than 420 x 220, because below about 280 high the compact price labels collide. Not verified: the rendering of the instances in Paper's thumbnail previews, and pixel-level hairline crispness beyond spot checks at scale 2."
+ "components": [
+  {
+   "id": "Ca36",
+   "name": "ThemeTab",
+   "purpose": "Profile page body at 1440 with the Theme tab open: header 'Profile Settings', the seven real tabs (Account, Broker, Alerts, System, Theme, SMTP, TOTP) with Theme current, Analyzer notice (analyzer only), Current Theme with four swatches and Reset, Theme Mode tiles (Light, Dark, Analyze mode), Accent Color tiles (Magenta, Violet, Ink) beside the proposal mapping note, About Themes. Analyzer shows the locked tab. UPDATE 18 Dec 2026 (owner decision 43, applied in the library fix pass): Theme Mode now has two tiles, Light and Dark, as the source; the Analyze mode tile is gone and both tiles are disabled in Analyzer. The Navigation section (NavStyleSection CaCX) sits between Accent Color and About Themes (see nav-style.json).",
+   "props": "ThemeTab({ theme?: 'dark'|'light'|'analyzer' = 'dark' }) fixed 1440 wide; dark selects Dark, light selects Light (Reset disabled), analyzer locks everything at 50%"
+  },
+  {
+   "id": "Ca1U",
+   "name": "ThemeModeTile",
+   "purpose": "Selectable theme mode tile: miniature terminal (toolbar strip over ChartCanvas Ca1 compact) in the given look, icon chip, label, source description, radio. The analyzer look is the dashed, non-selectable Analyze mode tile.",
+   "props": "ThemeModeTile({ theme?, look?: 'light'|'dark'|'analyzer' = 'light', state?: 'default'|'hover'|'focus'|'selected'|'disabled', width?: number, chartHeight?: number (keep >= 280) }); selected on look analyzer means Analyze mode is on now"
+  },
+  {
+   "id": "Ca2O",
+   "name": "AccentTile",
+   "purpose": "Accent choice tile: the accent drawn on a real fragment (active rail item, tab underline, focus ring on a QTY input, switch, checkbox, slider), then name, hex value and radio. Violet uses #B58CFF dark / #7A3FE0 light as placeholders (no token).",
+   "props": "AccentTile({ theme?, accent?: 'magenta'|'violet'|'ink', state?: 'default'|'hover'|'focus'|'selected'|'disabled', width?: number })"
+  },
+  {
+   "id": "Ca3H",
+   "name": "ThemeTabSheet",
+   "purpose": "Specimen sheet for the Board: part 'page' is ThemeTab with a section head; part 'states' is ThemeModeTile in 7 states, AccentTile in 7 states and Reset in default, focus, disabled.",
+   "props": "ThemeTabSheet({ theme?: 'dark'|'light'|'analyzer', part?: 'page'|'states' = 'page' }) 1440 wide"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "aF5",
+   "name": "Foundations / 07 Theme tab / Live dark",
+   "page": "Pa1"
+  },
+  {
+   "id": "aF6",
+   "name": "Foundations / 07 Theme tab / Live light",
+   "page": "Pa1"
+  },
+  {
+   "id": "aF7",
+   "name": "Foundations / 07 Theme tab / Analyzer",
+   "page": "Pa1"
+  },
+  {
+   "id": "aF8",
+   "name": "Foundations / 07 Theme tab, tiles and states / Live dark",
+   "page": "Pa1"
+  },
+  {
+   "id": "aF9",
+   "name": "Foundations / 07 Theme tab, tiles and states / Live light",
+   "page": "Pa1"
+  },
+  {
+   "id": "aFA",
+   "name": "Foundations / 07 Theme tab, tiles and states / Analyzer",
+   "page": "Pa1"
+  }
+ ],
+ "notes": "Built in an earlier session that hit a usage limit. This session checked it again: all six boards were screenshotted and passed the section 9 self-review, and the components and boards were reused as they were, with nothing deleted or rebuilt. No scratch artboards and no duplicates are left in the lane. Boards are 1568 wide (Board Ca2, width 1568, holding the 1440 ThemeTab) and sit at top 9600, left 0 + n * 1688. Two sheets because one would be too tall: 'page' (about 1830 to 1950 high) and 'tiles and states' (2332 high). The page title is the source's real 'Profile Settings' with its description, not just 'Profile'. Source wording is kept as it is, including title case ('Theme Mode', 'Accent Color', 'About Themes', 'Current Theme') and the summary 'Analyzer Mode (Purple Theme)'. The Analyzer notice and About Themes still say 'purple theme', as the source does. That no longer matches the blueprint look, and the board's 'Copy to review' note flags it for the owner. Accent proposal (Magenta default, Violet, Ink; green, blue and orange retired as profit, buy and sell) is drawn as a proposal with a mapping note. Violet has no token: it uses #B58CFF on dark and analyzer and #7A3FE0 on light, only for the violet swatch and dot. The Current Theme swatches map Primary, Secondary, Accent, Muted to ink, raised, accent, pressed. Reset is enabled in Live dark and disabled in Live light, because Light with the default accent is already the reset target, and in Analyzer. The mode tile miniatures render ChartCanvas at about 420 x 290 rather than 420 x 220, because below about 280 high the compact price labels collide. Not verified: the rendering of the instances in Paper's thumbnail previews, and pixel-level hairline crispness beyond spot checks at scale 2.\n\nFollow-up pass, 18 Dec 2026. The board intro (Board note on aF5, aF6 and aF7, outside the component) said the user 'controls the three looks'. It now reads: 'Profile, Theme tab. The user picks Light or Dark on two tiles, as the source does, one of three accents, and the navigation style. The third look, Analyze, is not picked here: it follows the mode switch, and while it is on the tiles and accents are disabled.' It matches the two-tile tab, the Navigation section and the locked Analyzer state the boards draw. Checked aF7 whole (Analyzer) and the header of aF5 and aF6. Only the note prop changed, on the three Board instances."
 }
