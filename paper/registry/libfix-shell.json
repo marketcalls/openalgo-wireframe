@@ -1,0 +1,170 @@
+{
+ "components": [
+  {
+   "id": "Ca25",
+   "name": "Rail",
+   "purpose": "CHANGED (decision 27, fix list 1). New market prop: crypto hides Holdings, as useProfileMenuItems.ts / App.tsx do (the only Indian-only rail item in the source). New capabilities prop: Leverage is listed only when capabilities.leverage (leverage_config) is true; when capabilities is not passed it follows the market (crypto true, Indian false, as every plugin.json today). The list scrolls so the current item and one more row stay in view whenever the rail is shorter than its list (Admin no longer drops out of sight); the scroll thumb is proportional to the visible share. New device prop: tablet draws collapsed rows 36 high (touch), desktop keeps 28; the foot (Collapse) never clips at 768 because the list scrolls under it.",
+   "props": "adds market?: 'indian'|'crypto' = 'indian'; capabilities?: { leverage?: boolean } = { leverage: market === 'crypto' }; device?: 'desktop'|'tablet' = 'desktop'. Every existing prop and $id kept."
+  },
+  {
+   "id": "Ca34",
+   "name": "PhoneMenuSheet",
+   "purpose": "CHANGED (decision 27). Same filter as the Rail on its groups: crypto hides Holdings, Leverage only with capabilities.leverage.",
+   "props": "adds market (derived from broker) and capabilities"
+  },
+  {
+   "id": "Ca2I",
+   "name": "TopBar",
+   "purpose": "CHANGED (decision 22, fix list 14). broker and initial props, passed to AccountControls; boards show T.",
+   "props": "adds broker?: string = 'zerodha', initial?: string = 'T'"
+  },
+  {
+   "id": "Ca32",
+   "name": "PhoneTopBar",
+   "purpose": "CHANGED (decision 22, fix list 14). broker and initial props, passed to AccountControls (touch).",
+   "props": "adds broker?: string = 'zerodha', initial?: string = 'T'"
+  },
+  {
+   "id": "Ca1Y",
+   "name": "AccountControls",
+   "purpose": "CHANGED (decision 22). Default initial R -> T (the sample user is trader). Reaches every top bar, terminal toolbar and phone band that does not pass its own initial.",
+   "props": "initial default 'T' (was 'R')"
+  },
+  {
+   "id": "Ca39",
+   "name": "AppShell",
+   "purpose": "CHANGED (decisions 22, 27; fix list 1, 14). broker, initial, market and capabilities props. Rail gets market, capabilities and device (tablet rows 36); TopBar and PhoneTopBar get broker and initial; PhoneMenuSheet gets broker, market and capabilities; StatusStrip gets broker. AppShell draws no fold line. PhoneBottomBar takes no market: its items (Dashboard, Orderbook, Positions, Trading, Menu) are the same in every market, as the source's bottomNavItems.",
+   "props": "adds broker = 'zerodha', initial = 'T', market (derived from broker), capabilities"
+  },
+  {
+   "id": "Ca6A",
+   "name": "BooksShell",
+   "purpose": "CHANGED (books-a, books-b desktop, developer). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device (tablet rows 36); phone AccountControls gets broker. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "CcC5",
+   "name": "BooksBFrame",
+   "purpose": "CHANGED (books-b tablet and phone). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device tablet. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. With foldLift below 0 (the default -6) the label hangs under the line (top 96 - foldLift), so one-screen boards clip it as before.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "Ca7J",
+   "name": "ToolsShell",
+   "purpose": "CHANGED (options-a, options-b, portfolio-tools, strategy-builder). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. In the 24 note band outside the frame the label is left aligned at opacity 0.6 with no ground.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "Ca7Q",
+   "name": "PythonShell",
+   "purpose": "CHANGED (python, sandbox tablet and phone). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. On a one-screen phone board the label is lifted 90 above the bottom bar (34 with no chrome).",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "CcA9",
+   "name": "AccountShell",
+   "purpose": "CHANGED (account, sandbox desktop). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device. The old 'Rail, scrolled to the current item' workaround (layers $id j to q, which faked the brand, list offset and thumb with fixed heights 1024 / 896) is removed: the Rail now scrolls itself. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. Lifted 90 on one-screen phone boards.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "CcBB",
+   "name": "AdminShell",
+   "purpose": "CHANGED (admin). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. Lifted 90 on one-screen phone boards.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "Cc9B",
+   "name": "PlatformsShell",
+   "purpose": "CHANGED (chartink-platforms). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. Lifted 90 on one-screen phone boards.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "Cc9U",
+   "name": "DataShell",
+   "purpose": "CHANGED (data). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device; phone AccountControls gets broker. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. The small fold label hangs under the line (top 102), as before.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "Ca7V",
+   "name": "FlowShell",
+   "purpose": "CHANGED (flow index and shortcuts; the editor draws its own chrome). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device; phone AccountControls gets broker. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. Touch label hangs under the line, as before.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "Ca6X",
+   "name": "AgentShell",
+   "purpose": "CHANGED (agent). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. Lifted 90 (34 without the bottom bar) on one-screen phone boards.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "Cc9T",
+   "name": "AlertsShell",
+   "purpose": "CHANGED (alerts). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. The mark hangs off the main column, so on desktop and tablet one-screen boards the label is lifted 28 clear of the status strip; 90 on phone.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "CcAV",
+   "name": "LogsShell",
+   "purpose": "CHANGED (logs). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. Replaces the phone's right-gutter vertical label; lifted 90 on phone when fits.",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "Ca70",
+   "name": "ScalpingShell",
+   "purpose": "CHANGED (scalping). market ('indian'|'crypto', derived from broker: deltaexchange and coindcx are crypto) and capabilities ({ leverage }, leverage_config, true for crypto by default) added and passed to the Rail with device; phone AccountControls gets broker. Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. Lifted 34 on the phone first screen (90 with the bottom bar).",
+   "props": "adds market, capabilities"
+  },
+  {
+   "id": "CaDO",
+   "name": "StratFrame",
+   "purpose": "CHANGED (strategy-module tablet and phone). broker, initial, market and capabilities props; Rail gets market, capabilities and device tablet; TopBar, PhoneTopBar and StatusStrip get broker (and initial). Fold label (decisions 15, 16): upright at the left end of the dashed line (rotate -90deg from its foot, 96 x 12, mono 11/12, text3, opacity 0.6, no ground); the dashed line is kept. Lifted 90 on fixed phone boards.",
+   "props": "adds broker = 'zerodha', initial = 'T', market, capabilities"
+  },
+  {
+   "id": "CaCY",
+   "name": "TopNavBar",
+   "purpose": "CHANGED (decisions 22, 27). The top bar style's menus follow the same rule as the Rail (crypto drops Holdings, Leverage only with capabilities.leverage). Default initial R -> T.",
+   "props": "adds market (derived from broker), capabilities; initial default 'T' (was 'R')"
+  },
+  {
+   "id": "CaCZ",
+   "name": "TopBarShell",
+   "purpose": "CHANGED. Passes market and capabilities to TopNavBar, and broker, initial, market and capabilities to AppShell on the phone (it passed none before). Default initial R -> T.",
+   "props": "adds market, capabilities; initial default 'T' (was 'R')"
+  },
+  {
+   "id": "Ca5B",
+   "name": "SignInFrame",
+   "purpose": "CHANGED (decision 16). The fold label moves from the right 16 gutter (72 x 16 on a canvas chip) to the left end of the line, upright, opacity 0.6, no ground.",
+   "props": "unchanged"
+  },
+  {
+   "id": "Ca4W",
+   "name": "PhoneTerminalBand",
+   "purpose": "CHANGED (decision 22). Default initial R -> T. Decision 20 (band 1 exchange Tag on ground='canvas') was already met: the Tag passes ground='canvas'.",
+   "props": "initial default 'T' (was 'R')"
+  },
+  {
+   "id": "Ca1U",
+   "name": "ThemeModeTile",
+   "purpose": "CHANGED (decision 43, fix list 14). The miniature follows the market: RELIANCE on NSE (1,543.25, +16.85 (+1.10%)) or BTCUSDFUT on CRYPTO (98,412.50, +133.00 (+0.14%), the crypto terminal's sample; ChartCanvas market crypto). The avatar takes the initial (T). The toolbar Tag passes ground='canvas' (decision 20). look 'analyzer' is kept for older boards but the Theme tab no longer draws it.",
+   "props": "adds market?: 'indian'|'crypto' = 'indian', initial?: string = 'T'"
+  },
+  {
+   "id": "Ca36",
+   "name": "ThemeTab",
+   "purpose": "CHANGED (decision 43). Two mode tiles, Light and Dark, in two columns as the source's grid (one column on the phone); the Analyze mode tile ($id N) is dropped. In Analyzer both tiles are disabled and none is selected, as the source. market and initial pass to the tiles.",
+   "props": "adds market?: 'indian'|'crypto' = 'indian', initial?: string = 'T'"
+  },
+  {
+   "id": "Ca3H",
+   "name": "ThemeTabSheet",
+   "purpose": "CHANGED (follows decision 43). The two Analyze mode specimens are replaced by crypto-market specimens (BTCUSDFUT on CRYPTO, default and selected), so the crypto miniature is drawn on the Foundations theme boards; the captions and the notes no longer mention a third tile.",
+   "props": "unchanged"
+  }
+ ],
+ "artboards": [],
+ "notes": "Shell lane of the library fix pass, owner decisions approved 18 Dec 2026 (fix list 1, 14, 15; decisions 16, 20, 22, 27, 43; 57 and 82 no change; 98 not in the reskin). No new boards: a crypto Theme tiles sheet was drawn on Pa2 at top 300000, then deleted once ThemeTabSheet Ca3H showed the crypto miniature on the existing Foundations boards (aF8, aF9, aFA). Market rule from the source: useProfileMenuItems.ts and App.tsx filter only two items: Holdings is hidden when broker_type is crypto, Leverage shows only when capabilities.leverage_config is true (deltaexchange and coindcx: crypto, leverage_config true; every Indian plugin.json: false). Every shell derives market from broker, so every crypto board that passes broker 'deltaexchange' gets the crypto rail without a page edit; checked on account, admin, books-a, books-b, chartink-platforms, data, options-a, python, sandbox, strategy-builder. No page component was edited. Default changes that reach every board: Indian rails and menus lose Leverage; avatars show T; tablet rails are 36 per row and scroll the current item into view; every shell's fold label sits upright at the left end of the line at opacity 0.6. Never listed Pa2. 26 screenshots, no Paper timeouts.",
+ "paper_down": false,
+ "paper_timeouts": 0
+}

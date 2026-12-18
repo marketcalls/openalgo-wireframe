@@ -18,7 +18,7 @@ import StrategyWizardSmall from 'paper:components/CaDS';
 
 const T = {
   dark: { canvas: 'var(--color-dark-canvas)', surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', pressed: 'var(--color-dark-pressed)', overlay: 'var(--color-dark-overlay)', line: 'var(--color-dark-line)', lineStrong: 'var(--color-dark-line-strong)', edge: 'var(--color-dark-edge)', grid: 'var(--color-dark-grid)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', ink: 'var(--color-dark-ink)', onInk: 'var(--color-dark-on-ink)', accent: 'var(--color-dark-accent)', onAccent: 'var(--color-dark-on-accent)', accentSoft: 'var(--color-dark-accent-soft)', profit: 'var(--color-dark-profit)', loss: 'var(--color-dark-loss)', buy: 'var(--color-dark-buy)', sell: 'var(--color-dark-sell)', warning: 'var(--color-dark-warning)', info: 'var(--color-dark-info)', onFill: 'var(--color-dark-on-fill)', profitSoft: 'var(--color-dark-profit-soft)', lossSoft: 'var(--color-dark-loss-soft)', buySoft: 'var(--color-dark-buy-soft)', sellSoft: 'var(--color-dark-sell-soft)', warningSoft: 'var(--color-dark-warning-soft)', rule: 'solid', shadow: '0 16px 40px rgba(0, 0, 0, 0.6)', scrim: 'rgba(0, 0, 0, 0.6)' },
-  light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', pressed: 'var(--color-light-pressed)', overlay: 'var(--color-light-overlay)', line: 'var(--color-light-line)', lineStrong: 'var(--color-light-line-strong)', edge: 'var(--color-light-edge)', grid: 'var(--color-light-grid)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', ink: 'var(--color-light-ink)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', onAccent: 'var(--color-light-on-accent)', accentSoft: 'var(--color-light-accent-soft)', profit: 'var(--color-light-profit)', loss: 'var(--color-light-loss)', buy: 'var(--color-light-buy)', sell: 'var(--color-light-sell)', warning: 'var(--color-light-warning)', info: 'var(--color-light-info)', onFill: 'var(--color-light-on-fill)', profitSoft: 'var(--color-light-profit-soft)', lossSoft: 'var(--color-light-loss-soft)', buySoft: 'var(--color-light-buy-soft)', sellSoft: 'var(--color-light-sell-soft)', warningSoft: 'var(--color-light-warning-soft)', rule: 'solid', shadow: '0 16px 40px rgba(15, 15, 15, 0.14)', scrim: 'rgba(15, 15, 15, 0.4)' },
+  light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', pressed: 'var(--color-light-pressed)', overlay: 'var(--color-light-overlay)', line: 'var(--color-light-line)', lineStrong: 'var(--color-light-line-strong)', edge: 'var(--color-light-edge)', grid: 'var(--color-light-grid)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', ink: 'var(--color-light-ink)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', onAccent: 'var(--color-light-on-accent)', accentSoft: 'var(--color-light-accent-soft)', profit: 'var(--color-light-profit)', loss: 'var(--color-light-loss)', buy: 'var(--color-light-buy)', sell: 'var(--color-light-sell)', warning: 'var(--color-light-warning)', info: 'var(--color-light-info)', onFill: 'var(--color-light-on-fill)', profitSoft: 'var(--color-light-profit-soft)', lossSoft: 'var(--color-light-loss-soft)', buySoft: 'var(--color-light-buy-soft)', sellSoft: 'var(--color-light-sell-soft)', warningSoft: 'var(--color-light-warning-soft)', rule: 'solid', shadow: '0 16px 40px rgba(15, 15, 15, 0.14)', scrim: 'rgba(15, 15, 15, 0.5)' },
   analyzer: { canvas: 'var(--color-analyzer-canvas)', surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', pressed: 'var(--color-analyzer-pressed)', overlay: 'var(--color-analyzer-overlay)', line: 'var(--color-analyzer-line)', lineStrong: 'var(--color-analyzer-line-strong)', edge: 'var(--color-analyzer-edge)', grid: 'var(--color-analyzer-grid)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', ink: 'var(--color-analyzer-ink)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', onAccent: 'var(--color-analyzer-on-accent)', accentSoft: 'var(--color-analyzer-accent-soft)', profit: 'var(--color-analyzer-profit)', loss: 'var(--color-analyzer-loss)', buy: 'var(--color-analyzer-buy)', sell: 'var(--color-analyzer-sell)', warning: 'var(--color-analyzer-warning)', info: 'var(--color-analyzer-info)', onFill: 'var(--color-analyzer-on-fill)', profitSoft: 'var(--color-analyzer-profit-soft)', lossSoft: 'var(--color-analyzer-loss-soft)', buySoft: 'var(--color-analyzer-buy-soft)', sellSoft: 'var(--color-analyzer-sell-soft)', warningSoft: 'var(--color-analyzer-warning-soft)', rule: 'dashed', shadow: '0 16px 40px rgba(0, 10, 16, 0.6)', scrim: 'rgba(0, 12, 18, 0.62)' },
 };
 
@@ -59,7 +59,7 @@ function LegBatch({ theme, c, n, leg, desk = false, exp = 'date' }) {
         <Lbl theme={theme} c={c} label="Segment" width={desk ? 104 : 88} $id="cw"><SelectTrigger theme={theme} value="options" $id="cx" /></Lbl>
         <Lbl theme={theme} c={c} label="Expiry" width={desk ? 140 : 120} $id="cy"><SelectTrigger theme={theme} value="Current Month" $id="cz" />{desk && expLine}</Lbl>
         <Lbl theme={theme} c={c} label="Lots" width={desk ? 60 : 64} $id="cA"><Input theme={theme} kind="number" value={leg.lots} mono stepper $id="cB" /></Lbl>
-        <Lbl theme={theme} c={c} label="Position" width={desk ? 64 : 72} $id="cC"><Segmented theme={theme} options={['B', 'S']} selected={leg.pos === 'B' ? 0 : 1} mono $id="cD" /></Lbl>
+        <Lbl theme={theme} c={c} label="Position" width={desk ? 64 : 72} $id="cC"><Segmented theme={theme} options={['B', 'S']} selected={leg.pos === 'B' ? 0 : 1} mono tone="sides" $id="cD" /></Lbl>
         <Lbl theme={theme} c={c} label="Option Type" width={desk ? 76 : 72} $id="cE"><Segmented theme={theme} options={['CE', 'PE']} selected={leg.type === 'PE' ? 1 : 0} mono $id="cF" /></Lbl>
         <Lbl theme={theme} c={c} label="Strike mode" width={desk ? 184 : 160} $id="cG"><Segmented theme={theme} options={['ATM-relative', 'Direct strike']} selected={0} mono={false} stretch $id="cH" /></Lbl>
         <Lbl theme={theme} c={c} label="Strike offset" width={desk ? 88 : 112} $id="cI"><SelectTrigger theme={theme} value={leg.off} mono $id="cJ" /></Lbl>
@@ -68,8 +68,8 @@ function LegBatch({ theme, c, n, leg, desk = false, exp = 'date' }) {
         <Lbl theme={theme} c={c} label="Risk measured in" width={160} $id="cL"><Segmented theme={theme} options={['Points', '% of entry']} selected={pct ? 1 : 0} mono={false} stretch $id="cM" /></Lbl>
         <Lbl theme={theme} c={c} label={pct ? 'Stop Loss (%)' : 'Stop Loss (pts)'} width={desk ? 104 : 96} $id="cN"><Input theme={theme} kind="number" value={leg.sl} mono suffix={pct ? '%' : 'pts'} $id="cO" /></Lbl>
         <Lbl theme={theme} c={c} label={pct ? 'Target (%)' : 'Target (pts)'} width={96} $id="cP"><Input theme={theme} kind="number" value={leg.tg} mono suffix={pct ? '%' : 'pts'} $id="cQ" /></Lbl>
-        <Lbl theme={theme} c={c} label="Trail SL — X (pts)" width={desk ? 112 : 96} $id="cR"><Input theme={theme} kind="number" value={leg.tx} mono suffix="pts" $id="cS" /></Lbl>
-        <Lbl theme={theme} c={c} label="Trail SL — Y (step)" width={desk ? 112 : 96} $id="cT"><Input theme={theme} kind="number" value={leg.ty} mono $id="cU" /></Lbl>
+        <Lbl theme={theme} c={c} label="Trail SL: X (pts)" width={desk ? 112 : 96} $id="cR"><Input theme={theme} kind="number" value={leg.tx} mono suffix="pts" $id="cS" /></Lbl>
+        <Lbl theme={theme} c={c} label="Trail SL: Y (step)" width={desk ? 112 : 96} $id="cT"><Input theme={theme} kind="number" value={leg.ty} mono $id="cU" /></Lbl>
       </div>
       <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="cV">{leg.help}</div>
     </div>
@@ -118,7 +118,7 @@ export default function PageStrategyWizard({
     { n: 4, pos: 'B', type: 'PE', off: 'OTM10', lots: '1', sl: '0', tg: '0', tx: '0', ty: '0', help: LEG_HELP },
   ];
   const title = editing ? 'Edit "NIFTY iron condor"' : 'New strategy';
-  const descr = editing ? 'Edits are committed immediately. The webhook token is preserved - rotate it from the Webhook tab if needed.' : 'Configure legs and risk. Sandbox-only until you explicitly enable live mode on the detail page.';
+  const descr = editing ? 'Edits are committed immediately. The webhook token is preserved. Rotate it from the Webhook tab if needed.' : 'Configure legs and risk. Sandbox-only until you explicitly enable live mode on the detail page.';
   const body = (t) => <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="dc">{t}</div>;
   const isDesk = device === 'desktop';
   const stocks = sig || (isDesk && state === 'nomatch');
@@ -143,7 +143,7 @@ export default function PageStrategyWizard({
         <Tile theme={theme} c={c} label="Monthly Only Expiry" hint="MIDCPNIFTY, BANKNIFTY, FINNIFTY, BANKEX" disabled={sig} note={sig ? 'not available in signal mode' : ''} $id="dl" />
       </div>
       <div style={{ display: 'flex', gap: 8 }} $id="dm">
-        <Tile theme={theme} c={c} label="Stocks – Cash / F&O" hint="Any NSE or BSE stock" on={stocks} $id="dn" />
+        <Tile theme={theme} c={c} label="Stocks: Cash / F&O" hint="Any NSE or BSE stock" on={stocks} $id="dn" />
         <Tile theme={theme} c={c} label="Commodities (MCX)" hint="CRUDEOIL, NATURALGAS, GOLD, SILVER, …" $id="do" />
       </div>
     </div>
@@ -181,7 +181,7 @@ export default function PageStrategyWizard({
           </div>
         ) : (
           <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end' }} $id="dx">
-            <Lbl theme={theme} c={c} label="Underlying" width="100%" $id="dy"><SelectTrigger theme={theme} value="NIFTY — Nifty 50" $id="dz" /></Lbl>
+            <Lbl theme={theme} c={c} label="Underlying" width="100%" $id="dy"><SelectTrigger theme={theme} value="NIFTY: Nifty 50" $id="dz" /></Lbl>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text2, whiteSpace: 'nowrap', paddingBottom: 8 }} $id="dA">Exchange: NSE_INDEX</div>
           </div>
         )}
@@ -239,8 +239,8 @@ export default function PageStrategyWizard({
         <Lbl theme={theme} c={c} label="Risk measured in" width={160} $id="ec"><Segmented theme={theme} options={['Points', '% of entry']} selected={0} mono={false} stretch $id="ed" /></Lbl>
         <Lbl theme={theme} c={c} label="Stop Loss (pts)" width={104} $id="ee"><Input theme={theme} kind="number" value="12" mono suffix="pts" $id="ef" /></Lbl>
         <Lbl theme={theme} c={c} label="Target (pts)" width={96} $id="eg"><Input theme={theme} kind="number" value="30" mono suffix="pts" $id="eh" /></Lbl>
-        <Lbl theme={theme} c={c} label="Trail SL — X (pts)" width={112} $id="ei"><Input theme={theme} kind="number" value="8" mono suffix="pts" $id="ej" /></Lbl>
-        <Lbl theme={theme} c={c} label="Trail SL — Y (step)" width={112} $id="ek"><Input theme={theme} kind="number" value="4" mono $id="el" /></Lbl>
+        <Lbl theme={theme} c={c} label="Trail SL: X (pts)" width={112} $id="ei"><Input theme={theme} kind="number" value="8" mono suffix="pts" $id="ej" /></Lbl>
+        <Lbl theme={theme} c={c} label="Trail SL: Y (step)" width={112} $id="ek"><Input theme={theme} kind="number" value="4" mono $id="el" /></Lbl>
       </div>
       <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text2 }} $id="em">{LEG_HELP}</div>
     </div>
@@ -279,12 +279,12 @@ export default function PageStrategyWizard({
 
   // Desktop batch: Scheduler sits in the 400 setup column, so its description goes in the body like the other setup panels.
   const schedNarrow = isDesk && !sig;
-  const schedText = 'Optional cron-based start. Mon–Fri default. Times are interpreted in IST (Asia/Kolkata).';
+  const schedText = 'Optional cron-based start. Mon to Fri default. Times are interpreted in IST (Asia/Kolkata).';
   const scheduler = (
     <SectionPanel theme={theme} title="Scheduler" meta={schedNarrow ? undefined : schedText} padding={16} $id="eM">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="eN">
         {schedNarrow && body(schedText)}
-        <Checkbox theme={theme} checked label="Enable scheduled start (Mon–Fri)" $id="eO" />
+        <Checkbox theme={theme} checked label="Enable scheduled start (Mon to Fri)" $id="eO" />
         <div style={{ display: 'flex', gap: 12 }} $id="eP">
           <Lbl theme={theme} c={c} label="Start time (IST)" width="100%" $id="eQ"><Input theme={theme} value="09:35" mono $id="eR" /></Lbl>
           <Lbl theme={theme} c={c} label="Auto-stop time (IST)" width="100%" $id="eS"><Input theme={theme} value="15:15" mono $id="eT" /></Lbl>
@@ -308,7 +308,7 @@ export default function PageStrategyWizard({
   const strike = state === 'strike' ? (
     <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, width: 1440, height: deskH, zIndex: 8, background: c.scrim, display: 'flex', flexDirection: 'column' }} $id="eZ">
       <div layer-name="Viewport" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 900, flexShrink: 0 }}>
-      <Dialog theme={theme} title="Pick strike — NIFTY monthly CE" width={448} $id="fa">
+      <Dialog theme={theme} title="Pick strike: NIFTY monthly CE" width={448} $id="fa">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="fb">
           {body('121 strikes available · resolved expiry: 29-DEC-26 on NFO')}
           <Input theme={theme} kind="search" placeholder="Filter (e.g. 24000)…" $id="fc" />
@@ -329,7 +329,7 @@ export default function PageStrategyWizard({
   const token = state === 'token' ? (
     <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, width: 1440, height: deskH, zIndex: 8, background: c.scrim, display: 'flex', flexDirection: 'column' }} $id="fh">
       <div layer-name="Viewport" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 900, flexShrink: 0 }}>
-      <Dialog theme={theme} title="Strategy created — copy your webhook token" width={672} footer={<Button theme={theme} variant="primary" size={32} label="I've copied it — continue" $id="fj" />} $id="fi">
+      <Dialog theme={theme} title="Strategy created: copy your webhook token" width={672} footer={<Button theme={theme} variant="primary" size={32} label="I've copied it, continue" $id="fj" />} $id="fi">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="fk">
           {body('This token is stored as a hash and cannot be shown again. If you lose it, rotate the token from the Webhook tab.')}
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }} $id="fl">
@@ -413,8 +413,8 @@ export default function PageStrategyWizard({
       {isDesk && token}
       {isDesk && toast}
       {isDesk && fold !== null && (
-        <div layer-name="Fold line" style={{ position: 'absolute', zIndex: 10, left: 0, right: 0, top: below ? foldAt - 1 : foldAt - 17, height: below ? 21 : 17, boxSizing: 'border-box', borderTop: below ? '1px dashed ' + c.text3 : undefined, borderBottom: below ? undefined : '1px dashed ' + c.text3, pointerEvents: 'none', display: 'flex', justifyContent: 'flex-end', alignItems: below ? 'flex-end' : 'flex-start' }} $id="fD">
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3, background: c.canvas, padding: '0 8px' }} $id="fE">{below ? 'Fold 900' : 'Fold 900 · footer is sticky'}</div>
+        <div layer-name="Fold line" style={{ position: 'absolute', zIndex: 10, left: 0, right: 0, top: below ? foldAt - 1 : foldAt - 17, height: below ? 21 : 17, boxSizing: 'border-box', borderTop: below ? '1px dashed ' + c.text3 : undefined, borderBottom: below ? undefined : '1px dashed ' + c.text3, pointerEvents: 'none', display: 'flex', justifyContent: 'flex-start', alignItems: 'center' }} $id="fD">
+          <div layer-name="Fold label" style={below ? { padding: '0 8px', fontFamily: 'var(--font-mono)', fontSize: 11, lineHeight: '12px', color: c.text3, opacity: 0.6, whiteSpace: 'nowrap' } : { position: 'absolute', left: 0, top: 16, boxSizing: 'border-box', height: 12, padding: '0 6px', fontFamily: 'var(--font-mono)', fontSize: 11, lineHeight: '12px', color: c.text3, opacity: 0.6, whiteSpace: 'nowrap', transform: 'rotate(-90deg)', transformOrigin: '0 0' }} $id="fE">{below ? 'Fold ' + foldAt : 'Fold ' + foldAt + ' · footer is sticky'}</div>
         </div>
       )}
     </div>

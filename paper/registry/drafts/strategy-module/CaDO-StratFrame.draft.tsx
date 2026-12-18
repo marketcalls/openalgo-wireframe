@@ -7,7 +7,7 @@ import PhoneBottomBar from 'paper:components/Ca33';
 
 const T = {
   dark: { canvas: 'var(--color-dark-canvas)', surface: 'var(--color-dark-surface)', line: 'var(--color-dark-line)', text3: 'var(--color-dark-text-3)', accent: 'var(--color-dark-accent)', rule: 'solid', scrim: 'rgba(0, 0, 0, 0.6)' },
-  light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', line: 'var(--color-light-line)', text3: 'var(--color-light-text-3)', accent: 'var(--color-light-accent)', rule: 'solid', scrim: 'rgba(15, 15, 15, 0.4)' },
+  light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', line: 'var(--color-light-line)', text3: 'var(--color-light-text-3)', accent: 'var(--color-light-accent)', rule: 'solid', scrim: 'rgba(15, 15, 15, 0.5)' },
   analyzer: { canvas: 'var(--color-analyzer-canvas)', surface: 'var(--color-analyzer-surface)', line: 'var(--color-analyzer-line)', text3: 'var(--color-analyzer-text-3)', accent: 'var(--color-analyzer-accent)', rule: 'dashed', scrim: 'rgba(0, 12, 18, 0.62)' },
 };
 

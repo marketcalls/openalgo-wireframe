@@ -1,590 +1,590 @@
 {
-  "components": [
-    {
-      "id": "CaCQ",
-      "name": "PagePlayground",
-      "purpose": "API Playground, a one-screen terminal outside the app shell (desktop 1440x900, tablet 1024x768, phone 390x844). Band: sidebar toggle, mark and 'openalgo', Dashboard, request tabs (close shown on the current tab only on desktop, always on touch), New request tab, REST API / WebSocket switch, AccountControls. Endpoint sidebar with the full per-market lists from brief A.7 and GET/POST/WS method tags (Indian: Account and Data open, quotes current; crypto: Account, Orders and Utilities open, PlaceOrder current), masked key bar. URL bar, request and response panes that fill to the bottom of the frame (812 high, 808 in Analyzer) with numbered JSON whose long lines wrap; response header with StatusPill, time, size, cURL and copy. States: empty (no tab, Generate API Key), loading, error (RELIANCEX, 400 Error, 94ms, 164B), logout (Cancel secondary, Yes, Logout danger), copied toast, ws (authenticated: latency row Last/Avg in profit, Auto-reconnect disabled while connected, template 'Subscribe Quote - Full Quote data (Mode 2)' with Clear, 8-row log newest first with the first row expanded), ws-idle (Connect, idle composer placeholder, 'No messages yet'), sheet (phone endpoint sheet). Crypto: PlaceOrder BTCUSDFUT body from the .bru file, response 51B Live and 77B Analyzer (mode analyze). Analyzer draws the 4px hatched tape on every device. Tablet: touch band (36 controls, house IconButton), sidebar 224, panes 400. Phone: two-row band, REST API / WebSocket switch, request tabs, URL bar with 44 Send, stacked request and response, endpoint list in a left sheet; its fold label sits in the home-indicator band.",
-      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; market: indian|crypto; state: main|empty|loading|error|logout|copied|ws|ws-idle|sheet (sheet is phone only); fold: number|null"
-    },
-    {
-      "id": "CaCO",
-      "name": "PageWebsocketTest",
-      "purpose": "WebSocket Test page in BooksShell. Stream band, stat strip (Messages with '1.8s ago' style caption, Symbols with 'n subscribed', Status Ready/Pending/Offline), Symbols panel (chips with a stream dot only when subscribed, bulk buttons incl. 'Depth n All'), console (17 lines, lines wrap, the newest lines that fit are shown; count pill 17), four quote cards (RELIANCE, SBIN, NIFTY option, NIFTY; crypto BTCUSDFUT, ETHUSDFUT and two more) with OHLCV and correct Close values, RELIANCE depth ladder open (label 'Market Depth (buy/sell)', toggles D20/D30/D50 on depth boards, bars against the max of their side, 400 high scroll box with a thumb when clipped), Order Updates panel subscribed or offline. Brokers: zerodha (main, DEPTH 30 falls back to 5 levels), dhan for DEPTH 20, fyers for DEPTH 50, deltaexchange for crypto. Offline: chips without dots, cards '---' and '--:--:--', toggles off, Messages 0 '--', Symbols 4 '0 subscribed', Status Offline, console 'Waiting for events...'. Desktop: body fills the frame, left column 360 (stats, Symbols, Console), cards in two grid rows. Tablet and phone stack the cards and scroll. Fold mark drawn by the page as its last layer on every device. Small devices: tablet keeps a 300 left column (stats, Symbols, Console) beside stacked cards with Order Updates full width; phone stacks band, stats, Symbols (search row, wrapping chips and bulk buttons, no sideways scrolling), cards (OHLCV 3+2), Order Updates and Console.",
-      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; market: indian|crypto; state: main|offline|depth20|depth30|depth50; fold: number|null"
-    },
-    {
-      "id": "CaCM",
-      "name": "PageWebsocketOrder",
-      "purpose": "Order Stream page in BooksShell. Stat strip (Messages 8 '1.8s ago', Orders 6, Filled 3, Rejected 1; dots only while subscribed; not subscribed 1 '6.4s ago'; offline 0 '--'). Order Updates header drawn locally (stream dot, 'Live: fills, rejections and cancels stream here', ghost Clear only with rows, Subscribe/Unsubscribe). Table with the six brief rows (live ids, sandbox ids in Analyzer), Filled as filled/qty, Avg Price, Info as rejection reason else zerodha or sandbox in Analyzer. Console (top hairline): 5 connect lines, 2 subscribe lines, 6 order events oldest first, rejected line in loss, count 13. Desktop console body 284 high (all 13 lines), tablet 204 (last 9 lines), phone wraps all lines. Small devices: see the notes of pages-developer-small.json.",
-      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; state: main|connected|offline; fold: number|null"
-    },
-    {
-      "id": "CaCK",
-      "name": "PageChartTest",
-      "purpose": "Chart Test page in BooksShell. Controls band drawn locally in source order (Exchange SelectTrigger 140 'NSE', search input 280 without a glyph so the full placeholder 'Search symbol (e.g. RELIANCE, NIFTY)' shows, 1m/5m/15m Segmented, spacer, 'Remove all' outline), one-line description, 2x2 grid of 600x372 panes on rule-aware hairlines. Panes from brief D.7: RELIANCE NSE 1,543.25 profit, SBIN NSE 872.85 loss, NIFTY29DEC26FUT NFO 26,081.00 profit, NIFTY NSE_INDEX 26,012.45 profit, note '1m · 320 bars'. ChartCanvas with branding off, countdown 00:00:52, the pane symbol, candles only. States: empty (dashed box), search ('REL', popover under the search box with RELIANCE, Reliance Industries Ltd · NSE), loading (first pane 'loading...', last '-'), error (first pane 'history error: No API key found. Generate one at /apikey first.' in loss, last '-'), toast (info 'RELIANCE (NSE) is already added'). Tablet: 52 high controls band (Exchange 120, search 280, Segmented, Remove all, all 36), 2x2 grid with 44 pane headers. Phone: controls in two rows at 44, results as an in-flow list, panes stacked with two-line headers. ChartCanvas branding off and countdown on every device.",
-      "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; state: main|empty|search|loading|error|toast; fold: number|null"
-    }
-  ],
-  "artboards": [
-    {
-      "id": "a3CV",
-      "name": "Playground / tablet / Live dark",
-      "page": "PaI",
-      "left": 0,
-      "top": 240000,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3G6",
-      "name": "Playground / tablet / Live light",
-      "page": "PaI",
-      "left": 1144,
-      "top": 240000,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3G8",
-      "name": "Playground / tablet / Analyzer",
-      "page": "PaI",
-      "left": 2288,
-      "top": 240000,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a3GA",
-      "name": "Playground / tablet / Live dark / Crypto broker",
-      "page": "PaI",
-      "left": 0,
-      "top": 241168,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GC",
-      "name": "Playground / tablet / Live light / Crypto broker",
-      "page": "PaI",
-      "left": 1144,
-      "top": 241168,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GE",
-      "name": "Playground / tablet / Analyzer / Crypto broker",
-      "page": "PaI",
-      "left": 2288,
-      "top": 241168,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3EV",
-      "name": "WebSocket Test / tablet / Live dark",
-      "page": "PaI",
-      "left": 0,
-      "top": 242336,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a3GG",
-      "name": "WebSocket Test / tablet / Live light",
-      "page": "PaI",
-      "left": 1144,
-      "top": 242336,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a3GI",
-      "name": "WebSocket Test / tablet / Analyzer",
-      "page": "PaI",
-      "left": 2288,
-      "top": 242336,
-      "height": 1385,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GK",
-      "name": "WebSocket Test / tablet / Live dark / Crypto broker",
-      "page": "PaI",
-      "left": 0,
-      "top": 244121,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GM",
-      "name": "WebSocket Test / tablet / Live light / Crypto broker",
-      "page": "PaI",
-      "left": 1144,
-      "top": 244121,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GO",
-      "name": "WebSocket Test / tablet / Analyzer / Crypto broker",
-      "page": "PaI",
-      "left": 2288,
-      "top": 244121,
-      "height": 1385,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3AS",
-      "name": "Order Stream / tablet / Live dark",
-      "page": "PaI",
-      "left": 0,
-      "top": 245906,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GQ",
-      "name": "Order Stream / tablet / Live light",
-      "page": "PaI",
-      "left": 1144,
-      "top": 245906,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GS",
-      "name": "Order Stream / tablet / Analyzer",
-      "page": "PaI",
-      "left": 2288,
-      "top": 245906,
-      "height": 768,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3G4",
-      "name": "Chart Test / tablet / Live dark",
-      "page": "PaI",
-      "left": 0,
-      "top": 247074,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GU",
-      "name": "Chart Test / tablet / Live light",
-      "page": "PaI",
-      "left": 1144,
-      "top": 247074,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a3GW",
-      "name": "Chart Test / tablet / Analyzer",
-      "page": "PaI",
-      "left": 2288,
-      "top": 247074,
-      "height": 929,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5GW",
-      "name": "Playground / tablet / Live dark / Empty, no key",
-      "page": "PaI",
-      "left": 0,
-      "top": 248403,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5GY",
-      "name": "Playground / tablet / Live dark / 400 Error",
-      "page": "PaI",
-      "left": 1144,
-      "top": 248403,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5H0",
-      "name": "Playground / tablet / Live dark / Confirm Logout",
-      "page": "PaI",
-      "left": 2288,
-      "top": 248403,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5H2",
-      "name": "Playground / tablet / Live dark / WebSocket, authenticated",
-      "page": "PaI",
-      "left": 3432,
-      "top": 248403,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5H4",
-      "name": "Playground / tablet / Live dark / WebSocket, idle",
-      "page": "PaI",
-      "left": 4576,
-      "top": 248403,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5H6",
-      "name": "WebSocket Test / tablet / Live dark / DEPTH 20",
-      "page": "PaI",
-      "left": 0,
-      "top": 249571,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5H8",
-      "name": "WebSocket Test / tablet / Live dark / DEPTH 30",
-      "page": "PaI",
-      "left": 1144,
-      "top": 249571,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5HA",
-      "name": "WebSocket Test / tablet / Live dark / DEPTH 50",
-      "page": "PaI",
-      "left": 2288,
-      "top": 249571,
-      "height": 1617,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5HC",
-      "name": "WebSocket Test / tablet / Live dark / Offline",
-      "page": "PaI",
-      "left": 3432,
-      "top": 249571,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5HE",
-      "name": "Order Stream / tablet / Live dark / Offline",
-      "page": "PaI",
-      "left": 0,
-      "top": 251588,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5HG",
-      "name": "Order Stream / tablet / Live dark / Connected, not subscribed",
-      "page": "PaI",
-      "left": 1144,
-      "top": 251588,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5HI",
-      "name": "Chart Test / tablet / Live dark / Empty",
-      "page": "PaI",
-      "left": 0,
-      "top": 252756,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5HK",
-      "name": "Chart Test / tablet / Live dark / Search open",
-      "page": "PaI",
-      "left": 1144,
-      "top": 252756,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5HM",
-      "name": "Chart Test / tablet / Live dark / Pane history error",
-      "page": "PaI",
-      "left": 2288,
-      "top": 252756,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5HO",
-      "name": "Chart Test / tablet / Live dark / Already added toast",
-      "page": "PaI",
-      "left": 3432,
-      "top": 252756,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3D2",
-      "name": "Playground / phone / Live dark",
-      "page": "PaO",
-      "left": 0,
-      "top": 240000,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3GY",
-      "name": "Playground / phone / Live light",
-      "page": "PaO",
-      "left": 510,
-      "top": 240000,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3H0",
-      "name": "Playground / phone / Analyzer",
-      "page": "PaO",
-      "left": 1020,
-      "top": 240000,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3H2",
-      "name": "Playground / phone / Live dark / Crypto broker",
-      "page": "PaO",
-      "left": 0,
-      "top": 241444,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3H4",
-      "name": "Playground / phone / Live light / Crypto broker",
-      "page": "PaO",
-      "left": 510,
-      "top": 241444,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3H6",
-      "name": "Playground / phone / Analyzer / Crypto broker",
-      "page": "PaO",
-      "left": 1020,
-      "top": 241444,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JA",
-      "name": "Playground / phone / Live dark / Empty, no key",
-      "page": "PaO",
-      "left": 0,
-      "top": 242888,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JC",
-      "name": "Playground / phone / Live dark / 400 Error",
-      "page": "PaO",
-      "left": 510,
-      "top": 242888,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JE",
-      "name": "Playground / phone / Live dark / Confirm Logout",
-      "page": "PaO",
-      "left": 1020,
-      "top": 242888,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JG",
-      "name": "Playground / phone / Live dark / WebSocket, authenticated",
-      "page": "PaO",
-      "left": 0,
-      "top": 244332,
-      "height": 844,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a5JI",
-      "name": "Playground / phone / Live dark / WebSocket, idle",
-      "page": "PaO",
-      "left": 510,
-      "top": 244332,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JK",
-      "name": "Playground / phone / Live dark / Endpoint sheet open",
-      "page": "PaO",
-      "left": 1020,
-      "top": 244332,
-      "height": 844,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3F7",
-      "name": "WebSocket Test / phone / Live dark",
-      "page": "PaO",
-      "left": 1770,
-      "top": 240000,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3H8",
-      "name": "WebSocket Test / phone / Live light",
-      "page": "PaO",
-      "left": 2280,
-      "top": 240000,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a3HA",
-      "name": "WebSocket Test / phone / Analyzer",
-      "page": "PaO",
-      "left": 2790,
-      "top": 240000,
-      "height": 2876,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a3HC",
-      "name": "WebSocket Test / phone / Live dark / Crypto broker",
-      "page": "PaO",
-      "left": 1770,
-      "top": 243476,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5J0",
-      "name": "WebSocket Test / phone / Live light / Crypto broker",
-      "page": "PaO",
-      "left": 2280,
-      "top": 243476,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5J2",
-      "name": "WebSocket Test / phone / Analyzer / Crypto broker",
-      "page": "PaO",
-      "left": 2790,
-      "top": 243476,
-      "height": 2926,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JM",
-      "name": "WebSocket Test / phone / Live dark / DEPTH 20",
-      "page": "PaO",
-      "left": 1770,
-      "top": 247002,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JO",
-      "name": "WebSocket Test / phone / Live dark / DEPTH 30",
-      "page": "PaO",
-      "left": 2280,
-      "top": 247002,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JQ",
-      "name": "WebSocket Test / phone / Live dark / DEPTH 50",
-      "page": "PaO",
-      "left": 2790,
-      "top": 247002,
-      "height": 3088,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JS",
-      "name": "WebSocket Test / phone / Live dark / Offline",
-      "page": "PaO",
-      "left": 1770,
-      "top": 250690,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a3B4",
-      "name": "Order Stream / phone / Live dark",
-      "page": "PaO",
-      "left": 3540,
-      "top": 240000,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5E5",
-      "name": "Order Stream / phone / Live light",
-      "page": "PaO",
-      "left": 4050,
-      "top": 240000,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5E7",
-      "name": "Order Stream / phone / Analyzer",
-      "page": "PaO",
-      "left": 4560,
-      "top": 240000,
-      "height": 1405,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a5JU",
-      "name": "Order Stream / phone / Live dark / Offline",
-      "page": "PaO",
-      "left": 3540,
-      "top": 242005,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5JW",
-      "name": "Order Stream / phone / Live dark / Connected, not subscribed",
-      "page": "PaO",
-      "left": 4050,
-      "top": 242005,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5J4",
-      "name": "Chart Test / phone / Live dark",
-      "page": "PaO",
-      "left": 5310,
-      "top": 240000,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5J6",
-      "name": "Chart Test / phone / Live light",
-      "page": "PaO",
-      "left": 5820,
-      "top": 240000,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5J8",
-      "name": "Chart Test / phone / Analyzer",
-      "page": "PaO",
-      "left": 6330,
-      "top": 240000,
-      "checkedThisPass": true
-    },
-    {
-      "id": "a5JY",
-      "name": "Chart Test / phone / Live dark / Empty",
-      "page": "PaO",
-      "left": 5310,
-      "top": 242364,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5K0",
-      "name": "Chart Test / phone / Live dark / Search open",
-      "page": "PaO",
-      "left": 5820,
-      "top": 242364,
-      "height": 1804,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5K2",
-      "name": "Chart Test / phone / Live dark / Pane history error",
-      "page": "PaO",
-      "left": 6330,
-      "top": 242364,
-      "height": 1771,
-      "checkedThisPass": false
-    },
-    {
-      "id": "a5K4",
-      "name": "Chart Test / phone / Live dark / Already added toast",
-      "page": "PaO",
-      "left": 5310,
-      "top": 244768,
-      "checkedThisPass": false
-    }
-  ],
-  "notes": "Developer pages family, tablet and phone boards (67): 33 tablet boards on PaI (Tablet · System) and 34 phone boards on PaO (Mobile · System), Paper file 01M9ZQK67DPVAG0T5M81QT0ZKG. Finishing review by the design director, 18 Dec 2026. Desktop boards are in pages-developer.json. The four page components (CaCQ, CaCO, CaCM, CaCK) were rewritten in place in this pass with every $id kept; the small-device branches share their data and fixes with desktop (see the component purposes).\n\nLane grid. Tablet (PaI): looks at left 0, 1144, 2288; states rows continue at 3432 and 4576; each row sits 400 below the tallest board above it. Phone (PaO): route columns at 0 (Playground), 1770 (WebSocket Test), 3540 (Order Stream), 5310 (Chart Test), looks at +0, +510, +1020; each row sits 600 below the tallest board above it in its column. Every board is fit-content with one child. No duplicates, leftovers or scratch boards were found or created.\n\nLane moves in this pass, because the WebSocket Test and Order Stream boards grew (four cards, full ladders, the full console). Heights were read exactly from Paper's screenshot clip size. Tablet: WebSocket Test 1385 (was about 1088), crypto 1385 (was about 1004), DEPTH 50 1617 (was 1184); Order Stream 768 and Playground 768 unchanged; Chart Test 929. Tablet row tops now: Playground 240000, Playground crypto 241168, WebSocket Test 242336, WebSocket Test crypto 244121 (was 243824), Order Stream 245906 (was 245228), Chart Test 247074 (was 246396), Playground states 248403 (was 247726), WebSocket Test states 249571 (was 248894), Order Stream states 251588 (was 250478), Chart Test states 252756 (was 251646). Phone: WebSocket Test 2876 (was about 1952), crypto 2926, DEPTH 50 3088 (was 2188), measured after the phone symbol chips and bulk buttons were made to wrap (they were sideways-scrolling rows, which the phone rules forbid), Order Stream 1405 (was about 1326), Chart Test Search open 1804 (was 1892, one result now), Pane history error 1771. Phone tops now: WebSocket Test crypto 243476 (was 242552), WebSocket Test DEPTH row 247002 (was 245104), WebSocket Test Offline 250690 (was 247892), Order Stream states 242005 (was 241926), Chart Test Already added toast 244768 (was 244856). Playground (844 boards) and the other Chart Test rows did not move.\n\nChecked by screenshot in this pass on small devices: a3EV, a3GG, a3HA (WebSocket Test, before its last console line limit, which is desktop only), a5E7 (Order Stream), a3G8 (Playground tablet Analyzer), a5JG (Playground phone WebSocket, including the moved fold label), a3H8 (WebSocket Test phone Symbols panel after the wrap fix), a3GU and a5J8 (Chart Test). Height strips only: a3GI, a3GO, a3GS, a3GW, a5HA, a3HA, a5J2, a5JQ, a5E7, a5K0, a5K2.\n\nDepartures and open items on small devices: 1) Playground tablet request-tab strip cuts the second tab (PlaceOrder) at the edge, as a sideways-scrolling strip (brief: tabs get about 300 px). 2) Playground phone Tabs top out at 40 (Tabs Ca1J has no 44 size). 3) WebSocket Test tablet keeps a scrolling page, so Console and Order Updates fall below the 768 fold, instead of the brief's fixed layout. 4) On the tall phone boards (WebSocket Test, Order Stream) the fold label sits just below the fold line on top of content; on a scrolling board any spot at the fold is content (annotation only). 5) Chart Test phone search field is 246 wide, so its placeholder is cut (the source input is a fixed 280). 6) Library gaps as on desktop: ChartCanvas Ca1 last bar always up (SBIN tag profit beside a loss header), StatusPill CaV sentence case (source badge is uppercase), SectionPanel Ca29 has no top divide. 7) The status strip says Connected on offline boards; that is the app connection, not the WebSocket.\n\nSample data: username trader, initial T, key only sample-api-key-not-real-0000000000000000 and masked by default. Brokers zerodha, dhan, fyers, deltaexchange. No real names, emails, IPs or account numbers.\n\nPaper: 1 timeout in this job (Paper Desktop isn't running during a preventive watchdog restart at 18:56 IST), recovered after one 2 minute wait; paper_down false. get_basic_info was called once in the job, on PaC; no reads on Pa2; Paper calls one at a time; 44 screenshots in the job, 15 of them thin strips used only to read board heights."
+ "components": [
+  {
+   "id": "CaCQ",
+   "name": "PagePlayground",
+   "purpose": "API Playground, a one-screen terminal outside the app shell (desktop 1440x900, tablet 1024x768, phone 390x844). Band: sidebar toggle, mark and 'openalgo', Dashboard, request tabs (close shown on the current tab only on desktop, always on touch), New request tab, REST API / WebSocket switch, AccountControls. Endpoint sidebar with the full per-market lists from brief A.7 and GET/POST/WS method tags (Indian: Account and Data open, quotes current; crypto: Account, Orders and Utilities open, PlaceOrder current), masked key bar. URL bar, request and response panes that fill to the bottom of the frame (812 high, 808 in Analyzer) with numbered JSON whose long lines wrap; response header with StatusPill, time, size, cURL and copy. States: empty (no tab, Generate API Key), loading, error (RELIANCEX, 400 Error, 94ms, 164B), logout (Cancel secondary, Yes, Logout danger), copied toast, ws (authenticated: latency row Last/Avg in profit, Auto-reconnect disabled while connected, template 'Subscribe Quote - Full Quote data (Mode 2)' with Clear, 8-row log newest first with the first row expanded), ws-idle (Connect, idle composer placeholder, 'No messages yet'), sheet (phone endpoint sheet). Crypto: PlaceOrder BTCUSDFUT body from the .bru file, response 51B Live and 77B Analyzer (mode analyze). Analyzer draws the 4px hatched tape on every device. Tablet: touch band (36 controls, house IconButton), sidebar 224, panes 400. Phone: two-row band, REST API / WebSocket switch, request tabs, URL bar with 44 Send, stacked request and response, endpoint list in a left sheet; its fold label sits in the home-indicator band.",
+   "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; market: indian|crypto; state: main|empty|loading|error|logout|copied|ws|ws-idle|sheet (sheet is phone only); fold: number|null"
+  },
+  {
+   "id": "CaCO",
+   "name": "PageWebsocketTest",
+   "purpose": "WebSocket Test page in BooksShell. Stream band, stat strip (Messages with '1.8s ago' style caption, Symbols with 'n subscribed', Status Ready/Pending/Offline), Symbols panel (chips with a stream dot only when subscribed, bulk buttons incl. 'Depth n All'), console (17 lines, lines wrap, the newest lines that fit are shown; count pill 17), four quote cards (RELIANCE, SBIN, NIFTY option, NIFTY; crypto BTCUSDFUT, ETHUSDFUT and two more) with OHLCV and correct Close values, RELIANCE depth ladder open (label 'Market Depth (buy/sell)', toggles D20/D30/D50 on depth boards, bars against the max of their side, 400 high scroll box with a thumb when clipped), Order Updates panel subscribed or offline. Brokers: zerodha (main, DEPTH 30 falls back to 5 levels), dhan for DEPTH 20, fyers for DEPTH 50, deltaexchange for crypto. Offline: chips without dots, cards '---' and '--:--:--', toggles off, Messages 0 '--', Symbols 4 '0 subscribed', Status Offline, console 'Waiting for events...'. Desktop: body fills the frame, left column 360 (stats, Symbols, Console), cards in two grid rows. Tablet and phone stack the cards and scroll. Fold mark drawn by the page as its last layer on every device. Small devices: tablet keeps a 300 left column (stats, Symbols, Console) beside stacked cards with Order Updates full width; phone stacks band, stats, Symbols (search row, wrapping chips and bulk buttons, no sideways scrolling), cards (OHLCV 3+2), Order Updates and Console.",
+   "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; market: indian|crypto; state: main|offline|depth20|depth30|depth50; fold: number|null"
+  },
+  {
+   "id": "CaCM",
+   "name": "PageWebsocketOrder",
+   "purpose": "Order Stream page in BooksShell. Stat strip (Messages 8 '1.8s ago', Orders 6, Filled 3, Rejected 1; dots only while subscribed; not subscribed 1 '6.4s ago'; offline 0 '--'). Order Updates header drawn locally (stream dot, 'Live: fills, rejections and cancels stream here', ghost Clear only with rows, Subscribe/Unsubscribe). Table with the six brief rows (live ids, sandbox ids in Analyzer), Filled as filled/qty, Avg Price, Info as rejection reason else zerodha or sandbox in Analyzer. Console (top hairline): 5 connect lines, 2 subscribe lines, 6 order events oldest first, rejected line in loss, count 13. Desktop console body 284 high (all 13 lines), tablet 204 (last 9 lines), phone wraps all lines. Small devices: see the notes of pages-developer-small.json.",
+   "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; state: main|connected|offline; fold: number|null"
+  },
+  {
+   "id": "CaCK",
+   "name": "PageChartTest",
+   "purpose": "Chart Test page in BooksShell. Controls band drawn locally in source order (Exchange SelectTrigger 140 'NSE', search input 280 without a glyph so the full placeholder 'Search symbol (e.g. RELIANCE, NIFTY)' shows, 1m/5m/15m Segmented, spacer, 'Remove all' outline), one-line description, 2x2 grid of 600x372 panes on rule-aware hairlines. Panes from brief D.7: RELIANCE NSE 1,543.25 profit, SBIN NSE 872.85 loss, NIFTY29DEC26FUT NFO 26,081.00 profit, NIFTY NSE_INDEX 26,012.45 profit, note '1m · 320 bars'. ChartCanvas with branding off, countdown 00:00:52, the pane symbol, candles only. States: empty (dashed box), search ('REL', popover under the search box with RELIANCE, Reliance Industries Ltd · NSE), loading (first pane 'loading...', last '-'), error (first pane 'history error: No API key found. Generate one at /apikey first.' in loss, last '-'), toast (info 'RELIANCE (NSE) is already added'). Tablet: 52 high controls band (Exchange 120, search 280, Segmented, Remove all, all 36), 2x2 grid with 44 pane headers. Phone: controls in two rows at 44, results as an in-flow list, panes stacked with two-line headers. ChartCanvas branding off and countdown on every device.",
+   "props": "theme: dark|light|analyzer; device: desktop|tablet|phone; state: main|empty|search|loading|error|toast; fold: number|null"
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a3CV",
+   "name": "Playground / tablet / Live dark",
+   "page": "PaI",
+   "left": 0,
+   "top": 240000,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3G6",
+   "name": "Playground / tablet / Live light",
+   "page": "PaI",
+   "left": 1144,
+   "top": 240000,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3G8",
+   "name": "Playground / tablet / Analyzer",
+   "page": "PaI",
+   "left": 2288,
+   "top": 240000,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a3GA",
+   "name": "Playground / tablet / Live dark / Crypto broker",
+   "page": "PaI",
+   "left": 0,
+   "top": 241168,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GC",
+   "name": "Playground / tablet / Live light / Crypto broker",
+   "page": "PaI",
+   "left": 1144,
+   "top": 241168,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GE",
+   "name": "Playground / tablet / Analyzer / Crypto broker",
+   "page": "PaI",
+   "left": 2288,
+   "top": 241168,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3EV",
+   "name": "WebSocket Test / tablet / Live dark",
+   "page": "PaI",
+   "left": 0,
+   "top": 242336,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a3GG",
+   "name": "WebSocket Test / tablet / Live light",
+   "page": "PaI",
+   "left": 1144,
+   "top": 242336,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a3GI",
+   "name": "WebSocket Test / tablet / Analyzer",
+   "page": "PaI",
+   "left": 2288,
+   "top": 242336,
+   "height": 1385,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GK",
+   "name": "WebSocket Test / tablet / Live dark / Crypto broker",
+   "page": "PaI",
+   "left": 0,
+   "top": 244121,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GM",
+   "name": "WebSocket Test / tablet / Live light / Crypto broker",
+   "page": "PaI",
+   "left": 1144,
+   "top": 244121,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GO",
+   "name": "WebSocket Test / tablet / Analyzer / Crypto broker",
+   "page": "PaI",
+   "left": 2288,
+   "top": 244121,
+   "height": 1385,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3AS",
+   "name": "Order Stream / tablet / Live dark",
+   "page": "PaI",
+   "left": 0,
+   "top": 245906,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GQ",
+   "name": "Order Stream / tablet / Live light",
+   "page": "PaI",
+   "left": 1144,
+   "top": 245906,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GS",
+   "name": "Order Stream / tablet / Analyzer",
+   "page": "PaI",
+   "left": 2288,
+   "top": 245906,
+   "height": 768,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3G4",
+   "name": "Chart Test / tablet / Live dark",
+   "page": "PaI",
+   "left": 0,
+   "top": 247074,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GU",
+   "name": "Chart Test / tablet / Live light",
+   "page": "PaI",
+   "left": 1144,
+   "top": 247074,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a3GW",
+   "name": "Chart Test / tablet / Analyzer",
+   "page": "PaI",
+   "left": 2288,
+   "top": 247074,
+   "height": 929,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5GW",
+   "name": "Playground / tablet / Live dark / Empty, no key",
+   "page": "PaI",
+   "left": 0,
+   "top": 248403,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5GY",
+   "name": "Playground / tablet / Live dark / 400 Error",
+   "page": "PaI",
+   "left": 1144,
+   "top": 248403,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5H0",
+   "name": "Playground / tablet / Live dark / Confirm Logout",
+   "page": "PaI",
+   "left": 2288,
+   "top": 248403,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5H2",
+   "name": "Playground / tablet / Live dark / WebSocket, authenticated",
+   "page": "PaI",
+   "left": 3432,
+   "top": 248403,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5H4",
+   "name": "Playground / tablet / Live dark / WebSocket, idle",
+   "page": "PaI",
+   "left": 4576,
+   "top": 248403,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5H6",
+   "name": "WebSocket Test / tablet / Live dark / DEPTH 20",
+   "page": "PaI",
+   "left": 0,
+   "top": 249571,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5H8",
+   "name": "WebSocket Test / tablet / Live dark / DEPTH 30",
+   "page": "PaI",
+   "left": 1144,
+   "top": 249571,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5HA",
+   "name": "WebSocket Test / tablet / Live dark / DEPTH 50",
+   "page": "PaI",
+   "left": 2288,
+   "top": 249571,
+   "height": 1617,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5HC",
+   "name": "WebSocket Test / tablet / Live dark / Offline",
+   "page": "PaI",
+   "left": 3432,
+   "top": 249571,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5HE",
+   "name": "Order Stream / tablet / Live dark / Offline",
+   "page": "PaI",
+   "left": 0,
+   "top": 251588,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5HG",
+   "name": "Order Stream / tablet / Live dark / Connected, not subscribed",
+   "page": "PaI",
+   "left": 1144,
+   "top": 251588,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5HI",
+   "name": "Chart Test / tablet / Live dark / Empty",
+   "page": "PaI",
+   "left": 0,
+   "top": 252756,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5HK",
+   "name": "Chart Test / tablet / Live dark / Search open",
+   "page": "PaI",
+   "left": 1144,
+   "top": 252756,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5HM",
+   "name": "Chart Test / tablet / Live dark / Pane history error",
+   "page": "PaI",
+   "left": 2288,
+   "top": 252756,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5HO",
+   "name": "Chart Test / tablet / Live dark / Already added toast",
+   "page": "PaI",
+   "left": 3432,
+   "top": 252756,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3D2",
+   "name": "Playground / phone / Live dark",
+   "page": "PaO",
+   "left": 0,
+   "top": 240000,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3GY",
+   "name": "Playground / phone / Live light",
+   "page": "PaO",
+   "left": 510,
+   "top": 240000,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3H0",
+   "name": "Playground / phone / Analyzer",
+   "page": "PaO",
+   "left": 1020,
+   "top": 240000,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3H2",
+   "name": "Playground / phone / Live dark / Crypto broker",
+   "page": "PaO",
+   "left": 0,
+   "top": 241444,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3H4",
+   "name": "Playground / phone / Live light / Crypto broker",
+   "page": "PaO",
+   "left": 510,
+   "top": 241444,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3H6",
+   "name": "Playground / phone / Analyzer / Crypto broker",
+   "page": "PaO",
+   "left": 1020,
+   "top": 241444,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JA",
+   "name": "Playground / phone / Live dark / Empty, no key",
+   "page": "PaO",
+   "left": 0,
+   "top": 242888,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JC",
+   "name": "Playground / phone / Live dark / 400 Error",
+   "page": "PaO",
+   "left": 510,
+   "top": 242888,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JE",
+   "name": "Playground / phone / Live dark / Confirm Logout",
+   "page": "PaO",
+   "left": 1020,
+   "top": 242888,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JG",
+   "name": "Playground / phone / Live dark / WebSocket, authenticated",
+   "page": "PaO",
+   "left": 0,
+   "top": 244332,
+   "height": 844,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a5JI",
+   "name": "Playground / phone / Live dark / WebSocket, idle",
+   "page": "PaO",
+   "left": 510,
+   "top": 244332,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JK",
+   "name": "Playground / phone / Live dark / Endpoint sheet open",
+   "page": "PaO",
+   "left": 1020,
+   "top": 244332,
+   "height": 844,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3F7",
+   "name": "WebSocket Test / phone / Live dark",
+   "page": "PaO",
+   "left": 1770,
+   "top": 240000,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3H8",
+   "name": "WebSocket Test / phone / Live light",
+   "page": "PaO",
+   "left": 2280,
+   "top": 240000,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a3HA",
+   "name": "WebSocket Test / phone / Analyzer",
+   "page": "PaO",
+   "left": 2790,
+   "top": 240000,
+   "height": 2876,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a3HC",
+   "name": "WebSocket Test / phone / Live dark / Crypto broker",
+   "page": "PaO",
+   "left": 1770,
+   "top": 243476,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5J0",
+   "name": "WebSocket Test / phone / Live light / Crypto broker",
+   "page": "PaO",
+   "left": 2280,
+   "top": 243476,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5J2",
+   "name": "WebSocket Test / phone / Analyzer / Crypto broker",
+   "page": "PaO",
+   "left": 2790,
+   "top": 243476,
+   "height": 2926,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JM",
+   "name": "WebSocket Test / phone / Live dark / DEPTH 20",
+   "page": "PaO",
+   "left": 1770,
+   "top": 247002,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JO",
+   "name": "WebSocket Test / phone / Live dark / DEPTH 30",
+   "page": "PaO",
+   "left": 2280,
+   "top": 247002,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JQ",
+   "name": "WebSocket Test / phone / Live dark / DEPTH 50",
+   "page": "PaO",
+   "left": 2790,
+   "top": 247002,
+   "height": 3088,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JS",
+   "name": "WebSocket Test / phone / Live dark / Offline",
+   "page": "PaO",
+   "left": 1770,
+   "top": 250690,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a3B4",
+   "name": "Order Stream / phone / Live dark",
+   "page": "PaO",
+   "left": 3540,
+   "top": 240000,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5E5",
+   "name": "Order Stream / phone / Live light",
+   "page": "PaO",
+   "left": 4050,
+   "top": 240000,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5E7",
+   "name": "Order Stream / phone / Analyzer",
+   "page": "PaO",
+   "left": 4560,
+   "top": 240000,
+   "height": 1405,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a5JU",
+   "name": "Order Stream / phone / Live dark / Offline",
+   "page": "PaO",
+   "left": 3540,
+   "top": 242005,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5JW",
+   "name": "Order Stream / phone / Live dark / Connected, not subscribed",
+   "page": "PaO",
+   "left": 4050,
+   "top": 242005,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5J4",
+   "name": "Chart Test / phone / Live dark",
+   "page": "PaO",
+   "left": 5310,
+   "top": 240000,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5J6",
+   "name": "Chart Test / phone / Live light",
+   "page": "PaO",
+   "left": 5820,
+   "top": 240000,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5J8",
+   "name": "Chart Test / phone / Analyzer",
+   "page": "PaO",
+   "left": 6330,
+   "top": 240000,
+   "checkedThisPass": true
+  },
+  {
+   "id": "a5JY",
+   "name": "Chart Test / phone / Live dark / Empty",
+   "page": "PaO",
+   "left": 5310,
+   "top": 242364,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5K0",
+   "name": "Chart Test / phone / Live dark / Search open",
+   "page": "PaO",
+   "left": 5820,
+   "top": 242364,
+   "height": 1804,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5K2",
+   "name": "Chart Test / phone / Live dark / Pane history error",
+   "page": "PaO",
+   "left": 6330,
+   "top": 242364,
+   "height": 1771,
+   "checkedThisPass": false
+  },
+  {
+   "id": "a5K4",
+   "name": "Chart Test / phone / Live dark / Already added toast",
+   "page": "PaO",
+   "left": 5310,
+   "top": 244768,
+   "checkedThisPass": false
+  }
+ ],
+ "notes": "Developer pages family, tablet and phone boards (67): 33 tablet boards on PaI (Tablet · System) and 34 phone boards on PaO (Mobile · System), Paper file 01M9ZQK67DPVAG0T5M81QT0ZKG. Finishing review by the design director, 18 Dec 2026. Desktop boards are in pages-developer.json. The four page components (CaCQ, CaCO, CaCM, CaCK) were rewritten in place in this pass with every $id kept; the small-device branches share their data and fixes with desktop (see the component purposes).\n\nLane grid. Tablet (PaI): looks at left 0, 1144, 2288; states rows continue at 3432 and 4576; each row sits 400 below the tallest board above it. Phone (PaO): route columns at 0 (Playground), 1770 (WebSocket Test), 3540 (Order Stream), 5310 (Chart Test), looks at +0, +510, +1020; each row sits 600 below the tallest board above it in its column. Every board is fit-content with one child. No duplicates, leftovers or scratch boards were found or created.\n\nLane moves in this pass, because the WebSocket Test and Order Stream boards grew (four cards, full ladders, the full console). Heights were read exactly from Paper's screenshot clip size. Tablet: WebSocket Test 1385 (was about 1088), crypto 1385 (was about 1004), DEPTH 50 1617 (was 1184); Order Stream 768 and Playground 768 unchanged; Chart Test 929. Tablet row tops now: Playground 240000, Playground crypto 241168, WebSocket Test 242336, WebSocket Test crypto 244121 (was 243824), Order Stream 245906 (was 245228), Chart Test 247074 (was 246396), Playground states 248403 (was 247726), WebSocket Test states 249571 (was 248894), Order Stream states 251588 (was 250478), Chart Test states 252756 (was 251646). Phone: WebSocket Test 2876 (was about 1952), crypto 2926, DEPTH 50 3088 (was 2188), measured after the phone symbol chips and bulk buttons were made to wrap (they were sideways-scrolling rows, which the phone rules forbid), Order Stream 1405 (was about 1326), Chart Test Search open 1804 (was 1892, one result now), Pane history error 1771. Phone tops now: WebSocket Test crypto 243476 (was 242552), WebSocket Test DEPTH row 247002 (was 245104), WebSocket Test Offline 250690 (was 247892), Order Stream states 242005 (was 241926), Chart Test Already added toast 244768 (was 244856). Playground (844 boards) and the other Chart Test rows did not move.\n\nChecked by screenshot in this pass on small devices: a3EV, a3GG, a3HA (WebSocket Test, before its last console line limit, which is desktop only), a5E7 (Order Stream), a3G8 (Playground tablet Analyzer), a5JG (Playground phone WebSocket, including the moved fold label), a3H8 (WebSocket Test phone Symbols panel after the wrap fix), a3GU and a5J8 (Chart Test). Height strips only: a3GI, a3GO, a3GS, a3GW, a5HA, a3HA, a5J2, a5JQ, a5E7, a5K0, a5K2.\n\nDepartures and open items on small devices: 1) Playground tablet request-tab strip cuts the second tab (PlaceOrder) at the edge, as a sideways-scrolling strip (brief: tabs get about 300 px). 2) Playground phone Tabs top out at 40 (Tabs Ca1J has no 44 size). 3) WebSocket Test tablet keeps a scrolling page, so Console and Order Updates fall below the 768 fold, instead of the brief's fixed layout. 4) On the tall phone boards (WebSocket Test, Order Stream) the fold label sits just below the fold line on top of content; on a scrolling board any spot at the fold is content (annotation only). 5) Chart Test phone search field is 246 wide, so its placeholder is cut (the source input is a fixed 280). 6) Library gaps as on desktop: ChartCanvas Ca1 last bar always up (SBIN tag profit beside a loss header), StatusPill CaV sentence case (source badge is uppercase), SectionPanel Ca29 has no top divide. 7) The status strip says Connected on offline boards; that is the app connection, not the WebSocket.\n\nSample data: username trader, initial T, key only sample-api-key-not-real-0000000000000000 and masked by default. Brokers zerodha, dhan, fyers, deltaexchange. No real names, emails, IPs or account numbers.\n\nPaper: 1 timeout in this job (Paper Desktop isn't running during a preventive watchdog restart at 18:56 IST), recovered after one 2 minute wait; paper_down false. get_basic_info was called once in the job, on PaC; no reads on Pa2; Paper calls one at a time; 44 screenshots in the job, 15 of them thin strips used only to read board heights.\n\nLibrary fix pass, 18 Dec 2026 (phone regression check). PageWebsocketOrder CaCM: the phone order rows pass case='upper' to StatusPill ($id bL), as WebSocketOrder.tsx sets the badge uppercase (decision 26); the local tablet and phone fold labels ($id cX, da) now follow the shells: upright at the left end of the dashed line, mono 11/12, text3 at 0.6, no ground. The desktop and tablet tables still print lowercase, because DataTable Ca2Z has no status case pass-through yet. Checked on a5E5 and a5E7."
 }

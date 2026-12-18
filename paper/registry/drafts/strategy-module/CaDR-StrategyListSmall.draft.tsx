@@ -17,7 +17,7 @@ const T = {
 };
 
 const ROWS = [
-  { name: 'RELIANCE trend', tab: 'Stocks – Cash / F&O', status: 'running', mode: 'LIVE-enabled', und: 'RELIANCE', type: 'intraday', real: '--', unreal: '+2,962.50', total: '+2,962.50', upd: '17 Dec 26, 13:48 IST', running: true },
+  { name: 'RELIANCE trend', tab: 'Stocks: Cash / F&O', status: 'running', mode: 'LIVE-enabled', und: 'RELIANCE', type: 'intraday', real: '--', unreal: '+2,962.50', total: '+2,962.50', upd: '17 Dec 26, 13:48 IST', running: true },
   { name: 'NIFTY iron condor', tab: 'Weekly & Monthly Expiries', status: 'running', mode: 'SANDBOX-only', und: 'NIFTY', type: 'intraday', real: '--', unreal: '+547.50', total: '+547.50', upd: '17 Dec 26, 09:35 IST', running: true },
   { name: 'BANKNIFTY straddle', tab: 'Monthly Only Expiry', status: 'stopped', mode: 'SANDBOX-only', und: 'BANKNIFTY', type: 'positional', real: '-1,842.00', unreal: '0.00', total: '-1,842.00', upd: '16 Dec 26, 15:21 IST', running: false },
   { name: 'GOLDM trend', tab: 'Commodities (MCX)', status: 'stopped', mode: 'SANDBOX-only', und: 'GOLDM', type: 'intraday', real: '--', unreal: '--', total: '--', upd: '12 Dec 26, 18:04 IST', running: false },

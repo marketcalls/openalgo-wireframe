@@ -1,0 +1,134 @@
+{
+ "components": [
+  {
+   "id": "CaB",
+   "name": "Icon",
+   "purpose": "EDITED 18 Dec 2026 (decision 47, fix list 22). Three lucide names added at the set's 24 grid and stroke: snowflake, monitor-smartphone, ban. 242 names now. Every $id kept; no default changed.",
+   "props": "name union gains 'snowflake' | 'monitor-smartphone' | 'ban'; nothing else changed",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "CaI",
+   "name": "IconsAppSheet",
+   "purpose": "EDITED (specimen, no lane owner). NAMES lists the three new icons; the meta line reads the count from NAMES (242 names, 24 unit grid). Checked on a32.",
+   "props": "unchanged",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca1K",
+   "name": "Switch",
+   "purpose": "EDITED (decision 47). New hit prop: an invisible 36 (tablet) or 44 (phone) target around the 28 x 16 track. With no label the switch is centred in the square; with a label the whole row is at least that tall. Default 'none' draws the old 28 x 16 box.",
+   "props": "adds hit?: 'none' | 36 | 44 = 'none'",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca11",
+   "name": "Progress",
+   "purpose": "EDITED (decision 47). New indeterminate mode for work with no known end (MasterContract.tsx passes value={undefined} while downloading): one 32% segment caught mid-sweep; the doc comment gives the motion (slides left to right, 1.2 s, still under reduced motion). value and max are ignored when it is on. Default off.",
+   "props": "adds indeterminate?: boolean = false",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca26",
+   "name": "Stat",
+   "purpose": "EDITED (decision 47). tone gains warning, in the look's warning token, for a figure that needs attention but is not money made or lost (a count of errors, a stale age, a limit nearly reached). Default tone auto unchanged.",
+   "props": "tone?: 'auto'|'text'|'profit'|'loss'|'warning' = 'auto'",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca30",
+   "name": "StatStrip",
+   "purpose": "EDITED (decision 47). An item can take span: 2 gives that cell twice a normal cell's share (layer 'Stat cell, wide'), for a long value such as Last Updated. Item tone gains warning. Cells without span keep flex 1 exactly as before.",
+   "props": "items[].span?: number (default 1); items[].tone adds 'warning'",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca27",
+   "name": "KeyValueList",
+   "purpose": "EDITED (decision 47). New wrap prop: long values wrap at word boundaries (overflow-wrap break-word for unbroken strings) and stay right-aligned; the row grows from its density height and the key stays on its first line, as Diagnostics' KV row does (break-all there; the reskin breaks at words). Off keeps the old one-line rows with an ellipsis.",
+   "props": "adds wrap?: boolean = false",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca31",
+   "name": "FilterBar",
+   "purpose": "EDITED (decision 47). size gains 36 (tablet) and 44 (phone): the band is the control plus 12 (48 and 56) with 12 at both sides, Clear All grows to the control height, the Active filters row is at least the band height, and the controls wrap onto a second line (8 apart) when the row is too narrow instead of running under the actions. searchWidth 0 lets the search fill the row. The JSDoc @unit tags now sit on their own lines. 28 and 32 draw exactly as before.",
+   "props": "size?: 28 | 32 | 36 | 44 = 28; searchWidth 0 = fill",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca2Z",
+   "name": "DataTable",
+   "purpose": "EDITED (decisions 12 and 47). (1) A blank body cell ('', null, an empty actions list, an empty object) in a column with a header label now reads -- in text3 (the missing-value rule), and an explicit '--' in text and code cells is text3 too; group and footer rows keep blanks blank. (2) New footerAlign: right (default, as Positions' 'Total P&L:' is text-right in the source) or left (the first column's text edge, for Sandbox Transaction Costs whose source has a 'Total' cell). (3) A column's sub stacks a second micro label under the first; the header grows to 44 (40 at density 28). (4) A cell's sub (and subMono) draws a second 12px text2 line; a row with any second line grows to density + 16 (40 at 28). DEFAULT CHANGED EVERYWHERE: blank body cells now show -- (scalping flat rows, any table with an empty cell). Every $id kept; new layers carry Paper-assigned ids.",
+   "props": "adds footerAlign?: 'left'|'right' = 'right'; blank?: 'dash'|'empty' = 'dash'; columns[].sub?: string; cell { v, sub, subMono } and symbol { s, e, link, sub }",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Cc9G",
+   "name": "JsonPane",
+   "purpose": "EDITED (decision 47). With wrap on, lines break at spaces, never inside a word (word-break normal, overflow-wrap break-word); only a token longer than the whole line, such as a 64-character API key, breaks where the line ends. Before, wrap used break-all. DEFAULT CHANGED EVERYWHERE for instances with wrap on (phone and tablet panes).",
+   "props": "unchanged (wrap?: boolean = false; fill?: boolean = true)",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca3W",
+   "name": "DrawingFlyout",
+   "purpose": "EDITED (decision 47). Remove all drawings hovers on the same neutral row ground as every other row (pressed) and keeps its loss text and glyph; it is no longer tinted lossSoft. The decision says 'raised', but the flyout sits on overlay, and raised is darker than or equal to overlay in Live dark and Analyzer, so a raised hover would not show; the source uses one hover ground for every row (DrawingRail.tsx ROW, focus bg elev-2, text-destructive). DEFAULT CHANGED EVERYWHERE: the hovered Remove all row.",
+   "props": "unchanged",
+   "default_changed_everywhere": true
+  },
+  {
+   "id": "Ca3V",
+   "name": "DrawingRail",
+   "purpose": "EDITED (decision 47). New fit prop for short panes. full (default) draws every button as before and needs about 612 of height. scroll is the app's own behaviour (.oa-rail overflow-y auto, .oa-rail__ctl sticky): the tool groups scroll under a pinned foot block (Magnet to Hide drawing tools) with a top hairline and a 14 fade above it, so the foot never clips. auto picks scroll below 612. Every $id kept (a to m); the scroll root reuses $id l.",
+   "props": "adds fit?: 'full' | 'scroll' | 'auto' = 'full'",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca5D",
+   "name": "PasswordRequirements",
+   "purpose": "EDITED (decision 47). New labels prop: the rule words in met's order. Defaults to Setup and Reset password's wording; the doc comment gives Profile's ('8+ chars', 'A-Z', 'a-z', '0-9', 'Special (@#$%^&*)'). Row keys and $ids unchanged.",
+   "props": "adds labels?: string[] = Setup's five rules",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "CaCX",
+   "name": "NavStyleSection",
+   "purpose": "EDITED (decision 47). New variant panel: the body only, to sit under a SectionPanel header band titled Navigation (Profile > Theme): no 18/600 heading and no 'Where it applies' aside; 16 padding on desktop, 12 on tablet and phone; cards 16 apart; the description, the Analyze note and the rule keep their words. section (default) draws as before.",
+   "props": "adds variant?: 'section' | 'panel' = 'section'; width 0 uses 960 for a desktop panel",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "Ca4Z",
+   "name": "PhoneChartBottomBar",
+   "purpose": "EDITED (decision 47). New width prop picks the presets by the source rule (lib/trading/bottomBar.ts HOST_CSS): up to 420 1D 1Y; 421 to 540 adds 1M All; 541 to 700 adds YTD 5Y; above 700 all nine. Cells are 44 wide up to 420 (touch) and 36 above. New zone prop shows the clock zone in text3 from 600 wide. Default width 390 draws exactly as before (1D 1Y).",
+   "props": "adds width?: number = 390; zone?: string = 'UTC+5:30'",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "CaDY",
+   "name": "ListSortHeader",
+   "purpose": "NEW (decision 46, fix list 21). Phone list header with a Sort menu: optional lead (the select-all Checkbox in a square target), the list's micro label, and a ghost Sort button at the header height (44 phone, 36 tablet) with the arrow-up-down icon. With a sort in force the trigger reads 'Sort: column' with the direction arrow. open draws Menu Ca1H at the same row height under the trigger, one row per sortable column of the desktop table, each with arrow-up-down; the column in force shows its direction and the check. Picking the checked column again flips it, as a second header click does. Default options are Search Results' sortable columns (Search.tsx SortKey).",
+   "props": "theme; label = 'Symbol'; options: string[] = Search's eight; sortBy = '' (unsorted, the source's first state); sortDir: 'asc'|'desc' = 'asc'; open = false; size: 44 | 36 = 44; lead?: JSX.Element",
+   "default_changed_everywhere": false
+  },
+  {
+   "id": "CaDG",
+   "name": "SearchResultsTouch",
+   "purpose": "EDITED (decision 46). The phone list header is now ListSortHeader CaDY (select-all check, SYMBOL, Sort). The header's $id bn and the check's $id bp are kept; the old inner wrappers bo and bq are gone because ListSortHeader draws them. Tablet unchanged (its DataGrid already sorts by header).",
+   "props": "unchanged",
+   "default_changed_everywhere": false
+  }
+ ],
+ "artboards": [
+  {
+   "id": "a6FD",
+   "name": "Components / Gaps lane fixes, 18 Dec 2026 / Three looks",
+   "page": "Pa2",
+   "purpose": "NEW sheet at left 8000, top 300000, 1440 wide, height fit-content (Board Ca2 instance a6FE). Decided states no other board draws, mostly in Live dark, Live light and Analyzer side by side: 01 Switch hit none / 36 / 44 (dashed sheet boxes show the target) and Progress indeterminate beside a 62% bar; 02 Stat warning (Errors, last 24h) and StatStrip with a span 2 Last Updated cell; 03 KeyValueList wrap with Diagnostics values, FilterBar 36 (tablet, wrapping) and 44 (phone 390); 04 DataTable with Symbol over Broker Symbol, two-line symbol cells and -- in blank Freeze Qty cells, and Sandbox By day with footerAlign left; 05 DrawingRail fit scroll at 420 beside the Drawing actions flyout with Remove all hovered; 06 PhoneChartBottomBar at 390, 484, 640 and 720; 07 ListSortHeader unsorted, sorted by Lot Size descending, and with the Sort menu open; 08 NavStyleSection panel body at 880 and PasswordRequirements with Profile's labels."
+  }
+ ],
+ "notes": "WHAT THIS JOB DID (gaps lane, library fix pass, 18 Dec 2026). The owner approved every recommendation in recon/owner-decisions.md (about 20:35 IST). This job applied fix list items 21 (phone list Sort) and 22 (smaller gaps), and decisions 46 and 47, plus decision 12's '--' rule in DataTable. Edited: Icon CaB, Switch Ca1K, Progress Ca11, Stat Ca26, StatStrip Ca30, KeyValueList Ca27, FilterBar Ca31, DataTable Ca2Z, JsonPane Cc9G, DrawingFlyout Ca3W, DrawingRail Ca3V, PasswordRequirements Ca5D, NavStyleSection CaCX, PhoneChartBottomBar Ca4Z. Also edited: IconsAppSheet CaI (the Icon specimen) and SearchResultsTouch CaDG (the data family's phone Search Results, as the task asked). New: ListSortHeader CaDY. Every $id and existing prop was kept. The one exception is CaDG's list header, whose inner wrappers moved into CaDY.\n\nDEFAULTS CHANGED EVERYWHERE ON PURPOSE:\n- DataTable: blank body cells read -- in text3, and an explicit '--' in text and code cells is text3 (decisions 12 and 47).\n- JsonPane: with wrap on, no mid-word breaks.\n- DrawingFlyout: the hovered Remove all row is on the neutral row ground, with loss text.\nEvery other new prop defaults to today's drawing.\n\nDEPARTURES, WITH REASONS:\n(1) DataTable footerAlign. The default stays right. 'Left' was first made the default, but desktop Positions (a10M) then put 'Total P&L:' far from its figure; Positions.tsx:1184 is text-right. So left is an option, and Sandbox must pass it (followup).\n(2) DrawingFlyout hover. The decision says 'raised'. This uses the flyout's neutral hover (pressed), because raised does not show on the overlay ground in Live dark and Analyzer.\n(3) DrawingRail. The scroll mode follows the source (.oa-rail scrolls under a sticky foot). It is offered as fit scroll or auto, and no compact size was added. Default full keeps today's drawing, so c203 still clips until the strategy-builder family passes fit='auto' (followup).\n\nLAYOUT. One new sheet, a6FD, on page Pa2 at left 8000, top 300000, 1440 wide, height fit-content. It is the only new board, because these states were on no board. get_basic_info, get_tree_summary and get_children were never called on Pa2.\n\nCHECKED (26 screenshots):\n- a32: Icons, the three new names.\n- c1X9: Backtest Report. It uses HeadlineStrip, not StatStrip, so the change is unrelated.\n- a2IU: Sandbox Charges Analyzer. 'Total' is still right-aligned until the followup.\n- a1HZ: Scalping, Live light. The flat row shows -- under Risk and Action.\n- a3PR: Positions tablet, grouped.\n- a10M: Positions desktop. 'Total P&L:' is right-aligned again.\n- a34Q: Strategy detail, Positions tab.\n- a4VU: Request Details phone. The JSON wraps at words.\n- c2NN: Trading desktop, crypto, Analyzer. The rail in full mode is unchanged.\n- a4Q8: Search Results phone, Live light. The list header now has Sort.\n- a6FD: the new sheet, one shot per section plus a recheck of the FilterBar row after the wrap fix.\n- a5FQ: Remote MCP tablet Analyzer. The FilterBar is unchanged.\n- a3MU: Profile Theme tab. NavStyleSection section is unchanged.\n- aSA: Trading phone chart, Analyzer. The bottom bar at 390 is unchanged.\n- a1FN: Initial setup phone. PasswordRequirements is unchanged.\n\nPAPER. No Paper call timed out. paper_timeouts = 0.\n\nWHAT OTHER OWNERS MUST DO: see followups in the job's structured answer. In short:\n- sandbox: footerAlign='left'.\n- strategy-builder: DrawingRail fit='auto', and DataTable sub header and lines in place of StratTable.\n- data:\n  - Master Contract: Progress indeterminate and StatStrip span.\n  - Historify Charts: Ca4Z width.\n- admin and account: retire the local snowflake, monitor-smartphone and ban glyphs.\n- admin: KeyValueList wrap and FilterBar 36/44 on touch.\n- agent and account: Switch hit 36/44.\n- account:\n  - ProfileThemeSection: NavStyleSection variant='panel'.\n  - PasswordChecklist: may use PasswordRequirements labels.\n- Families with sortable desktop tables should adopt ListSortHeader on phone.",
+ "paper_down": false,
+ "paper_timeouts": 0
+}

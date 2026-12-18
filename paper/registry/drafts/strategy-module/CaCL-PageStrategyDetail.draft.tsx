@@ -23,7 +23,7 @@ import StrategyDetailSmall from 'paper:components/CaDT';
 
 const T = {
   dark: { canvas: 'var(--color-dark-canvas)', surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', pressed: 'var(--color-dark-pressed)', overlay: 'var(--color-dark-overlay)', line: 'var(--color-dark-line)', lineStrong: 'var(--color-dark-line-strong)', edge: 'var(--color-dark-edge)', grid: 'var(--color-dark-grid)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', ink: 'var(--color-dark-ink)', onInk: 'var(--color-dark-on-ink)', accent: 'var(--color-dark-accent)', onAccent: 'var(--color-dark-on-accent)', accentSoft: 'var(--color-dark-accent-soft)', profit: 'var(--color-dark-profit)', loss: 'var(--color-dark-loss)', buy: 'var(--color-dark-buy)', sell: 'var(--color-dark-sell)', warning: 'var(--color-dark-warning)', info: 'var(--color-dark-info)', onFill: 'var(--color-dark-on-fill)', profitSoft: 'var(--color-dark-profit-soft)', lossSoft: 'var(--color-dark-loss-soft)', buySoft: 'var(--color-dark-buy-soft)', sellSoft: 'var(--color-dark-sell-soft)', warningSoft: 'var(--color-dark-warning-soft)', rule: 'solid', shadow: '0 16px 40px rgba(0, 0, 0, 0.6)', scrim: 'rgba(0, 0, 0, 0.6)' },
-  light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', pressed: 'var(--color-light-pressed)', overlay: 'var(--color-light-overlay)', line: 'var(--color-light-line)', lineStrong: 'var(--color-light-line-strong)', edge: 'var(--color-light-edge)', grid: 'var(--color-light-grid)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', ink: 'var(--color-light-ink)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', onAccent: 'var(--color-light-on-accent)', accentSoft: 'var(--color-light-accent-soft)', profit: 'var(--color-light-profit)', loss: 'var(--color-light-loss)', buy: 'var(--color-light-buy)', sell: 'var(--color-light-sell)', warning: 'var(--color-light-warning)', info: 'var(--color-light-info)', onFill: 'var(--color-light-on-fill)', profitSoft: 'var(--color-light-profit-soft)', lossSoft: 'var(--color-light-loss-soft)', buySoft: 'var(--color-light-buy-soft)', sellSoft: 'var(--color-light-sell-soft)', warningSoft: 'var(--color-light-warning-soft)', rule: 'solid', shadow: '0 16px 40px rgba(15, 15, 15, 0.14)', scrim: 'rgba(15, 15, 15, 0.4)' },
+  light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', pressed: 'var(--color-light-pressed)', overlay: 'var(--color-light-overlay)', line: 'var(--color-light-line)', lineStrong: 'var(--color-light-line-strong)', edge: 'var(--color-light-edge)', grid: 'var(--color-light-grid)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', ink: 'var(--color-light-ink)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', onAccent: 'var(--color-light-on-accent)', accentSoft: 'var(--color-light-accent-soft)', profit: 'var(--color-light-profit)', loss: 'var(--color-light-loss)', buy: 'var(--color-light-buy)', sell: 'var(--color-light-sell)', warning: 'var(--color-light-warning)', info: 'var(--color-light-info)', onFill: 'var(--color-light-on-fill)', profitSoft: 'var(--color-light-profit-soft)', lossSoft: 'var(--color-light-loss-soft)', buySoft: 'var(--color-light-buy-soft)', sellSoft: 'var(--color-light-sell-soft)', warningSoft: 'var(--color-light-warning-soft)', rule: 'solid', shadow: '0 16px 40px rgba(15, 15, 15, 0.14)', scrim: 'rgba(15, 15, 15, 0.5)' },
   analyzer: { canvas: 'var(--color-analyzer-canvas)', surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', pressed: 'var(--color-analyzer-pressed)', overlay: 'var(--color-analyzer-overlay)', line: 'var(--color-analyzer-line)', lineStrong: 'var(--color-analyzer-line-strong)', edge: 'var(--color-analyzer-edge)', grid: 'var(--color-analyzer-grid)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', ink: 'var(--color-analyzer-ink)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', onAccent: 'var(--color-analyzer-on-accent)', accentSoft: 'var(--color-analyzer-accent-soft)', profit: 'var(--color-analyzer-profit)', loss: 'var(--color-analyzer-loss)', buy: 'var(--color-analyzer-buy)', sell: 'var(--color-analyzer-sell)', warning: 'var(--color-analyzer-warning)', info: 'var(--color-analyzer-info)', onFill: 'var(--color-analyzer-on-fill)', profitSoft: 'var(--color-analyzer-profit-soft)', lossSoft: 'var(--color-analyzer-loss-soft)', buySoft: 'var(--color-analyzer-buy-soft)', sellSoft: 'var(--color-analyzer-sell-soft)', warningSoft: 'var(--color-analyzer-warning-soft)', rule: 'dashed', shadow: '0 16px 40px rgba(0, 10, 16, 0.6)', scrim: 'rgba(0, 12, 18, 0.62)' },
 };
 
@@ -42,7 +42,7 @@ const DATA = {
     ],
   },
   reliance: {
-    title: 'RELIANCE trend', universe: 'Stocks – Cash / F&O', status: 'running', mode: 'LIVE-enabled', type: 'intraday', direction: 'Long+Short', product: 'MIS', signal: true,
+    title: 'RELIANCE trend', universe: 'Stocks: Cash / F&O', status: 'running', mode: 'LIVE-enabled', type: 'intraday', direction: 'Long+Short', product: 'MIS', signal: true,
     meta: 'Created 16 Dec 2026, 10:12:44 IST · Updated 17 Dec 2026, 13:48:12 IST · Current run: #43',
     legs: [
       { n: '1', sym: 'RELIANCE', pos: 'Both', qty: '250', entry: '1,531.40', ltp: '1,543.25', mtm: '+2,962.50', sl: '1,519.40', tgt: '1,561.40', trail: 'trails from 1,539.40 / 11.85 / 8 pts · step 4', state: 'open' },
@@ -131,12 +131,12 @@ export default function PageStrategyDetail({
   // Desktop tabs and dialogs. Tablet and phone draw their own in StrategyDetailSmall (CaDT).
   const tabsEl = <Tabs theme={theme} items={TABS.map((t) => ({ label: t }))} current={tab} size={40} $id="bR" />;
   const dialogs = {
-    start: { title: 'Start run — pick mode', w: 400, body: <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="ds"><div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }} $id="dt">Live mode places real broker orders. Sandbox mode is paper-only.</div><Segmented theme={theme} options={['SANDBOX', 'LIVE']} selected={0} mono={false} stretch $id="du" /><InlineAlert theme={theme} tone="warning" text={'Strategy isn\'t live-enabled. Use "Enable LIVE" on the detail page to unlock live mode.'} $id="dv" /></div>, foot: [['Cancel', 'secondary'], ['Start sandbox', 'primary']] },
+    start: { title: 'Start run: pick mode', w: 400, body: <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="ds"><div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }} $id="dt">Live mode places real broker orders. Sandbox mode places no broker orders.</div><Segmented theme={theme} options={['SANDBOX', 'LIVE']} selected={0} mono={false} stretch $id="du" /><InlineAlert theme={theme} tone="warning" text={'Strategy isn\'t live-enabled. Use "Enable LIVE" on the detail page to unlock live mode.'} $id="dv" /></div>, foot: [['Cancel', 'secondary'], ['Start sandbox', 'primary']] },
     kill: { title: 'Activate kill switch?', w: 400, body: 'Immediately locks the webhook so external TradingView signals are refused, then requests MARKET exits for open positions. The run is finalised only after broker fills confirm the strategy is flat; pending or refused exits remain visible and retryable.', foot: [['Cancel', 'secondary'], ['KILL', 'danger']] },
     enable: { title: 'Enable LIVE mode?', w: 400, body: 'Live mode places real broker orders with real margin. Once enabled, any scheduled, webhook or manual start with mode=live will reach your broker. This is recorded in the audit trail.', foot: [['Cancel', 'secondary'], ['Enable LIVE', 'danger']] },
     stop: { title: 'Stop and close all positions?', w: 400, body: 'Requests MARKET exits for every open leg. The run is finalised only after broker fills confirm the strategy is flat; until then the stop remains pending and retryable.', foot: [['Cancel', 'secondary'], ['Stop & close positions', 'danger']] },
     delete: { title: 'Delete this strategy?', w: 400, body: 'Permanently removes the strategy and its audit trail.', foot: [['Cancel', 'secondary'], ['Delete', 'danger']] },
-    token: { title: 'New webhook token — copy now', w: 672, body: <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="dw"><div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }} $id="dx">The previous token stops working immediately. This one is shown once.</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text3 }} $id="dy">New webhook URL</div><Input theme={theme} value="https://algo.example.com/strategy/webhook/oaws_sample-token-for-design-only-00000000000000" mono $id="dz" /></div>, foot: [['Copy', 'secondary'], ['Done', 'primary']] },
+    token: { title: 'New webhook token: copy now', w: 672, body: <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="dw"><div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }} $id="dx">The previous token stops working immediately. This one is shown once.</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: c.text3 }} $id="dy">New webhook URL</div><Input theme={theme} value="https://algo.example.com/strategy/webhook/oaws_sample-token-for-design-only-00000000000000" mono $id="dz" /></div>, foot: [['Copy', 'secondary'], ['Done', 'primary']] },
   };
 
   // ======================================================================================
@@ -208,7 +208,7 @@ export default function PageStrategyDetail({
   const pillD = state === 'error' ? <StatusPill theme={theme} label="error" tone="failed" $id="kZ" /> : state === 'polling' ? <StatusPill theme={theme} label="polling" tone="unknown" $id="la" /> : runD ? <StatusPill theme={theme} label="live" tone="working" $id="lb" /> : <StatusPill theme={theme} label="idle" tone="off" $id="lc" />;
   const subRow = (k, v) => <div style={{ display: 'flex', gap: 4, whiteSpace: 'nowrap' }} $id="ld"><div style={t12} $id="le">{k}</div><div style={{ ...t12, fontFamily: MONO }} $id="lf">{v}</div></div>;
   const pnlPanelD = (
-    <SectionPanel theme={theme} title="Live P&L" meta={runD ? 'Realized + Unrealized = Total, streamed from the engine while the run is active.' : 'Last run — realized P&L from the most recent run; resets on the next Start.'} actions={withTip(pillD, state === 'error', 30, 'Could not subscribe to this strategy.', 'The figures below may be stale.', 'right')} divide="bottom" $id="lg">
+    <SectionPanel theme={theme} title="Live P&L" meta={runD ? 'Realized + Unrealized = Total, streamed from the engine while the run is active.' : 'Last run: realized P&L from the most recent run; resets on the next Start.'} actions={withTip(pillD, state === 'error', 30, 'Could not subscribe to this strategy.', 'The figures below may be stale.', 'right')} divide="bottom" $id="lg">
       <div style={{ display: 'flex', flexDirection: 'column' }} $id="lh">
         {state === 'polling' && <div layer-name="Polling hint" style={{ ...t12, padding: '12px 16px 0' }} $id="li">Socket unavailable, so the checkpoint is being read every 5s instead. The numbers are current, just slower.</div>}
         <StatStrip theme={theme} size="xl" padding={16} divide="none" items={[
@@ -280,7 +280,7 @@ export default function PageStrategyDetail({
     </div>
   );
   const legsPanelD = (
-    <SectionPanel theme={theme} title="Legs" meta={runD ? 'Active run — LTP, MTM and effective SL from the engine.' : 'Run inactive — start the strategy to see live state here.'} divide="bottom" $id="lB">
+    <SectionPanel theme={theme} title="Legs" meta={runD ? 'Active run: LTP, MTM and effective SL from the engine.' : 'Run inactive: start the strategy to see live state here.'} divide="bottom" $id="lB">
       {legsTableD}
     </SectionPanel>
   );
@@ -295,11 +295,11 @@ export default function PageStrategyDetail({
   const kvD = strategy === 'nifty' ? [
     { label: 'Name', value: 'NIFTY iron condor', mono: false }, { label: 'Kind', value: 'batch' }, { label: 'Universe', value: 'Weekly & Monthly Expiries', mono: false },
     { label: 'Underlying', value: 'NIFTY (NSE_INDEX)' }, { label: 'Type', value: 'intraday' }, { label: 'Entry time', value: '09:35' }, { label: 'Exit time', value: '15:15' },
-    { label: 'Product', value: 'MIS' }, { label: 'Pricetype', value: 'MARKET' }, { label: 'Daily loss limit', value: '₹5,000.00' },
+    { label: 'Product', value: 'MIS' }, { label: 'Price type', value: 'MARKET' }, { label: 'Daily loss limit', value: '₹5,000.00' },
   ] : [
-    { label: 'Name', value: 'RELIANCE trend', mono: false }, { label: 'Kind', value: 'signal' }, { label: 'Universe', value: 'Stocks – Cash / F&O', mono: false },
+    { label: 'Name', value: 'RELIANCE trend', mono: false }, { label: 'Kind', value: 'signal' }, { label: 'Universe', value: 'Stocks: Cash / F&O', mono: false },
     { label: 'Underlying', value: 'RELIANCE (NSE)' }, { label: 'Type', value: 'intraday' }, { label: 'Entry time', value: '09:20' }, { label: 'Exit time', value: '15:15' },
-    { label: 'Product', value: 'MIS' }, { label: 'Pricetype', value: 'MARKET' }, { label: 'Daily loss limit', value: 'off' },
+    { label: 'Product', value: 'MIS' }, { label: 'Price type', value: 'MARKET' }, { label: 'Daily loss limit', value: 'off' },
   ];
   const setupD = (
     <div style={{ display: 'flex', alignItems: 'stretch', borderBottom: hair }} $id="lD">
@@ -416,7 +416,7 @@ export default function PageStrategyDetail({
   const ordersD = (
     <div style={{ display: 'flex', flexDirection: 'column' }} $id="mn">
       {state === 'norun' && noteD('warning', 'Broker orderbook was not requested because no strategy run is available. Showing recorded strategy audit data, which is not broker confirmation.')}
-      {state === 'unavailable' && noteD('warning', 'Broker unavailable — showing recorded strategy audit, which may lag.')}
+      {state === 'unavailable' && noteD('warning', 'Broker unavailable: showing recorded strategy audit, which may lag.')}
       {state === 'ordersloading' && noteD('info', 'Loading broker orderbook...')}
       {state !== 'norun' && state !== 'unavailable' && state !== 'ordersloading' && (
         <SectionPanel theme={theme} title="Broker-confirmed orders" meta="Broker status, quantity and prices are primary. Strategy context is attached only by an exact, unique broker order id. Run #42." divide="bottom" $id="mo">
@@ -577,7 +577,7 @@ export default function PageStrategyDetail({
     </SectionPanel>
   ) : (
     <div style={{ display: 'flex', flexDirection: 'column' }} $id="nz">
-      <SectionPanel theme={theme} title="Strategy performance" meta="Aggregated across every closed trade — all runs, all days, both modes." divide="bottom" actions={<Segmented theme={theme} options={['All (12)', 'Live (0)', 'Sandbox (12)']} selected={0} mono={false} size={28} $id="nB" />} $id="nA">
+      <SectionPanel theme={theme} title="Strategy performance" meta="Aggregated across every closed trade: all runs, all days, both modes." divide="bottom" actions={<Segmented theme={theme} options={['All (12)', 'Live (0)', 'Sandbox (12)']} selected={0} mono={false} size={28} $id="nB" />} $id="nA">
         <div style={{ display: 'flex', flexDirection: 'column', paddingBottom: 16 }} $id="nC">
           <StatStrip theme={theme} size="md" padding={16} divide="bottom" items={[
             { label: 'Trades', value: '3', tone: 'text' }, { label: 'Win rate', value: '66.7%', tone: 'text' }, { label: 'Wins / Losses', value: '2 / 1', tone: 'text' },
@@ -599,7 +599,7 @@ export default function PageStrategyDetail({
           </div>
         </div>
       </SectionPanel>
-      <SectionPanel theme={theme} title="By mode" meta="Sandbox trades are paper; live trades touched real money. Win rate counts a multi-leg basket as one trade attempt." divide="bottom" $id="nH">
+      <SectionPanel theme={theme} title="By mode" meta="Sandbox trades used no real money; live trades did. Win rate counts a multi-leg basket as one trade attempt." divide="bottom" $id="nH">
         <div style={{ display: 'flex' }} $id="nI">{modeCard(true)}{modeCard(false)}</div>
       </SectionPanel>
       <SectionPanel theme={theme} title="Trade summary (per run)" meta="One row per run (= one trade attempt). Net P&L is the sum of every leg's round-trip in that run." divide="bottom" $id="nJ">
@@ -641,7 +641,7 @@ export default function PageStrategyDetail({
   // The disabled LIVE option's hover title shows under the picker, which keeps room for it so it clears the dialog footer.
   const startBodyD = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} $id="nO">
-      <div style={t14} $id="nP">Live mode places real broker orders. Sandbox mode is paper-only.</div>
+      <div style={t14} $id="nP">Live mode places real broker orders. Sandbox mode places no broker orders.</div>
       <div layer-name="Mode picker" style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', paddingBottom: 36, zIndex: 6 }} $id="nQ">
         <div style={{ display: 'flex', flex: 1, boxSizing: 'border-box', height: 36, padding: 2, gap: 2, borderRadius: 6, background: c.pressed, border: '1px solid ' + c.line }} $id="nR">
           <div style={{ display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 4, background: c.raised, border: '1px solid ' + c.edge, boxSizing: 'border-box', fontFamily: SANS, fontSize: 14, lineHeight: '20px', fontWeight: 500, color: c.text }} $id="nS">SANDBOX</div>
@@ -651,10 +651,10 @@ export default function PageStrategyDetail({
       </div>
     </div>
   );
-  const dlgD = state === 'start' ? { title: 'Start run — pick mode', w: 400, body: startBodyD, foot: [['Cancel', 'secondary'], ['Start sandbox', 'primary']] } : dialogs[state];
+  const dlgD = state === 'start' ? { title: 'Start run: pick mode', w: 400, body: startBodyD, foot: [['Cancel', 'secondary'], ['Start sandbox', 'primary']] } : dialogs[state];
   const overlayD = dlgD ? (
     <div layer-name="Scrim" style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, zIndex: 8, background: c.scrim, display: 'flex', flexDirection: 'column' }} $id="nU">
-      <div layer-name="Viewport" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 900, flexShrink: 0 }}>
+      <div layer-name="Viewport" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 900, flexShrink: 0 }} $id="oo">
       <Dialog theme={theme} title={dlgD.title} width={dlgD.w} closable={false} footer={<div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }} $id="nW">{dlgD.foot.map((b) => <Button key={b[0]} theme={theme} variant={b[1]} size={32} label={b[0]} $id="nX" />)}</div>} $id="nV">
         {typeof dlgD.body === 'string' ? <div style={t14} $id="nY">{dlgD.body}</div> : dlgD.body}
       </Dialog>
@@ -664,8 +664,8 @@ export default function PageStrategyDetail({
   // Desktop overlays sit over the whole frame, placed in the first 1440 x 900 viewport: the dialog centred, toasts stacked down from the app's top-right toaster position under the top bar.
   const toastsD = state === 'toasts' ? (
     <div layer-name="Toasts" style={{ position: 'absolute', right: 64, top: theme === 'analyzer' ? 68 : 64, zIndex: 8, display: 'flex', flexDirection: 'column', gap: 8 }} $id="nZ">
-      <Toast theme={theme} kind="success" title="Run started — 4 legs placed" $id="od" />
-      <Toast theme={theme} kind="success" title="Stop requested — exit orders are pending" shadow={false} $id="oc" />
+      <Toast theme={theme} kind="success" title="Run started: 4 legs placed" $id="od" />
+      <Toast theme={theme} kind="success" title="Stop requested: exit orders are pending" shadow={false} $id="oc" />
       <Toast theme={theme} kind="warning" title="Webhook locked; exit fills pending" shadow={false} $id="ob" />
       <Toast theme={theme} kind="warning" title="Run started, but broker acknowledgement is pending. Check Events and Orders before relying on RMS." shadow={false} $id="oa" />
     </div>
@@ -693,14 +693,18 @@ export default function PageStrategyDetail({
   // Desktop pages one viewport tall put the fold label in a 20px note band under the page, clear of the status strip.
   // Tablet (1024) and phone (390) are drawn by StrategyDetailSmall (CaDT): natural height, overlays at the frame root.
   const below = isDesk && fold !== null && foldAt >= H;
+  // The label sits at the left end of the line at reduced opacity: left aligned in the note band, or upright on a taller page.
+  const foldLabel = below
+    ? { fontFamily: 'var(--font-mono)', fontSize: 11, lineHeight: '12px', color: c.text3, opacity: 0.6, padding: '0 6px', whiteSpace: 'nowrap' }
+    : { position: 'absolute', left: 0, top: 16, boxSizing: 'border-box', width: 96, height: 12, padding: '0 6px', fontFamily: 'var(--font-mono)', fontSize: 11, lineHeight: '12px', color: c.text3, opacity: 0.6, whiteSpace: 'nowrap', transform: 'rotate(-90deg)', transformOrigin: '0 0' };
   return (
     <div layer-name={isDesk ? 'Strategy detail page' : 'Strategy detail page, ' + device} style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', width: W, height: isDesk ? (below ? H + 20 : H) : undefined, flexShrink: 0, background: c.canvas }} $id="dI">
-      {isDesk ? <AppShell theme={theme} device={device} current="strategy" title={PAGE_D.includes(state) ? 'Strategy' : d.title} breadcrumb="Strategies" width={W} height={H} $id="dJ">{pageD}</AppShell> : <StrategyDetailSmall theme={theme} device={device} strategy={strategy} tab={tab} state={state} fold={fold !== null} />}
+      {isDesk ? <AppShell theme={theme} device={device} current="strategy" title={PAGE_D.includes(state) ? 'Strategy' : d.title} breadcrumb="Strategies" width={W} height={H} $id="dJ">{pageD}</AppShell> : <StrategyDetailSmall theme={theme} device={device} strategy={strategy} tab={tab} state={state} fold={fold !== null} $id="op" />}
       {isDesk && overlayD}
       {isDesk && toastsD}
       {isDesk && fold !== null && (
-        <div layer-name="Fold line" style={{ position: 'absolute', zIndex: 10, left: 0, right: 0, top: below ? foldAt - 1 : foldAt - 17, height: below ? 21 : 17, boxSizing: 'border-box', borderTop: below ? '1px dashed ' + c.text3 : undefined, borderBottom: below ? undefined : '1px dashed ' + c.text3, pointerEvents: 'none', display: 'flex', justifyContent: 'flex-end', alignItems: below ? 'flex-end' : 'flex-start' }} $id="dK">
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3, background: c.canvas, padding: '0 8px' }} $id="dL">Fold 900</div>
+        <div layer-name="Fold line" style={{ position: 'absolute', zIndex: 10, left: 0, right: 0, top: below ? foldAt - 1 : foldAt - 17, height: below ? 21 : 17, boxSizing: 'border-box', borderTop: below ? '1px dashed ' + c.text3 : undefined, borderBottom: below ? undefined : '1px dashed ' + c.text3, pointerEvents: 'none', display: 'flex', justifyContent: 'flex-start', alignItems: 'center' }} $id="dK">
+          <div layer-name="Fold label" style={foldLabel} $id="dL">{'Fold ' + foldAt}</div>
         </div>
       )}
     </div>

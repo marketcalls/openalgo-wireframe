@@ -73,7 +73,7 @@ Finish bar: the best charting terminals and the calmest pro tools. Crisp 1px lin
 
 The full text is in `theme-map.js.txt`. Keys:
 
-`canvas surface raised pressed overlay line lineStrong edge grid text text2 text3 ink onInk accent onAccent accentSoft profit loss buy sell warning info onFill profitSoft lossSoft buySoft sellSoft warningSoft` plus three non-token values per theme: `rule` ('solid' in Live, 'dashed' in Analyzer), `shadow` (for overlays only), `scrim`.
+`canvas surface raised pressed overlay line lineStrong edge grid text text2 text3 ink onInk accent onAccent accentSoft profit loss buy sell warning info onFill profitSoft lossSoft buySoft sellSoft warningSoft seriesAmber seriesLime seriesCyan seriesViolet seriesPink` plus three non-token values per theme: `rule` ('solid' in Live, 'dashed' in Analyzer), `shadow` (for overlays only), `scrim` (rgba(0, 0, 0, 0.6) dark, rgba(15, 15, 15, 0.5) light, rgba(0, 12, 18, 0.62) Analyzer; the light value was raised from 0.4 to the source's `bg-black/50` on 18 Dec 2026, owner decision 21).
 
 Usage: `const c = T[theme]; const draft = theme === 'analyzer';`
 
@@ -91,20 +91,23 @@ Usage: `const c = T[theme]; const draft = theme === 'analyzer';`
 | line | Hairline between panels and bands | #1E1E1E | #E3E3E3 | #1B5361 |
 | lineStrong | Stronger divider, scrollbar thumb, grip | #3D3D3D | #CACACA | #286472 |
 | edge | Outline of inputs, checkboxes, outline buttons (3:1) | #636363 | #808080 | #448C9B |
-| grid | Row separators in dense tables, chart grid | #141414 | #F0F0F0 | #0B3542 |
+| grid | Row separators in dense tables, chart grid (dotted in Analyzer) | #141414 | #F0F0F0 | #164A58 |
 | text / text2 / text3 | Primary / secondary / tertiary text (all pass 4.5:1) | #F3F3F3 / #ABABAB / #828282 | #0F0F0F / #525252 / #6E6E6E | #E6F7FA / #A2D1D9 / #6CA3AE |
 | ink / onInk | Fill and text of the one primary action per section | #F3F3F3 / #0A0A0A | #0F0F0F / #FCFCFC | #E6F7FA / #001C28 |
 | accent / onAccent / accentSoft | The current thing: active nav item, selected tab underline, focused chart pane frame, focus ring, crosshair tags, switch on, checkbox checked, slider fill, progress | #F94AD3 / #0A0A0A / #401035 | #C003A0 / #FFFFFF / #FFE6F7 | #6CE6F1 / #001C28 / #003E44 |
 | profit / loss | Money made / lost, up / down candle, positive / negative change | #3DDF7D / #FF5E5E | #007A34 / #CD1622 | #57E88B / #FF7C7C |
 | buy / sell | Buy side and bid / sell side and ask | #5EA1FF / #FE973B | #1957D2 / #C14900 | #94B4FF / #FFA351 |
-| warning / info | Needs attention / neutral notice | #F9C635 / #6EC3EB | #976200 / #006C9D | #FACF4E / #6CE6F1 |
+| warning / info | Needs attention / neutral notice | #F9C635 / #6EC3EB | #976200 / #006C9D | #FACF4E / #4DB0F7 |
 | onFill | Text on a profit, loss, buy, sell or warning fill | #0A0A0A | #FFFFFF | #001C28 |
 | *Soft | Quiet tinted ground behind the matching strong text | see tokens | see tokens | see tokens |
+| seriesAmber / seriesLime / seriesCyan / seriesViolet / seriesPink | Chart comparison lines and their legend rows, handed out in this order (`lib/trading/comparisonColors.ts`). Tokens `--color-series-*`, one value in every look | #F5A623 / #A3E635 / #22D3EE / #A78BFA / #F472B6 | same | same |
 
 Rules:
 
 - On `canvas`, controls fill with `surface`. On `surface`, controls fill with `raised`. Hover is one step up, pressed or selected is `pressed`.
 - Accent never colours a primary button (primary is ink) and never colours data.
+- Analyzer info (#4DB0F7) is its own sky blue, never the accent (#6CE6F1): an info mark must not read as "the current thing". Working-status dots and Active alert dots use text2 in every look (owner decision 19, 18 Dec 2026).
+- The Analyzer grid token (#164A58) was raised from #0B3542 so the dotted chart grid shows on the petrol ground (owner decision 5, 18 Dec 2026). It stays under `line`, so table row separators still read quieter than panel hairlines.
 - Buy is blue, sell is orange. They are sides, not outcomes. Profit green and loss red are outcomes. Never use green or red for a buy or sell button.
 - Exchange tags, product tags and order types are neutral (no hue). Today each exchange has its own colour; that is removed.
 - Destructive actions (Cancel all, Close all, Logout, Delete) use `loss`.
@@ -179,10 +182,10 @@ Every component takes `theme`. Sizes in px.
 
 **Switch**: 28 x 16 track, 12 knob; off: raised track with edge outline, text3 knob; on: accent track, onAccent knob. **Checkbox** 16, radius 4, edge outline; checked: accent fill, onAccent check. **Radio** 16 circle, same logic. **Slider**: 4px track raised, accent fill, 14 knob surface with edge outline.
 
-**Tag**: 20 high, 6 padding-x, radius 4, 12 / 500. Tones: neutral (raised ground, text2), outline (1px line), accent, profit, loss, buy, sell, warning, info (soft ground + strong text). Codes are mono.
+**Tag**: 20 high, 6 padding-x, radius 4, 12 / 500. Tones: neutral (raised ground, text2; on a canvas ground such as a toolbar band, `ground='canvas'`: surface fill with a 1px line, owner decision 20), outline (1px line), accent, profit, loss, buy, sell, warning, info (soft ground + strong text). Codes are mono.
 - Exchange tag: neutral, mono (NSE, BSE, NFO, BFO, MCX, CDS, BCD, NSE_INDEX).
 - Side tag: BUY in buy tone, SELL in sell tone, mono.
-- Status pill: 6px dot plus label in text; dot tone: working (info), done (profit), failed (loss), off (text3).
+- Status pill: 6px dot plus label in text; dot tone: working (text2 in every look, owner decision 19), done (profit), failed (loss), off (text3).
 - Mode plate: 24 high (20 in terminal toolbars), radius 4, mono 12 / 500 uppercase. Live: ink fill, onInk text. Analyze: accentSoft ground, 1px dashed accent outline, accent text.
 - Count pill: 18 high, min-width 18, radius full, raised ground, text2, mono 12.
 
@@ -258,10 +261,10 @@ Engine limits (from `recon/charts-capabilities.md`, 17 Dec 2026). Draw what the 
 Top to bottom, edge to edge, no gaps, no rounded panes:
 
 1. Analyzer only: draft tape, 4px.
-2. **Toolbar band**, 40 high, canvas ground, bottom hairline. Controls 28 high, 12 / 500, 6 radius, 4 gap; groups separated by 1 x 18 dividers. Left fixed: chevron-left + "Dashboard". Middle: symbol button (search glyph in a 24 raised square, symbol in mono 14 / 500, exchange tag); favourite intervals (1m 5m 15m 1h D, mono 12, current one on pressed ground) + interval menu caret; chart type; product segmented (MIS, CNC, NRML) with "Qty" micro label and a 64px numeric input; Indicators (count pill), Alerts, Compare, Replay; layout picker, chart sync, Workspaces, Templates; One-Click switch (when on: lossSoft ground, loss outline, because it sends orders without a confirm); Undo, Redo; spacer; feed status dot (8px profit); Full screen; Snapshot. Right fixed: broker badge, mode plate, mode switch, theme toggle, avatar (28). At 1440 the action buttons are icon-only with tooltips; at 1920 they carry labels. Nothing may overflow or wrap.
+2. **Toolbar band**, 40 high, canvas ground, bottom hairline. Controls 28 high, 12 / 500, 6 radius, 4 gap; groups separated by 1 x 18 dividers. Left fixed: chevron-left + "Dashboard". Middle: symbol button (search glyph in a 24 square on surface with a 1px line, symbol in mono 14 / 500, exchange tag on `ground='canvas'`; owner decision 20); favourite intervals (1m 5m 15m 1h D, mono 12, current one on pressed ground) + interval menu caret; chart type; product toggle on the pressed ground (owner decision 30; none on crypto) with the quantity micro label (Qty; Lots on Indian derivatives; Contracts on Delta and the coin on CoinDCX, never Lots on crypto, owner decision 23) and a 64px numeric input; Indicators (count pill), Alerts, Compare, Replay; layout picker, chart sync, Workspaces, Templates; One-Click switch (when on: lossSoft ground, loss outline, because it sends orders without a confirm); Undo, Redo; spacer; feed status dot (8px profit); Full screen; Snapshot. Right fixed: broker badge, mode plate ("Live Mode" / "Analyze Mode" from 1800 wide, as AccountControls.tsx; short below), mode switch, theme toggle, avatar (28). At 1440 the action buttons are icon-only with tooltips; at 1920 they carry labels. Nothing may wrap. Where the middle runs out of room it scrolls sideways (overflow-x auto, as the app), and below 1600 it ends in a 32 fade into the canvas at its right edge, opaque over the last 16, so no glyph shows cut in half (owner decision 30; the same fade the tablet toolbar has).
 3. **Main row**:
    - **Drawing rail**, 42 wide, canvas ground, right hairline; buttons 32 x 30, 6 radius, tool glyphs 20px. Top: Cursor; separator; 11 groups (Lines, Channels, Fibonacci & Gann, Shapes, Cycles, Patterns, Geometric studies, Forecasting, Volume studies, Measurers, Arrows & notes) each with a tiny corner caret. Foot block: Magnet, Keep tool selected, separator, Remove drawings, separator, Undo, Redo, separator, Hide drawing tools. Held tool: accentSoft ground, accent glyph.
-   - **Chart grid**: panes tile on hairlines. A pane = legend overlay (top left) + canvas. Focused pane in a multi-pane layout: 1px accent frame inside the pane. Pane legend: row 1 symbol mono 14 / 500, interval and exchange in text3, then O H L C labels in text3 with values in the bar's direction colour, then signed change. Row 2: the quick entry (Sell button with bid price, quantity, Buy button with ask price; sell and buy fills). Rows 3+: study legend lines (name in text2, value in the study's colour) with eye, settings, remove icon buttons on the hovered row.
+   - **Chart grid**: panes tile on hairlines. A pane = legend overlay (top left) + canvas. Focused pane in a multi-pane layout: 1px accent frame inside the pane. Pane legend: row 1 symbol mono 14 / 500, interval and exchange in text3, then O H L C labels in text3 with values in the bar's direction colour, then signed change. The change is the bar's close against the bar before and the volume is that bar's own (legend.ts), never session or day figures (owner decision 29). Row 2: the quick entry (Sell button with bid price, quantity, Buy button with ask price; sell and buy fills). In a narrow cell (compact legend, plot under 660) Sell, quantity and Buy sit inside the plot instead, as the engine panel at 0.72 scale at (14, 44), and the study rows start at 80. Rows 3+: study legend lines (name in text2, value in the study's colour) with eye, settings, remove icon buttons on the hovered row.
    - Under the grid: **chart bottom bar**, 28 high, canvas ground, top hairline: range buttons (1D 5D 1M 3M 6M YTD 1Y 5Y All), Go to, then at the right the clock with timezone and the scale toggles (%, log, auto). Mono 12.
    - **Side panel** (one at a time): surface ground, left hairline, 40 header band. Default widths: Watchlist 392 (320 at 1440), Option chain 340, Objects 360, Alerts 340, Data window 280, Scripts 480, Backtest 400, Strategies 400, Agent 400.
    - **Right rail**, 42 wide, canvas ground, left hairline, 9 buttons: Watchlist, Option chain, Objects, Alerts, Data window, Scripts, Backtest, Strategies, Agent. Open panel's button: accentSoft ground, accent glyph.

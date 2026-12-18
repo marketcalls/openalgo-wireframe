@@ -59,7 +59,7 @@ export default function StrategyWizardSmall({
   const expKind = state === 'expiryerror' ? 'error' : state === 'nomatch' ? 'unlisted' : 'date';
   const editState = ['editloading', 'editfailed', 'editrunning'].includes(state);
   const title = editing ? 'Edit "NIFTY iron condor"' : 'New strategy';
-  const descr = editing ? 'Edits are committed immediately. The webhook token is preserved - rotate it from the Webhook tab if needed.' : 'Configure legs and risk. Sandbox-only until you explicitly enable live mode on the detail page.';
+  const descr = editing ? 'Edits are committed immediately. The webhook token is preserved. Rotate it from the Webhook tab if needed.' : 'Configure legs and risk. Sandbox-only until you explicitly enable live mode on the detail page.';
   const t12 = (s, color) => <div key={s} style={{ fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', color: color || c.text2 }}>{s}</div>;
   const F = (label, w, child, extra) => (
     <div key={label} layer-name={'Field ' + label} style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, width: w === 'fill' ? undefined : w, flex: w === 'fill' ? 1 : 'none' }}>
@@ -108,7 +108,7 @@ export default function StrategyWizardSmall({
           {tile('Monthly Only Expiry', 'MIDCPNIFTY, BANKNIFTY, FINNIFTY, BANKEX', false, sig, false, na)}
         </div>
         <div key="u2" style={{ display: 'flex', gap: 8 }}>
-          {tile('Stocks – Cash / F&O', 'Any NSE or BSE stock', stocks, false, false, '')}
+          {tile('Stocks: Cash / F&O', 'Any NSE or BSE stock', stocks, false, false, '')}
           {tile('Commodities (MCX)', 'CRUDEOIL, NATURALGAS, GOLD, SILVER, …', false, false, false, '')}
         </div>
       </div>
@@ -138,7 +138,7 @@ export default function StrategyWizardSmall({
       </div>
     </div>
   ) : (
-    F('Underlying', 'fill', <SelectTrigger theme={theme} size={z} value="NIFTY — Nifty 50" />, <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text2 }}>Exchange: NSE_INDEX</div>)
+    F('Underlying', 'fill', <SelectTrigger theme={theme} size={z} value="NIFTY: Nifty 50" />, <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text2 }}>Exchange: NSE_INDEX</div>)
   );
   const nameField = F('Strategy name', 'fill', <Input theme={theme} size={z} value={sig ? 'RELIANCE trend' : stocks ? 'Stock strangle' : 'NIFTY iron condor'} placeholder="e.g. Iron condor weekly" />);
   const typeField = F('Strategy type', phone ? 'fill' : 240, <Segmented theme={theme} options={['intraday', 'positional']} selected={0} mono={false} stretch size={z} />);
@@ -183,8 +183,8 @@ export default function StrategyWizardSmall({
     F('Risk measured in', phone ? 'fill' : 176, <Segmented theme={theme} options={['Points', '% of entry']} selected={0} mono={false} stretch size={z} />),
     F('Stop Loss (pts)', phone ? 'fill' : 120, <Input theme={theme} size={z} kind="number" value={sl} mono suffix="pts" />),
     F('Target (pts)', phone ? 'fill' : 112, <Input theme={theme} size={z} kind="number" value={tg} mono suffix="pts" />),
-    F('Trail SL — X (pts)', phone ? 'fill' : 136, <Input theme={theme} size={z} kind="number" value={tx} mono suffix="pts" />),
-    F('Trail SL — Y (step)', phone ? 'fill' : 136, <Input theme={theme} size={z} kind="number" value={ty} mono />),
+    F('Trail SL: X (pts)', phone ? 'fill' : 136, <Input theme={theme} size={z} kind="number" value={tx} mono suffix="pts" />),
+    F('Trail SL: Y (step)', phone ? 'fill' : 136, <Input theme={theme} size={z} kind="number" value={ty} mono />),
   ];
   const riskBlock = (r) => phone ? (
     <div key="risk" layer-name="Risk" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -197,7 +197,7 @@ export default function StrategyWizardSmall({
     const seg = F('Segment', phone ? 'fill' : 104, <SelectTrigger theme={theme} size={z} value="options" />);
     const exp = F('Expiry', phone ? 'fill' : 152, <SelectTrigger theme={theme} size={z} value="Current Month" />, expLine);
     const lots = F('Lots', phone ? 'fill' : 80, <Input theme={theme} size={z} kind="number" value={l.lots} mono stepper />);
-    const pos = F('Position', phone ? 'fill' : 80, <Segmented theme={theme} options={['B', 'S']} selected={l.pos === 'B' ? 0 : 1} mono stretch size={z} />);
+    const pos = F('Position', phone ? 'fill' : 80, <Segmented theme={theme} options={['B', 'S']} selected={l.pos === 'B' ? 0 : 1} mono stretch size={z} tone="sides" />);
     const opt = F('Option Type', phone ? 'fill' : 88, <Segmented theme={theme} options={['CE', 'PE']} selected={l.type === 'PE' ? 1 : 0} mono stretch size={z} />);
     const mode = F('Strike mode', phone ? 'fill' : 208, <Segmented theme={theme} options={['ATM-relative', 'Direct strike']} selected={0} mono={false} stretch size={z} />);
     const off = F('Strike offset', phone ? 'fill' : 112, <SelectTrigger theme={theme} size={z} value={l.off} mono />);
@@ -289,9 +289,9 @@ export default function StrategyWizardSmall({
     </StratPanel>
   );
   const scheduler = (
-    <StratPanel theme={theme} device={device} title="Scheduler" meta="Optional cron-based start. Mon–Fri default. Times are interpreted in IST (Asia/Kolkata)." padding={12}>
+    <StratPanel theme={theme} device={device} title="Scheduler" meta="Optional cron-based start. Mon to Fri default. Times are interpreted in IST (Asia/Kolkata)." padding={12}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {check(true, 'Enable scheduled start (Mon–Fri)')}
+        {check(true, 'Enable scheduled start (Mon to Fri)')}
         <div key="times" style={{ display: 'flex', gap: 12 }}>
           {F('Start time (IST)', phone ? 'fill' : 200, <Input theme={theme} size={z} value="09:35" mono />)}
           {F('Auto-stop time (IST)', phone ? 'fill' : 200, <Input theme={theme} size={z} value="15:15" mono />)}
@@ -377,7 +377,7 @@ export default function StrategyWizardSmall({
     <div layer-name="Strike sheet" style={{ display: 'flex', flexDirection: 'column', background: c.overlay, borderTop: '1px solid ' + c.line, borderRadius: '12px 12px 0 0', boxShadow: c.shadow, paddingBottom: 34 }}>
       <div style={{ display: 'flex', justifyContent: 'center', padding: '8px 0 4px' }}><div layer-name="Grabber" style={{ width: 36, height: 4, borderRadius: 2, background: c.line }} /></div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '0 4px 0 16px', minHeight: 44 }}>
-        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, lineHeight: '24px', fontWeight: 600, color: c.text }}>Pick strike — NIFTY monthly CE</div>
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, lineHeight: '24px', fontWeight: 600, color: c.text }}>Pick strike: NIFTY monthly CE</div>
         <Button theme={theme} variant="ghost" size={44} label="Close" />
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', padding: '4px 16px 12px' }}>{strikeBody}</div>
@@ -385,7 +385,7 @@ export default function StrategyWizardSmall({
   );
   const tokenUrl = 'https://algo.example.com/strategy/webhook/' + TOKEN;
   const tokenDialog = (
-    <Dialog theme={theme} title="Strategy created — copy your webhook token" width={phone ? 358 : 672} footer={<Button theme={theme} variant="primary" size={z} label="I've copied it — continue" stretch={phone} />}>
+    <Dialog theme={theme} title="Strategy created: copy your webhook token" width={phone ? 358 : 672} footer={<Button theme={theme} variant="primary" size={z} label="I've copied it, continue" stretch={phone} />}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {t12('This token is stored as a hash and cannot be shown again. If you lose it, rotate the token from the Webhook tab.')}
         <div key="url" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -409,7 +409,7 @@ export default function StrategyWizardSmall({
     </Dialog>
   );
   const toast = <Toast theme={theme} kind="error" title="Leg 3: pick a strike, or switch the leg to ATM-relative" />;
-  const overlay = state === 'strike' ? (phone ? sheet : <Dialog theme={theme} title="Pick strike — NIFTY monthly CE" width={448}>{strikeBody}</Dialog>) : state === 'token' ? tokenDialog : state === 'validation' ? toast : null;
+  const overlay = state === 'strike' ? (phone ? sheet : <Dialog theme={theme} title="Pick strike: NIFTY monthly CE" width={448}>{strikeBody}</Dialog>) : state === 'token' ? tokenDialog : state === 'validation' ? toast : null;
   const mode = state === 'strike' ? (phone ? 'sheet' : 'dialog') : state === 'token' ? 'dialog' : state === 'validation' ? 'toast' : 'none';
   // The running refusal knows which strategy it refuses, so the tablet breadcrumb names it.
   const barTitle = state === 'editrunning' && !phone ? 'Edit' : editState || (editing && phone) ? 'Edit strategy' : editing ? 'Edit' : 'New strategy';
