@@ -25,11 +25,10 @@ The design for OpenAlgo v3: a complete redesign of the [OpenAlgo](https://github
 | [paper/](paper) | The Paper files, split into Desktop, Tablet and Phone, with their memory measured |
 | [paper/registry/](paper/registry) | The Paper components and boards each family produced, with their props and states |
 | [design-system/](design-system) | Palette, theme map, icon sets and placeholder imagery |
-
-Still to come:
-
-- a picture of every board, in all three looks and on all three devices;
-- the code of every Paper component, the design tokens as CSS, and a guide that maps each component to the app file it reskins, with one card per route.
+| [exports/boards/](exports/boards) | A picture of every board: 3,455 WebP files across desktop, tablet and phone, in all three looks |
+| [exports/code/](exports/code) | The code of 420 Paper components, as a reference for sizes, spacing, colours and states |
+| [exports/tokens/](exports/tokens) | The design tokens for the three looks as CSS, a Tailwind 4 theme and JSON |
+| [implementation/](implementation) | The build guide: which app file each component reskins, one card per route, and the build order |
 
 ## Licence
 
