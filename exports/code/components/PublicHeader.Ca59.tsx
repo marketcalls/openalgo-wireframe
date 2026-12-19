@@ -593,10 +593,11 @@ const T3 = {
   analyzer: { canvas: 'var(--color-analyzer-canvas)', line: 'var(--color-analyzer-line)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', ink: 'var(--color-analyzer-ink)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', rule: 'dashed' },
 };
 
-// Link lists exactly as Home.tsx and Faq.tsx define navLinks. Faq.tsx has no Varsity entry.
+// Link lists as the built header (publicLinks.ts) defines them: Varsity is on Home's header only.
 const LINKS = {
   home: ['Home', 'FAQ', 'Varsity', 'Community', 'Roadmap', 'Docs'],
   faq: ['Home', 'FAQ', 'Community', 'Roadmap', 'Docs'],
+  download: ['Home', 'FAQ', 'Community', 'Roadmap', 'Docs'],
 };
 
 export default function PublicHeader({
@@ -605,8 +606,8 @@ export default function PublicHeader({
   device = 'desktop', style,
 }: {
   theme?: 'dark' | 'light' | 'analyzer';
-  /** Which page's copy of the header: sets the link list (FAQ has no Varsity) and the current link. */
-  page?: 'home' | 'faq';
+  /** Which page's copy of the header: sets the link list (Varsity on Home only) and the current link. download (owner decision 110): no link underlined; the Download button is the current page for assistive technology only, so it looks as it does on Home and FAQ. */
+  page?: 'home' | 'faq' | 'download';
   /** desktop (1440) and tablet (1024, landscape) show the wordmark and the links, as the source does from 1024 (lg). phone (390) shows the mark only (the source hides the wordmark below 640, hidden sm:inline; owner decision 69) and folds the links into the menu button (PublicMenuSheet); every phone target is 44. */
   device?: 'desktop' | 'tablet' | 'phone';
 } & { style?: React.CSSProperties }) {
@@ -616,7 +617,7 @@ export default function PublicHeader({
   const phone = device === 'phone';
   // Phone gutter 4: the 44 icon buttons then put their 20 glyphs on the 16 page gutter.
   const gutter = desktop ? 48 : phone ? 4 : 24;
-  const current = page === 'faq' ? 'FAQ' : 'Home';
+  const current = page === 'faq' ? 'FAQ' : page === 'home' ? 'Home' : null;
   const download = <Button theme={theme} variant="primary" size={desktop ? 32 : 36} label="Download" />;
   return (
     <div layer-name="Public header" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', flexShrink: 0, width: '100%', height: 56, padding: '0 ' + gutter + 'px', gap: desktop ? 40 : phone ? 8 : 32, background: c.canvas, borderBottom: '1px ' + c.rule + ' ' + c.line, ...style }}>

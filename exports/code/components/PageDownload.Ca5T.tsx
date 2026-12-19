@@ -745,6 +745,117 @@ function PublicFooter({
 }
 
 const T6 = {
+  dark: { raised: 'var(--color-dark-raised)', pressed: 'var(--color-dark-pressed)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', accent: 'var(--color-dark-accent)', accentSoft: 'var(--color-dark-accent-soft)' },
+  light: { raised: 'var(--color-light-raised)', pressed: 'var(--color-light-pressed)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', accent: 'var(--color-light-accent)', accentSoft: 'var(--color-light-accent-soft)' },
+  analyzer: { raised: 'var(--color-analyzer-raised)', pressed: 'var(--color-analyzer-pressed)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', accent: 'var(--color-analyzer-accent)', accentSoft: 'var(--color-analyzer-accent-soft)' },
+};
+
+function IconButton({
+  theme = 'dark',
+  size = 28,
+  state = 'default',
+  glyphName = 'indicators',
+  iconName = '',
+  icon, style,
+}: {
+  theme?: 'dark' | 'light' | 'analyzer';
+  size?: 24 | 28 | 32 | 36 | 44;
+  /** on: a toggle that is on (accent). active: a pressed toolbar toggle or open menu trigger (neutral). */
+  state?: 'default' | 'hover' | 'pressed' | 'focus' | 'disabled' | 'on' | 'active';
+  /** Chart engine glyph id (Glyph, Ca6). */
+  glyphName?: string;
+  /** App icon name (Icon, CaB). Wins over glyphName when set. */
+  iconName?: string;
+  /** Custom glyph. Wins over both names. */
+  icon?: JSX.Element;
+} & { style?: React.CSSProperties }) {
+  const c = T6[theme];
+  const bg = state === 'on' ? c.accentSoft : state === 'pressed' || state === 'active' ? c.pressed : state === 'hover' ? c.raised : 'transparent';
+  const fg = state === 'on' ? c.accent : state === 'default' || state === 'disabled' || state === 'focus' ? c.text2 : c.text;
+  const g = size === 44 ? 20 : 16;
+  return (
+    <div
+      layer-name="Icon button"
+      style={{
+        boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+        width: size, height: size, borderRadius: 6, background: bg, color: fg,
+        opacity: state === 'disabled' ? 0.5 : 1,
+        outline: state === 'focus' ? '2px solid ' + c.accent : 'none', outlineOffset: 2, ...style,
+      }}
+    >
+      {icon ? icon : iconName ? <Icon name={iconName} size={g} color={fg} /> : <Glyph name={glyphName} size={g} color={fg} />}
+    </div>
+  );
+}
+
+const T7 = {
+  dark: { canvas: 'var(--color-dark-canvas)', line: 'var(--color-dark-line)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', ink: 'var(--color-dark-ink)', onInk: 'var(--color-dark-on-ink)', accent: 'var(--color-dark-accent)', rule: 'solid' },
+  light: { canvas: 'var(--color-light-canvas)', line: 'var(--color-light-line)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', ink: 'var(--color-light-ink)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', rule: 'solid' },
+  analyzer: { canvas: 'var(--color-analyzer-canvas)', line: 'var(--color-analyzer-line)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', ink: 'var(--color-analyzer-ink)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', rule: 'dashed' },
+};
+
+// Link lists as the built header (publicLinks.ts) defines them: Varsity is on Home's header only.
+const LINKS = {
+  home: ['Home', 'FAQ', 'Varsity', 'Community', 'Roadmap', 'Docs'],
+  faq: ['Home', 'FAQ', 'Community', 'Roadmap', 'Docs'],
+  download: ['Home', 'FAQ', 'Community', 'Roadmap', 'Docs'],
+};
+
+function PublicHeader({
+  theme = 'dark',
+  page = 'home',
+  device = 'desktop', style,
+}: {
+  theme?: 'dark' | 'light' | 'analyzer';
+  /** Which page's copy of the header: sets the link list (Varsity on Home only) and the current link. download (owner decision 110): no link underlined; the Download button is the current page for assistive technology only, so it looks as it does on Home and FAQ. */
+  page?: 'home' | 'faq' | 'download';
+  /** desktop (1440) and tablet (1024, landscape) show the wordmark and the links, as the source does from 1024 (lg). phone (390) shows the mark only (the source hides the wordmark below 640, hidden sm:inline; owner decision 69) and folds the links into the menu button (PublicMenuSheet); every phone target is 44. */
+  device?: 'desktop' | 'tablet' | 'phone';
+} & { style?: React.CSSProperties }) {
+  const c = T7[theme];
+  const draft = theme === 'analyzer';
+  const desktop = device === 'desktop';
+  const phone = device === 'phone';
+  // Phone gutter 4: the 44 icon buttons then put their 20 glyphs on the 16 page gutter.
+  const gutter = desktop ? 48 : phone ? 4 : 24;
+  const current = page === 'faq' ? 'FAQ' : page === 'home' ? 'Home' : null;
+  const download = <Button theme={theme} variant="primary" size={desktop ? 32 : 36} label="Download" />;
+  return (
+    <div layer-name="Public header" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', flexShrink: 0, width: '100%', height: 56, padding: '0 ' + gutter + 'px', gap: desktop ? 40 : phone ? 8 : 32, background: c.canvas, borderBottom: '1px ' + c.rule + ' ' + c.line, ...style }}>
+      <div layer-name="Brand" style={{ display: 'flex', alignItems: 'center', flexShrink: 0, gap: phone ? 8 : 12 }}>
+        {phone && <IconButton theme={theme} size={44} iconName="menu" />}
+        <div layer-name="Logo mark placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: 24, height: 24, borderRadius: 4, background: c.ink }}>
+          <div style={{ width: 8, height: 8, background: c.onInk, transform: 'rotate(45deg)' }} />
+        </div>
+        {!phone && (
+          <div layer-name="Wordmark" style={{ fontFamily: 'var(--font-sans)', fontSize: 18, lineHeight: '28px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text, whiteSpace: 'nowrap' }}>OpenAlgo</div>
+        )}
+      </div>
+      {!phone && (
+        <div layer-name="Links" style={{ display: 'flex', alignItems: 'stretch', alignSelf: 'stretch', gap: 4 }}>
+          {LINKS[page].map((l) => {
+            const on = l === current;
+            return (
+              <div key={l} layer-name={on ? 'Link, current' : 'Link'} style={{ position: 'relative', display: 'flex', alignItems: 'center', padding: '0 12px' }}>
+                <div layer-name="Label" style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', fontWeight: 500, color: on ? c.text : c.text2, whiteSpace: 'nowrap' }}>{l}</div>
+                {on && <div layer-name="Current underline" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, height: 2, background: c.accent }} />}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div layer-name="Spacer" style={{ flex: 1, minWidth: 0 }} />
+      <div layer-name="Actions" style={{ display: 'flex', alignItems: 'center', flexShrink: 0, gap: phone ? 4 : 8 }}>
+        {phone ? (
+          <div layer-name="Download, 44 hit area" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 44, minWidth: 44, flexShrink: 0 }}>{download}</div>
+        ) : download}
+        <IconButton theme={theme} size={desktop ? 32 : phone ? 44 : 36} state={draft ? 'disabled' : 'default'} iconName={theme === 'light' ? 'moon' : 'sun'} />
+      </div>
+    </div>
+  );
+}
+
+const T8 = {
   dark: { canvas: 'var(--color-dark-canvas)', surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', line: 'var(--color-dark-line)', grid: 'var(--color-dark-grid)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', accent: 'var(--color-dark-accent)', rule: 'solid' },
   light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', line: 'var(--color-light-line)', grid: 'var(--color-light-grid)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', accent: 'var(--color-light-accent)', rule: 'solid' },
   analyzer: { canvas: 'var(--color-analyzer-canvas)', surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', line: 'var(--color-analyzer-line)', grid: 'var(--color-analyzer-grid)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', accent: 'var(--color-analyzer-accent)', rule: 'dashed' },
@@ -872,7 +983,7 @@ export default function PageDownload({
   foldInset = 0, style,
 }: {
   theme?: 'dark' | 'light' | 'analyzer';
-  /** The page as it was laid out before v3, by the owner's choice: one card per app, one after another, in a centred 896 column, then the footer every page before the app opens ends with. desktop 1440 and tablet 1024 (three feature lists side by side, OS Tabs 36 and 40); phone 390 (status bar, everything stacked, OS Tabs 44, two-column download table with 44 buttons, Version hidden as in the source below 640). */
+  /** The page as it was laid out before v3, by the owner's choice, opening with the header Home and FAQ open with (owner decision 110): one card per app, one after another, in a centred 896 column, then the footer every page before the app opens ends with. desktop 1440 and tablet 1024 (three feature lists side by side, OS Tabs 36 and 40); phone 390 (status bar, everything stacked, OS Tabs 44, two-column download table with 44 buttons, Version hidden as in the source below 640). */
   device?: 'desktop' | 'tablet' | 'phone';
   /** default: the Windows tab, as picked for a Windows (or Android) browser. macos and linux: that tab open on OpenAlgo Desktop and FastScalper (each card keeps its own tab, both start from the detected system). iPad and iPhone report Mac, so tablet and phone boards use macos. */
   state?: 'default' | 'macos' | 'linux';
@@ -886,7 +997,7 @@ export default function PageDownload({
    */
   foldInset?: number;
 } & { style?: React.CSSProperties }) {
-  const c = T6[theme];
+  const c = T8[theme];
   const draft = theme === 'analyzer';
   const desktop = device === 'desktop';
   const phone = device === 'phone';
@@ -1031,6 +1142,7 @@ export default function PageDownload({
           <path d={hatch(W)} stroke={c.accent} strokeWidth="1.5" fill="none" />
         </svg>
       ) : null}
+      <PublicHeader theme={theme} page="download" device={device} />
 
       <div layer-name="Centred column" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: phone ? '32px 16px' : '48px 24px' }}>
         <div layer-name="Page title" style={{ display: 'flex', justifyContent: 'center', columnGap: phone ? 8 : 12, marginBottom: 12 }}>
