@@ -5,12 +5,12 @@
 {"id": "a17K", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live dark", "width": 1024, "height": 1136, "bytes": 51168, "at": "2026-12-19T23:55:41"}
 {"id": "a17L", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live light", "width": 1024, "height": 1136, "bytes": 51782, "at": "2026-12-19T23:55:41"}
 {"id": "a17M", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Analyzer", "width": 1024, "height": 1140, "bytes": 60540, "at": "2026-12-19T23:56:06"}
-{"id": "a18B", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live dark", "width": 1024, "height": 4353, "bytes": 243210, "at": "2026-12-19T23:55:43"}
-{"id": "a18C", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live light", "width": 1024, "height": 4353, "bytes": 250480, "at": "2026-12-19T23:55:44"}
-{"id": "a18D", "device": "tablet", "page": "PaD", "name": "Download / tablet / Analyzer", "width": 1024, "height": 4357, "bytes": 275072, "at": "2026-12-19T23:55:45"}
+{"id": "a18B", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live dark", "width": 1024, "height": 4409, "bytes": 247924, "at": "2026-12-20T00:32:21"}
+{"id": "a18C", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live light", "width": 1024, "height": 4409, "bytes": 255236, "at": "2026-12-20T00:32:23"}
+{"id": "a18D", "device": "tablet", "page": "PaD", "name": "Download / tablet / Analyzer", "width": 1024, "height": 4413, "bytes": 278292, "at": "2026-12-20T00:32:24"}
 {"id": "a19G", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live dark / Answer open", "width": 1024, "height": 1316, "bytes": 64028, "at": "2026-12-19T23:55:45"}
-{"id": "a19H", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live light / Linux tab", "width": 1024, "height": 4647, "bytes": 261480, "at": "2026-12-19T23:55:47"}
-{"id": "a19I", "device": "tablet", "page": "PaD", "name": "Download / tablet / Analyzer / Windows tab", "width": 1024, "height": 4357, "bytes": 276626, "at": "2026-12-19T23:55:48"}
+{"id": "a19H", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live light / Linux tab", "width": 1024, "height": 4703, "bytes": 264004, "at": "2026-12-20T00:32:26"}
+{"id": "a19I", "device": "tablet", "page": "PaD", "name": "Download / tablet / Analyzer / Windows tab", "width": 1024, "height": 4413, "bytes": 278578, "at": "2026-12-20T00:32:27"}
 {"id": "a1AS", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live dark", "width": 1024, "height": 768, "bytes": 20944, "at": "2026-12-20T00:01:47"}
 {"id": "a1BY", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Live dark", "width": 1024, "height": 768, "bytes": 32916, "at": "2026-12-19T23:56:44"}
 {"id": "a1C6", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Live light", "width": 1024, "height": 768, "bytes": 33166, "at": "2026-12-19T23:56:44"}
@@ -57,7 +57,7 @@
 {"id": "aUG", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark", "width": 1440, "height": 900, "bytes": 27224, "at": "2026-12-19T23:54:53"}
 {"id": "aUH", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light", "width": 1440, "height": 900, "bytes": 27528, "at": "2026-12-19T23:54:53"}
 {"id": "aUI", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 32738, "at": "2026-12-19T23:54:53"}
-{"id": "aUY", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live dark", "width": 1440, "height": 4317, "bytes": 168680, "at": "2026-12-19T23:53:37"}
+{"id": "aUY", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live dark", "width": 1440, "height": 4373, "bytes": 169888, "at": "2026-12-20T00:29:50"}
 {"id": "aV0", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark", "width": 1440, "height": 2171, "bytes": 99370, "at": "2026-12-19T23:54:32"}
 {"id": "a1ED", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Live light", "width": 1024, "height": 768, "bytes": 26394, "at": "2026-12-19T23:56:44"}
 {"id": "a1EE", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 32202, "at": "2026-12-19T23:56:44"}
@@ -87,8 +87,8 @@
 {"id": "aVK", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark", "width": 1440, "height": 900, "bytes": 15034, "at": "2026-12-19T23:53:37"}
 {"id": "aVL", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live light", "width": 1440, "height": 900, "bytes": 15330, "at": "2026-12-19T23:53:37"}
 {"id": "aVM", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 20000, "at": "2026-12-19T23:54:09"}
-{"id": "aVQ", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live light", "width": 1440, "height": 4317, "bytes": 174504, "at": "2026-12-19T23:53:38"}
-{"id": "aVR", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Analyzer", "width": 1440, "height": 4321, "bytes": 184112, "at": "2026-12-19T23:53:40"}
+{"id": "aVQ", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live light", "width": 1440, "height": 4373, "bytes": 175830, "at": "2026-12-20T00:29:52"}
+{"id": "aVR", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Analyzer", "width": 1440, "height": 4377, "bytes": 188426, "at": "2026-12-20T00:29:53"}
 {"id": "a1FD", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Live dark / Ready", "width": 1024, "height": 768, "bytes": 25970, "at": "2026-12-19T23:56:45"}
 {"id": "a6BG", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live light / Morning, no broker logged in", "width": 1024, "height": 2671, "bytes": 147442, "at": "2026-12-19T23:56:26"}
 {"id": "a6BI", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Analyzer / Checks before approving", "width": 1024, "height": 1044, "bytes": 50806, "at": "2026-12-19T23:56:26"}
@@ -97,8 +97,8 @@
 {"id": "aVV", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live light", "width": 1440, "height": 900, "bytes": 16870, "at": "2026-12-19T23:54:34"}
 {"id": "aVW", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 20812, "at": "2026-12-19T23:54:34"}
 {"id": "aWC", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Live dark / Answer open", "width": 1440, "height": 1283, "bytes": 46978, "at": "2026-12-19T23:53:41"}
-{"id": "aWD", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live light / macOS tab", "width": 1440, "height": 4317, "bytes": 173950, "at": "2026-12-19T23:53:42"}
-{"id": "aWE", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Analyzer / Linux tab", "width": 1440, "height": 4591, "bytes": 190626, "at": "2026-12-19T23:53:43"}
+{"id": "aWD", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live light / macOS tab", "width": 1440, "height": 4373, "bytes": 175454, "at": "2026-12-20T00:29:55"}
+{"id": "aWE", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Analyzer / Linux tab", "width": 1440, "height": 4647, "bytes": 193152, "at": "2026-12-20T00:29:57"}
 {"id": "aWI", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Live dark", "width": 1440, "height": 900, "bytes": 16966, "at": "2026-12-19T23:55:11"}
 {"id": "aWJ", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Live light", "width": 1440, "height": 900, "bytes": 17448, "at": "2026-12-19T23:55:11"}
 {"id": "aWK", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 21496, "at": "2026-12-19T23:55:11"}
@@ -2132,9 +2132,9 @@
 {"id": "a18S", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live dark@1.5x", "width": 585, "height": 3264, "bytes": 78602, "at": "2026-12-19T23:57:11"}
 {"id": "a18T", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live light@1.5x", "width": 585, "height": 3264, "bytes": 80008, "at": "2026-12-19T23:57:11"}
 {"id": "a18U", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Analyzer@1.5x", "width": 585, "height": 3270, "bytes": 92094, "at": "2026-12-19T23:57:45"}
-{"id": "a190", "device": "phone", "page": "PaJ", "name": "Download / phone / Live dark@1.5x", "width": 585, "height": 10643, "bytes": 390906, "at": "2026-12-19T23:57:13"}
-{"id": "a191", "device": "phone", "page": "PaJ", "name": "Download / phone / Live light@1.5x", "width": 585, "height": 10643, "bytes": 402316, "at": "2026-12-19T23:57:15"}
-{"id": "a192", "device": "phone", "page": "PaJ", "name": "Download / phone / Analyzer@1.5x", "width": 585, "height": 10649, "bytes": 432622, "at": "2026-12-19T23:57:17"}
+{"id": "a190", "device": "phone", "page": "PaJ", "name": "Download / phone / Live dark@1.5x", "width": 585, "height": 10727, "bytes": 391806, "at": "2026-12-20T00:32:29"}
+{"id": "a191", "device": "phone", "page": "PaJ", "name": "Download / phone / Live light@1.5x", "width": 585, "height": 10727, "bytes": 403312, "at": "2026-12-20T00:32:31"}
+{"id": "a192", "device": "phone", "page": "PaJ", "name": "Download / phone / Analyzer@1.5x", "width": 585, "height": 10733, "bytes": 434050, "at": "2026-12-20T00:32:32"}
 {"id": "a196", "device": "phone", "page": "PaJ", "name": "Home / phone / Live dark / Menu open@1.5x", "width": 585, "height": 1266, "bytes": 9346, "at": "2026-12-19T23:57:17"}
 {"id": "a2N5", "device": "desktop", "page": "PaC", "name": "Brokerage Calculator / desktop / Analyzer / Card error", "width": 1440, "height": 900, "bytes": 66640, "at": "2026-12-19T00:46:58"}
 {"id": "a2N6", "device": "desktop", "page": "PaC", "name": "Brokerage Calculator / desktop / Live dark / Pricing", "width": 1440, "height": 900, "bytes": 60854, "at": "2026-12-19T00:46:58"}
@@ -2148,7 +2148,7 @@
 {"id": "a33U", "device": "desktop", "page": "PaC", "name": "Order Stream / desktop / Live light", "width": 1440, "height": 900, "bytes": 48714, "at": "2026-12-19T00:46:59"}
 {"id": "a197", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live light / Answer open@1.5x", "width": 585, "height": 3564, "bytes": 102600, "at": "2026-12-19T23:57:17"}
 {"id": "a198", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Analyzer / Menu open@1.5x", "width": 585, "height": 1266, "bytes": 11340, "at": "2026-12-19T23:57:45"}
-{"id": "a199", "device": "phone", "page": "PaJ", "name": "Download / phone / Analyzer / Windows tab@1.5x", "width": 585, "height": 10625, "bytes": 433538, "at": "2026-12-19T23:57:19"}
+{"id": "a199", "device": "phone", "page": "PaJ", "name": "Download / phone / Analyzer / Windows tab@1.5x", "width": 585, "height": 10709, "bytes": 438286, "at": "2026-12-20T00:32:34"}
 {"id": "a1AU", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live dark@1.5x", "width": 585, "height": 1610, "bytes": 30908, "at": "2026-12-19T23:57:20"}
 {"id": "a1FM", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Live dark@1.5x", "width": 585, "height": 1943, "bytes": 48380, "at": "2026-12-19T23:58:25"}
 {"id": "a1FN", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Live light@1.5x", "width": 585, "height": 1943, "bytes": 48646, "at": "2026-12-19T23:58:26"}
