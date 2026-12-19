@@ -71,6 +71,8 @@ Decisions 1 to 4, 9, 12 and 14 apply to every route; see [the README](../README.
 - 70. Accent on the current header link: keep it; the accent marks the current thing. Lands: No change.
 - 71. Analyzer theme button: draw it disabled at 50%. Lands: No change.
 - 73. Broker counts and plugin version in the copy: FAQ: CoinDCX decision 5 already approved adding CoinDCX and the right count; Download: its broker count and the Chrome Plugin version follow the docs; Text only. Lands: Code only.
+- 105. A new page opens at its top: following a link from far down the home page opens the FAQ at its top. Lands: Code only.
+- 108. One licensing question: Licensing & Usage keeps How is OpenAlgo licensed?, whose answer links to openalgo.in/licensing, and Can I use OpenAlgo with AI agents? Lands: Paper: page fix.
 
 ## Build the source
 

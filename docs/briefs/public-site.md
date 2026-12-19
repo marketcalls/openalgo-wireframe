@@ -171,6 +171,8 @@ For a trader (positions estimated from the classes, not measured in a browser):
 
 ### 1.6 Proposed v3 layout
 
+Changed on 19 Dec 2026 by owner decisions 103 and 104 (see `recon/owner-decisions.md`): Home is now main's centred sections, one after another, with Integrates With as one panel of grouped rows. The split hero below is the earlier drawing.
+
 **Desktop 1440** (drawn as PageHome Ca5E; keep it): tape (Analyzer) / PublicHeader Ca59 `page=home` 56 / hero band split: copy column 720 (pill, H1 48/52 with "Trading Platform" in text2, audience line 18/28 in text, summary 16/24 text2, Login primary 44 + Download outline 44) beside the Integrates With 4 x 4 grid on hairlines / desks section: head (micro label, 30/36 title, lede) then a 3 x 2 grid of 480 tiles on hairlines / Made for AI: head then two 720 tiles / PublicFooter Ca5A.
 
 Reason: the hero copy keeps a readable 720 measure while the right half, empty today, carries the integrations list, which pulls the desks up to the fold. Login is the one primary because it is the daily action; Download is outline here because the header already carries Download as primary.
@@ -413,6 +415,8 @@ For a trader (estimates from the classes):
 - Phone: the Version column disappears, the jump buttons wrap into three rows, the card header stacks.
 
 ### 3.6 Proposed v3 layout
+
+Changed on 19 Dec 2026 by owner decisions 107 and 109: Download is now main's layout, one card per app in a centred 896 column, with the latest releases (OpenAlgo Desktop 1.0.13, FastScalper 0.1.1, Chrome Plugin 2.0.1, Excel Add-in 1.0.7), and it ends with the footer. The drawing below is the earlier one.
 
 **Desktop 1440** (drawn as PageDownload Ca5T; keep it): tape / title band (48/52 "Download OpenAlgo" with "OpenAlgo" in text2, the four outline 32 jump buttons, the intro at the right) / OpenAlgo Desktop in two 720 columns: left the head (name, v1.0.5 and AGPL-3.0 Tags, Release notes), description, Windows | macOS | Linux Tabs Ca1J over the download table (first row primary, the rest secondary), Good to know and the SHA256SUMS.txt line; right the three feature lists / "Before you use a companion app" as a canvas band with its four numbered steps / the three companions in 480 columns: head, download table (secondary 28 buttons) above the feature lists, Requirements, How to install, Good to know. No header, no footer (as the source).
 

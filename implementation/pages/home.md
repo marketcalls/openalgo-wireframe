@@ -69,6 +69,9 @@ Decisions 1 to 4, 9, 12 and 14 apply to every route; see [the README](../README.
 - 70. Accent on the current header link: keep it; the accent marks the current thing. Lands: No change.
 - 71. Analyzer theme button: draw it disabled at 50%. Lands: No change.
 - 72. Arrows on the AI tiles: drop the arrow. Lands: Paper: page fix.
+- 103. Home page layout: main's centred sections, one after another (the hero alone, then Integrates With, the desks, AI), in the v3 look with the new wording; cards up to 1152 wide, the hero and Integrates With up to 896. Home is an exception to full width. Lands: Paper: page fix.
+- 104. Integrates With: one panel with a row per group, the group at the left and its names as pills at the right, as on openalgo.in; stacked on a phone. Lands: Paper: page fix.
+- 105. A new page opens at its top: a link or a redirect opens the next page at its top; back, forward, anchors and query-only changes keep their place. Lands: Code only.
 
 ## Build the source
 

@@ -68,7 +68,7 @@
 ## Paper components
 
 - Page: Ca5V PageBrokerConfig
-- Shell: No app shell. SignInFrame Ca5B is a new wrapper: Analyzer tape, a 48 top band with the wordmark, then the page body.
+- Shell: No app shell. SignInFrame Ca5B is a new wrapper: Analyzer tape, a 48 top band with the wordmark, the page body, then PublicFooter Ca5A, the footer the home page ends with (decision 109).
 - Library parts named on the page components: Ca15 Dialog.
 - Shell parts named on the page components: Ca5B SignInFrame.
 - Family parts: CaDV WarningDialog.
@@ -79,6 +79,7 @@ Decisions 1 to 4, 9, 12 and 14 apply to every route; see [the README](../README.
 
 - 37. Dialog Ca15: the title takes an icon, a tone (loss) and mono runs; add a stretched-footer option and the scrim layer; the close button is 32 on desktop and 44 on phone. Lands: Paper: library fix pass.
 - 82. The 48 top band in SignInFrame: keep it. Lands: No change.
+- 109. One footer on every page outside the app frame: the page ends with the footer the home page ends with, version included. Lands: Paper: library fix (SignInFrame).
 
 ## Build the source
 

@@ -63,13 +63,15 @@
 ## Paper components
 
 - Page: Ca5I PageLogin
-- Shell: No app shell. SignInFrame Ca5B is a new wrapper: Analyzer tape, a 48 top band with the wordmark, then the page body.
+- Shell: No app shell and no top band (decision 106): the Analyzer tape, the welcome and the form card side by side in the middle of the screen, then PublicFooter Ca5A (decision 109). Sign in no longer uses SignInFrame Ca5B.
 
 ## Approved departures
 
 Decisions 1 to 4, 9, 12 and 14 apply to every route; see [the README](../README.md).
 
-- 82. The 48 top band in SignInFrame: keep it. Lands: No change.
+- 82. The 48 top band in SignInFrame: keep it, on the other sign-in pages. Sign in has no top band (decision 106). Lands: No change.
+- 106. Sign-in page layout: main's layout in the v3 look, the welcome at the left and a 448 card at the right with the logo, Welcome Back and the form; on a phone the card first and the welcome under it, both the full width. Every state is kept. Lands: Paper: page fix.
+- 109. One footer on every page outside the app frame: the page ends with the footer the home page ends with, version included. Lands: Paper: page fix.
 
 ## Build the source
 

@@ -87,6 +87,8 @@ Username `trader`; Email `trader@example.com`. Typing state: password shown as 1
 
 ## 2. `/login` Sign in (pages/Login.tsx, 429 lines)
 
+Changed on 19 Dec 2026 by owner decisions 106 and 109 (see `recon/owner-decisions.md`): Sign in is now main's layout, the welcome and the form card side by side with no top band, and every page in this family ends with the footer the home page ends with.
+
 ### 2.1 Who and why
 The trader, every trading day: the OpenAlgo sign-in ends on every device at the daily rollover (03:00 IST by default, openalgo-docs/connect-brokers/broker-configuration.md "Sessions and Reconnection"), and a phone approving a device is sent here and brought back to `/device` (pages/Login.tsx:153-155, lib/deviceReturn). They type username and password, then the six-digit authenticator code when two-factor is on.
 

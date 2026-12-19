@@ -1,4 +1,4 @@
-# Owner decisions, OpenAlgo v3 design (18 Dec 2026)
+# Owner decisions, OpenAlgo v3 design (18 and 19 Dec 2026)
 
 This file brings together every decision the design left to the owner:
 - the 74 owner items in `recon/review-open-items.md`, merged where several families raised the same one;
@@ -424,6 +424,7 @@ Each item carries two labels:
 **68. Download page with no header or footer.**
 - Recommendation: keep it as the source has it.
 - Approved (owner's go-ahead, 18 Dec 2026) · Lands: No change
+- Changed on 19 Dec 2026 by item 109: the page keeps no header but ends with the footer.
 
 **69. Phone header wordmark.**
 - Recommendation: follow the source: the mark only below 640.
@@ -487,6 +488,7 @@ Each item carries two labels:
 **82. The 48 top band in SignInFrame.**
 - Recommendation: keep it.
 - Approved (owner's go-ahead, 18 Dec 2026) · Lands: No change
+- Sign in itself no longer uses SignInFrame (item 106), so it has no top band. The other sign-in pages keep it.
 
 ### strategy-builder
 **83. Copy fixes in brief 4.2.**
@@ -525,6 +527,45 @@ Each item carries two labels:
 **88. The list sample "BANKNIFTY straddle".**
 - Recommendation: keep it; the sample was shortened to fit the Name column.
 - Approved (owner's go-ahead, 18 Dec 2026) · Lands: No change
+
+## Owner changes, 19 Dec 2026
+
+The owner looked at the built pages on 19 Dec 2026 and asked for these. Each is built on the `openalgov3` branch and drawn in Paper on every device. They take precedence over the items above where they differ.
+
+**103. Home page layout.**
+- Owner: "i dont want everything above the fold. may be old layout with new style content is fine", "this is only for home page".
+- Decision: main's centred sections, one after another (the hero alone, then Integrates With, the desks, AI), in the v3 look, with the new wording. Cards up to 1152 wide, the hero and Integrates With up to 896. Home is an exception to full width.
+- Lands: Paper: page fix (PageHome)
+
+**104. Integrates With.**
+- Owner: "you can bring like in openalgo.in".
+- Decision: one panel with a row per group (Trading platforms, SDK, Digital assistants, Agents, Alerts), the group at the left and its names as pills at the right; stacked on a phone. The panel keeps square corners, as every v3 card does.
+- Lands: Paper: page fix (PageHome)
+
+**105. A new page opens at its top.**
+- Owner: "if i switch to /faq then the scroll bar state is not reset for a new page".
+- Decision: a link or a redirect opens the next page at its top; back, forward, anchors and query-only changes keep their place. The same happened on main.
+- Lands: Code only
+
+**106. Sign-in page layout.**
+- Owner: "the old login page layout is good with current text".
+- Decision: main's layout in the v3 look: the welcome at the left and a 448 card at the right with the logo, Welcome Back and the form, side by side in the middle of the screen; on a phone the card first and the welcome under it, both the full width. No top band. Every state is kept (password, two-factor, error, signing in, expired, checking).
+- Lands: Paper: page fix (PageLogin)
+
+**107. Download page.**
+- Owner: "update the latest software from the respective repo", "ensure you show the old layout".
+- Decision: main's layout, one card per app in a centred 896 column, with the latest release of each app: OpenAlgo Desktop 1.0.13 (with the Windows 11 on ARM installer), FastScalper 0.1.1, Chrome Plugin 2.0.1 and Excel Add-in 1.0.7.
+- Lands: Paper: page fix (PageDownload)
+
+**108. One licensing question in the FAQ.**
+- Owner: "have only one question about licensing https://openalgo.in/licensing link to this for all licensing related questions".
+- Decision: Licensing & Usage keeps two questions: How is OpenAlgo licensed? (its answer links to openalgo.in/licensing) and Can I use OpenAlgo with AI agents?
+- Lands: Paper: page fix (PageFaq)
+
+**109. One footer on every page outside the app frame.**
+- Owner: "keep the footer common across all the pages", "the page like /broker and sub pages footer is not there?", "use the new footer".
+- Decision: home, FAQ, download, sign-in, set-up, reset password, the broker pages (Select Broker, Broker Configuration, the two-factor and Samco pages), device approval and the status pages (server error, rate limited, not found) end with the footer the home page ends with, version included. Signed-in pages keep the status strip, which carries the same broker, session and version line. A one-screen board (a dialog over the first screen) does not draw the footer, which sits below it.
+- Lands: Paper: library fix (SignInFrame) and page fix (PageLogin, PageDownload)
 
 ## Not in the reskin (for the OpenAlgo team)
 
