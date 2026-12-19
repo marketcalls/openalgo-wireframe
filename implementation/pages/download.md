@@ -58,7 +58,7 @@
 ## Paper components
 
 - Page: Ca5T PageDownload
-- Shell: No app shell and no header (decision 68); the page ends with PublicFooter Ca5A (decision 109).
+- Shell: No app shell. The page opens with the public header Home and FAQ use, Download current (decision 110), and ends with PublicFooter Ca5A (decision 109).
 - Library parts named on the page components: Ca1J Tabs.
 
 ## Approved departures
@@ -67,10 +67,11 @@ Decisions 1 to 4, 9, 12 and 14 apply to every route; see [the README](../README.
 
 - 8. Nano Banana placeholder images: they stay in Paper as placeholders, and the build ships no generated images. Lands: Code only.
 - 41. Tabs Ca1J: add size 44, an icon slot and toned counts. Lands: Paper: library fix pass.
-- 68. Download page with no header or footer: keep it as the source has it. Changed by decision 109: no header, but the footer. Lands: No change.
+- 68. Download page with no header or footer: keep it as the source has it. Changed by decision 109: no header, but the footer. Changed again by decision 110: the header too. Lands: Paper: page fix.
 - 73. Broker counts and plugin version in the copy: FAQ: CoinDCX decision 5 already approved adding CoinDCX and the right count; Download: its broker count and the Chrome Plugin version follow the docs; Text only. Lands: Code only.
 - 107. Download page: main's layout, one card per app in a centred 896 column, with the latest release of each app (OpenAlgo Desktop 1.0.13 with the Windows 11 on ARM installer, FastScalper 0.1.1, Chrome Plugin 2.0.1, Excel Add-in 1.0.7). Lands: Paper: page fix.
 - 109. One footer on every page outside the app frame: the page ends with the footer the home page ends with, version included. Lands: Paper: page fix.
+- 110. Download page header: the public header, Download current; the jump links land below it. Lands: Paper: page fix.
 
 ## Build the source
 

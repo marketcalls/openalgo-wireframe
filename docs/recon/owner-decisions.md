@@ -425,6 +425,7 @@ Each item carries two labels:
 - Recommendation: keep it as the source has it.
 - Approved (owner's go-ahead, 18 Dec 2026) · Lands: No change
 - Changed on 19 Dec 2026 by item 109: the page keeps no header but ends with the footer.
+- Changed on 20 Dec 2026 by item 110: the page has the public header too.
 
 **69. Phone header wordmark.**
 - Recommendation: follow the source: the mark only below 640.
@@ -566,6 +567,21 @@ The owner looked at the built pages on 19 Dec 2026 and asked for these. Each is 
 - Owner: "keep the footer common across all the pages", "the page like /broker and sub pages footer is not there?", "use the new footer".
 - Decision: home, FAQ, download, sign-in, set-up, reset password, the broker pages (Select Broker, Broker Configuration, the two-factor and Samco pages), device approval and the status pages (server error, rate limited, not found) end with the footer the home page ends with, version included. Signed-in pages keep the status strip, which carries the same broker, session and version line. A one-screen board (a dialog over the first screen) does not draw the footer, which sits below it.
 - Lands: Paper: library fix (SignInFrame) and page fix (PageLogin, PageDownload)
+
+## Owner changes, 20 Dec 2026
+
+Asked for on the built pages after midnight on 20 Dec 2026, built on the `openalgov3` branch. They take precedence over the items above where they differ.
+
+**110. The Download page has the public header.**
+- Owner: "download page is missing header?"
+- Decision: Download opens with the header Home and FAQ open with (the links, Download, the theme button; the menu sheet below 1024), with Download marked as the current page. The jump links land each card below the sticky header. It replaces the "no header" half of item 68; the footer stays (item 109).
+- Lands: Paper: page fix (PageDownload)
+
+**111. A table shares its spare width over every column.**
+- Owner, on Holdings at about 1910 wide: "why after the symbol there is a huge space", "that needs a fix this is not looking good."
+- Cause: every column but one had a width, and a table hands all the spare width to the column without one, so Trading Symbol took about 980 px for a 100 px symbol.
+- Decision: the column without a width gets a starting width in scale with its neighbours, so the spare width is shared over every column. Holdings, Positions, Order Book, Trade Book, Action Center, the three latency tables, the Analyzer and Sandbox logs, the two traffic tables and the two Telegram user tables. No table scrolls sideways where it did not before (checked at 768, 1024, 1280 with the rail folded and open, and 1910). The freeze quantity table keeps its spare width after Actions, at the end of the row.
+- Lands: Code only
 
 ## Not in the reskin (for the OpenAlgo team)
 

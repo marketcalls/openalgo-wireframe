@@ -416,7 +416,7 @@ For a trader (estimates from the classes):
 
 ### 3.6 Proposed v3 layout
 
-Changed on 19 Dec 2026 by owner decisions 107 and 109: Download is now main's layout, one card per app in a centred 896 column, with the latest releases (OpenAlgo Desktop 1.0.13, FastScalper 0.1.1, Chrome Plugin 2.0.1, Excel Add-in 1.0.7), and it ends with the footer. The drawing below is the earlier one.
+Changed on 19 and 20 Dec 2026 by owner decisions 107, 109 and 110: Download is now main's layout, one card per app in a centred 896 column, with the latest releases (OpenAlgo Desktop 1.0.13, FastScalper 0.1.1, Chrome Plugin 2.0.1, Excel Add-in 1.0.7), it opens with the public header (Download current) and it ends with the footer. The drawing below is the earlier one.
 
 **Desktop 1440** (drawn as PageDownload Ca5T; keep it): tape / title band (48/52 "Download OpenAlgo" with "OpenAlgo" in text2, the four outline 32 jump buttons, the intro at the right) / OpenAlgo Desktop in two 720 columns: left the head (name, v1.0.5 and AGPL-3.0 Tags, Release notes), description, Windows | macOS | Linux Tabs Ca1J over the download table (first row primary, the rest secondary), Good to know and the SHA256SUMS.txt line; right the three feature lists / "Before you use a companion app" as a canvas band with its four numbered steps / the three companions in 480 columns: head, download table (secondary 28 buttons) above the feature lists, Requirements, How to install, Good to know. No header, no footer (as the source).
 
