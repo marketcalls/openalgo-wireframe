@@ -1,6 +1,8 @@
 # Board pictures
 
-Every board of the OpenAlgo v3 design, exported from Paper on 19 Dec 2026: 3,455 pictures, 191 MB. Each is a WebP at quality 75: desktop, foundation and component boards at most 1,200 wide, tablet boards at 1x, phone boards at 1.5x.
+Every board of the OpenAlgo v3 design, exported from Paper on 19 Dec 2026: 3,455 pictures, 192 MB. Each is a WebP at quality 75: desktop, foundation and component boards at most 1,200 wide, tablet boards at 1x, phone boards at 1.5x.
+
+The 236 boards of the pages a trader sees before the app opens (Home, Sign in, Download, FAQ, and the pages drawn in the sign-in frame: Select Broker, Broker Configuration, the broker login pages, Connect to Samco, Sign in a device, Initial setup, Reset password and the error pages) were exported again on 20 Dec 2026, after the owner's changes of 19 Dec (owner decisions 103 to 109 in [docs/recon/owner-decisions.md](../../docs/recon/owner-decisions.md)). Each of those boards now ends where its page ends, footer included.
 
 A picture is at `<device>/<artboard id>.webp`. The artboard ids match the Paper files, the registries in [paper/registry](../../paper/registry) and the route cards in [implementation/pages](../../implementation/pages). [index.jsonl](index.jsonl) lists every picture with its board name, page and size.
 

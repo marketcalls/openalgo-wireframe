@@ -1,118 +1,118 @@
 {"id": "aF6", "device": "foundations", "page": "Pa1", "name": "Foundations / 07 Theme tab / Live light", "width": 1568, "height": 2248, "bytes": 82870, "at": "2026-12-19T00:07:31"}
-{"id": "a16I", "device": "tablet", "page": "PaD", "name": "Home / tablet / Live dark", "width": 1024, "height": 1635, "bytes": 110538, "at": "2026-12-19T00:08:59"}
-{"id": "a16K", "device": "tablet", "page": "PaD", "name": "Home / tablet / Live light", "width": 1024, "height": 1635, "bytes": 113138, "at": "2026-12-19T00:09:00"}
-{"id": "a16L", "device": "tablet", "page": "PaD", "name": "Home / tablet / Analyzer", "width": 1024, "height": 1639, "bytes": 128658, "at": "2026-12-19T00:09:00"}
-{"id": "a17K", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live dark", "width": 1024, "height": 1136, "bytes": 56376, "at": "2026-12-19T00:09:01"}
-{"id": "a17L", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live light", "width": 1024, "height": 1136, "bytes": 57174, "at": "2026-12-19T00:09:01"}
-{"id": "a17M", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Analyzer", "width": 1024, "height": 1140, "bytes": 65504, "at": "2026-12-19T00:09:01"}
-{"id": "a18B", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live dark", "width": 1024, "height": 2768, "bytes": 188906, "at": "2026-12-19T00:09:01"}
-{"id": "a18C", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live light", "width": 1024, "height": 2768, "bytes": 193428, "at": "2026-12-19T00:09:01"}
-{"id": "a18D", "device": "tablet", "page": "PaD", "name": "Download / tablet / Analyzer", "width": 1024, "height": 2772, "bytes": 203110, "at": "2026-12-19T00:09:01"}
-{"id": "a19G", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live dark / Answer open", "width": 1024, "height": 1276, "bytes": 68270, "at": "2026-12-19T00:09:01"}
-{"id": "a19H", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live light / Linux tab", "width": 1024, "height": 2866, "bytes": 200362, "at": "2026-12-19T00:09:11"}
-{"id": "a19I", "device": "tablet", "page": "PaD", "name": "Download / tablet / Analyzer / Windows tab", "width": 1024, "height": 2723, "bytes": 204638, "at": "2026-12-19T00:09:12"}
-{"id": "a1AS", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live dark", "width": 1024, "height": 768, "bytes": 18302, "at": "2026-12-19T00:09:12"}
-{"id": "a1BY", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Live dark", "width": 1024, "height": 768, "bytes": 29042, "at": "2026-12-19T00:09:12"}
-{"id": "a1C6", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Live light", "width": 1024, "height": 768, "bytes": 29160, "at": "2026-12-19T00:09:12"}
-{"id": "a1C9", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 33704, "at": "2026-12-19T00:09:12"}
-{"id": "a1CC", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live light", "width": 1024, "height": 768, "bytes": 18430, "at": "2026-12-19T00:09:12"}
-{"id": "a1CD", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 23140, "at": "2026-12-19T00:09:12"}
-{"id": "a1CO", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live dark", "width": 1024, "height": 768, "bytes": 9576, "at": "2026-12-19T00:09:12"}
-{"id": "a1CP", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live light", "width": 1024, "height": 768, "bytes": 9678, "at": "2026-12-19T00:09:12"}
-{"id": "a1CQ", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 13744, "at": "2026-12-19T00:09:21"}
-{"id": "a1CR", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Live dark", "width": 1024, "height": 768, "bytes": 34134, "at": "2026-12-19T00:09:21"}
-{"id": "a1CS", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Live light", "width": 1024, "height": 768, "bytes": 34444, "at": "2026-12-19T00:09:21"}
-{"id": "a1CT", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 38492, "at": "2026-12-19T00:09:22"}
-{"id": "a1D0", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live dark", "width": 1024, "height": 2615, "bytes": 137900, "at": "2026-12-19T00:09:22"}
-{"id": "a1D1", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live light", "width": 1024, "height": 2615, "bytes": 143654, "at": "2026-12-19T00:09:24"}
-{"id": "a1D2", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Analyzer", "width": 1024, "height": 2619, "bytes": 153638, "at": "2026-12-19T00:09:25"}
-{"id": "a1DA", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Live dark", "width": 1024, "height": 768, "bytes": 33712, "at": "2026-12-19T00:09:25"}
-{"id": "a1DC", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Live light", "width": 1024, "height": 768, "bytes": 34354, "at": "2026-12-19T00:09:25"}
-{"id": "a1DE", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 38484, "at": "2026-12-19T00:09:25"}
-{"id": "aT4", "device": "desktop", "page": "Pa7", "name": "Home / desktop / Live dark", "width": 1440, "height": 1715, "bytes": 77296, "at": "2026-12-19T00:09:30"}
-{"id": "aT6", "device": "desktop", "page": "Pa7", "name": "Home / desktop / Live light", "width": 1440, "height": 1715, "bytes": 79526, "at": "2026-12-19T00:09:31"}
-{"id": "aT8", "device": "desktop", "page": "Pa7", "name": "Home / desktop / Analyzer", "width": 1440, "height": 1719, "bytes": 86926, "at": "2026-12-19T00:09:32"}
-{"id": "aTJ", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live dark", "width": 1440, "height": 900, "bytes": 15194, "at": "2026-12-19T00:09:32"}
-{"id": "aTL", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live light", "width": 1440, "height": 900, "bytes": 15270, "at": "2026-12-19T00:09:32"}
-{"id": "aTM", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 19770, "at": "2026-12-19T00:09:32"}
-{"id": "aTP", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live dark", "width": 1440, "height": 900, "bytes": 21850, "at": "2026-12-19T00:09:32"}
-{"id": "aTQ", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live light", "width": 1440, "height": 900, "bytes": 22292, "at": "2026-12-19T00:09:32"}
-{"id": "aTR", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 26282, "at": "2026-12-19T00:09:32"}
-{"id": "aTV", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Live dark", "width": 1440, "height": 1276, "bytes": 45544, "at": "2026-12-19T00:09:32"}
-{"id": "a1DF", "device": "tablet", "page": "PaD", "name": "Broker login / tablet / Live dark", "width": 1024, "height": 768, "bytes": 14784, "at": "2026-12-19T00:09:34"}
-{"id": "a1DG", "device": "tablet", "page": "PaD", "name": "Broker login / tablet / Live light", "width": 1024, "height": 768, "bytes": 15178, "at": "2026-12-19T00:09:34"}
-{"id": "a1DH", "device": "tablet", "page": "PaD", "name": "Broker login / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 19042, "at": "2026-12-19T00:09:34"}
-{"id": "a1DQ", "device": "tablet", "page": "PaD", "name": "Connect to Samco / tablet / Live dark", "width": 1024, "height": 768, "bytes": 16734, "at": "2026-12-19T00:09:34"}
-{"id": "a1DR", "device": "tablet", "page": "PaD", "name": "Connect to Samco / tablet / Live light", "width": 1024, "height": 768, "bytes": 16788, "at": "2026-12-19T00:09:34"}
-{"id": "a1DS", "device": "tablet", "page": "PaD", "name": "Connect to Samco / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 21232, "at": "2026-12-19T00:09:34"}
-{"id": "a1DT", "device": "tablet", "page": "PaD", "name": "Server error / tablet / Live dark", "width": 1024, "height": 768, "bytes": 18798, "at": "2026-12-19T00:09:34"}
-{"id": "a1DU", "device": "tablet", "page": "PaD", "name": "Server error / tablet / Live light", "width": 1024, "height": 768, "bytes": 19428, "at": "2026-12-19T00:09:34"}
-{"id": "a1DV", "device": "tablet", "page": "PaD", "name": "Server error / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 23578, "at": "2026-12-19T00:09:35"}
-{"id": "a1EA", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Live dark", "width": 1024, "height": 768, "bytes": 22374, "at": "2026-12-19T00:09:35"}
-{"id": "aTX", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark", "width": 1440, "height": 900, "bytes": 9128, "at": "2026-12-19T00:09:41"}
-{"id": "aTY", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live light", "width": 1440, "height": 900, "bytes": 9272, "at": "2026-12-19T00:09:41"}
-{"id": "aTZ", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 12956, "at": "2026-12-19T00:09:41"}
-{"id": "aUC", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Live light", "width": 1440, "height": 1276, "bytes": 46210, "at": "2026-12-19T00:09:41"}
-{"id": "aUD", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Analyzer", "width": 1440, "height": 1280, "bytes": 53056, "at": "2026-12-19T00:09:42"}
-{"id": "aUG", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark", "width": 1440, "height": 900, "bytes": 24792, "at": "2026-12-19T00:09:42"}
-{"id": "aUH", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light", "width": 1440, "height": 900, "bytes": 25170, "at": "2026-12-19T00:09:42"}
-{"id": "aUI", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 29680, "at": "2026-12-19T00:09:42"}
-{"id": "aUY", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live dark", "width": 1440, "height": 2400, "bytes": 133496, "at": "2026-12-19T00:09:42"}
-{"id": "aV0", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark", "width": 1440, "height": 2115, "bytes": 96494, "at": "2026-12-19T00:09:43"}
-{"id": "a1ED", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Live light", "width": 1024, "height": 768, "bytes": 22646, "at": "2026-12-19T00:09:43"}
-{"id": "a1EE", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 27016, "at": "2026-12-19T00:09:43"}
-{"id": "a1EF", "device": "tablet", "page": "PaD", "name": "Page not found / tablet / Live dark", "width": 1024, "height": 768, "bytes": 12770, "at": "2026-12-19T00:09:44"}
-{"id": "a1EG", "device": "tablet", "page": "PaD", "name": "Page not found / tablet / Live light", "width": 1024, "height": 768, "bytes": 12994, "at": "2026-12-19T00:09:44"}
-{"id": "a1EH", "device": "tablet", "page": "PaD", "name": "Page not found / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 17260, "at": "2026-12-19T00:09:44"}
-{"id": "a1EO", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live dark / Two-factor", "width": 1024, "height": 768, "bytes": 21792, "at": "2026-12-19T00:09:44"}
-{"id": "a1EP", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live light / Error", "width": 1024, "height": 768, "bytes": 19878, "at": "2026-12-19T00:09:44"}
-{"id": "a1EQ", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Analyzer / Typing", "width": 1024, "height": 768, "bytes": 33482, "at": "2026-12-19T00:09:44"}
-{"id": "a1ER", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live dark / Verification method", "width": 1024, "height": 768, "bytes": 13754, "at": "2026-12-19T00:09:44"}
-{"id": "a1ES", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live light / Email sent", "width": 1024, "height": 768, "bytes": 16966, "at": "2026-12-19T00:09:44"}
-{"id": "a1ET", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Analyzer / New password", "width": 1024, "height": 768, "bytes": 20314, "at": "2026-12-19T00:09:53"}
-{"id": "a1EU", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live dark / Email reset refused", "width": 1024, "height": 768, "bytes": 15904, "at": "2026-12-19T00:09:53"}
-{"id": "a1EV", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Live dark / Different network", "width": 1024, "height": 774, "bytes": 38754, "at": "2026-12-19T00:09:53"}
-{"id": "a1F6", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Live light / Approved", "width": 1024, "height": 768, "bytes": 9632, "at": "2026-12-19T00:09:53"}
-{"id": "a1F7", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live dark / Switch broker", "width": 1024, "height": 768, "bytes": 34918, "at": "2026-12-19T00:09:53"}
-{"id": "a1F8", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live light / Sign out", "width": 1024, "height": 768, "bytes": 35126, "at": "2026-12-19T00:09:54"}
-{"id": "a1F9", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Analyzer / New key and API plan", "width": 1024, "height": 768, "bytes": 45278, "at": "2026-12-19T00:09:54"}
-{"id": "a1FA", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Live dark / Forget broker", "width": 1024, "height": 768, "bytes": 24814, "at": "2026-12-19T00:09:54"}
-{"id": "a1FB", "device": "tablet", "page": "PaD", "name": "Broker login / tablet / Live light / Kotak NEO", "width": 1024, "height": 768, "bytes": 20908, "at": "2026-12-19T00:09:54"}
-{"id": "a1FC", "device": "tablet", "page": "PaD", "name": "Connect to Samco / tablet / Analyzer / IP not registered", "width": 1024, "height": 768, "bytes": 32358, "at": "2026-12-19T00:09:54"}
-{"id": "aV1", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light", "width": 1440, "height": 2115, "bytes": 100852, "at": "2026-12-19T00:09:53"}
-{"id": "aV2", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Analyzer", "width": 1440, "height": 2119, "bytes": 107234, "at": "2026-12-19T00:09:54"}
-{"id": "aVE", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark", "width": 1440, "height": 900, "bytes": 25932, "at": "2026-12-19T00:09:54"}
-{"id": "aVF", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live light", "width": 1440, "height": 900, "bytes": 25780, "at": "2026-12-19T00:09:54"}
-{"id": "aVG", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 30234, "at": "2026-12-19T00:09:54"}
-{"id": "aVK", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark", "width": 1440, "height": 900, "bytes": 12604, "at": "2026-12-19T00:09:54"}
-{"id": "aVL", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live light", "width": 1440, "height": 900, "bytes": 12746, "at": "2026-12-19T00:09:54"}
-{"id": "aVM", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 16902, "at": "2026-12-19T00:09:55"}
-{"id": "aVQ", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live light", "width": 1440, "height": 2400, "bytes": 137448, "at": "2026-12-19T00:09:55"}
-{"id": "aVR", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Analyzer", "width": 1440, "height": 2404, "bytes": 141412, "at": "2026-12-19T00:09:55"}
-{"id": "a1FD", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Live dark / Ready", "width": 1024, "height": 768, "bytes": 22118, "at": "2026-12-19T00:10:01"}
-{"id": "a6BG", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live light / Morning, no broker logged in", "width": 1024, "height": 2615, "bytes": 143920, "at": "2026-12-19T00:10:02"}
-{"id": "a6BI", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Analyzer / Checks before approving", "width": 1024, "height": 988, "bytes": 45272, "at": "2026-12-19T00:10:02"}
-{"id": "a6BK", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Live dark / First save, CompositEdge", "width": 1024, "height": 782, "bytes": 45174, "at": "2026-12-19T00:10:02"}
-{"id": "aVU", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live dark", "width": 1440, "height": 900, "bytes": 14488, "at": "2026-12-19T00:10:04"}
-{"id": "aVV", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live light", "width": 1440, "height": 900, "bytes": 14538, "at": "2026-12-19T00:10:04"}
-{"id": "aVW", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 17746, "at": "2026-12-19T00:10:04"}
-{"id": "aWC", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Live dark / Answer open", "width": 1440, "height": 1420, "bytes": 54900, "at": "2026-12-19T00:10:04"}
-{"id": "aWD", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live light / macOS tab", "width": 1440, "height": 2445, "bytes": 137950, "at": "2026-12-19T00:10:06"}
-{"id": "aWE", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Analyzer / Linux tab", "width": 1440, "height": 2539, "bytes": 146350, "at": "2026-12-19T00:10:07"}
-{"id": "aWI", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Live dark", "width": 1440, "height": 900, "bytes": 14480, "at": "2026-12-19T00:10:07"}
-{"id": "aWJ", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Live light", "width": 1440, "height": 900, "bytes": 15088, "at": "2026-12-19T00:10:07"}
-{"id": "aWK", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 18450, "at": "2026-12-19T00:10:07"}
-{"id": "aWL", "device": "desktop", "page": "Pa7", "name": "Too many requests / desktop / Live dark", "width": 1440, "height": 900, "bytes": 17446, "at": "2026-12-19T00:10:07"}
-{"id": "aWM", "device": "desktop", "page": "Pa7", "name": "Too many requests / desktop / Live light", "width": 1440, "height": 900, "bytes": 17382, "at": "2026-12-19T00:10:16"}
-{"id": "aWN", "device": "desktop", "page": "Pa7", "name": "Too many requests / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 21460, "at": "2026-12-19T00:10:16"}
-{"id": "aWO", "device": "desktop", "page": "Pa7", "name": "Page not found / desktop / Live dark", "width": 1440, "height": 900, "bytes": 10450, "at": "2026-12-19T00:10:16"}
-{"id": "aWP", "device": "desktop", "page": "Pa7", "name": "Page not found / desktop / Live light", "width": 1440, "height": 900, "bytes": 10608, "at": "2026-12-19T00:10:16"}
-{"id": "aWQ", "device": "desktop", "page": "Pa7", "name": "Page not found / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 13920, "at": "2026-12-19T00:10:16"}
-{"id": "aX0", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live dark / Two-factor", "width": 1440, "height": 900, "bytes": 17574, "at": "2026-12-19T00:10:16"}
-{"id": "aX1", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live light / Error", "width": 1440, "height": 900, "bytes": 16148, "at": "2026-12-19T00:10:17"}
-{"id": "aX2", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Analyzer / Checking", "width": 1440, "height": 900, "bytes": 7012, "at": "2026-12-19T00:10:17"}
-{"id": "aX3", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live dark / Typing", "width": 1440, "height": 900, "bytes": 21486, "at": "2026-12-19T00:10:17"}
-{"id": "aX4", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live dark / Error", "width": 1440, "height": 900, "bytes": 22866, "at": "2026-12-19T00:10:17"}
+{"id": "a16I", "device": "tablet", "page": "PaD", "name": "Home / tablet / Live dark", "width": 1024, "height": 2580, "bytes": 109648, "at": "2026-12-19T23:55:41"}
+{"id": "a16K", "device": "tablet", "page": "PaD", "name": "Home / tablet / Live light", "width": 1024, "height": 2580, "bytes": 113094, "at": "2026-12-19T23:55:41"}
+{"id": "a16L", "device": "tablet", "page": "PaD", "name": "Home / tablet / Analyzer", "width": 1024, "height": 2584, "bytes": 134832, "at": "2026-12-19T23:55:41"}
+{"id": "a17K", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live dark", "width": 1024, "height": 1136, "bytes": 51168, "at": "2026-12-19T23:55:41"}
+{"id": "a17L", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live light", "width": 1024, "height": 1136, "bytes": 51782, "at": "2026-12-19T23:55:41"}
+{"id": "a17M", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Analyzer", "width": 1024, "height": 1140, "bytes": 60540, "at": "2026-12-19T23:56:06"}
+{"id": "a18B", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live dark", "width": 1024, "height": 4353, "bytes": 243210, "at": "2026-12-19T23:55:43"}
+{"id": "a18C", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live light", "width": 1024, "height": 4353, "bytes": 250480, "at": "2026-12-19T23:55:44"}
+{"id": "a18D", "device": "tablet", "page": "PaD", "name": "Download / tablet / Analyzer", "width": 1024, "height": 4357, "bytes": 275072, "at": "2026-12-19T23:55:45"}
+{"id": "a19G", "device": "tablet", "page": "PaD", "name": "FAQ / tablet / Live dark / Answer open", "width": 1024, "height": 1316, "bytes": 64028, "at": "2026-12-19T23:55:45"}
+{"id": "a19H", "device": "tablet", "page": "PaD", "name": "Download / tablet / Live light / Linux tab", "width": 1024, "height": 4647, "bytes": 261480, "at": "2026-12-19T23:55:47"}
+{"id": "a19I", "device": "tablet", "page": "PaD", "name": "Download / tablet / Analyzer / Windows tab", "width": 1024, "height": 4357, "bytes": 276626, "at": "2026-12-19T23:55:48"}
+{"id": "a1AS", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live dark", "width": 1024, "height": 768, "bytes": 20944, "at": "2026-12-20T00:01:47"}
+{"id": "a1BY", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Live dark", "width": 1024, "height": 768, "bytes": 32916, "at": "2026-12-19T23:56:44"}
+{"id": "a1C6", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Live light", "width": 1024, "height": 768, "bytes": 33166, "at": "2026-12-19T23:56:44"}
+{"id": "a1C9", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 38850, "at": "2026-12-19T23:56:44"}
+{"id": "a1CC", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live light", "width": 1024, "height": 768, "bytes": 21158, "at": "2026-12-20T00:01:47"}
+{"id": "a1CD", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 27186, "at": "2026-12-20T00:01:47"}
+{"id": "a1CO", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live dark", "width": 1024, "height": 768, "bytes": 13508, "at": "2026-12-19T23:56:44"}
+{"id": "a1CP", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live light", "width": 1024, "height": 768, "bytes": 13604, "at": "2026-12-19T23:56:44"}
+{"id": "a1CQ", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 18970, "at": "2026-12-19T23:56:44"}
+{"id": "a1CR", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Live dark", "width": 1024, "height": 768, "bytes": 37936, "at": "2026-12-19T23:56:22"}
+{"id": "a1CS", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Live light", "width": 1024, "height": 768, "bytes": 38410, "at": "2026-12-19T23:56:22"}
+{"id": "a1CT", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 43706, "at": "2026-12-19T23:56:22"}
+{"id": "a1D0", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live dark", "width": 1024, "height": 2671, "bytes": 141694, "at": "2026-12-19T23:56:07"}
+{"id": "a1D1", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live light", "width": 1024, "height": 2671, "bytes": 147568, "at": "2026-12-19T23:56:23"}
+{"id": "a1D2", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Analyzer", "width": 1024, "height": 2675, "bytes": 159020, "at": "2026-12-19T23:56:24"}
+{"id": "a1DA", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Live dark", "width": 1024, "height": 768, "bytes": 37738, "at": "2026-12-19T23:56:08"}
+{"id": "a1DC", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Live light", "width": 1024, "height": 768, "bytes": 38110, "at": "2026-12-19T23:56:08"}
+{"id": "a1DE", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 43826, "at": "2026-12-19T23:56:08"}
+{"id": "aT4", "device": "desktop", "page": "Pa7", "name": "Home / desktop / Live dark (1)", "width": 1440, "height": 2664, "bytes": 78554, "at": "2026-12-19T23:53:18"}
+{"id": "aT6", "device": "desktop", "page": "Pa7", "name": "Home / desktop / Live light (1)", "width": 1440, "height": 2664, "bytes": 81188, "at": "2026-12-19T23:53:18"}
+{"id": "aT8", "device": "desktop", "page": "Pa7", "name": "Home / desktop / Analyzer (1)", "width": 1440, "height": 2668, "bytes": 94248, "at": "2026-12-19T23:53:18"}
+{"id": "aTJ", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live dark (1)", "width": 1440, "height": 900, "bytes": 16716, "at": "2026-12-19T23:53:19"}
+{"id": "aTL", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live light (1)", "width": 1440, "height": 900, "bytes": 16764, "at": "2026-12-19T23:53:19"}
+{"id": "aTM", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Analyzer (1)", "width": 1440, "height": 900, "bytes": 22268, "at": "2026-12-19T23:53:19"}
+{"id": "aTP", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live dark", "width": 1440, "height": 900, "bytes": 24252, "at": "2026-12-19T23:55:24"}
+{"id": "aTQ", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live light", "width": 1440, "height": 900, "bytes": 24720, "at": "2026-12-19T23:55:24"}
+{"id": "aTR", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 29322, "at": "2026-12-19T23:55:24"}
+{"id": "aTV", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Live dark", "width": 1440, "height": 1276, "bytes": 41078, "at": "2026-12-19T23:53:36"}
+{"id": "a1DF", "device": "tablet", "page": "PaD", "name": "Broker login / tablet / Live dark", "width": 1024, "height": 768, "bytes": 18568, "at": "2026-12-19T23:56:08"}
+{"id": "a1DG", "device": "tablet", "page": "PaD", "name": "Broker login / tablet / Live light", "width": 1024, "height": 768, "bytes": 18974, "at": "2026-12-19T23:56:08"}
+{"id": "a1DH", "device": "tablet", "page": "PaD", "name": "Broker login / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 24478, "at": "2026-12-19T23:56:08"}
+{"id": "a1DQ", "device": "tablet", "page": "PaD", "name": "Connect to Samco / tablet / Live dark", "width": 1024, "height": 768, "bytes": 20630, "at": "2026-12-19T23:56:08"}
+{"id": "a1DR", "device": "tablet", "page": "PaD", "name": "Connect to Samco / tablet / Live light", "width": 1024, "height": 768, "bytes": 20470, "at": "2026-12-19T23:56:08"}
+{"id": "a1DS", "device": "tablet", "page": "PaD", "name": "Connect to Samco / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 26462, "at": "2026-12-19T23:56:08"}
+{"id": "a1DT", "device": "tablet", "page": "PaD", "name": "Server error / tablet / Live dark", "width": 1024, "height": 768, "bytes": 22798, "at": "2026-12-19T23:56:24"}
+{"id": "a1DU", "device": "tablet", "page": "PaD", "name": "Server error / tablet / Live light", "width": 1024, "height": 768, "bytes": 23262, "at": "2026-12-19T23:56:24"}
+{"id": "a1DV", "device": "tablet", "page": "PaD", "name": "Server error / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 28686, "at": "2026-12-19T23:56:24"}
+{"id": "a1EA", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Live dark", "width": 1024, "height": 768, "bytes": 26174, "at": "2026-12-19T23:56:44"}
+{"id": "aTX", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark", "width": 1440, "height": 900, "bytes": 11638, "at": "2026-12-19T23:55:11"}
+{"id": "aTY", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live light", "width": 1440, "height": 900, "bytes": 11644, "at": "2026-12-19T23:55:24"}
+{"id": "aTZ", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 15720, "at": "2026-12-19T23:55:24"}
+{"id": "aUC", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Live light", "width": 1440, "height": 1276, "bytes": 41642, "at": "2026-12-19T23:53:36"}
+{"id": "aUD", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Analyzer", "width": 1440, "height": 1280, "bytes": 49072, "at": "2026-12-19T23:53:36"}
+{"id": "aUG", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark", "width": 1440, "height": 900, "bytes": 27224, "at": "2026-12-19T23:54:53"}
+{"id": "aUH", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light", "width": 1440, "height": 900, "bytes": 27528, "at": "2026-12-19T23:54:53"}
+{"id": "aUI", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 32738, "at": "2026-12-19T23:54:53"}
+{"id": "aUY", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live dark", "width": 1440, "height": 4317, "bytes": 168680, "at": "2026-12-19T23:53:37"}
+{"id": "aV0", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark", "width": 1440, "height": 2171, "bytes": 99370, "at": "2026-12-19T23:54:32"}
+{"id": "a1ED", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Live light", "width": 1024, "height": 768, "bytes": 26394, "at": "2026-12-19T23:56:44"}
+{"id": "a1EE", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 32202, "at": "2026-12-19T23:56:44"}
+{"id": "a1EF", "device": "tablet", "page": "PaD", "name": "Page not found / tablet / Live dark", "width": 1024, "height": 768, "bytes": 16612, "at": "2026-12-19T23:56:24"}
+{"id": "a1EG", "device": "tablet", "page": "PaD", "name": "Page not found / tablet / Live light", "width": 1024, "height": 768, "bytes": 16714, "at": "2026-12-19T23:56:44"}
+{"id": "a1EH", "device": "tablet", "page": "PaD", "name": "Page not found / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 22538, "at": "2026-12-19T23:56:44"}
+{"id": "a1EO", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live dark / Two-factor", "width": 1024, "height": 768, "bytes": 24476, "at": "2026-12-20T00:01:47"}
+{"id": "a1EP", "device": "tablet", "page": "PaD", "name": "Sign in / tablet / Live light / Error", "width": 1024, "height": 768, "bytes": 21956, "at": "2026-12-20T00:01:47"}
+{"id": "a1EQ", "device": "tablet", "page": "PaD", "name": "Initial setup / tablet / Analyzer / Typing", "width": 1024, "height": 768, "bytes": 38576, "at": "2026-12-19T23:56:44"}
+{"id": "a1ER", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live dark / Verification method", "width": 1024, "height": 768, "bytes": 17624, "at": "2026-12-19T23:56:44"}
+{"id": "a1ES", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live light / Email sent", "width": 1024, "height": 768, "bytes": 20702, "at": "2026-12-19T23:56:49"}
+{"id": "a1ET", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Analyzer / New password", "width": 1024, "height": 768, "bytes": 25490, "at": "2026-12-19T23:56:45"}
+{"id": "a1EU", "device": "tablet", "page": "PaD", "name": "Reset password / tablet / Live dark / Email reset refused", "width": 1024, "height": 768, "bytes": 19794, "at": "2026-12-19T23:56:45"}
+{"id": "a1EV", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Live dark / Different network", "width": 1024, "height": 830, "bytes": 41936, "at": "2026-12-19T23:56:24"}
+{"id": "a1F6", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Live light / Approved", "width": 1024, "height": 768, "bytes": 13452, "at": "2026-12-19T23:56:24"}
+{"id": "a1F7", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live dark / Switch broker", "width": 1024, "height": 768, "bytes": 34918, "at": "2026-12-19T23:56:25"}
+{"id": "a1F8", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live light / Sign out", "width": 1024, "height": 768, "bytes": 35126, "at": "2026-12-19T23:56:25"}
+{"id": "a1F9", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Analyzer / New key and API plan", "width": 1024, "height": 768, "bytes": 50562, "at": "2026-12-19T23:56:08"}
+{"id": "a1FA", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Live dark / Forget broker", "width": 1024, "height": 768, "bytes": 24814, "at": "2026-12-19T23:56:08"}
+{"id": "a1FB", "device": "tablet", "page": "PaD", "name": "Broker login / tablet / Live light / Kotak NEO", "width": 1024, "height": 768, "bytes": 24702, "at": "2026-12-19T23:56:08"}
+{"id": "a1FC", "device": "tablet", "page": "PaD", "name": "Connect to Samco / tablet / Analyzer / IP not registered", "width": 1024, "height": 768, "bytes": 37466, "at": "2026-12-19T23:56:25"}
+{"id": "aV1", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light", "width": 1440, "height": 2171, "bytes": 103356, "at": "2026-12-19T23:54:33"}
+{"id": "aV2", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Analyzer", "width": 1440, "height": 2175, "bytes": 110414, "at": "2026-12-19T23:54:34"}
+{"id": "aVE", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark", "width": 1440, "height": 900, "bytes": 28372, "at": "2026-12-19T23:54:09"}
+{"id": "aVF", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live light", "width": 1440, "height": 900, "bytes": 28244, "at": "2026-12-19T23:54:09"}
+{"id": "aVG", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 33402, "at": "2026-12-19T23:54:09"}
+{"id": "aVK", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark", "width": 1440, "height": 900, "bytes": 15034, "at": "2026-12-19T23:53:37"}
+{"id": "aVL", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live light", "width": 1440, "height": 900, "bytes": 15330, "at": "2026-12-19T23:53:37"}
+{"id": "aVM", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 20000, "at": "2026-12-19T23:54:09"}
+{"id": "aVQ", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live light", "width": 1440, "height": 4317, "bytes": 174504, "at": "2026-12-19T23:53:38"}
+{"id": "aVR", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Analyzer", "width": 1440, "height": 4321, "bytes": 184112, "at": "2026-12-19T23:53:40"}
+{"id": "a1FD", "device": "tablet", "page": "PaD", "name": "Too many requests / tablet / Live dark / Ready", "width": 1024, "height": 768, "bytes": 25970, "at": "2026-12-19T23:56:45"}
+{"id": "a6BG", "device": "tablet", "page": "PaD", "name": "Select broker / tablet / Live light / Morning, no broker logged in", "width": 1024, "height": 2671, "bytes": 147442, "at": "2026-12-19T23:56:26"}
+{"id": "a6BI", "device": "tablet", "page": "PaD", "name": "Sign in a device / tablet / Analyzer / Checks before approving", "width": 1024, "height": 1044, "bytes": 50806, "at": "2026-12-19T23:56:26"}
+{"id": "a6BK", "device": "tablet", "page": "PaD", "name": "Broker configuration / tablet / Live dark / First save, CompositEdge", "width": 1024, "height": 838, "bytes": 48314, "at": "2026-12-19T23:56:08"}
+{"id": "aVU", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live dark", "width": 1440, "height": 900, "bytes": 16912, "at": "2026-12-19T23:54:09"}
+{"id": "aVV", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live light", "width": 1440, "height": 900, "bytes": 16870, "at": "2026-12-19T23:54:34"}
+{"id": "aVW", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 20812, "at": "2026-12-19T23:54:34"}
+{"id": "aWC", "device": "desktop", "page": "Pa7", "name": "FAQ / desktop / Live dark / Answer open", "width": 1440, "height": 1283, "bytes": 46978, "at": "2026-12-19T23:53:41"}
+{"id": "aWD", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Live light / macOS tab", "width": 1440, "height": 4317, "bytes": 173950, "at": "2026-12-19T23:53:42"}
+{"id": "aWE", "device": "desktop", "page": "Pa7", "name": "Download / desktop / Analyzer / Linux tab", "width": 1440, "height": 4591, "bytes": 190626, "at": "2026-12-19T23:53:43"}
+{"id": "aWI", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Live dark", "width": 1440, "height": 900, "bytes": 16966, "at": "2026-12-19T23:55:11"}
+{"id": "aWJ", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Live light", "width": 1440, "height": 900, "bytes": 17448, "at": "2026-12-19T23:55:11"}
+{"id": "aWK", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 21496, "at": "2026-12-19T23:55:11"}
+{"id": "aWL", "device": "desktop", "page": "Pa7", "name": "Too many requests / desktop / Live dark", "width": 1440, "height": 900, "bytes": 20016, "at": "2026-12-19T23:55:11"}
+{"id": "aWM", "device": "desktop", "page": "Pa7", "name": "Too many requests / desktop / Live light", "width": 1440, "height": 900, "bytes": 19734, "at": "2026-12-19T23:55:11"}
+{"id": "aWN", "device": "desktop", "page": "Pa7", "name": "Too many requests / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 24640, "at": "2026-12-19T23:55:12"}
+{"id": "aWO", "device": "desktop", "page": "Pa7", "name": "Page not found / desktop / Live dark", "width": 1440, "height": 900, "bytes": 12858, "at": "2026-12-19T23:55:25"}
+{"id": "aWP", "device": "desktop", "page": "Pa7", "name": "Page not found / desktop / Live light", "width": 1440, "height": 900, "bytes": 12942, "at": "2026-12-19T23:55:12"}
+{"id": "aWQ", "device": "desktop", "page": "Pa7", "name": "Page not found / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 17060, "at": "2026-12-19T23:55:12"}
+{"id": "aX0", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live dark / Two-factor (1)", "width": 1440, "height": 900, "bytes": 19328, "at": "2026-12-19T23:53:19"}
+{"id": "aX1", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live light / Error (1)", "width": 1440, "height": 900, "bytes": 18106, "at": "2026-12-19T23:53:19"}
+{"id": "aX2", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Analyzer / Checking (1)", "width": 1440, "height": 900, "bytes": 9212, "at": "2026-12-19T23:53:19"}
+{"id": "aX3", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live dark / Typing", "width": 1440, "height": 900, "bytes": 23930, "at": "2026-12-19T23:55:25"}
+{"id": "aX4", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live dark / Error", "width": 1440, "height": 900, "bytes": 25528, "at": "2026-12-19T23:55:25"}
 {"id": "c2Q8", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live dark", "width": 1024, "height": 768, "bytes": 33710, "at": "2026-12-19T00:10:22"}
 {"id": "c2RY", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live light", "width": 1024, "height": 768, "bytes": 34828, "at": "2026-12-19T00:10:22"}
 {"id": "c2S1", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 43044, "at": "2026-12-19T00:10:23"}
@@ -123,16 +123,16 @@
 {"id": "c2SC", "device": "tablet", "page": "PaE", "name": "Trade Book / tablet / Live light", "width": 1024, "height": 768, "bytes": 26640, "at": "2026-12-19T00:10:23"}
 {"id": "c2SE", "device": "tablet", "page": "PaE", "name": "Trade Book / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 34910, "at": "2026-12-19T00:10:23"}
 {"id": "c2SG", "device": "tablet", "page": "PaE", "name": "Trade Book / tablet / Live dark / Crypto broker", "width": 1024, "height": 768, "bytes": 20104, "at": "2026-12-19T00:10:23"}
-{"id": "aXC", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark / Verification method", "width": 1440, "height": 900, "bytes": 11784, "at": "2026-12-19T00:10:26"}
-{"id": "aXD", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark / TOTP code", "width": 1440, "height": 900, "bytes": 8908, "at": "2026-12-19T00:10:26"}
-{"id": "aXE", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live light / Email sent", "width": 1440, "height": 900, "bytes": 14058, "at": "2026-12-19T00:10:26"}
-{"id": "aXH", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark / New password", "width": 1440, "height": 900, "bytes": 13642, "at": "2026-12-19T00:10:26"}
-{"id": "aXI", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Analyzer / Email reset refused", "width": 1440, "height": 900, "bytes": 17252, "at": "2026-12-19T00:10:26"}
-{"id": "aXO", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Different network", "width": 1440, "height": 900, "bytes": 29100, "at": "2026-12-19T00:10:26"}
-{"id": "aXP", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Enter code", "width": 1440, "height": 900, "bytes": 7946, "at": "2026-12-19T00:10:26"}
-{"id": "aXQ", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light / Approved", "width": 1440, "height": 900, "bytes": 8960, "at": "2026-12-19T00:10:26"}
-{"id": "aXR", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Denied", "width": 1440, "height": 900, "bytes": 8440, "at": "2026-12-19T00:10:27"}
-{"id": "aXS", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Turned off", "width": 1440, "height": 900, "bytes": 8268, "at": "2026-12-19T00:10:27"}
+{"id": "aXC", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark / Verification method", "width": 1440, "height": 900, "bytes": 14238, "at": "2026-12-19T23:55:25"}
+{"id": "aXD", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark / TOTP code", "width": 1440, "height": 900, "bytes": 11372, "at": "2026-12-19T23:55:25"}
+{"id": "aXE", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live light / Email sent", "width": 1440, "height": 900, "bytes": 16426, "at": "2026-12-19T23:55:25"}
+{"id": "aXH", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark / New password", "width": 1440, "height": 900, "bytes": 16102, "at": "2026-12-19T23:55:12"}
+{"id": "aXI", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Analyzer / Email reset refused", "width": 1440, "height": 900, "bytes": 20348, "at": "2026-12-19T23:55:25"}
+{"id": "aXO", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Different network", "width": 1440, "height": 900, "bytes": 31548, "at": "2026-12-19T23:54:53"}
+{"id": "aXP", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Enter code", "width": 1440, "height": 900, "bytes": 10408, "at": "2026-12-19T23:54:54"}
+{"id": "aXQ", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light / Approved", "width": 1440, "height": 900, "bytes": 11420, "at": "2026-12-19T23:54:54"}
+{"id": "aXR", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Denied", "width": 1440, "height": 900, "bytes": 10896, "at": "2026-12-19T23:54:54"}
+{"id": "aXS", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Turned off", "width": 1440, "height": 900, "bytes": 10792, "at": "2026-12-19T23:54:54"}
 {"id": "c2SI", "device": "tablet", "page": "PaE", "name": "Trade Book / tablet / Live light / Crypto broker", "width": 1024, "height": 768, "bytes": 20552, "at": "2026-12-19T00:10:33"}
 {"id": "c2SK", "device": "tablet", "page": "PaE", "name": "Trade Book / tablet / Analyzer / Crypto broker", "width": 1024, "height": 768, "bytes": 28440, "at": "2026-12-19T00:10:33"}
 {"id": "c2SM", "device": "tablet", "page": "PaE", "name": "Action Center / tablet / Live dark", "width": 1024, "height": 768, "bytes": 37950, "at": "2026-12-19T00:10:33"}
@@ -143,16 +143,16 @@
 {"id": "c2V5", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live light / Modify Order", "width": 1024, "height": 768, "bytes": 27004, "at": "2026-12-19T00:10:35"}
 {"id": "c2V7", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Analyzer / Modify Order, market", "width": 1024, "height": 768, "bytes": 29346, "at": "2026-12-19T00:10:35"}
 {"id": "c2V9", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live dark / Modify Order, loading quotes", "width": 1024, "height": 768, "bytes": 20978, "at": "2026-12-19T00:10:35"}
-{"id": "aXT", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer / Different network", "width": 1440, "height": 900, "bytes": 33804, "at": "2026-12-19T00:10:36"}
-{"id": "aY0", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / Switch broker", "width": 1440, "height": 2115, "bytes": 63922, "at": "2026-12-19T00:10:37"}
-{"id": "aY1", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / Sign out", "width": 1440, "height": 2115, "bytes": 61044, "at": "2026-12-19T00:10:38"}
-{"id": "aY2", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light / Login refused", "width": 1440, "height": 2193, "bytes": 104482, "at": "2026-12-19T00:10:40"}
-{"id": "aY3", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / No match", "width": 1440, "height": 900, "bytes": 8672, "at": "2026-12-19T00:10:40"}
-{"id": "aY4", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / Loading", "width": 1440, "height": 900, "bytes": 4042, "at": "2026-12-19T00:10:40"}
-{"id": "aYA", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark / New key and API plan", "width": 1440, "height": 900, "bytes": 30004, "at": "2026-12-19T00:10:40"}
-{"id": "aYB", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark / Forget broker", "width": 1440, "height": 900, "bytes": 21156, "at": "2026-12-19T00:10:40"}
-{"id": "aYC", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live light / No broker chosen", "width": 1440, "height": 900, "bytes": 13112, "at": "2026-12-19T00:10:40"}
-{"id": "aYD", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Analyzer / Saved", "width": 1440, "height": 900, "bytes": 35854, "at": "2026-12-19T00:10:40"}
+{"id": "aXT", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer / Different network", "width": 1440, "height": 900, "bytes": 37132, "at": "2026-12-19T23:55:12"}
+{"id": "aY0", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / Switch broker", "width": 1440, "height": 2171, "bytes": 65908, "at": "2026-12-19T23:54:35"}
+{"id": "aY1", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / Sign out", "width": 1440, "height": 2171, "bytes": 62388, "at": "2026-12-19T23:54:36"}
+{"id": "aY2", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light / Login refused", "width": 1440, "height": 2249, "bytes": 107614, "at": "2026-12-19T23:54:37"}
+{"id": "aY3", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / No match", "width": 1440, "height": 900, "bytes": 11134, "at": "2026-12-19T23:54:37"}
+{"id": "aY4", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / Loading", "width": 1440, "height": 900, "bytes": 6592, "at": "2026-12-19T23:54:37"}
+{"id": "aYA", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark / New key and API plan", "width": 1440, "height": 900, "bytes": 32536, "at": "2026-12-19T23:54:09"}
+{"id": "aYB", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark / Forget broker", "width": 1440, "height": 900, "bytes": 22806, "at": "2026-12-19T23:54:10"}
+{"id": "aYC", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live light / No broker chosen", "width": 1440, "height": 900, "bytes": 15530, "at": "2026-12-19T23:54:10"}
+{"id": "aYD", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Analyzer / Saved", "width": 1440, "height": 900, "bytes": 39042, "at": "2026-12-19T23:54:10"}
 {"id": "c2VB", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live dark / Cancel All Orders_", "width": 1024, "height": 768, "bytes": 22454, "at": "2026-12-19T00:10:45"}
 {"id": "c2VD", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live light / Order cancelled toast", "width": 1024, "height": 768, "bytes": 34100, "at": "2026-12-19T00:10:45"}
 {"id": "c2VF", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live dark / Filtered, no match", "width": 1024, "height": 768, "bytes": 21278, "at": "2026-12-19T00:10:45"}
@@ -163,16 +163,16 @@
 {"id": "c2VP", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live light / GTT / Crypto broker", "width": 1024, "height": 768, "bytes": 13984, "at": "2026-12-19T00:10:46"}
 {"id": "c2VR", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live dark / Cancel GTT_", "width": 1024, "height": 768, "bytes": 23980, "at": "2026-12-19T00:10:46"}
 {"id": "c2VT", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Live dark / Modify GTT, Single", "width": 1024, "height": 768, "bytes": 22378, "at": "2026-12-19T00:10:46"}
-{"id": "a69Q", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light / Morning, no broker logged in", "width": 1440, "height": 2155, "bytes": 100530, "at": "2026-12-19T00:10:51"}
-{"id": "a69S", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Analyzer / Page error", "width": 1440, "height": 2198, "bytes": 123160, "at": "2026-12-19T00:10:52"}
-{"id": "a69U", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / Switch refused by the server", "width": 1440, "height": 2213, "bytes": 100618, "at": "2026-12-19T00:10:53"}
-{"id": "a69W", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light / Open Dashboard refused, log in again", "width": 1440, "height": 2189, "bytes": 102842, "at": "2026-12-19T00:10:54"}
-{"id": "a69Y", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live light / Success", "width": 1440, "height": 900, "bytes": 14576, "at": "2026-12-19T00:10:54"}
-{"id": "aYE", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark / Kotak NEO", "width": 1440, "height": 900, "bytes": 16348, "at": "2026-12-19T00:10:54"}
-{"id": "aYF", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live light / Refused", "width": 1440, "height": 900, "bytes": 14810, "at": "2026-12-19T00:10:54"}
-{"id": "aYG", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live dark / IP not registered", "width": 1440, "height": 900, "bytes": 21442, "at": "2026-12-19T00:10:54"}
-{"id": "aYI", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live light / IP registered", "width": 1440, "height": 900, "bytes": 18348, "at": "2026-12-19T00:10:54"}
-{"id": "aYK", "device": "desktop", "page": "Pa7", "name": "Too many requests / desktop / Live dark / Ready", "width": 1440, "height": 900, "bytes": 17536, "at": "2026-12-19T00:10:55"}
+{"id": "a69Q", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light / Morning, no broker logged in", "width": 1440, "height": 2211, "bytes": 103334, "at": "2026-12-19T23:54:27"}
+{"id": "a69S", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Analyzer / Page error", "width": 1440, "height": 2254, "bytes": 125374, "at": "2026-12-19T23:54:52"}
+{"id": "a69U", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live dark / Switch refused by the server", "width": 1440, "height": 2269, "bytes": 103624, "at": "2026-12-19T23:54:28"}
+{"id": "a69W", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light / Open Dashboard refused, log in again", "width": 1440, "height": 2245, "bytes": 104898, "at": "2026-12-19T23:54:29"}
+{"id": "a69Y", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live light / Success", "width": 1440, "height": 900, "bytes": 16928, "at": "2026-12-19T23:55:24"}
+{"id": "aYE", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark / Kotak NEO", "width": 1440, "height": 900, "bytes": 18676, "at": "2026-12-19T23:53:44"}
+{"id": "aYF", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live light / Refused", "width": 1440, "height": 900, "bytes": 17198, "at": "2026-12-19T23:53:44"}
+{"id": "aYG", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live dark / IP not registered", "width": 1440, "height": 900, "bytes": 23866, "at": "2026-12-19T23:54:10"}
+{"id": "aYI", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Live light / IP registered", "width": 1440, "height": 900, "bytes": 20676, "at": "2026-12-19T23:54:37"}
+{"id": "aYK", "device": "desktop", "page": "Pa7", "name": "Too many requests / desktop / Live dark / Ready", "width": 1440, "height": 900, "bytes": 19958, "at": "2026-12-19T23:55:12"}
 {"id": "c2VV", "device": "tablet", "page": "PaE", "name": "Order Book / tablet / Analyzer / Modify GTT, OCO", "width": 1024, "height": 768, "bytes": 29882, "at": "2026-12-19T00:10:56"}
 {"id": "c2VX", "device": "tablet", "page": "PaE", "name": "Trade Book / tablet / Live dark / Trade Filters", "width": 1024, "height": 768, "bytes": 15580, "at": "2026-12-19T00:10:56"}
 {"id": "c2VZ", "device": "tablet", "page": "PaE", "name": "Trade Book / tablet / Analyzer / Trade Filters / Crypto broker", "width": 1024, "height": 768, "bytes": 19540, "at": "2026-12-19T00:10:56"}
@@ -183,16 +183,16 @@
 {"id": "c2W9", "device": "tablet", "page": "PaE", "name": "Trade Book / tablet / Live dark / Error", "width": 1024, "height": 768, "bytes": 15954, "at": "2026-12-19T00:10:56"}
 {"id": "c2WB", "device": "tablet", "page": "PaE", "name": "Action Center / tablet / Live light / All Orders", "width": 1024, "height": 1785, "bytes": 87588, "at": "2026-12-19T00:10:57"}
 {"id": "c2WD", "device": "tablet", "page": "PaE", "name": "Action Center / tablet / Analyzer / All Orders", "width": 1024, "height": 1789, "bytes": 99040, "at": "2026-12-19T00:10:59"}
-{"id": "a6A0", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live dark / Password shown, signing in", "width": 1440, "height": 900, "bytes": 15524, "at": "2026-12-19T00:11:04"}
-{"id": "a6A2", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Analyzer / Two-factor expired", "width": 1440, "height": 900, "bytes": 20914, "at": "2026-12-19T00:11:04"}
-{"id": "a6A4", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live light / Creating account", "width": 1440, "height": 900, "bytes": 22404, "at": "2026-12-19T00:11:04"}
-{"id": "a6A6", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live light / IndMoney", "width": 1440, "height": 900, "bytes": 22246, "at": "2026-12-19T00:11:05"}
-{"id": "a6A7", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark / Motilal Oswal, required fields", "width": 1440, "height": 900, "bytes": 16072, "at": "2026-12-19T00:11:05"}
-{"id": "a6A8", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Analyzer / Session not loaded", "width": 1440, "height": 900, "bytes": 20406, "at": "2026-12-19T00:11:05"}
-{"id": "a6A9", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark / Authenticating", "width": 1440, "height": 900, "bytes": 12130, "at": "2026-12-19T00:11:05"}
-{"id": "a6AE", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Analyzer / Verifying static IP", "width": 1440, "height": 900, "bytes": 20124, "at": "2026-12-19T00:11:05"}
-{"id": "a6AF", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Live light / Logging out", "width": 1440, "height": 900, "bytes": 14894, "at": "2026-12-19T00:11:05"}
-{"id": "a6AG", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light / Loading", "width": 1440, "height": 900, "bytes": 4112, "at": "2026-12-19T00:11:05"}
+{"id": "a6A0", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Live dark / Password shown, signing in (1)", "width": 1440, "height": 900, "bytes": 17124, "at": "2026-12-19T23:53:18"}
+{"id": "a6A2", "device": "desktop", "page": "Pa7", "name": "Sign in / desktop / Analyzer / Two-factor expired (1)", "width": 1440, "height": 900, "bytes": 23754, "at": "2026-12-19T23:53:18"}
+{"id": "a6A4", "device": "desktop", "page": "Pa7", "name": "Initial setup / desktop / Live light / Creating account", "width": 1440, "height": 900, "bytes": 24794, "at": "2026-12-19T23:55:24"}
+{"id": "a6A6", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live light / IndMoney", "width": 1440, "height": 900, "bytes": 24598, "at": "2026-12-19T23:53:35"}
+{"id": "a6A7", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark / Motilal Oswal, required fields", "width": 1440, "height": 900, "bytes": 18622, "at": "2026-12-19T23:53:36"}
+{"id": "a6A8", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Analyzer / Session not loaded", "width": 1440, "height": 900, "bytes": 23468, "at": "2026-12-19T23:54:09"}
+{"id": "a6A9", "device": "desktop", "page": "Pa7", "name": "Broker login / desktop / Live dark / Authenticating", "width": 1440, "height": 900, "bytes": 14692, "at": "2026-12-19T23:53:36"}
+{"id": "a6AE", "device": "desktop", "page": "Pa7", "name": "Connect to Samco / desktop / Analyzer / Verifying static IP", "width": 1440, "height": 900, "bytes": 23200, "at": "2026-12-19T23:54:30"}
+{"id": "a6AF", "device": "desktop", "page": "Pa7", "name": "Server error / desktop / Live light / Logging out", "width": 1440, "height": 900, "bytes": 17292, "at": "2026-12-19T23:55:11"}
+{"id": "a6AG", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light / Loading", "width": 1440, "height": 900, "bytes": 6572, "at": "2026-12-19T23:54:52"}
 {"id": "a3MS", "device": "tablet", "page": "PaE", "name": "Positions / tablet / Live dark", "width": 1024, "height": 768, "bytes": 26558, "at": "2026-12-19T00:11:08"}
 {"id": "a3N2", "device": "tablet", "page": "PaE", "name": "Trading Dashboard / tablet / Live dark", "width": 1024, "height": 768, "bytes": 30228, "at": "2026-12-19T00:11:08"}
 {"id": "a3NV", "device": "tablet", "page": "PaE", "name": "Investor Summary / tablet / Live dark", "width": 1024, "height": 768, "bytes": 38112, "at": "2026-12-19T00:11:09"}
@@ -203,16 +203,16 @@
 {"id": "c2WN", "device": "tablet", "page": "PaE", "name": "Action Center / tablet / Analyzer / Delete Order_", "width": 1024, "height": 768, "bytes": 35548, "at": "2026-12-19T00:11:10"}
 {"id": "c2WP", "device": "tablet", "page": "PaE", "name": "Action Center / tablet / Live dark / Delete Order_, deleting", "width": 1024, "height": 768, "bytes": 33504, "at": "2026-12-19T00:11:10"}
 {"id": "c2WR", "device": "tablet", "page": "PaE", "name": "Action Center / tablet / Analyzer / Toasts", "width": 1024, "height": 768, "bytes": 50034, "at": "2026-12-19T00:11:10"}
-{"id": "a6AH", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Code expired", "width": 1440, "height": 900, "bytes": 8308, "at": "2026-12-19T00:11:14"}
-{"id": "a6AM", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark / New keys, end session", "width": 1440, "height": 900, "bytes": 23706, "at": "2026-12-19T00:11:14"}
-{"id": "a6AN", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live light / First save, CompositEdge", "width": 1440, "height": 900, "bytes": 33782, "at": "2026-12-19T00:11:15"}
-{"id": "a6AO", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Analyzer / Forget refused, keys in .env", "width": 1440, "height": 900, "bytes": 32150, "at": "2026-12-19T00:11:15"}
-{"id": "a6AP", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live light / Prime plan saved", "width": 1440, "height": 900, "bytes": 32670, "at": "2026-12-19T00:11:15"}
-{"id": "a6AQ", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark / Saving", "width": 1440, "height": 900, "bytes": 30800, "at": "2026-12-19T00:11:15"}
-{"id": "a6AW", "device": "desktop", "page": "Pa7", "name": "Sign-in toasts / desktop / Live dark", "width": 1440, "height": 866, "bytes": 21990, "at": "2026-12-19T00:11:15"}
-{"id": "a6AY", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Analyzer / Processing", "width": 1440, "height": 900, "bytes": 12860, "at": "2026-12-19T00:11:15"}
-{"id": "a6AZ", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark / Reset link expired", "width": 1440, "height": 900, "bytes": 10340, "at": "2026-12-19T00:11:15"}
-{"id": "a6B0", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light / Checks before approving", "width": 1440, "height": 936, "bytes": 30024, "at": "2026-12-19T00:11:15"}
+{"id": "a6AH", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Code expired", "width": 1440, "height": 900, "bytes": 10706, "at": "2026-12-19T23:54:52"}
+{"id": "a6AM", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark / New keys, end session", "width": 1440, "height": 900, "bytes": 25348, "at": "2026-12-19T23:54:09"}
+{"id": "a6AN", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live light / First save, CompositEdge", "width": 1440, "height": 914, "bytes": 36234, "at": "2026-12-19T23:54:09"}
+{"id": "a6AO", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Analyzer / Forget refused, keys in .env", "width": 1440, "height": 900, "bytes": 35342, "at": "2026-12-19T23:54:09"}
+{"id": "a6AP", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live light / Prime plan saved", "width": 1440, "height": 900, "bytes": 35074, "at": "2026-12-19T23:54:09"}
+{"id": "a6AQ", "device": "desktop", "page": "Pa7", "name": "Broker configuration / desktop / Live dark / Saving", "width": 1440, "height": 900, "bytes": 32630, "at": "2026-12-19T23:54:09"}
+{"id": "a6AW", "device": "desktop", "page": "Pa7", "name": "Sign-in toasts / desktop / Live dark (1)", "width": 1440, "height": 866, "bytes": 21990, "at": "2026-12-19T23:53:18"}
+{"id": "a6AY", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Analyzer / Processing", "width": 1440, "height": 900, "bytes": 15820, "at": "2026-12-19T23:55:24"}
+{"id": "a6AZ", "device": "desktop", "page": "Pa7", "name": "Reset password / desktop / Live dark / Reset link expired", "width": 1440, "height": 900, "bytes": 12632, "at": "2026-12-19T23:55:11"}
+{"id": "a6B0", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light / Checks before approving", "width": 1440, "height": 992, "bytes": 32474, "at": "2026-12-19T23:54:52"}
 {"id": "a3OJ", "device": "tablet", "page": "PaE", "name": "PnL Tracker / tablet / Live dark", "width": 1024, "height": 768, "bytes": 35542, "at": "2026-12-19T00:11:20"}
 {"id": "a3ON", "device": "tablet", "page": "PaE", "name": "Trading Dashboard / tablet / Live dark / Loading", "width": 1024, "height": 768, "bytes": 26882, "at": "2026-12-19T00:11:20"}
 {"id": "a3OP", "device": "tablet", "page": "PaE", "name": "Trading Dashboard / tablet / Live light / Error", "width": 1024, "height": 768, "bytes": 30270, "at": "2026-12-19T00:11:20"}
@@ -223,12 +223,12 @@
 {"id": "a3OZ", "device": "tablet", "page": "PaE", "name": "Positions / tablet / Live light", "width": 1024, "height": 768, "bytes": 26730, "at": "2026-12-19T00:11:20"}
 {"id": "a3P1", "device": "tablet", "page": "PaE", "name": "Positions / tablet / Analyzer", "width": 1024, "height": 768, "bytes": 36186, "at": "2026-12-19T00:11:20"}
 {"id": "a3P5", "device": "tablet", "page": "PaE", "name": "Positions / tablet / Live dark / Crypto broker", "width": 1024, "height": 768, "bytes": 23128, "at": "2026-12-19T00:11:20"}
-{"id": "a6B1", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer / Approvals locked", "width": 1440, "height": 900, "bytes": 34202, "at": "2026-12-19T00:11:23"}
-{"id": "a6B2", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Https only", "width": 1440, "height": 900, "bytes": 10652, "at": "2026-12-19T00:11:23"}
-{"id": "a6B3", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light / Not ready", "width": 1440, "height": 900, "bytes": 8044, "at": "2026-12-19T00:11:23"}
-{"id": "a6B4", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer / Not available", "width": 1440, "height": 900, "bytes": 11112, "at": "2026-12-19T00:11:23"}
-{"id": "a6B5", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Analyzer / Connecting", "width": 1440, "height": 2119, "bytes": 106256, "at": "2026-12-19T00:11:24"}
-{"id": "a6B6", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light / Signing out", "width": 1440, "height": 2115, "bytes": 100888, "at": "2026-12-19T00:11:25"}
+{"id": "a6B1", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer / Approvals locked", "width": 1440, "height": 900, "bytes": 37360, "at": "2026-12-19T23:54:52"}
+{"id": "a6B2", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live dark / Https only", "width": 1440, "height": 900, "bytes": 13250, "at": "2026-12-19T23:54:52"}
+{"id": "a6B3", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Live light / Not ready", "width": 1440, "height": 900, "bytes": 10460, "at": "2026-12-19T23:54:52"}
+{"id": "a6B4", "device": "desktop", "page": "Pa7", "name": "Sign in a device / desktop / Analyzer / Not available", "width": 1440, "height": 900, "bytes": 14290, "at": "2026-12-19T23:55:11"}
+{"id": "a6B5", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Analyzer / Connecting", "width": 1440, "height": 2175, "bytes": 109606, "at": "2026-12-19T23:54:53"}
+{"id": "a6B6", "device": "desktop", "page": "Pa7", "name": "Select broker / desktop / Live light / Signing out", "width": 1440, "height": 2171, "bytes": 103274, "at": "2026-12-19T23:54:31"}
 {"id": "a3PB", "device": "tablet", "page": "PaE", "name": "Positions / tablet / Live light / Crypto broker", "width": 1024, "height": 768, "bytes": 23582, "at": "2026-12-19T00:11:30"}
 {"id": "a3PD", "device": "tablet", "page": "PaE", "name": "Positions / tablet / Analyzer / Crypto broker", "width": 1024, "height": 768, "bytes": 32852, "at": "2026-12-19T00:11:30"}
 {"id": "a3PF", "device": "tablet", "page": "PaE", "name": "Investor Summary / tablet / Live light", "width": 1024, "height": 768, "bytes": 38652, "at": "2026-12-19T00:11:30"}
@@ -2126,16 +2126,16 @@
 {"id": "a2N2", "device": "desktop", "page": "PaC", "name": "Brokerage Calculator / desktop / Analyzer / Currency", "width": 1440, "height": 900, "bytes": 52498, "at": "2026-12-19T00:46:47"}
 {"id": "a2N3", "device": "desktop", "page": "PaC", "name": "Brokerage Calculator / desktop / Live dark / Commodities", "width": 1440, "height": 900, "bytes": 44728, "at": "2026-12-19T00:46:47"}
 {"id": "a2N4", "device": "desktop", "page": "PaC", "name": "Brokerage Calculator / desktop / Live light / Invalid entry", "width": 1440, "height": 900, "bytes": 61012, "at": "2026-12-19T00:46:47"}
-{"id": "a18O", "device": "phone", "page": "PaJ", "name": "Home / phone / Live dark@1.5x", "width": 585, "height": 4362, "bytes": 154504, "at": "2026-12-19T00:46:50"}
-{"id": "a18Q", "device": "phone", "page": "PaJ", "name": "Home / phone / Live light@1.5x", "width": 585, "height": 4362, "bytes": 158610, "at": "2026-12-19T00:46:51"}
-{"id": "a18R", "device": "phone", "page": "PaJ", "name": "Home / phone / Analyzer@1.5x", "width": 585, "height": 4368, "bytes": 173124, "at": "2026-12-19T00:46:51"}
-{"id": "a18S", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live dark@1.5x", "width": 585, "height": 3579, "bytes": 90326, "at": "2026-12-19T00:46:51"}
-{"id": "a18T", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live light@1.5x", "width": 585, "height": 3579, "bytes": 91290, "at": "2026-12-19T00:46:51"}
-{"id": "a18U", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Analyzer@1.5x", "width": 585, "height": 3585, "bytes": 101574, "at": "2026-12-19T00:46:51"}
-{"id": "a190", "device": "phone", "page": "PaJ", "name": "Download / phone / Live dark@1.5x", "width": 585, "height": 8118, "bytes": 307002, "at": "2026-12-19T00:46:52"}
-{"id": "a191", "device": "phone", "page": "PaJ", "name": "Download / phone / Live light@1.5x", "width": 585, "height": 8118, "bytes": 315480, "at": "2026-12-19T00:46:52"}
-{"id": "a192", "device": "phone", "page": "PaJ", "name": "Download / phone / Analyzer@1.5x", "width": 585, "height": 8124, "bytes": 319998, "at": "2026-12-19T00:46:53"}
-{"id": "a196", "device": "phone", "page": "PaJ", "name": "Home / phone / Live dark / Menu open@1.5x", "width": 585, "height": 1266, "bytes": 9730, "at": "2026-12-19T00:46:53"}
+{"id": "a18O", "device": "phone", "page": "PaJ", "name": "Home / phone / Live dark@1.5x", "width": 585, "height": 5918, "bytes": 157554, "at": "2026-12-19T23:57:08"}
+{"id": "a18Q", "device": "phone", "page": "PaJ", "name": "Home / phone / Live light@1.5x", "width": 585, "height": 5918, "bytes": 162918, "at": "2026-12-19T23:57:10"}
+{"id": "a18R", "device": "phone", "page": "PaJ", "name": "Home / phone / Analyzer@1.5x", "width": 585, "height": 5924, "bytes": 190628, "at": "2026-12-19T23:57:11"}
+{"id": "a18S", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live dark@1.5x", "width": 585, "height": 3264, "bytes": 78602, "at": "2026-12-19T23:57:11"}
+{"id": "a18T", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live light@1.5x", "width": 585, "height": 3264, "bytes": 80008, "at": "2026-12-19T23:57:11"}
+{"id": "a18U", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Analyzer@1.5x", "width": 585, "height": 3270, "bytes": 92094, "at": "2026-12-19T23:57:45"}
+{"id": "a190", "device": "phone", "page": "PaJ", "name": "Download / phone / Live dark@1.5x", "width": 585, "height": 10643, "bytes": 390906, "at": "2026-12-19T23:57:13"}
+{"id": "a191", "device": "phone", "page": "PaJ", "name": "Download / phone / Live light@1.5x", "width": 585, "height": 10643, "bytes": 402316, "at": "2026-12-19T23:57:15"}
+{"id": "a192", "device": "phone", "page": "PaJ", "name": "Download / phone / Analyzer@1.5x", "width": 585, "height": 10649, "bytes": 432622, "at": "2026-12-19T23:57:17"}
+{"id": "a196", "device": "phone", "page": "PaJ", "name": "Home / phone / Live dark / Menu open@1.5x", "width": 585, "height": 1266, "bytes": 9346, "at": "2026-12-19T23:57:17"}
 {"id": "a2N5", "device": "desktop", "page": "PaC", "name": "Brokerage Calculator / desktop / Analyzer / Card error", "width": 1440, "height": 900, "bytes": 66640, "at": "2026-12-19T00:46:58"}
 {"id": "a2N6", "device": "desktop", "page": "PaC", "name": "Brokerage Calculator / desktop / Live dark / Pricing", "width": 1440, "height": 900, "bytes": 60854, "at": "2026-12-19T00:46:58"}
 {"id": "a2N7", "device": "desktop", "page": "PaC", "name": "Brokerage Calculator / desktop / Live light / Loading", "width": 1440, "height": 900, "bytes": 18258, "at": "2026-12-19T00:46:58"}
@@ -2146,16 +2146,16 @@
 {"id": "a33K", "device": "desktop", "page": "PaC", "name": "Chart Test / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 59508, "at": "2026-12-19T00:46:59"}
 {"id": "a33M", "device": "desktop", "page": "PaC", "name": "Order Stream / desktop / Live dark", "width": 1440, "height": 900, "bytes": 47172, "at": "2026-12-19T00:46:59"}
 {"id": "a33U", "device": "desktop", "page": "PaC", "name": "Order Stream / desktop / Live light", "width": 1440, "height": 900, "bytes": 48714, "at": "2026-12-19T00:46:59"}
-{"id": "a197", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live light / Answer open@1.5x", "width": 585, "height": 3849, "bytes": 110950, "at": "2026-12-19T00:47:03"}
-{"id": "a198", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Analyzer / Menu open@1.5x", "width": 585, "height": 1266, "bytes": 11340, "at": "2026-12-19T00:47:03"}
-{"id": "a199", "device": "phone", "page": "PaJ", "name": "Download / phone / Analyzer / Windows tab@1.5x", "width": 585, "height": 8039, "bytes": 317528, "at": "2026-12-19T00:47:05"}
-{"id": "a1AU", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 25852, "at": "2026-12-19T00:47:05"}
-{"id": "a1FM", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Live dark@1.5x", "width": 585, "height": 1707, "bytes": 42326, "at": "2026-12-19T00:47:05"}
-{"id": "a1FN", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Live light@1.5x", "width": 585, "height": 1707, "bytes": 42548, "at": "2026-12-19T00:47:05"}
-{"id": "a1FO", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Analyzer@1.5x", "width": 585, "height": 1713, "bytes": 49070, "at": "2026-12-19T00:47:05"}
-{"id": "a1FP", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 25798, "at": "2026-12-19T00:47:05"}
-{"id": "a1FQ", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 31314, "at": "2026-12-19T00:47:05"}
-{"id": "a1FW", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 13626, "at": "2026-12-19T00:47:05"}
+{"id": "a197", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Live light / Answer open@1.5x", "width": 585, "height": 3564, "bytes": 102600, "at": "2026-12-19T23:57:17"}
+{"id": "a198", "device": "phone", "page": "PaJ", "name": "FAQ / phone / Analyzer / Menu open@1.5x", "width": 585, "height": 1266, "bytes": 11340, "at": "2026-12-19T23:57:45"}
+{"id": "a199", "device": "phone", "page": "PaJ", "name": "Download / phone / Analyzer / Windows tab@1.5x", "width": 585, "height": 10625, "bytes": 433538, "at": "2026-12-19T23:57:19"}
+{"id": "a1AU", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live dark@1.5x", "width": 585, "height": 1610, "bytes": 30908, "at": "2026-12-19T23:57:20"}
+{"id": "a1FM", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Live dark@1.5x", "width": 585, "height": 1943, "bytes": 48380, "at": "2026-12-19T23:58:25"}
+{"id": "a1FN", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Live light@1.5x", "width": 585, "height": 1943, "bytes": 48646, "at": "2026-12-19T23:58:26"}
+{"id": "a1FO", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Analyzer@1.5x", "width": 585, "height": 1949, "bytes": 55914, "at": "2026-12-19T23:58:27"}
+{"id": "a1FP", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live light@1.5x", "width": 585, "height": 1610, "bytes": 31024, "at": "2026-12-19T23:57:21"}
+{"id": "a1FQ", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Analyzer@1.5x", "width": 585, "height": 1616, "bytes": 38764, "at": "2026-12-19T23:57:22"}
+{"id": "a1FW", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 19496, "at": "2026-12-19T23:58:27"}
 {"id": "a33W", "device": "desktop", "page": "PaC", "name": "Order Stream / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 56144, "at": "2026-12-19T00:47:10"}
 {"id": "a34I", "device": "desktop", "page": "PaC", "name": "WebSocket Test / desktop / Live dark", "width": 1440, "height": 900, "bytes": 58176, "at": "2026-12-19T00:47:10"}
 {"id": "a35S", "device": "desktop", "page": "PaC", "name": "Playground / desktop / Live dark", "width": 1440, "height": 900, "bytes": 23354, "at": "2026-12-19T00:47:10"}
@@ -2176,16 +2176,16 @@
 {"id": "a36Y", "device": "desktop", "page": "PaC", "name": "Order Stream / desktop / Live dark / Offline", "width": 1440, "height": 900, "bytes": 24336, "at": "2026-12-19T00:47:22"}
 {"id": "a371", "device": "desktop", "page": "PaC", "name": "Order Stream / desktop / Live dark / Connected, not subscribed", "width": 1440, "height": 900, "bytes": 27984, "at": "2026-12-19T00:47:22"}
 {"id": "a374", "device": "desktop", "page": "PaC", "name": "Playground / desktop / Live dark / Empty, no key", "width": 1440, "height": 900, "bytes": 18060, "at": "2026-12-19T00:47:22"}
-{"id": "a1FX", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 13882, "at": "2026-12-19T00:47:15"}
-{"id": "a1FY", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 17250, "at": "2026-12-19T00:47:15"}
-{"id": "a1FZ", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live dark@1.5x", "width": 585, "height": 1487, "bytes": 52562, "at": "2026-12-19T00:47:17"}
-{"id": "a1G0", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live light@1.5x", "width": 585, "height": 1487, "bytes": 53512, "at": "2026-12-19T00:47:18"}
-{"id": "a1G1", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Analyzer@1.5x", "width": 585, "height": 1493, "bytes": 57548, "at": "2026-12-19T00:47:19"}
-{"id": "a1GB", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Live dark@1.5x", "width": 585, "height": 8075, "bytes": 228522, "at": "2026-12-19T00:47:21"}
-{"id": "a1GD", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Live light@1.5x", "width": 585, "height": 8075, "bytes": 235148, "at": "2026-12-19T00:47:22"}
-{"id": "a1GE", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Analyzer@1.5x", "width": 585, "height": 8081, "bytes": 256200, "at": "2026-12-19T00:47:24"}
-{"id": "a1GG", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Live dark@1.5x", "width": 585, "height": 1796, "bytes": 52132, "at": "2026-12-19T00:47:24"}
-{"id": "a1GI", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Live light@1.5x", "width": 585, "height": 1796, "bytes": 53752, "at": "2026-12-19T00:47:25"}
+{"id": "a1FX", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 19684, "at": "2026-12-19T23:58:27"}
+{"id": "a1FY", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 24088, "at": "2026-12-19T23:58:27"}
+{"id": "a1FZ", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live dark@1.5x", "width": 585, "height": 1722, "bytes": 58018, "at": "2026-12-19T23:58:03"}
+{"id": "a1G0", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live light@1.5x", "width": 585, "height": 1722, "bytes": 58724, "at": "2026-12-19T23:58:03"}
+{"id": "a1G1", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Analyzer@1.5x", "width": 585, "height": 1728, "bytes": 64910, "at": "2026-12-19T23:58:03"}
+{"id": "a1GB", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Live dark@1.5x", "width": 585, "height": 8310, "bytes": 234490, "at": "2026-12-19T23:58:03"}
+{"id": "a1GD", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Live light@1.5x", "width": 585, "height": 8310, "bytes": 241416, "at": "2026-12-19T23:58:03"}
+{"id": "a1GE", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Analyzer@1.5x", "width": 585, "height": 8316, "bytes": 266454, "at": "2026-12-19T23:58:04"}
+{"id": "a1GG", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Live dark@1.5x", "width": 585, "height": 2031, "bytes": 57088, "at": "2026-12-19T23:57:46"}
+{"id": "a1GI", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Live light@1.5x", "width": 585, "height": 2031, "bytes": 58746, "at": "2026-12-19T23:57:46"}
 {"id": "a377", "device": "desktop", "page": "PaC", "name": "Playground / desktop / Live dark / 400 Error", "width": 1440, "height": 900, "bytes": 23082, "at": "2026-12-19T00:47:34"}
 {"id": "a37A", "device": "desktop", "page": "PaC", "name": "Playground / desktop / Live dark / Confirm Logout", "width": 1440, "height": 900, "bytes": 22612, "at": "2026-12-19T00:47:34"}
 {"id": "a37E", "device": "desktop", "page": "PaC", "name": "Playground / desktop / Live dark / WebSocket, authenticated", "width": 1440, "height": 900, "bytes": 27394, "at": "2026-12-19T00:47:34"}
@@ -2196,16 +2196,16 @@
 {"id": "a37O", "device": "desktop", "page": "PaC", "name": "Chart Test / desktop / Live dark / Already added toast", "width": 1440, "height": 900, "bytes": 48026, "at": "2026-12-19T00:47:34"}
 {"id": "a3LS", "device": "desktop", "page": "PaC", "name": "Navigation style / Dashboard in top bar / desktop / Live dark", "width": 1440, "height": 900, "bytes": 22838, "at": "2026-12-19T00:47:34"}
 {"id": "a3LV", "device": "desktop", "page": "PaC", "name": "Navigation style / Dashboard in top bar / desktop / Live light", "width": 1440, "height": 900, "bytes": 23320, "at": "2026-12-19T00:47:34"}
-{"id": "a1GJ", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Analyzer@1.5x", "width": 585, "height": 1802, "bytes": 56976, "at": "2026-12-19T00:47:35"}
-{"id": "a1H2", "device": "phone", "page": "PaJ", "name": "Broker login / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 21682, "at": "2026-12-19T00:47:35"}
-{"id": "a1H3", "device": "phone", "page": "PaJ", "name": "Broker login / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 22018, "at": "2026-12-19T00:47:35"}
-{"id": "a1H4", "device": "phone", "page": "PaJ", "name": "Broker login / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 25156, "at": "2026-12-19T00:47:35"}
-{"id": "a1H5", "device": "phone", "page": "PaJ", "name": "Connect to Samco / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 22118, "at": "2026-12-19T00:47:35"}
-{"id": "a1H6", "device": "phone", "page": "PaJ", "name": "Connect to Samco / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 22092, "at": "2026-12-19T00:47:35"}
-{"id": "a1H7", "device": "phone", "page": "PaJ", "name": "Connect to Samco / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 27004, "at": "2026-12-19T00:47:36"}
-{"id": "a1HE", "device": "phone", "page": "PaJ", "name": "Server error / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 27860, "at": "2026-12-19T00:47:36"}
-{"id": "a1HF", "device": "phone", "page": "PaJ", "name": "Server error / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 28702, "at": "2026-12-19T00:47:36"}
-{"id": "a1HG", "device": "phone", "page": "PaJ", "name": "Server error / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 31858, "at": "2026-12-19T00:47:36"}
+{"id": "a1GJ", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Analyzer@1.5x", "width": 585, "height": 2037, "bytes": 64958, "at": "2026-12-19T23:57:46"}
+{"id": "a1H2", "device": "phone", "page": "PaJ", "name": "Broker login / phone / Live dark@1.5x", "width": 585, "height": 1416, "bytes": 27014, "at": "2026-12-19T23:57:46"}
+{"id": "a1H3", "device": "phone", "page": "PaJ", "name": "Broker login / phone / Live light@1.5x", "width": 585, "height": 1416, "bytes": 27304, "at": "2026-12-19T23:57:46"}
+{"id": "a1H4", "device": "phone", "page": "PaJ", "name": "Broker login / phone / Analyzer@1.5x", "width": 585, "height": 1422, "bytes": 31238, "at": "2026-12-19T23:57:46"}
+{"id": "a1H5", "device": "phone", "page": "PaJ", "name": "Connect to Samco / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 28230, "at": "2026-12-19T23:57:46"}
+{"id": "a1H6", "device": "phone", "page": "PaJ", "name": "Connect to Samco / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 28118, "at": "2026-12-19T23:57:46"}
+{"id": "a1H7", "device": "phone", "page": "PaJ", "name": "Connect to Samco / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 33756, "at": "2026-12-19T23:57:46"}
+{"id": "a1HE", "device": "phone", "page": "PaJ", "name": "Server error / phone / Live dark@1.5x", "width": 585, "height": 1374, "bytes": 33488, "at": "2026-12-19T23:58:04"}
+{"id": "a1HF", "device": "phone", "page": "PaJ", "name": "Server error / phone / Live light@1.5x", "width": 585, "height": 1374, "bytes": 34472, "at": "2026-12-19T23:58:27"}
+{"id": "a1HG", "device": "phone", "page": "PaJ", "name": "Server error / phone / Analyzer@1.5x", "width": 585, "height": 1380, "bytes": 38454, "at": "2026-12-19T23:58:27"}
 {"id": "a3LY", "device": "desktop", "page": "PaC", "name": "Navigation style / Dashboard in top bar / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 29640, "at": "2026-12-19T00:47:47"}
 {"id": "a3M1", "device": "desktop", "page": "PaC", "name": "Navigation style / Order Book in top bar / desktop / Live dark", "width": 1440, "height": 900, "bytes": 24368, "at": "2026-12-19T00:47:47"}
 {"id": "a3M4", "device": "desktop", "page": "PaC", "name": "Navigation style / Order Book in top bar / desktop / Live light", "width": 1440, "height": 900, "bytes": 25258, "at": "2026-12-19T00:47:47"}
@@ -2216,35 +2216,35 @@
 {"id": "a3MJ", "device": "desktop", "page": "PaC", "name": "Navigation style / Option Chain in top bar / desktop / Analyzer", "width": 1440, "height": 900, "bytes": 73450, "at": "2026-12-19T00:47:47"}
 {"id": "a3MM", "device": "desktop", "page": "PaC", "name": "Navigation style / Order Book in top bar / desktop 1280 / Live dark / tabs fit", "width": 1280, "height": 800, "bytes": 27934, "at": "2026-12-19T00:47:47"}
 {"id": "a3MP", "device": "desktop", "page": "PaC", "name": "Navigation style / Profile, Theme tab / desktop / Live dark", "width": 1440, "height": 2000, "bytes": 77714, "at": "2026-12-19T00:47:47"}
-{"id": "a1HH", "device": "phone", "page": "PaJ", "name": "Too many requests / phone / Live dark@1.5x", "width": 585, "height": 1308, "bytes": 34038, "at": "2026-12-19T00:47:46"}
-{"id": "a1HI", "device": "phone", "page": "PaJ", "name": "Too many requests / phone / Live light@1.5x", "width": 585, "height": 1308, "bytes": 34444, "at": "2026-12-19T00:47:46"}
-{"id": "a1HJ", "device": "phone", "page": "PaJ", "name": "Too many requests / phone / Analyzer@1.5x", "width": 585, "height": 1314, "bytes": 37300, "at": "2026-12-19T00:47:46"}
-{"id": "a1HK", "device": "phone", "page": "PaJ", "name": "Page not found / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 17562, "at": "2026-12-19T00:47:46"}
-{"id": "a1HL", "device": "phone", "page": "PaJ", "name": "Page not found / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 17760, "at": "2026-12-19T00:47:46"}
-{"id": "a1HM", "device": "phone", "page": "PaJ", "name": "Page not found / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 23008, "at": "2026-12-19T00:47:46"}
-{"id": "a1HW", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Analyzer / Typing@1.5x", "width": 585, "height": 1713, "bytes": 48776, "at": "2026-12-19T00:47:46"}
-{"id": "a1HX", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live dark / Two-factor@1.5x", "width": 585, "height": 1266, "bytes": 31272, "at": "2026-12-19T00:47:46"}
-{"id": "a1HY", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live light / Error@1.5x", "width": 585, "height": 1328, "bytes": 28208, "at": "2026-12-19T00:47:48"}
-{"id": "a1I0", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Live dark / Verification method@1.5x", "width": 585, "height": 1266, "bytes": 20272, "at": "2026-12-19T00:47:48"}
+{"id": "a1HH", "device": "phone", "page": "PaJ", "name": "Too many requests / phone / Live dark@1.5x", "width": 585, "height": 1544, "bytes": 40506, "at": "2026-12-19T23:58:28"}
+{"id": "a1HI", "device": "phone", "page": "PaJ", "name": "Too many requests / phone / Live light@1.5x", "width": 585, "height": 1544, "bytes": 40886, "at": "2026-12-19T23:58:29"}
+{"id": "a1HJ", "device": "phone", "page": "PaJ", "name": "Too many requests / phone / Analyzer@1.5x", "width": 585, "height": 1550, "bytes": 43930, "at": "2026-12-19T23:58:31"}
+{"id": "a1HK", "device": "phone", "page": "PaJ", "name": "Page not found / phone / Live dark@1.5x", "width": 585, "height": 1266, "bytes": 23362, "at": "2026-12-19T23:58:31"}
+{"id": "a1HL", "device": "phone", "page": "PaJ", "name": "Page not found / phone / Live light@1.5x", "width": 585, "height": 1266, "bytes": 23494, "at": "2026-12-19T23:58:31"}
+{"id": "a1HM", "device": "phone", "page": "PaJ", "name": "Page not found / phone / Analyzer@1.5x", "width": 585, "height": 1266, "bytes": 29762, "at": "2026-12-19T23:58:38"}
+{"id": "a1HW", "device": "phone", "page": "PaJ", "name": "Initial setup / phone / Analyzer / Typing@1.5x", "width": 585, "height": 1949, "bytes": 55000, "at": "2026-12-19T23:58:31"}
+{"id": "a1HX", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live dark / Two-factor@1.5x", "width": 585, "height": 1556, "bytes": 37956, "at": "2026-12-19T23:57:24"}
+{"id": "a1HY", "device": "phone", "page": "PaJ", "name": "Sign in / phone / Live light / Error@1.5x", "width": 585, "height": 1709, "bytes": 33178, "at": "2026-12-19T23:57:25"}
+{"id": "a1I0", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Live dark / Verification method@1.5x", "width": 585, "height": 1266, "bytes": 26106, "at": "2026-12-19T23:58:31"}
 {"id": "a3MU", "device": "desktop", "page": "PaC", "name": "Navigation style / Profile, Theme tab / desktop / Live light", "width": 1440, "height": 2000, "bytes": 79572, "at": "2026-12-19T00:47:55"}
 {"id": "a3MX", "device": "desktop", "page": "PaC", "name": "Navigation style / Profile, Theme tab / desktop / Analyzer", "width": 1440, "height": 2112, "bytes": 91784, "at": "2026-12-19T00:47:55"}
 {"id": "a3N4", "device": "desktop", "page": "PaC", "name": "Navigation style / Profile, Theme tab / desktop / Live dark / Top bar selected", "width": 1440, "height": 1728, "bytes": 72844, "at": "2026-12-19T00:47:56"}
-{"id": "a1I2", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Live light / Email sent@1.5x", "width": 585, "height": 1266, "bytes": 26120, "at": "2026-12-19T00:47:58"}
-{"id": "a1I3", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Analyzer / New password@1.5x", "width": 585, "height": 1266, "bytes": 27554, "at": "2026-12-19T00:47:58"}
-{"id": "a1I4", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live dark / First screen@1.5x", "width": 585, "height": 1266, "bytes": 42042, "at": "2026-12-19T00:47:59"}
-{"id": "a1I5", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live dark / Different network@1.5x", "width": 585, "height": 1934, "bytes": 63020, "at": "2026-12-19T00:47:59"}
-{"id": "a1I7", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live light / Approved@1.5x", "width": 585, "height": 1266, "bytes": 12776, "at": "2026-12-19T00:48:00"}
-{"id": "a1IU", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Live dark / Switch broker@1.5x", "width": 585, "height": 1266, "bytes": 37270, "at": "2026-12-19T00:48:00"}
-{"id": "a1IV", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Live light / Sign out@1.5x", "width": 585, "height": 1266, "bytes": 34900, "at": "2026-12-19T00:48:00"}
-{"id": "a1IW", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Analyzer / Login refused@1.5x", "width": 585, "height": 8222, "bytes": 263264, "at": "2026-12-19T00:48:01"}
-{"id": "a1IX", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Analyzer / New key and API plan@1.5x", "width": 585, "height": 2150, "bytes": 69824, "at": "2026-12-19T00:48:02"}
-{"id": "a1IZ", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Live dark / Forget broker@1.5x", "width": 585, "height": 1266, "bytes": 29810, "at": "2026-12-19T00:48:02"}
-{"id": "a1J1", "device": "phone", "page": "PaJ", "name": "Broker login / phone / Live light / Kotak NEO@1.5x", "width": 585, "height": 1340, "bytes": 31380, "at": "2026-12-19T00:48:12"}
-{"id": "a1J3", "device": "phone", "page": "PaJ", "name": "Connect to Samco / phone / Analyzer / IP not registered@1.5x", "width": 585, "height": 1346, "bytes": 44804, "at": "2026-12-19T00:48:13"}
-{"id": "a1J4", "device": "phone", "page": "PaJ", "name": "Too many requests / phone / Live dark / Ready@1.5x", "width": 585, "height": 1290, "bytes": 33120, "at": "2026-12-19T00:48:13"}
-{"id": "a6BM", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Analyzer / Morning, no broker logged in@1.5x", "width": 585, "height": 8081, "bytes": 256998, "at": "2026-12-19T00:48:14"}
-{"id": "a6BO", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live dark / Checks before approving@1.5x", "width": 585, "height": 2040, "bytes": 62972, "at": "2026-12-19T00:48:15"}
-{"id": "a6BQ", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Live light / First save, CompositEdge@1.5x", "width": 585, "height": 2279, "bytes": 70080, "at": "2026-12-19T00:48:15"}
+{"id": "a1I2", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Live light / Email sent@1.5x", "width": 585, "height": 1371, "bytes": 31708, "at": "2026-12-19T23:58:31"}
+{"id": "a1I3", "device": "phone", "page": "PaJ", "name": "Reset password / phone / Analyzer / New password@1.5x", "width": 585, "height": 1437, "bytes": 34034, "at": "2026-12-19T23:58:32"}
+{"id": "a1I4", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live dark / First screen@1.5x", "width": 585, "height": 1266, "bytes": 42042, "at": "2026-12-19T23:58:04"}
+{"id": "a1I5", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live dark / Different network@1.5x", "width": 585, "height": 2169, "bytes": 68194, "at": "2026-12-19T23:58:04"}
+{"id": "a1I7", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live light / Approved@1.5x", "width": 585, "height": 1266, "bytes": 18512, "at": "2026-12-19T23:58:04"}
+{"id": "a1IU", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Live dark / Switch broker@1.5x", "width": 585, "height": 1266, "bytes": 37270, "at": "2026-12-19T23:58:04"}
+{"id": "a1IV", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Live light / Sign out@1.5x", "width": 585, "height": 1266, "bytes": 34900, "at": "2026-12-19T23:58:04"}
+{"id": "a1IW", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Analyzer / Login refused@1.5x", "width": 585, "height": 8457, "bytes": 273518, "at": "2026-12-19T23:58:04"}
+{"id": "a1IX", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Analyzer / New key and API plan@1.5x", "width": 585, "height": 2385, "bytes": 75828, "at": "2026-12-19T23:57:46"}
+{"id": "a1IZ", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Live dark / Forget broker@1.5x", "width": 585, "height": 1266, "bytes": 29810, "at": "2026-12-19T23:57:46"}
+{"id": "a1J1", "device": "phone", "page": "PaJ", "name": "Broker login / phone / Live light / Kotak NEO@1.5x", "width": 585, "height": 1575, "bytes": 35870, "at": "2026-12-19T23:57:46"}
+{"id": "a1J3", "device": "phone", "page": "PaJ", "name": "Connect to Samco / phone / Analyzer / IP not registered@1.5x", "width": 585, "height": 1581, "bytes": 52250, "at": "2026-12-19T23:58:04"}
+{"id": "a1J4", "device": "phone", "page": "PaJ", "name": "Too many requests / phone / Live dark / Ready@1.5x", "width": 585, "height": 1526, "bytes": 39922, "at": "2026-12-19T23:58:33"}
+{"id": "a6BM", "device": "phone", "page": "PaJ", "name": "Select broker / phone / Analyzer / Morning, no broker logged in@1.5x", "width": 585, "height": 8316, "bytes": 267266, "at": "2026-12-19T23:58:05"}
+{"id": "a6BO", "device": "phone", "page": "PaJ", "name": "Sign in a device / phone / Live dark / Checks before approving@1.5x", "width": 585, "height": 2276, "bytes": 68046, "at": "2026-12-19T23:58:05"}
+{"id": "a6BQ", "device": "phone", "page": "PaJ", "name": "Broker configuration / phone / Live light / First save, CompositEdge@1.5x", "width": 585, "height": 2514, "bytes": 78560, "at": "2026-12-19T23:57:46"}
 {"id": "a20", "device": "foundations", "page": "Pa1", "name": "Foundations / 01 Principles / Live dark", "width": 1440, "height": 1971, "bytes": 72580, "at": "2026-12-19T00:48:12"}
 {"id": "a2H", "device": "foundations", "page": "Pa1", "name": "Foundations / 05 Mode identity / Live dark", "width": 1920, "height": 1787, "bytes": 61554, "at": "2026-12-19T00:48:13"}
 {"id": "a2K", "device": "foundations", "page": "Pa1", "name": "Foundations / 01 Principles / Live light", "width": 1440, "height": 1971, "bytes": 74372, "at": "2026-12-19T00:48:14"}
