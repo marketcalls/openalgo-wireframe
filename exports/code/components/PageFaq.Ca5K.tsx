@@ -875,10 +875,11 @@ const T8 = {
 };
 
 // Source: pages/Faq.tsx (faqData and the CardDescription lines), copied verbatim.
+// An answer is a string, or segments where { link } is the underlined link the source sets.
 const FAQ = [
   { category: 'General', description: 'Basic information about OpenAlgo', questions: [
-    ['What is OpenAlgo?', 'OpenAlgo is an open-source algorithmic trading platform that provides a unified API layer across 36 broker plugins: 35 securities integrations and Delta Exchange for crypto derivatives. It enables seamless integration with TradingView, Amibroker, Excel, Python, and AI agents, allowing traders to automate their trading strategies without being locked into a single broker.'],
-    ['Which brokers are supported?', 'OpenAlgo supports 36 broker plugins: 5 Paisa, 5 Paisa (XTS), Alice Blue, Angel One, Arrow, CompositEdge, Definedge, Delta Exchange, Dhan, Dhan (Sandbox), Firstock, Flattrade, Fyers, Groww, HDFC Securities, HDFC Sky, Ibulls, IIFL, IIFL Capital, IndMoney, JainamXts, Kotak Securities, Motilal Oswal, mStock by Mirae Asset, Nubra, Paytm Money, Pocketful, RMoney, Samco, Shoonya (Finvasia), TradeSmart, Tradejini, Upstox, Wisdom Capital, Zebu and Zerodha. Delta Exchange is a crypto exchange; the rest are Indian brokers. New brokers are being added regularly.'],
+    ['What is OpenAlgo?', 'OpenAlgo is an open-source, self-hosted trading ecosystem that provides a unified API layer across 40 broker plugins, Indian brokers and crypto exchanges alike. It enables seamless integration with TradingView, Amibroker, Excel, Python, AI assistants through MCP, and coding agents such as Claude Code, Codex, Antigravity and OpenCode, allowing traders to automate their trading strategies without being locked into a single broker.'],
+    ['Which brokers are supported?', 'OpenAlgo supports 40 broker plugins: 5 Paisa, 5 Paisa (XTS), Alice Blue, Angel One, Arrow, CoinDCX, CompositEdge, Definedge, Delta Exchange, Dhan, Dhan (Sandbox), Firstock, Flattrade, Fyers, Groww, HDFC Securities, HDFC Sky, Ibulls, IIFL, IIFL Capital, IndMoney, JainamXts, Kotak Securities, Motilal Oswal, mStock by Mirae Asset, Nubra, Nuvama, Paytm Money, Pocketful, RMoney, Rupeezy, Sahi, Samco, Shoonya (Finvasia), TradeSmart, Tradejini, Upstox, Wisdom Capital, Zebu and Zerodha. CoinDCX and Delta Exchange are crypto exchanges; the rest are Indian brokers. New brokers are being added regularly.'],
     ['What are the system requirements?', 'OpenAlgo requires Python 3.12 or higher and Node.js 20+ for the frontend. It runs on Windows, macOS, and Linux. For optimal performance, we recommend at least 4GB RAM and a stable internet connection. The application uses SQLite by default, making it lightweight and easy to deploy.'],
     ['Where can I host OpenAlgo?', 'OpenAlgo can be hosted locally on your personal computer, on a VPS (Virtual Private Server), or in the cloud. Popular options include AWS, Google Cloud, DigitalOcean, or any Linux VPS provider. For Indian traders, hosting on an Indian VPS ensures low latency connections to broker servers.'],
   ] },
@@ -894,10 +895,8 @@ const FAQ = [
     ['Does OpenAlgo provide real-time market data?', 'Yes, OpenAlgo includes a unified WebSocket server that streams real-time market data from your broker. This data is used for live position tracking, P&L updates, and can be accessed by your strategies. The data is normalized across all brokers for consistent handling.'],
   ] },
   { category: 'Licensing & Usage', description: 'License terms and usage guidelines', questions: [
-    ['Can I use OpenAlgo for my proprietary trading strategies?', 'Yes, you can use OpenAlgo for your personal or proprietary trading strategies. The AGPL license allows free use for personal trading. However, if you modify OpenAlgo and provide it as a service to others, you must make your modifications open source.'],
-    ['Can I rebrand OpenAlgo for commercial use?', 'Under the AGPL license, you can modify OpenAlgo, but any derivative work must also be open source and credit the original project. For commercial licensing options that allow rebranding without open-source requirements, please contact the OpenAlgo team.'],
-    ['Can I charge others for using my OpenAlgo setup?', 'If you provide OpenAlgo as a service to others (even if modified), the AGPL license requires you to share your source code. For commercial service offerings without this requirement, commercial licensing options are available.'],
-    ['Can I integrate OpenAlgo with GPT/AI assistants?', 'Yes! OpenAlgo provides REST APIs that can be called from AI assistants, chatbots, or any automated system. You can build AI-powered trading assistants that use OpenAlgo to execute trades based on natural language commands or AI analysis.'],
+    ['How is OpenAlgo licensed?', ['OpenAlgo is open source under the AGPL 3.0 license, and using it is free, including for commercial trading. What you may change, host, rebrand or charge for, what you must share, and when a commercial license applies are all answered on the licensing page: ', { link: 'openalgo.in/licensing' }, '.']],
+    ['Can I use OpenAlgo with AI agents?', 'Yes. The built-in Agent runs on the coding agents you already use: Claude Code, Codex, Antigravity, OpenCode and Grok Build, or on an API model of your choice. The OpenAlgo MCP server connects Claude, Cursor, Windsurf and ChatGPT to your account, and the REST API works from any assistant, chatbot or automated system.'],
   ] },
 ];
 
@@ -927,14 +926,14 @@ export default function PageFaq({
   fold = 900,
   foldLabel = 'above',
   foldInset = 0,
-  version = '2.0.4.2', style,
+  version = '2.0.4.3', style,
 }: {
   theme?: 'dark' | 'light' | 'analyzer';
   /** desktop 1440, tablet 1024 (2 x 2 categories, 48 rows, 36 targets), phone 390 (status bar, stacked categories, 56 rows, 44 targets). */
   device?: 'desktop' | 'tablet' | 'phone';
   /** default: every answer closed, as the page opens. answer-open: the question named in openQuestion is open (one at a time per category). menu-open (phone only): the header's menu sheet over one viewport, 844 high. */
   state?: 'default' | 'answer-open' | 'menu-open';
-  /** The open question in the answer-open state, exactly as written in the list. */
+  /** The open question in the answer-open state, exactly as written in the list. Licensing has one question, How is OpenAlgo licensed?, whose answer links to openalgo.in/licensing (owner's choice, 19 Dec). */
   openQuestion?: string;
   /** Viewport height to mark with the fold line: 900 desktop, 768 tablet, 844 phone. null hides it. */
   fold?: number | null;
@@ -957,6 +956,8 @@ export default function PageFaq({
   const g = desktop ? 48 : phone ? 16 : 24;
   const hair = '1px ' + c.rule + ' ' + c.line;
   const title = (size) => ({ fontFamily: 'var(--font-sans)', fontSize: size, lineHeight: size === 48 ? '52px' : size === 30 ? '36px' : '32px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text });
+  const rich = (a) => typeof a === 'string' ? a : a.map((s, i) => typeof s === 'string' ? s
+    : <span key={i} style={{ color: c.text, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 3 }}>{s.link}</span>);
   const open = state === 'answer-open' ? openQuestion : '';
   const pairs = [];
   const perRow = phone ? 1 : 2;
@@ -1015,7 +1016,7 @@ export default function PageFaq({
                           </div>
                           {on && <div layer-name="Answer" style={desktop
                             ? { padding: '0 ' + (g + 32) + 'px 24px ' + g + 'px', fontFamily: 'var(--font-sans)', fontSize: 16, lineHeight: '24px', color: c.text2 }
-                            : { padding: phone ? '0 16px 20px 16px' : '0 58px 20px 24px', fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }}>{q[1]}</div>}
+                            : { padding: phone ? '0 16px 20px 16px' : '0 58px 20px 24px', fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2 }}>{rich(q[1])}</div>}
                         </div>
                       );
                     })}

@@ -874,9 +874,18 @@ const T8 = {
   analyzer: { canvas: 'var(--color-analyzer-canvas)', surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', line: 'var(--color-analyzer-line)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', rule: 'dashed' },
 };
 
-// Source: pages/Home.tsx. Every string below is copied from it.
-const INTEGRATIONS = ['Amibroker', 'TradingView', 'GoCharting', 'Python', 'MetaTrader', 'N8N', 'Java', 'Go', '.NET', 'Node.js', 'Rust', 'ChartInk', 'Excel', 'Google Sheets', 'OpenClaw', 'Telegram'];
+// Source: components/public/HomeHero, HomeIntegrations, HomeDesks and HomeAi.
+// Every string below is copied from them. The page is one centred section at a
+// time (owner decision 103), with Integrates With drawn as openalgo.in draws it (owner decision 104).
+const INTEGRATIONS = [
+  { group: 'Trading platforms', names: ['Amibroker', 'TradingView', 'GoCharting', 'MetaTrader', 'NinjaTrader', 'ChartInk', 'Excel', 'Google Sheets'] },
+  { group: 'SDK', names: ['Python', 'Node.js', 'Java', '.NET', 'Go', 'Rust', 'R', 'MATLAB', 'MQL5', 'NinjaScript'] },
+  { group: 'Digital assistants', names: ['OpenClaw', 'Hermes Agent', 'GrokBot', 'N8N', 'OpenBot', 'OpenMausBot'] },
+  { group: 'Agents', names: ['Claude Code', 'OpenCode', 'Codex', 'Antigravity', 'Grok Build'] },
+  { group: 'Alerts', names: ['Telegram', 'WhatsApp', 'Slack', 'Discord'] },
+];
 const TOOL_COUNT = 20; // tools.length in lib/tools.ts
+const VARSITY_COURSES = 13;
 
 function hatch(w) {
   let s = '';
@@ -901,7 +910,7 @@ export default function PageHome({
   fold = 900,
   foldLabel = 'above',
   foldInset = 0,
-  version = '2.0.4.2', style,
+  version = '2.0.4.3', style,
 }: {
   theme?: 'dark' | 'light' | 'analyzer';
   /** desktop 1440, tablet 1024 (landscape; the header keeps its links from 1024), phone 390 (status bar, menu button, stacked sections, 44 targets). */
@@ -927,62 +936,60 @@ export default function PageHome({
   const menuOpen = phone && state === 'menu-open';
   const W = desktop ? 1440 : phone ? 390 : 1024;
   const g = desktop ? 48 : phone ? 16 : 24;
+  const inner = W - 2 * g;
+  // HOME_COLUMN (max 1152) for the card grids, max-w-4xl (896) for the hero and the integrations panel.
+  const column = Math.min(1152, inner);
+  const narrow = Math.min(896, inner);
+  const sectionY = desktop ? 80 : phone ? 48 : 64;
+  const gap = desktop ? 20 : 16;
   const hair = '1px ' + c.rule + ' ' + c.line;
   const micro = { fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', fontStretch: '90%', color: c.text3, whiteSpace: 'nowrap' };
-  const mono = { fontFamily: 'var(--font-mono)', fontWeight: 500 };
-  const title = (size) => ({ fontFamily: 'var(--font-sans)', fontSize: size, lineHeight: size === 48 ? '52px' : size === 30 ? '36px' : '32px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text });
-  const body = (size, color) => ({ fontFamily: 'var(--font-sans)', fontSize: size, lineHeight: size === 16 ? '24px' : '20px', color });
-  const tilePad = desktop ? '32px 48px 40px' : phone ? '20px 16px 24px' : '24px 24px 32px';
-  const box = (name) => (
-    <div layer-name="Icon box" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: 40, height: 40, borderRadius: 6, background: c.raised, border: '1px solid ' + c.line }}>
-      <Icon name={name} size={20} color={c.text} />
+  const title = (size) => ({ fontFamily: 'var(--font-sans)', fontSize: size, lineHeight: size === 48 ? '52px' : size === 30 ? '36px' : size === 24 ? '32px' : '28px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text });
+  const body = (size, color) => ({ fontFamily: 'var(--font-sans)', fontSize: size, lineHeight: size === 18 ? '28px' : size === 16 ? '24px' : '20px', color });
+  const card = { boxSizing: 'border-box', display: 'flex', flexDirection: 'column', minWidth: 0, background: c.surface, border: hair };
+  const box = (name, size) => (
+    <div layer-name="Icon box" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: size, height: size, borderRadius: 6, background: c.raised, border: '1px solid ' + c.line }}>
+      <Icon name={name} size={size === 40 ? 20 : 16} color={c.text2} />
     </div>
   );
+  const rows = (list, n) => {
+    const out = [];
+    for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
+    return out;
+  };
   const desks = [
     { icon: 'server', title: 'Self-hosted algo trading', desc: 'A unified broker API and execution engine on your own server, driven from TradingView, Amibroker, ChartInk, Excel, Python or MCP.' },
     { icon: 'chart-candlestick', title: 'Charting platform', desc: 'Chart-based trading in the built-in terminal: fire and manage orders from the chart itself, with 102 indicators on real market data.' },
     { icon: 'blocks', title: 'No-code strategy builder', desc: 'Flow is a drag-and-drop canvas: wire 63 node types from triggers to indicators, conditions and orders, then activate it to run on its own.' },
     { icon: 'sigma', title: 'Options trading platform', desc: TOOL_COUNT + ' built-in tools: option chain, Greeks, OI tracker, max pain, vol surface, GEX, IV smile, straddles and arbitrage, plus portfolio and SIP backtesters.' },
-    { icon: 'zap', title: 'Scalping platform', desc: null },
+    { icon: 'zap', title: 'Scalping platform', desc: 'A keyboard-driven scalping terminal: arrow keys fire CE and PE orders, F6 flattens every position and F7 cancels every pending order.' },
     { icon: 'shield-check', title: 'Sandbox testing', desc: 'Analyzer mode runs any strategy against real market data with 1 crore of sandbox capital and exchange-aligned auto square-off.' },
   ];
-  const scalpDesc = (
-    <div layer-name="Description" style={body(14, c.text2)}>
-      A keyboard-driven scalping terminal: arrow keys fire <span style={mono}>CE</span> and <span style={mono}>PE</span> orders, <span style={mono}>F6</span> flattens every position and <span style={mono}>F7</span> cancels every pending order.
-    </div>
-  );
-  const cols = phone ? 1 : 3;
-  const deskRows = [];
-  for (let i = 0; i < desks.length; i += cols) deskRows.push(desks.slice(i, i + cols));
   const ai = [
     { icon: 'bot', title: 'OpenAlgo MCP', kicker: 'Trade by Chatting', desc: 'Connect your OpenAlgo account to Claude, Cursor, Windsurf, or ChatGPT. Place orders, check positions, and pull live prices by simply asking - no dashboards, no clicks.', tags: ['25+ built-in actions', 'Claude / Cursor / Windsurf / ChatGPT', 'Runs on your computer'] },
     { icon: 'wand-sparkles', title: 'OpenAlgo Skills', kicker: 'Chart, Scan & Backtest', desc: 'Ready-made trading abilities you can drop into your AI assistant - charts, scanners, custom indicators, and backtests with real brokerage costs. Works with 40+ AI apps.', tags: ['100+ indicators', '12 ready-made strategies', 'India / US / Crypto'] },
   ];
-  const sectionHead = (name, labelIcon, label, heading, heading2, para) => (
-    <div layer-name={name} style={{ boxSizing: 'border-box', display: 'flex', flexDirection: phone ? 'column' : 'row', alignItems: phone ? 'flex-start' : 'flex-end', gap: desktop ? 96 : phone ? 12 : 48, padding: desktop ? '48px 48px 32px' : phone ? '32px 16px 20px' : '32px 24px 24px' }}>
-      <div layer-name="Heading" style={{ display: 'flex', flexDirection: 'column', gap: phone ? 12 : 16, width: desktop ? 624 : phone ? '100%' : 480, flexShrink: 0 }}>
-        <div layer-name="Section label" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Icon name={labelIcon} size={16} color={c.text3} />
-          <div style={micro}>{label}</div>
-        </div>
-        <div layer-name="Title" style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={title(phone ? 24 : 30)}>{heading}</div>
-          {heading2 ? <div style={{ ...title(phone ? 24 : 30), color: c.text2 }}>{heading2}</div> : null}
-        </div>
+  // A section head, centred over its cards: micro label with its icon, the title, the lede.
+  const sectionHead = (labelIcon, label, heading, heading2, para) => (
+    <div layer-name="Section head" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, width: Math.min(768, inner), alignSelf: 'center', textAlign: 'center' }}>
+      <div layer-name="Section label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <Icon name={labelIcon} size={16} color={c.text3} />
+        <div style={micro}>{label}</div>
       </div>
-      <div layer-name="Lede" style={{ ...body(phone ? 14 : 16, c.text2), flex: phone ? 'none' : 1, minWidth: 0 }}>{para}</div>
+      <div layer-name="Title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={title(phone ? 24 : 30)}>{heading}</div>
+        {heading2 ? <div style={{ ...title(phone ? 24 : 30), color: c.text2 }}>{heading2}</div> : null}
+      </div>
+      <div layer-name="Lede" style={body(phone ? 14 : 16, c.text2)}>{para}</div>
     </div>
   );
-  // Hero parts, written once and placed per device.
-  const newHere = <div style={{ ...micro, color: c.text }}>New Here</div>;
-  const varsityText = <div style={{ ...body(14, c.text2), whiteSpace: 'nowrap' }}>Learn Free on Open Varsity, 13 Courses</div>;
-  const varsityArrow = <Icon name="arrow-right" size={16} color={c.text2} />;
+  const section = { boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: phone ? 32 : 48, padding: sectionY + 'px ' + g + 'px' };
+  const deskCols = phone ? 1 : 3;
+  const deskW = (column - gap * (deskCols - 1)) / deskCols;
+  const aiCols = phone ? 1 : 2;
+  const aiW = (column - gap * (aiCols - 1)) / aiCols;
   const login = <Button theme={theme} variant="primary" size={44} label="Login" icon={<LogIn size={16} color={c.onInk} />} stretch={phone} />;
   const download = <Button theme={theme} variant="outline" size={44} label="Download" iconName="download" stretch={phone} />;
-  const perRow = desktop ? 4 : 2;
-  const nRows = INTEGRATIONS.length / perRow;
-  const rowIdx = [];
-  for (let r = 0; r < nRows; r++) rowIdx.push(r);
   // The menu sheet opens under the status bar, and under the draft tape in Analyzer so the tape stays in view.
   const sheetTop = 62 + (draft ? 4 : 0);
   // Fold label (owner decision 16): upright at the left end of the line, rotated from its foot, at 0.6 opacity with no ground.
@@ -998,86 +1005,79 @@ export default function PageHome({
       ) : null}
       <PublicHeader theme={theme} page="home" device={device} />
 
-      <div layer-name="Hero" style={{ display: 'flex', flexDirection: phone ? 'column' : 'row', borderBottom: hair }}>
-        <div layer-name="Hero copy" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: desktop ? 32 : 24, width: desktop ? 720 : phone ? '100%' : 576, flexShrink: 0, padding: desktop ? '56px 48px 48px' : phone ? '24px 16px 32px' : '32px 24px 32px' }}>
+      <div layer-name="Hero" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: (desktop ? '112px ' : phone ? '64px ' : '96px ') + g + 'px ' + (desktop ? 64 : phone ? 32 : 48) + 'px' }}>
+        <div layer-name="Hero column" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: narrow, textAlign: 'center' }}>
           <div layer-name="Varsity link" style={phone
-            ? { boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4, minHeight: 44, padding: '8px 12px', borderRadius: 6, border: '1px solid ' + c.line, background: c.surface }
-            : { boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 8, height: 32, padding: '0 12px', borderRadius: 9999, border: '1px solid ' + c.line, background: c.surface }}>
-            {newHere}
-            {!phone && <div style={{ flexShrink: 0, width: 1, height: 12, background: c.line }} />}
-            {!phone && varsityText}
-            {!phone && varsityArrow}
-            {phone && (
-              <div layer-name="Link line" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {varsityText}
-                {varsityArrow}
-              </div>
-            )}
-          </div>
-          <div layer-name="Statement" style={{ display: 'flex', flexDirection: 'column', gap: desktop ? 20 : phone ? 12 : 16 }}>
-            <div layer-name="Page title" style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={title(phone ? 30 : 48)}>Your Personal</div>
-              <div style={{ ...title(phone ? 30 : 48), color: c.text2 }}>Trading Platform</div>
+            ? { boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, minHeight: 44, padding: '6px 12px', borderRadius: 6, border: '1px solid ' + c.line, background: c.surface, marginBottom: 32 }
+            : { boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 8, height: 32, padding: '0 12px', borderRadius: 9999, border: '1px solid ' + c.line, background: c.surface, marginBottom: 32 }}>
+            <div style={{ ...micro, color: c.text }}>New Here</div>
+            <div layer-name="Link line" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ ...body(14, c.text2), whiteSpace: 'nowrap' }}>{'- Learn Free on Open Varsity, ' + VARSITY_COURSES + ' Courses'}</div>
+              <Icon name="arrow-right" size={16} color={c.text2} />
             </div>
-            <div layer-name="Audience" style={{ fontFamily: 'var(--font-sans)', fontSize: phone ? 16 : 18, lineHeight: phone ? '24px' : '28px', fontWeight: 600, color: c.text, maxWidth: 600 }}>For algo, options and discretionary traders. Open source, community driven, self-hosted.</div>
-            <div layer-name="Summary" style={{ ...body(phone ? 14 : 16, c.text2), maxWidth: 600 }}>Connect TradingView, Amibroker or your own Python code, or build strategies visually with no code. Trade options from the chain to multi-leg execution with built-in risk management. Chart, scalp and analyse on one live feed, and test everything in Sandbox mode first, across 30+ brokers on your own server.</div>
           </div>
-          <div layer-name="Hero actions" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, width: phone ? '100%' : 'auto' }}>
+          <div layer-name="Page title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 24 }}>
+            <div style={title(phone ? 30 : 48)}>Your Personal</div>
+            <div style={{ ...title(phone ? 30 : 48), color: c.text2 }}>Trading Platform</div>
+          </div>
+          <div layer-name="Statement" style={{ ...body(phone ? 16 : 18, c.text), fontWeight: 600, maxWidth: 576, marginBottom: 12 }}>A modern, self-hosted trading terminal built for the next decade. Open source and community driven.</div>
+          <div layer-name="Summary" style={{ ...body(phone ? 14 : 16, c.text2), maxWidth: 576, marginBottom: phone ? 32 : 40 }}>Chart, trade and automate across 40 brokers, with AI agents built in.</div>
+          <div layer-name="Hero actions" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, width: phone ? '100%' : 'auto' }}>
             {phone ? <div layer-name="Half" style={{ flex: 1, minWidth: 0, display: 'flex' }}>{login}</div> : login}
             {phone ? <div layer-name="Half" style={{ flex: 1, minWidth: 0, display: 'flex' }}>{download}</div> : download}
           </div>
         </div>
-        <div layer-name="Integrates with" style={{ flex: phone ? 'none' : 1, minWidth: 0, display: 'flex', flexDirection: 'column', borderLeft: phone ? 'none' : hair, borderTop: phone ? hair : 'none' }}>
-          <div layer-name="Label band" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', flexShrink: 0, height: 40, padding: '0 ' + (phone ? 16 : 24) + 'px', borderBottom: hair }}>
-            <div style={micro}>Integrates With</div>
-          </div>
-          <div layer-name="Integrations" style={{ flex: phone ? 'none' : 1, display: 'flex', flexDirection: 'column' }}>
-            {rowIdx.map((r) => (
-              <div key={r} layer-name="Row" style={{ flex: phone ? 'none' : 1, minHeight: phone ? 40 : 0, display: 'flex', borderBottom: r < nRows - 1 ? hair : 'none' }}>
-                {INTEGRATIONS.slice(r * perRow, r * perRow + perRow).map((n, ci) => (
-                  <div key={n} layer-name={n} style={{ boxSizing: 'border-box', flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', padding: '0 ' + (phone ? 16 : 24) + 'px', borderRight: ci < perRow - 1 ? hair : 'none' }}>
-                    <div style={{ fontFamily: 'var(--font-sans)', fontSize: phone ? 14 : 16, lineHeight: phone ? '20px' : '24px', fontWeight: 500, color: c.text, whiteSpace: 'nowrap' }}>{n}</div>
-                  </div>
+      </div>
+
+      <div layer-name="Integrates with" style={{ ...section, gap: 24 }}>
+        <div style={micro}>Integrates With</div>
+        <div layer-name="Integrations panel" style={{ ...card, width: narrow }}>
+          {INTEGRATIONS.map((row, ri) => (
+            <div key={row.group} layer-name={row.group} style={{ boxSizing: 'border-box', display: 'flex', flexDirection: phone ? 'column' : 'row', alignItems: 'flex-start', gap: phone ? 12 : 24, padding: phone ? 16 : '20px 24px', borderTop: ri > 0 ? hair : 'none' }}>
+              <div layer-name="Group" style={{ display: 'flex', alignItems: 'center', flexShrink: 0, width: phone ? 'auto' : 192, minHeight: phone ? 0 : 30 }}>
+                <div style={{ ...micro, color: c.text }}>{row.group}</div>
+              </div>
+              <div layer-name="Names" style={{ flex: 1, minWidth: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {row.names.map((n) => (
+                  <div key={n} layer-name={n} style={{ boxSizing: 'border-box', padding: '4px 12px', borderRadius: 9999, border: hair, ...body(14, c.text2), whiteSpace: 'nowrap' }}>{n}</div>
                 ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
 
-      <div layer-name="One platform, many desks" style={{ display: 'flex', flexDirection: 'column', borderBottom: hair }}>
-        {sectionHead('Section head', 'server', 'One platform, many desks', 'Not just an algo trading platform.', 'A complete trading desk.', 'Execution is only the starting point. Charting, no-code strategy building, options analytics, scalping and sandbox testing all run inside the same self-hosted stack.')}
-        {deskRows.map((row, ri) => (
-          <div key={ri} layer-name="Desk row" style={{ display: 'flex', borderTop: hair }}>
-            {row.map((d, di) => (
-              <div key={d.title} layer-name={d.title} style={{ boxSizing: 'border-box', flex: 1, minWidth: 0, display: 'flex', flexDirection: phone ? 'row' : 'column', ...(phone ? { alignItems: 'flex-start' } : {}), gap: desktop ? 24 : phone ? 16 : 20, padding: tilePad, borderRight: di < row.length - 1 ? hair : 'none' }}>
-                {box(d.icon)}
-                <div layer-name="Text" style={{ display: 'flex', flexDirection: 'column', gap: phone ? 4 : 8, ...(phone ? { flex: 1, minWidth: 0 } : {}) }}>
-                  <div layer-name="Desk title" style={{ fontFamily: 'var(--font-sans)', fontSize: phone ? 16 : 18, lineHeight: phone ? '24px' : '28px', fontWeight: 600, color: c.text }}>{d.title}</div>
-                  {d.desc ? <div layer-name="Description" style={body(14, c.text2)}>{d.desc}</div> : scalpDesc}
+      <div layer-name="One platform, many desks" style={section}>
+        {sectionHead('server', 'One platform, many desks', 'Not just an algo trading platform.', 'A complete trading desk.', 'Execution is only the starting point. Charting, no-code strategy building, options analytics, scalping and sandbox testing all run inside the same self-hosted stack.')}
+        <div layer-name="Desk cards" style={{ display: 'flex', flexDirection: 'column', gap, width: column }}>
+          {rows(desks, deskCols).map((row, ri) => (
+            <div key={ri} layer-name="Desk row" style={{ display: 'flex', gap, alignItems: 'stretch' }}>
+              {row.map((d) => (
+                <div key={d.title} layer-name={d.title} style={{ ...card, width: deskW, flexShrink: 0, gap: 12, padding: phone ? 20 : 24 }}>
+                  {box(d.icon, 32)}
+                  <div layer-name="Desk title" style={{ ...body(phone ? 16 : 18, c.text), fontWeight: 600 }}>{d.title}</div>
+                  <div layer-name="Description" style={body(14, c.text2)}>{d.desc}</div>
                 </div>
-              </div>
-            ))}
-          </div>
-        ))}
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div layer-name="Made for AI" style={{ display: 'flex', flexDirection: 'column' }}>
-        {sectionHead('Section head', 'sparkles', 'Made for AI', 'Trade & Research With Your AI', '', 'Two simple ways to bring AI into your trading - talk to your account like a trading desk, or give your AI a toolkit to chart, scan, and backtest for you.')}
-        <div layer-name="AI row" style={{ display: 'flex', flexDirection: phone ? 'column' : 'row', borderTop: hair }}>
-          {ai.map((a, ai2) => (
-            <div key={a.title} layer-name={a.title} style={{ boxSizing: 'border-box', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: desktop ? 24 : phone ? 16 : 20, padding: tilePad, borderRight: !phone && ai2 === 0 ? hair : 'none', borderTop: phone && ai2 > 0 ? hair : 'none' }}>
-              <div layer-name="Head" style={{ display: 'flex', alignItems: 'center', gap: phone ? 12 : 16 }}>
-                {box(a.icon)}
+      <div layer-name="Made for AI" style={section}>
+        {sectionHead('sparkles', 'Made for AI', 'Trade & Research With Your AI', '', 'Two simple ways to bring AI into your trading - talk to your account like a trading desk, or give your AI a toolkit to chart, scan, and backtest for you.')}
+        <div layer-name="AI cards" style={{ display: 'flex', flexDirection: phone ? 'column' : 'row', gap, alignItems: 'stretch', width: column }}>
+          {ai.map((a) => (
+            <div key={a.title} layer-name={a.title} style={{ ...card, width: aiW, flexShrink: 0, gap: 16, padding: desktop ? 32 : phone ? 20 : 24 }}>
+              <div layer-name="Head" style={{ display: 'flex', alignItems: 'flex-start', gap: phone ? 12 : 16 }}>
+                {box(a.icon, 40)}
                 <div layer-name="Name" style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                  {/* No arrow after the title (owner decision 72): the tiles are not links. */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <div style={phone ? { fontFamily: 'var(--font-sans)', fontSize: 18, lineHeight: '28px', fontWeight: 600, color: c.text } : title(24)}>{a.title}</div>
-                  </div>
+                  {/* No arrow after the title (owner decision 72): the cards are not links. */}
+                  <div style={title(phone ? 20 : 24)}>{a.title}</div>
                   <div style={micro}>{a.kicker}</div>
                 </div>
               </div>
-              <div layer-name="Description" style={{ ...body(phone ? 14 : 16, c.text2), maxWidth: 560 }}>{a.desc}</div>
+              <div layer-name="Description" style={{ ...body(phone ? 14 : 16, c.text2), maxWidth: 640 }}>{a.desc}</div>
               <div layer-name="Tags" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {a.tags.map((t) => <Tag key={t} theme={theme} label={t} tone="neutral" variant="soft" mono={false} />)}
               </div>

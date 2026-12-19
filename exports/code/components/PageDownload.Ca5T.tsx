@@ -679,24 +679,99 @@ function PhoneStatusBar({
 }
 
 const T5 = {
+  dark: { canvas: 'var(--color-dark-canvas)', line: 'var(--color-dark-line)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', rule: 'solid' },
+  light: { canvas: 'var(--color-light-canvas)', line: 'var(--color-light-line)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', rule: 'solid' },
+  analyzer: { canvas: 'var(--color-analyzer-canvas)', line: 'var(--color-analyzer-line)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', rule: 'dashed' },
+};
+
+function PublicFooter({
+  theme = 'dark',
+  version = '2.0.4.2',
+  sessions = 0,
+  device = 'desktop', style,
+}: {
+  theme?: 'dark' | 'light' | 'analyzer';
+  /** From /auth/app-info. Empty hides the version tag, as the footer does while it loads or when the call fails. */
+  version?: string;
+  /** Active session count. 0 hides the entry, as the footer does today. */
+  sessions?: number;
+  /** desktop and tablet (1024) are one row; tablet gives each community link a 36 target. phone stacks the site line, the tagline, the version and the community links (44 targets on their own row). */
+  device?: 'desktop' | 'tablet' | 'phone';
+} & { style?: React.CSSProperties }) {
+  const c = T5[theme];
+  const desktop = device === 'desktop';
+  const phone = device === 'phone';
+  const gutter = desktop ? 48 : phone ? 16 : 24;
+  const txt = { fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2, whiteSpace: 'nowrap' };
+  // Touch targets for the community links below desktop: 36 on tablet, 44 on phone. On the phone the footer sits on a 4 inset and each
+  // link pads 12, so the first link's text lands on the 16 page gutter (the header does the same with its 44 icon buttons).
+  const hit = desktop ? txt : { ...txt, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, height: phone ? 44 : 36, minWidth: phone ? 44 : 36, padding: phone ? '0 12px' : '0 8px' };
+  const inset = phone ? { padding: '0 12px' } : {};
+  const sep = <div style={{ flexShrink: 0, width: 1, height: 12, background: c.line }} />;
+  // The footer sits on the canvas ground, so the neutral tags take the canvas fill (raised would vanish on canvas in Live light).
+  const versionTag = version ? <Tag theme={theme} label={'v' + version} tone="neutral" variant="soft" mono ground="canvas" /> : null;
+  const sessionsTag = sessions > 0 ? <Tag theme={theme} label={sessions + (sessions === 1 ? ' session' : ' sessions')} tone="neutral" variant="outline" mono ground="canvas" /> : null;
+  const hasMeta = !!version || sessions > 0;
+  return (
+    <div layer-name="Public footer" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: phone ? 'column' : 'row', alignItems: phone ? 'stretch' : 'center', flexShrink: 0, width: '100%', minHeight: 56, padding: phone ? '16px 4px 16px' : desktop ? '0 ' + gutter + 'px' : '0 16px 0 ' + gutter + 'px', gap: phone ? 8 : 16, background: c.canvas, borderTop: '1px ' + c.rule + ' ' + c.line, ...style }}>
+      <div layer-name="Site" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: phone ? 8 : 12, ...inset }}>
+        <div layer-name="Copyright" style={txt}>Copyright 2026</div>
+        {!phone && sep}
+        <div layer-name="Site link" style={{ ...txt, color: c.text, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 4 }}>www.openalgo.in</div>
+        {/* No pipe before the tagline: Footer.tsx has only the gap there (gap-4), so the tagline sits 16 after the link. */}
+        {!phone && <div layer-name="Tagline" style={{ ...txt, paddingLeft: 4 }}>Open Source Algo Platform for Everyone</div>}
+      </div>
+      {phone && <div layer-name="Tagline" style={{ ...txt, ...inset }}>Open Source Algo Platform for Everyone</div>}
+      {!phone && <div layer-name="Spacer" style={{ flex: 1, minWidth: 0 }} />}
+      <div layer-name="Meta and community" style={{ display: 'flex', flexDirection: phone ? 'column' : 'row', alignItems: phone ? 'flex-start' : 'center', flexWrap: phone ? 'nowrap' : 'wrap', gap: phone ? 4 : desktop ? 12 : 8 }}>
+        {!phone && versionTag}
+        {!phone && sessionsTag}
+        {!phone && hasMeta ? sep : null}
+        {phone && hasMeta ? (
+          <div layer-name="Meta" style={{ display: 'flex', alignItems: 'center', gap: 8, ...inset }}>
+            {versionTag}
+            {sessionsTag}
+          </div>
+        ) : null}
+        <div layer-name="Community links" style={{ display: 'flex', alignItems: 'center', gap: desktop ? 16 : 0 }}>
+          <div style={hit}>GitHub</div>
+          <div style={hit}>Discord</div>
+          <div style={hit}>X</div>
+          <div style={hit}>YouTube</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const T6 = {
   dark: { canvas: 'var(--color-dark-canvas)', surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', line: 'var(--color-dark-line)', grid: 'var(--color-dark-grid)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', accent: 'var(--color-dark-accent)', rule: 'solid' },
   light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', line: 'var(--color-light-line)', grid: 'var(--color-light-grid)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', accent: 'var(--color-light-accent)', rule: 'solid' },
   analyzer: { canvas: 'var(--color-analyzer-canvas)', surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', line: 'var(--color-analyzer-line)', grid: 'var(--color-analyzer-grid)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', accent: 'var(--color-analyzer-accent)', rule: 'dashed' },
 };
 
-// Source: pages/Download.tsx (products, the companion card and the page intro), copied verbatim.
-// Item segments: a string, { code } (inline code, mono 12), { mono } (a trading code, mono) or { link } (underlined link).
+// Source: pages/Download.tsx, copied verbatim: the latest release of each app's repository
+// (OpenAlgo Desktop 1.0.13, FastScalper 0.1.1, Chrome Plugin 2.0.1, Excel Add-in 1.0.7).
+// Item segments: a string, { code } (inline code, mono 12) or { link } (underlined link).
+const WAYS = [
+  ['OpenAlgo web', 'On your own server, in any browser. You are using it now.'],
+  ['OpenAlgo Desktop', 'The whole platform on your own computer. Download it below.'],
+  ['Android', ['Phone app on ', { link: 'Google Play' }, '. Signs in to your OpenAlgo with a code.']],
+  ['Android TV', ['Charts on your TV, signed in with a code. ', { link: 'How to install' }, '.']],
+  ['iOS', 'Coming soon.'],
+];
+
 const DESKTOP = {
-  id: 'openalgo-desktop', name: 'OpenAlgo Desktop', version: '1.0.5', license: 'AGPL-3.0',
+  id: 'openalgo-desktop', name: 'OpenAlgo Desktop', version: '1.0.13', license: 'AGPL-3.0',
   description: 'OpenAlgo on your own computer. Install, sign in, connect your broker and trade. There is no server to set up, no Python to install and no .env file: every setting and credential is entered inside the app.',
   downloads: {
-    windows: [['Windows 10 / 11 (x64)', 'Download EXE']],
+    windows: [['Windows 10 / 11 (x64)', 'Download EXE'], ['Windows 11 on ARM (ARM64)', 'Download EXE']],
     mac: [['macOS Apple Silicon (M1 and later)', 'Download DMG'], ['macOS Intel', 'Download DMG']],
     linux: [['Ubuntu / Debian x64', 'Download DEB'], ['AppImage x64', 'Download AppImage'], ['Ubuntu / Debian ARM64', 'Download DEB'], ['AppImage ARM64', 'Download AppImage']],
   },
   sections: [
-    ['Works like OpenAlgo web', ['The same screens, REST API and market data WebSocket, on the same addresses (127.0.0.1:5000 and 8765).', 'Connects to all 38 brokers of OpenAlgo web, Delta Exchange for crypto among them.', 'TradingView, Amibroker, Excel, the Python SDK and MCP clients connect to it unchanged.']],
-    ['Built in', ['Strategy module with stop, target and trailing stop rules.', 'Flow, the no-code workflow builder, new in 1.0.5.', 'Charting terminal and scalping terminal.', 'Options tools: option chain, Greeks, OI tracker, strategy builder and more.', 'Sandbox mode (analyzer mode) for trying a strategy without real orders.']],
+    ['Works like OpenAlgo web', ['The same screens, REST API and market data WebSocket, on the same addresses (127.0.0.1:5000 and 8765).', 'Connects to all 40 brokers of OpenAlgo web, Indian brokers and crypto exchanges alike.', 'TradingView, Amibroker, Excel, the Python SDK and MCP clients connect to it unchanged.']],
+    ['Built in', ['Strategy module with stop, target and trailing stop rules.', 'Flow, the no-code workflow builder.', 'Charting terminal and scalping terminal.', 'Options tools: option chain, Greeks, OI tracker, strategy builder and more.', 'Sandbox mode (analyzer mode), with brokerage and statutory charges, for trying a strategy without real orders.', 'Sign-in with a code for the OpenAlgo phone and TV apps.']],
     ['Safety', ['Broker credentials and keys are stored encrypted, with a key locked by your OpenAlgo password.', 'Updates are signed and checked before they install.', 'Free and open source.']],
   ],
   notes: [
@@ -705,39 +780,50 @@ const DESKTOP = {
     'Python Strategies stay on OpenAlgo web.',
     'Already installed? OpenAlgo Desktop offers new versions as an in-app update.',
   ],
+  checksums: true,
 };
 
 const COMPANIONS = [
   {
-    id: 'fastscalper', name: 'FastScalper Desktop', version: '0.1.0', license: 'MIT',
+    id: 'fastscalper', name: 'FastScalper Desktop', version: '0.1.1', license: 'MIT',
     description: 'A lightweight desktop app for quick scalping orders. It sends every order through your OpenAlgo, so it works with whichever broker you are logged in to.',
     downloads: {
-      windows: [['Windows (MSI)', 'Download MSI'], ['Windows (EXE)', 'Download EXE']],
-      mac: [['Mac Universal', 'Download DMG'], ['Mac Universal (Portable)', 'Download ZIP']],
-      linux: [['Ubuntu / Debian', 'Download DEB'], ['Fedora / Red Hat', 'Download RPM'], ['AppImage', 'Download AppImage']],
+      windows: [['Windows 10 / 11 (x64)', 'Download EXE'], ['Windows, for all users or managed installs (MSI)', 'Download MSI']],
+      mac: [['macOS Apple Silicon (M1 and later)', 'Download DMG'], ['macOS Intel', 'Download DMG']],
+      linux: [['Ubuntu / Debian x64', 'Download DEB'], ['Ubuntu / Debian ARM64', 'Download DEB'], ['Fedora / Red Hat x64', 'Download RPM'], ['Fedora / Red Hat ARM64', 'Download RPM'], ['AppImage x64', 'Download AppImage'], ['AppImage ARM64', 'Download AppImage']],
     },
     sections: [
-      ['Trading', [['One-click Long Entry, Long Exit, Short Entry and Short Exit (', { mono: 'LE' }, ', ', { mono: 'LX' }, ', ', { mono: 'SE' }, ', ', { mono: 'SX' }, ').'], [{ mono: 'CNC' }, ', ', { mono: 'MIS' }, ' and ', { mono: 'NRML' }, ' products.'], 'Voice alerts confirm each order, and can be turned off.']],
-      ['Settings', ['API key and host URL of your OpenAlgo.', 'Exchange and product.', 'Settings are kept between sessions.']],
-      ['Platforms', ['Windows.', 'Intel and Apple Silicon Macs (one universal build).', 'Ubuntu, Debian and Fedora.']],
+      ['Trading', ['One-click Long Entry, Long Exit, Short Entry and Short Exit (LE, LX, SE, SX).', 'Each order is a market order placed through your OpenAlgo.', 'CNC, MIS and NRML products.', 'Voice alerts confirm each order, if you turn them on.']],
+      ['Settings', ['API key and host URL of your OpenAlgo, with a button to test the connection.', 'Exchange and product.', 'Settings are kept between sessions.']],
+      ['Platforms', ['Windows 10 and 11.', 'Apple Silicon and Intel Macs, macOS 10.15 or later.', 'Ubuntu, Debian, Fedora and other Linux, on x64 or ARM.']],
+    ],
+    notes: [
+      'The installers are not code-signed yet, so Windows and macOS show a warning the first time the app is opened. The release notes say how to open it.',
+      'If the network fails during an order, FastScalper does not send it again. Check the order book before you try again.',
+      'Upgrading from 0.1.0? If Settings opens empty, enter your host URL and API key once, then check the exchange and product.',
     ],
   },
   {
-    id: 'chrome-plugin', name: 'Chrome Plugin', version: '1.0', license: 'MIT',
-    description: ['Trade from your browser. The extension adds a small row of ', { mono: 'LE' }, ', ', { mono: 'LX' }, ', ', { mono: 'SE' }, ' and ', { mono: 'SX' }, ' buttons to any web page you are reading, and sends each order to your OpenAlgo.'],
+    id: 'chrome-plugin', name: 'Chrome Plugin', version: '2.0.1', license: 'MIT',
+    description: 'Trade from your browser. The extension adds a small bar of LE, LX, SE and SX buttons to the web pages you choose and a trading panel to the Chrome toolbar, and sends each order to your OpenAlgo.',
     files: [['Chrome extension (Windows, macOS, Linux)', 'Download ZIP']],
     sections: [
-      ['What it does', ['Long Entry, Long Exit, Short Entry and Short Exit buttons on any web page.', 'A compact bar you can drag anywhere on the screen.', 'A notification after each order, so you see the result at once.']],
-      ['Settings', ['Host URL and API key of your OpenAlgo.', ['Symbol, exchange (', { mono: 'NSE' }, ', ', { mono: 'BSE' }, ', ', { mono: 'NFO' }, ', ', { mono: 'BFO' }, ', ', { mono: 'MCX' }, ', ', { mono: 'CDS' }, '), product (', { mono: 'MIS' }, ', ', { mono: 'NRML' }, ', ', { mono: 'CNC' }, ') and quantity.']]],
+      ['What it does', ['Long Entry, Long Exit, Short Entry and Short Exit buttons on every site, on the sites you pick, or nowhere.', 'Options: buy or write calls and puts at the money, in or out of the money, and close exactly the contracts it opened.', 'A toolbar panel with the live price and your net position, and buttons to close all positions or cancel all orders.', 'Live prices, and an alert when one of its orders fills or is rejected.']],
+      ['Settings', ['Host URL and API key of your OpenAlgo, with a connection test that shows Sandbox or Live.', 'Symbol, exchange, product and quantity.', 'An optional second click to confirm each order.']],
+      ['Safety', ['The API key stays inside the extension and never reaches a web page.', 'A web page cannot press its buttons for you.']],
     ],
     installSteps: [
-      ['Download ', { code: 'openalgo-chrome.zip' }, ' and unzip it.'],
+      ['Download ', { code: 'openalgo-chrome-v2.0.1.zip' }, ' and unzip it.'],
       ['Open ', { code: 'chrome://extensions' }, ' in Chrome.'],
       'Turn on Developer mode, at the top right.',
-      ['Click Load unpacked and select the unzipped ', { code: 'openalgo-chrome' }, ' folder.'],
-      'Open the extension settings from its menu (the three vertical dots), fill in every field and click Save before placing an order.',
+      'Click Load unpacked and select the unzipped folder.',
+      'The settings page opens: enter the host URL and API key, test the connection and save.',
     ],
-    notes: ['The extension is not on the Chrome Web Store yet, which is why it is loaded with Developer mode.'],
+    notes: [
+      'The extension is not on the Chrome Web Store yet, which is why it is loaded with Developer mode.',
+      'Needs Chrome 116 or later.',
+      'Upgrading from 1.x? Replace the old version, or reload its card after replacing its files. Your settings carry over.',
+    ],
   },
   {
     id: 'excel-addin', name: 'Excel Add-in', version: '1.0.7', license: 'MIT',
@@ -786,7 +872,7 @@ export default function PageDownload({
   foldInset = 0, style,
 }: {
   theme?: 'dark' | 'light' | 'analyzer';
-  /** desktop 1440 (OS Tabs 36); tablet 1024 (each product a 584 | 440 band, OS Tabs 40, 36 targets); phone 390 (status bar, stacked, OS Tabs 44, two-column download table with 44 buttons, Version hidden as in the source below 640). The OS tabs carry the source's PlatformLabel marks: Monitor, Apple and the Linux ring. */
+  /** The page as it was laid out before v3, by the owner's choice: one card per app, one after another, in a centred 896 column, then the footer every page before the app opens ends with. desktop 1440 and tablet 1024 (three feature lists side by side, OS Tabs 36 and 40); phone 390 (status bar, everything stacked, OS Tabs 44, two-column download table with 44 buttons, Version hidden as in the source below 640). */
   device?: 'desktop' | 'tablet' | 'phone';
   /** default: the Windows tab, as picked for a Windows (or Android) browser. macos and linux: that tab open on OpenAlgo Desktop and FastScalper (each card keeps its own tab, both start from the detected system). iPad and iPhone report Mac, so tablet and phone boards use macos. */
   state?: 'default' | 'macos' | 'linux';
@@ -800,37 +886,38 @@ export default function PageDownload({
    */
   foldInset?: number;
 } & { style?: React.CSSProperties }) {
-  const c = T5[theme];
+  const c = T6[theme];
   const draft = theme === 'analyzer';
   const desktop = device === 'desktop';
   const phone = device === 'phone';
-  const tablet = !desktop && !phone;
   const W = desktop ? 1440 : phone ? 390 : 1024;
-  // Page inset: 40 on desktop so the three 480 companion columns keep a 400 measure for their download tables.
-  const g = desktop ? 40 : phone ? 16 : 24;
-  const half = desktop ? 720 : phone ? W : 584;
+  const col = phone ? W - 32 : 896;
+  const pad = phone ? 16 : 24;
+  const inner = col - 2 * pad;
   const hair = '1px ' + c.rule + ' ' + c.line;
   const osIndex = state === 'macos' ? 1 : state === 'linux' ? 2 : 0;
   const os = OS[osIndex];
+  const btn = desktop ? 32 : phone ? 44 : 36;
   const title = (size) => ({ fontFamily: 'var(--font-sans)', fontSize: size, lineHeight: size === 48 ? '52px' : size === 30 ? '36px' : '32px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text });
-  const text = (size, color) => ({ fontFamily: 'var(--font-sans)', fontSize: size, lineHeight: size === 16 ? '24px' : '20px', color });
+  const text = (size, color) => ({ fontFamily: 'var(--font-sans)', fontSize: size, lineHeight: size === 18 ? '28px' : size === 16 ? '24px' : '20px', color });
   const micro = { fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', fontStretch: '90%', color: c.text3, whiteSpace: 'nowrap' };
   const rich = (item) => typeof item === 'string' ? item : item.map((s, i) => typeof s === 'string' ? s
     : s.code ? <span key={i} style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: c.text }}>{s.code}</span>
-    : s.mono ? <span key={i} style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, color: c.text }}>{s.mono}</span>
     : <span key={i} style={{ color: c.text, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 3 }}>{s.link}</span>);
+  const card = { boxSizing: 'border-box', display: 'flex', flexDirection: 'column', width: col, background: c.surface, border: hair };
 
-  const listBlock = (heading, items, ordered) => (
-    <div key={heading} layer-name={heading} style={{ display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>
+  // A titled list: bullets (or step numbers) in the third text colour, 6 between items.
+  const listBlock = (heading, items, ordered, width) => (
+    <div key={heading} layer-name={heading} style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0, width, flexShrink: 0 }}>
       <div layer-name="Block title" style={{ ...text(14, c.text), fontWeight: 600 }}>{heading}</div>
-      <div layer-name="Items" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div layer-name="Items" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         {items.map((it, i) => (
-          <div key={i} layer-name="Item" style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+          <div key={i} layer-name="Item" style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
             {ordered ? (
-              <div layer-name="Step" style={{ flexShrink: 0, width: 16, fontFamily: 'var(--font-mono)', fontSize: 14, lineHeight: '20px', color: c.text3, textAlign: 'right' }}>{i + 1}</div>
+              <div layer-name="Step" style={{ flexShrink: 0, width: 12, ...text(14, c.text3), textAlign: 'right' }}>{i + 1 + '.'}</div>
             ) : (
-              <div layer-name="Bullet" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', height: 20 }}>
-                <div style={{ width: 4, height: 4, borderRadius: 9999, background: c.text3 }} />
+              <div layer-name="Bullet" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', width: 12, height: 20 }}>
+                <div style={{ width: 5, height: 5, borderRadius: 9999, background: c.text3 }} />
               </div>
             )}
             <div style={{ ...text(14, c.text2), flex: 1, minWidth: 0 }}>{rich(it)}</div>
@@ -839,144 +926,98 @@ export default function PageDownload({
       </div>
     </div>
   );
-
-  // Fixed Version and Download lanes on desktop and tablet. On the phone (two columns) the Download cell hugs its button,
-  // so the Platform text gets every pixel that is left.
-  const table = (rows, version, opts) => (
-    <div layer-name="Download table" style={{ display: 'flex', flexDirection: 'column', borderTop: opts.top ? '1px solid ' + c.line : 'none', borderBottom: '1px solid ' + c.line }}>
-      <div layer-name="Header" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', height: 32, padding: '0 12px', gap: 12, background: c.raised, borderBottom: '1px solid ' + c.line }}>
-        <div style={{ ...micro, flex: 1, minWidth: 0 }}>Platform</div>
-        {!phone && <div style={{ ...micro, width: opts.vw, flexShrink: 0 }}>Version</div>}
-        <div style={{ ...micro, width: opts.dw, flexShrink: 0, textAlign: 'right' }}>Download</div>
-      </div>
-      {rows.map((r, i) => (
-        <div key={r[0]} layer-name="Row" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', minHeight: phone ? 56 : 44, padding: '6px 12px', gap: 12, borderTop: i > 0 ? '1px solid ' + c.grid : 'none' }}>
-          <div style={{ ...text(14, c.text), fontWeight: 500, flex: 1, minWidth: 0 }}>{r[0]}</div>
-          {!phone && <div style={{ width: opts.vw, flexShrink: 0, fontFamily: 'var(--font-mono)', fontSize: 14, lineHeight: '20px', color: c.text2 }}>{'v' + version}</div>}
-          <div style={{ width: opts.dw, flexShrink: 0, display: 'flex', justifyContent: 'flex-end' }}>
-            <Button theme={theme} variant={opts.primaryFirst && i === 0 ? 'primary' : 'secondary'} size={opts.size} label={r[1]} iconName="download" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-
-  const tags = (p) => (
-    <div layer-name="Tags" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-      <Tag theme={theme} label={'v' + p.version} tone="neutral" variant="soft" mono />
-      <Tag theme={theme} label={p.license} tone="neutral" variant="outline" mono />
-    </div>
-  );
-
-  // OS tab marks as the source's PlatformLabel: lucide Monitor (Icon set) and Apple (not in the set, lucide path at the Icon weight),
-  // and the filled ring the source draws for Linux. text2, text on the current tab, as Tabs asks of its icons slot.
-  const osColor = (i) => (i === osIndex ? c.text : c.text2);
-  const osIcons = [
-    <Icon key="windows" name="monitor" size={16} color={osColor(0)} />,
-    <svg key="mac" layer-name="Apple icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={osColor(1)} strokeWidth={(1.3 * 24) / 16} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-      <path d="M12 6.528V3a1 1 0 0 1 1-1h0" />
-      <path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21" />
-    </svg>,
-    <svg key="linux" layer-name="Linux icon" width="16" height="16" viewBox="0 0 24 24" style={{ flexShrink: 0 }}>
-      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" fill={osColor(2)} fillRule="evenodd" />
-    </svg>,
-  ];
-  // One control for the system on every device: Tabs 36 on desktop, 40 on tablet, 44 (touch) on the phone.
-  const osTabs = <Tabs theme={theme} items={[{ label: 'Windows' }, { label: 'macOS' }, { label: 'Linux' }]} current={osIndex} size={desktop ? 36 : phone ? 44 : 40} stretch icons={osIcons} />;
-  const tableOpts = (p) => desktop
-    ? { top: !p.downloads, vw: 56, dw: p.downloads ? 164 : 132, size: 28, primaryFirst: false }
-    : phone ? { top: !p.downloads, vw: 0, dw: undefined, size: 44, primaryFirst: false }
-    : { top: !p.downloads, vw: 64, dw: 184, size: 36, primaryFirst: false };
-
-  const companion = (p, i) => {
-    const name = <div layer-name="Product name" style={title(24)}>{p.name}</div>;
-    const desc = <div layer-name="Description" style={text(14, c.text2)}>{rich(p.description)}</div>;
-    const rn = <Button theme={theme} variant="outline" size={desktop ? 28 : phone ? 44 : 36} label="Release notes" iconName="external-link" />;
-    const head = (
-      <div layer-name="Product head" style={{ display: 'flex', flexDirection: 'column', alignItems: desktop ? 'flex-start' : 'stretch', gap: 12 }}>
-        {phone && name}
-        {desktop ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {name}
-            {tags(p)}
-          </div>
-        ) : (
-          <div layer-name="Name row" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ display: 'flex', flexDirection: phone ? 'row' : 'column', alignItems: phone ? 'center' : 'flex-start', gap: 8, flex: 1, minWidth: 0 }}>
-              {!phone && name}
-              {tags(p)}
-            </div>
-            {rn}
-          </div>
-        )}
-        {desc}
-        {desktop && rn}
-      </div>
-    );
-    const downloads = (
-      <div layer-name="Downloads" style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-        {p.downloads ? osTabs : null}
-        {table(p.downloads ? p.downloads[os] : p.files, p.version, tableOpts(p))}
-      </div>
-    );
-    const sectionBlocks = p.sections.map((s) => listBlock(s[0], s[1], false));
-    const requirements = p.requirements ? listBlock('Requirements', p.requirements, false) : null;
-    const install = p.installSteps ? listBlock('How to install', p.installSteps, true) : null;
-    const notes = p.notes ? listBlock('Good to know', p.notes, false) : null;
-    if (tablet) {
-      // Tablet: getting the app (download table, Requirements, How to install) on the left, what it does on the right,
-      // so neither column of the band runs long beside an empty one.
-      return (
-        <div key={p.id} layer-name={p.name} style={{ display: 'flex', borderTop: i > 0 ? hair : 'none' }}>
-          <div layer-name="Get it" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 24, width: half, flexShrink: 0, padding: '32px 24px 40px' }}>
-            {head}
-            {downloads}
-            {requirements}
-            {install}
-          </div>
-          <div layer-name="What you get" style={{ boxSizing: 'border-box', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 24, padding: '32px 24px 40px', borderLeft: hair }}>
-            {sectionBlocks}
-            {notes}
-          </div>
-        </div>
-      );
-    }
+  // Blocks side by side: three from 1024, one per row on the phone.
+  const blockRow = (blocks, cols, name) => {
+    const n = phone ? 1 : cols;
+    const w = (inner - 24 * (n - 1)) / n;
+    const rows = [];
+    for (let i = 0; i < blocks.length; i += n) rows.push(blocks.slice(i, i + n));
     return (
-      <div key={p.id} layer-name={p.name} style={{ boxSizing: 'border-box', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: desktop ? 32 : 24, padding: desktop ? '32px ' + g + 'px 48px' : '24px ' + g + 'px 32px', borderRight: desktop && i < COMPANIONS.length - 1 ? hair : 'none', borderTop: !desktop && i > 0 ? hair : 'none' }}>
-        {head}
-        {downloads}
-        {sectionBlocks}
-        {requirements}
-        {install}
-        {notes}
+      <div layer-name={name} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+        {rows.map((r, ri) => (
+          <div key={ri} layer-name="Row" style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+            {r.map((b) => listBlock(b[0], b[1], b[2], w))}
+          </div>
+        ))}
       </div>
     );
   };
 
-  // Title band parts, written once and placed per device.
-  const pageTitle = (
-    <div layer-name="Page title" style={{ display: 'flex', flexWrap: 'wrap', columnGap: phone ? 8 : 12 }}>
-      <div style={title(desktop ? 48 : tablet ? 48 : 30)}>Download</div>
-      <div style={{ ...title(desktop ? 48 : tablet ? 48 : 30), color: c.text2 }}>OpenAlgo</div>
-    </div>
-  );
-  const intro = <div layer-name="Intro" style={{ ...text(phone ? 14 : 16, c.text2), flex: phone ? 'none' : 1, minWidth: 0, ...(tablet ? { maxWidth: 560 } : {}) }}>OpenAlgo Desktop runs the whole platform on your own computer. FastScalper, the Chrome Plugin and the Excel Add-in are companion apps that place orders through an OpenAlgo you already run, on your computer or on your server.</div>;
-  const products = [DESKTOP].concat(COMPANIONS);
-  const navGrid = (
-    <div layer-name="Downloads nav" style={{ display: 'flex', flexDirection: 'column', gap: 8, width: phone ? '100%' : 384, flexShrink: 0 }}>
-      {[0, 1].map((r) => (
-        <div key={r} layer-name="Row" style={{ display: 'flex', gap: 8 }}>
-          {products.slice(r * 2, r * 2 + 2).map((p) => (
-            <div key={p.id} layer-name="Cell" style={{ flex: 1, minWidth: 0, display: 'flex' }}>
-              <Button theme={theme} variant="outline" size={phone ? 44 : 36} label={p.name} stretch />
-            </div>
-          ))}
+  const table = (rows, version, primaryFirst) => (
+    <div layer-name="Download table" style={{ display: 'flex', flexDirection: 'column', border: hair }}>
+      <div layer-name="Header" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', height: 32, padding: '0 12px', gap: 12, background: c.raised, borderBottom: '1px solid ' + c.line }}>
+        <div style={{ ...micro, flex: 1, minWidth: 0 }}>Platform</div>
+        {!phone && <div style={{ ...micro, width: 72, flexShrink: 0 }}>Version</div>}
+        <div style={{ ...micro, flexShrink: 0, textAlign: 'right' }}>Download</div>
+      </div>
+      {rows.map((r, i) => (
+        <div key={r[0]} layer-name="Row" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', minHeight: phone ? 56 : 44, padding: '6px 12px', gap: 12, borderTop: i > 0 ? '1px solid ' + c.grid : 'none' }}>
+          <div style={{ ...text(14, c.text), fontWeight: 500, flex: 1, minWidth: 0 }}>{r[0]}</div>
+          {!phone && <div style={{ width: 72, flexShrink: 0, fontFamily: 'var(--font-mono)', fontSize: 14, lineHeight: '20px', color: c.text2 }}>{'v' + version}</div>}
+          <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'flex-end' }}>
+            <Button theme={theme} variant={primaryFirst && i === 0 ? 'primary' : 'secondary'} size={btn} label={r[1]} iconName="download" />
+          </div>
         </div>
       ))}
     </div>
   );
-  const desktopName = <div layer-name="Product name" style={title(desktop ? 30 : 24)}>{DESKTOP.name}</div>;
-  const desktopRn = <Button theme={theme} variant="outline" size={desktop ? 32 : phone ? 44 : 36} label="Release notes" iconName="external-link" />;
+
+  // OS tab marks as the source's PlatformLabel: lucide Monitor, Apple and Circle. text2, text on the current tab.
+  const osColor = (i) => (i === osIndex ? c.text : c.text2);
+  const glyphW = (1.3 * 24) / 16;
+  const osIcons = [
+    <Icon key="windows" name="monitor" size={16} color={osColor(0)} />,
+    <svg key="mac" layer-name="Apple icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={osColor(1)} strokeWidth={glyphW} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+      <path d="M12 6.528V3a1 1 0 0 1 1-1h0" />
+      <path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21" />
+    </svg>,
+    <svg key="linux" layer-name="Linux icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={osColor(2)} strokeWidth={glyphW} style={{ flexShrink: 0 }}>
+      <circle cx="12" cy="12" r="10" />
+    </svg>,
+  ];
+  const osTabs = <Tabs theme={theme} items={[{ label: 'Windows' }, { label: 'macOS' }, { label: 'Linux' }]} current={osIndex} size={desktop ? 36 : phone ? 44 : 40} stretch icons={osIcons} />;
+
+  const product = (p, primaryFirst) => {
+    const blocks = p.sections.map((s) => [s[0], s[1], false]);
+    const setup = [];
+    if (p.requirements) setup.push(['Requirements', p.requirements, false]);
+    if (p.installSteps) setup.push(['How to install', p.installSteps, true]);
+    return (
+      <div key={p.id} layer-name={p.name} style={card}>
+        <div layer-name="Product head" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: phone ? 'column' : 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, padding: pad, borderBottom: hair }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1, minWidth: 0 }}>
+            <div layer-name="Name and tags" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+              <div layer-name="Product name" style={title(24)}>{p.name}</div>
+              <Tag theme={theme} label={'v' + p.version} tone="neutral" variant="soft" mono />
+              <Tag theme={theme} label={p.license} tone="neutral" variant="outline" mono />
+            </div>
+            <div layer-name="Description" style={text(14, c.text2)}>{p.description}</div>
+          </div>
+          <Button theme={theme} variant="outline" size={btn} label="Release notes" iconName="external-link" />
+        </div>
+        <div layer-name="Body" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 24, padding: pad }}>
+          {blockRow(blocks, 3, 'Features')}
+          {setup.length ? blockRow(setup, 2, 'Setup') : null}
+          {p.downloads ? (
+            <div layer-name="Downloads" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {osTabs}
+              {table(p.downloads[os], p.version, primaryFirst)}
+            </div>
+          ) : table(p.files, p.version, false)}
+          {p.notes ? listBlock('Good to know', p.notes, false, inner) : null}
+          {p.checksums ? (
+            <div layer-name="Checksum" style={text(14, c.text2)}>To check a download, compare its checksum with <span style={{ color: c.text, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 3 }}>SHA256SUMS.txt</span>.</div>
+          ) : null}
+        </div>
+      </div>
+    );
+  };
+
+  const products = [DESKTOP].concat(COMPANIONS);
+  const waysCols = phone ? 1 : 3;
+  const waysW = (inner - 32 * (waysCols - 1)) / waysCols;
+  const waysRows = [];
+  for (let i = 0; i < WAYS.length; i += waysCols) waysRows.push(WAYS.slice(i, i + waysCols));
   // Fold label (owner decision 16): upright at the left end of the line, rotated from its foot, at 0.6 opacity with no ground.
   const labelAt = foldLabel === 'auto' ? (desktop ? 'above' : 'below') : foldLabel;
   const labelTop = fold ? (labelAt === 'above' ? fold - 1 : labelAt === 'on' ? fold + 48 : fold + 97) : 0;
@@ -991,69 +1032,65 @@ export default function PageDownload({
         </svg>
       ) : null}
 
-      <div layer-name="Title band" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: desktop ? 'row' : 'column', alignItems: desktop ? 'flex-end' : 'stretch', gap: desktop ? 2 * g : phone ? 16 : 24, padding: desktop ? '48px ' + g + 'px 40px' : phone ? '24px 16px 24px' : '32px 24px 32px', borderBottom: hair }}>
-        <div layer-name="Heading" style={{ display: 'flex', flexDirection: 'column', gap: 24, width: desktop ? half - 2 * g : '100%', flexShrink: 0 }}>
-          {pageTitle}
-          {desktop && (
-            <div layer-name="Downloads nav" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {products.map((p) => <Button key={p.id} theme={theme} variant="outline" size={32} label={p.name} />)}
-            </div>
-          )}
+      <div layer-name="Centred column" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: phone ? '32px 16px' : '48px 24px' }}>
+        <div layer-name="Page title" style={{ display: 'flex', justifyContent: 'center', columnGap: phone ? 8 : 12, marginBottom: 12 }}>
+          <div style={title(phone ? 30 : 48)}>Download</div>
+          <div style={{ ...title(phone ? 30 : 48), color: c.text2 }}>OpenAlgo</div>
         </div>
-        {desktop && intro}
-        {tablet && (
-          <div layer-name="Intro and nav" style={{ display: 'flex', alignItems: 'flex-end', gap: 48 }}>
-            {intro}
-            {navGrid}
-          </div>
-        )}
-        {phone && intro}
-        {phone && navGrid}
-      </div>
+        <div layer-name="Intro" style={{ ...text(phone ? 14 : 16, c.text2), maxWidth: 672, textAlign: 'center', marginBottom: 24 }}>OpenAlgo Desktop runs the whole platform on your own computer. FastScalper, the Chrome Plugin and the Excel Add-in are companion apps that place orders through an OpenAlgo you already run, on your computer or on your server.</div>
+        <div layer-name="Downloads nav" style={phone ? { display: 'flex', flexDirection: 'column', gap: 8, width: col, marginBottom: 32 } : { display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 32 }}>
+          {phone
+            ? [0, 1].map((r) => (
+                <div key={r} layer-name="Row" style={{ display: 'flex', gap: 8 }}>
+                  {products.slice(r * 2, r * 2 + 2).map((p) => (
+                    <div key={p.id} layer-name="Cell" style={{ flex: 1, minWidth: 0, display: 'flex' }}>
+                      <Button theme={theme} variant="outline" size={44} label={p.name} stretch />
+                    </div>
+                  ))}
+                </div>
+              ))
+            : products.map((p) => <Button key={p.id} theme={theme} variant="outline" size={btn} label={p.name} />)}
+        </div>
 
-      <div layer-name={DESKTOP.name} style={{ display: 'flex', flexDirection: phone ? 'column' : 'row', borderBottom: hair }}>
-        <div layer-name="Get it" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: desktop ? 32 : 24, width: phone ? '100%' : half, flexShrink: 0, padding: desktop ? '40px ' + g + 'px 48px' : phone ? '24px 16px 32px' : '32px 24px 40px' }}>
-          <div layer-name="Product head" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {phone && desktopName}
-            <div style={{ display: 'flex', alignItems: 'center', gap: phone ? 12 : 16 }}>
-              <div style={{ display: 'flex', flexDirection: tablet ? 'column' : 'row', alignItems: tablet ? 'flex-start' : 'center', gap: tablet ? 8 : 12, flex: 1, minWidth: 0 }}>
-                {!phone && desktopName}
-                {tags(DESKTOP)}
-              </div>
-              {desktopRn}
+        <div layer-name="Cards" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+          <div layer-name="Ways to use OpenAlgo" style={{ ...card, gap: 16, padding: pad }}>
+            <div style={{ ...text(18, c.text), fontWeight: 600 }}>Ways to use OpenAlgo</div>
+            <div layer-name="Ways" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              {waysRows.map((r, ri) => (
+                <div key={ri} layer-name="Row" style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }}>
+                  {r.map((w) => (
+                    <div key={w[0]} layer-name={w[0]} style={{ display: 'flex', flexDirection: 'column', gap: 4, width: waysW, flexShrink: 0 }}>
+                      <div style={{ ...text(14, c.text), fontWeight: 600 }}>{w[0]}</div>
+                      <div style={text(14, c.text2)}>{rich(w[1])}</div>
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
-            <div layer-name="Description" style={text(phone ? 14 : 16, c.text2)}>{DESKTOP.description}</div>
           </div>
-          <div layer-name="Downloads" style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-            {osTabs}
-            {table(DESKTOP.downloads[os], DESKTOP.version, desktop ? { top: false, vw: 72, dw: 200, size: 32, primaryFirst: true } : phone ? { top: false, vw: 0, dw: undefined, size: 44, primaryFirst: true } : { top: false, vw: 64, dw: 184, size: 36, primaryFirst: true })}
-          </div>
-          {listBlock('Good to know', DESKTOP.notes, false)}
-          <div layer-name="Checksum" style={text(14, c.text2)}>To check a download, compare its checksum with <span style={{ color: c.text, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 3 }}>SHA256SUMS.txt</span>.</div>
-        </div>
-        <div layer-name="What you get" style={{ boxSizing: 'border-box', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: desktop ? 32 : 24, padding: desktop ? '40px ' + g + 'px 48px' : phone ? '24px 16px 32px' : '32px 24px 40px', borderLeft: phone ? 'none' : hair, borderTop: phone ? hair : 'none' }}>
-          {DESKTOP.sections.map((s) => listBlock(s[0], s[1], false))}
-        </div>
-      </div>
 
-      <div layer-name="Before you use a companion app" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: phone ? 'column' : 'row', background: c.canvas, borderBottom: hair }}>
-        <div layer-name="Heading" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 4, width: phone ? '100%' : half, flexShrink: 0, padding: desktop ? '32px ' + g + 'px' : phone ? '24px 16px 16px' : '24px 24px' }}>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, lineHeight: '28px', fontWeight: 600, color: c.text }}>Before you use a companion app</div>
-          <div style={text(14, c.text2)}>FastScalper, the Chrome Plugin and the Excel Add-in need these from your OpenAlgo. OpenAlgo Desktop needs none of them: it is OpenAlgo.</div>
-        </div>
-        <div layer-name="Steps" style={{ boxSizing: 'border-box', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8, padding: desktop ? '32px ' + g + 'px' : phone ? '0 16px 24px' : '24px 24px' }}>
-          {BEFORE.map((it, i) => (
-            <div key={i} layer-name="Step" style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-              <div style={{ flexShrink: 0, width: 16, fontFamily: 'var(--font-mono)', fontSize: 14, lineHeight: '20px', color: c.text3, textAlign: 'right' }}>{i + 1}</div>
-              <div style={{ ...text(14, c.text2), flex: 1, minWidth: 0 }}>{rich(it)}</div>
+          {product(DESKTOP, true)}
+
+          <div layer-name="Before you use a companion app" style={{ ...card, gap: 16, padding: pad, border: '1px dashed ' + c.line }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <div style={{ ...text(18, c.text), fontWeight: 600 }}>Before you use a companion app</div>
+              <div style={text(14, c.text2)}>FastScalper, the Chrome Plugin and the Excel Add-in need these from your OpenAlgo. OpenAlgo Desktop needs none of them: it is OpenAlgo.</div>
             </div>
-          ))}
+            <div layer-name="Steps" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {BEFORE.map((it, i) => (
+                <div key={i} layer-name="Step" style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                  <div style={{ flexShrink: 0, width: 12, ...text(14, c.text3), textAlign: 'right' }}>{i + 1 + '.'}</div>
+                  <div style={{ ...text(14, c.text2), flex: 1, minWidth: 0 }}>{rich(it)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {COMPANIONS.map((p) => product(p, false))}
         </div>
       </div>
 
-      <div layer-name="Companion apps" style={{ display: 'flex', flexDirection: desktop ? 'row' : 'column' }}>
-        {COMPANIONS.map(companion)}
-      </div>
+      <PublicFooter theme={theme} version="2.0.4.3" device={device} />
 
       {fold ? (
         <svg layer-name="Fold line" width={W} height="1" viewBox={'0 0 ' + W + ' 1'} style={{ position: 'absolute', left: 0, top: fold, display: 'block' }}>

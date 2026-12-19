@@ -30,148 +30,113 @@ function PhoneStatusBar({
   );
 }
 
-// Follow-up pass 18 Dec 2026: light scrim 0.5 (decision 21), as the library Dialog's scrim.
 const T2 = {
-  dark: { canvas: 'var(--color-dark-canvas)', surface: 'var(--color-dark-surface)', line: 'var(--color-dark-line)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', ink: 'var(--color-dark-ink)', onInk: 'var(--color-dark-on-ink)', accent: 'var(--color-dark-accent)', rule: 'solid', scrim: 'rgba(0, 0, 0, 0.6)' },
-  light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', line: 'var(--color-light-line)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', ink: 'var(--color-light-ink)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', rule: 'solid', scrim: 'rgba(15, 15, 15, 0.5)' },
-  analyzer: { canvas: 'var(--color-analyzer-canvas)', surface: 'var(--color-analyzer-surface)', line: 'var(--color-analyzer-line)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', ink: 'var(--color-analyzer-ink)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', rule: 'dashed', scrim: 'rgba(0, 12, 18, 0.62)' },
+  dark: { surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', pressed: 'var(--color-dark-pressed)', line: 'var(--color-dark-line)', text2: 'var(--color-dark-text-2)', ink: 'var(--color-dark-ink)', onInk: 'var(--color-dark-on-ink)', accent: 'var(--color-dark-accent)', onAccent: 'var(--color-dark-on-accent)', accentSoft: 'var(--color-dark-accent-soft)', profit: 'var(--color-dark-profit)', loss: 'var(--color-dark-loss)', buy: 'var(--color-dark-buy)', sell: 'var(--color-dark-sell)', warning: 'var(--color-dark-warning)', info: 'var(--color-dark-info)', onFill: 'var(--color-dark-on-fill)', profitSoft: 'var(--color-dark-profit-soft)', lossSoft: 'var(--color-dark-loss-soft)', buySoft: 'var(--color-dark-buy-soft)', sellSoft: 'var(--color-dark-sell-soft)', warningSoft: 'var(--color-dark-warning-soft)' },
+  light: { surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', pressed: 'var(--color-light-pressed)', line: 'var(--color-light-line)', text2: 'var(--color-light-text-2)', ink: 'var(--color-light-ink)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', onAccent: 'var(--color-light-on-accent)', accentSoft: 'var(--color-light-accent-soft)', profit: 'var(--color-light-profit)', loss: 'var(--color-light-loss)', buy: 'var(--color-light-buy)', sell: 'var(--color-light-sell)', warning: 'var(--color-light-warning)', info: 'var(--color-light-info)', onFill: 'var(--color-light-on-fill)', profitSoft: 'var(--color-light-profit-soft)', lossSoft: 'var(--color-light-loss-soft)', buySoft: 'var(--color-light-buy-soft)', sellSoft: 'var(--color-light-sell-soft)', warningSoft: 'var(--color-light-warning-soft)' },
+  analyzer: { surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', pressed: 'var(--color-analyzer-pressed)', line: 'var(--color-analyzer-line)', text2: 'var(--color-analyzer-text-2)', ink: 'var(--color-analyzer-ink)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', onAccent: 'var(--color-analyzer-on-accent)', accentSoft: 'var(--color-analyzer-accent-soft)', profit: 'var(--color-analyzer-profit)', loss: 'var(--color-analyzer-loss)', buy: 'var(--color-analyzer-buy)', sell: 'var(--color-analyzer-sell)', warning: 'var(--color-analyzer-warning)', info: 'var(--color-analyzer-info)', onFill: 'var(--color-analyzer-on-fill)', profitSoft: 'var(--color-analyzer-profit-soft)', lossSoft: 'var(--color-analyzer-loss-soft)', buySoft: 'var(--color-analyzer-buy-soft)', sellSoft: 'var(--color-analyzer-sell-soft)', warningSoft: 'var(--color-analyzer-warning-soft)' },
 };
+const mix = (v, p) => 'color-mix(' + v + ' ' + p + '%, transparent)';
 
-function hatch(w) {
-  let s = '';
-  for (let x = -6; x < w + 6; x += 6) s += 'M' + x + ' 5L' + (x + 6) + ' -1';
-  return s;
-}
-
-function SignInFrame({
+function Tag({
   theme = 'dark',
-  device = 'desktop',
-  layout = 'split',
-  fold = 900,
-  minHeight = 0,
-  panelWidth = 560,
-  viewport = false,
-  end,
-  plate = (
-    <div layer-name="Plate content" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 48, lineHeight: '52px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: T2[theme].text }}>Welcome to OpenAlgo</div>
-    </div>
-  ),
-  head,
-  children = (
-    <div layer-name="Panel content" style={{ fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: T2[theme].text2 }}>Panel</div>
-  ),
-  dock,
-  overlay, style,
+  label = 'NSE',
+  tone = 'neutral',
+  variant = 'soft',
+  mono = true,
+  ground = 'surface', style,
 }: {
   theme?: 'dark' | 'light' | 'analyzer';
-  /** desktop 1440, tablet 1024 (landscape, split kept), phone 390 (status bar, stacked: head, panel, then the rest of the plate). Plate and panel start on one top line (48 under the band on desktop, 32 on tablet): pages top align their content, never centre it. */
-  device?: 'desktop' | 'tablet' | 'phone';
-  /** split: context plate on the canvas ground beside a working panel on the surface. page: one full-width body on the surface. */
-  layout?: 'split' | 'page';
+  label?: string;
+  tone?: 'neutral' | 'accent' | 'profit' | 'loss' | 'buy' | 'sell' | 'warning' | 'info';
+  /** soft: tinted ground. solid: full fill. outline: 1px outline, no ground. */
+  variant?: 'soft' | 'solid' | 'outline';
+  /** Mono for codes (NSE, BUY, MIS, LIMIT), sans for words. */
+  mono?: boolean;
   /**
-   * Where the viewport ends, drawn as a dashed line labelled Fold (board chrome). 0 hides it. The label stands upright at the left end of the line, at reduced opacity, in the frame's left gutter on every device (a board note).
-   * @unit px
+   * The ground the tag sits on. surface: a neutral soft tag fills raised. canvas (toolbar bands, top bar,
+   * status strip, footers): a neutral soft tag fills surface with a 1px line, as controls on canvas do, because
+   * in Live light raised (#F6F6F6) is lighter than canvas (#F5F5F5) and the tag would lose its ground
+   * (owner decision 20).
    */
-  fold?: number;
-  /**
-   * 0 uses the device height (900, 768, 844). The frame grows past it when the page is longer.
-   * @unit px
-   */
-  minHeight?: number;
-  /**
-   * Split layout, desktop and tablet: width of the working panel.
-   * @unit px
-   */
-  panelWidth?: number;
-  /** One screen only: the frame is cut at the device height and the dock is pinned to its bottom (dialogs, first screen). */
-  viewport?: boolean;
-  /** Right end of the top band. Empty on most sign-in pages. */
-  end?: JSX.Element;
-  /** Split layout: the context plate (who, what, why). On the phone it follows the panel; pass null when the head holds all of it (the panel then runs to the bottom). */
-  plate?: JSX.Element;
-  /** Phone, split layout: the plate's head (title and lead), drawn above the panel. Empty puts the panel first, as Sign in does. */
-  head?: JSX.Element;
-  /** Split layout: the working panel. Page layout: the whole body. */
-  children?: JSX.Element;
-  /** Phone: a bar that stays at the bottom of the screen while the page scrolls (drawn at the end of the page, or pinned in viewport mode). */
-  dock?: JSX.Element;
-  /** A dialog open over the page. The frame draws the scrim (light 0.5, dark 0.6, Analyzer 0.62) over the top band and the body (the status bar and the Analyzer tape stay clear) and centres the dialog in the first screen, as the app's overlay does. */
-  overlay?: JSX.Element;
+  ground?: 'surface' | 'canvas';
 } & { style?: React.CSSProperties }) {
   const c = T2[theme];
-  const draft = theme === 'analyzer';
-  const phone = device === 'phone';
-  const tablet = device === 'tablet';
-  const stacked = phone;
-  const w = phone ? 390 : tablet ? 1024 : 1440;
-  const h = minHeight > 0 ? minHeight : phone ? 844 : tablet ? 768 : 900;
-  const pad = phone ? 16 : tablet ? 32 : 64;
-  const blockPad = phone ? '24px 16px' : tablet ? pad : '48px 64px 64px';
-  const hair = '1px ' + c.rule + ' ' + c.line;
-  const topInset = (phone ? 62 : 0) + (draft ? 4 : 0);
-  const foldLabelStyle = { position: 'absolute', left: 0, top: fold - 1, boxSizing: 'border-box', width: 96, height: 12, padding: '0 6px', fontFamily: 'var(--font-mono)', fontSize: 11, lineHeight: '12px', color: c.text3, opacity: 0.6, whiteSpace: 'nowrap', transform: 'rotate(-90deg)', transformOrigin: '0 0' };
-  const plateEl = plate === null ? null : (
-    <div layer-name="Plate" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flex: stacked ? 'none' : 1, minWidth: 0, padding: blockPad, background: c.canvas, borderTop: stacked ? hair : 'none' }}>
-      {plate}
-    </div>
-  );
-  const headEl = stacked && head ? (
-    <div layer-name="Plate head" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '100%', padding: blockPad, background: c.canvas }}>
-      {head}
-    </div>
-  ) : null;
-  const panelEl = (
-    <div layer-name="Panel" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, flexGrow: stacked && plateEl === null ? 1 : 0, width: stacked ? '100%' : panelWidth, padding: blockPad, background: c.surface, borderLeft: stacked ? 'none' : hair, borderTop: headEl ? hair : 'none' }}>
-      {children}
-    </div>
-  );
-  const dockEl = dock ? (
-    <div layer-name="Pinned bar" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: w, padding: phone ? '12px 16px 34px' : '12px 32px', background: c.surface, borderTop: hair, ...(viewport ? { position: 'absolute', left: 0, bottom: 0 } : { position: 'relative' }) }}>
-      {dock}
-      {!viewport && (
-        <div layer-name="Pinned bar note" style={{ position: 'absolute', left: phone ? 16 : 8, ...(phone ? { bottom: 7 } : { top: -21 }), padding: '2px 6px', borderRadius: 4, background: c.canvas, fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: '16px', color: c.text3, whiteSpace: 'nowrap' }}>Pinned to the screen bottom</div>
-      )}
-    </div>
-  ) : null;
+  const onCanvas = ground === 'canvas';
+  const strong = { neutral: c.text2, accent: c.accent, profit: c.profit, loss: c.loss, buy: c.buy, sell: c.sell, warning: c.warning, info: c.info }[tone];
+  const neutralSoft = onCanvas ? c.surface : c.raised;
+  const soft = { neutral: neutralSoft, accent: c.accentSoft, profit: c.profitSoft, loss: c.lossSoft, buy: c.buySoft, sell: c.sellSoft, warning: c.warningSoft, info: mix(c.info, 16) }[tone];
+  const onSolid = tone === 'neutral' ? c.onInk : tone === 'accent' ? c.onAccent : c.onFill;
+  const bg = variant === 'soft' ? soft : variant === 'solid' ? (tone === 'neutral' ? c.ink : strong) : 'transparent';
+  const fg = variant === 'solid' ? onSolid : strong;
+  const canvasLine = variant === 'soft' && tone === 'neutral' && onCanvas;
+  const border = variant === 'outline' || canvasLine ? '1px solid ' + (tone === 'neutral' ? c.line : mix(strong, 40)) : '1px solid transparent';
   return (
-    <div layer-name={'Sign-in frame, ' + device} style={{ position: 'relative', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', width: w, minHeight: h, ...(viewport ? { height: h } : {}), background: layout === 'split' ? c.canvas : c.surface, overflow: 'hidden', ...style }}>
-      {phone && <PhoneStatusBar theme={theme} />}
-      {draft && (
-        <svg layer-name="Draft tape" width={w} height="4" viewBox={'0 0 ' + w + ' 4'} style={{ flexShrink: 0, display: 'block', background: c.canvas }}>
-          <path d={hatch(w)} stroke={c.accent} strokeWidth="1.5" fill="none" />
-        </svg>
-      )}
-      <div layer-name="Top band" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexShrink: 0, height: 48, padding: '0 ' + (phone ? 16 : 24) + 'px', background: c.canvas, borderBottom: hair }}>
-        <div layer-name="Brand" style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
-          <div layer-name="Logo mark placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: 24, height: 24, borderRadius: 4, background: c.ink }}>
-            <div style={{ width: 8, height: 8, background: c.onInk, transform: 'rotate(45deg)' }} />
-          </div>
-          <div layer-name="Wordmark" style={{ fontFamily: 'var(--font-sans)', fontSize: 16, lineHeight: '24px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text, whiteSpace: 'nowrap' }}>OpenAlgo</div>
-        </div>
-        <div layer-name="Band end" style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>{end}</div>
+    <div layer-name="Tag" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxSizing: 'border-box', height: 20, padding: '0 6px', borderRadius: 4, background: bg, border, color: fg, fontFamily: mono ? 'var(--font-mono)' : 'var(--font-sans)', fontSize: 12, lineHeight: '16px', fontWeight: 500, whiteSpace: 'nowrap', ...style }}>{label}</div>
+  );
+}
+
+const T3 = {
+  dark: { canvas: 'var(--color-dark-canvas)', line: 'var(--color-dark-line)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', rule: 'solid' },
+  light: { canvas: 'var(--color-light-canvas)', line: 'var(--color-light-line)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', rule: 'solid' },
+  analyzer: { canvas: 'var(--color-analyzer-canvas)', line: 'var(--color-analyzer-line)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', rule: 'dashed' },
+};
+
+function PublicFooter({
+  theme = 'dark',
+  version = '2.0.4.2',
+  sessions = 0,
+  device = 'desktop', style,
+}: {
+  theme?: 'dark' | 'light' | 'analyzer';
+  /** From /auth/app-info. Empty hides the version tag, as the footer does while it loads or when the call fails. */
+  version?: string;
+  /** Active session count. 0 hides the entry, as the footer does today. */
+  sessions?: number;
+  /** desktop and tablet (1024) are one row; tablet gives each community link a 36 target. phone stacks the site line, the tagline, the version and the community links (44 targets on their own row). */
+  device?: 'desktop' | 'tablet' | 'phone';
+} & { style?: React.CSSProperties }) {
+  const c = T3[theme];
+  const desktop = device === 'desktop';
+  const phone = device === 'phone';
+  const gutter = desktop ? 48 : phone ? 16 : 24;
+  const txt = { fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text2, whiteSpace: 'nowrap' };
+  // Touch targets for the community links below desktop: 36 on tablet, 44 on phone. On the phone the footer sits on a 4 inset and each
+  // link pads 12, so the first link's text lands on the 16 page gutter (the header does the same with its 44 icon buttons).
+  const hit = desktop ? txt : { ...txt, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, height: phone ? 44 : 36, minWidth: phone ? 44 : 36, padding: phone ? '0 12px' : '0 8px' };
+  const inset = phone ? { padding: '0 12px' } : {};
+  const sep = <div style={{ flexShrink: 0, width: 1, height: 12, background: c.line }} />;
+  // The footer sits on the canvas ground, so the neutral tags take the canvas fill (raised would vanish on canvas in Live light).
+  const versionTag = version ? <Tag theme={theme} label={'v' + version} tone="neutral" variant="soft" mono ground="canvas" /> : null;
+  const sessionsTag = sessions > 0 ? <Tag theme={theme} label={sessions + (sessions === 1 ? ' session' : ' sessions')} tone="neutral" variant="outline" mono ground="canvas" /> : null;
+  const hasMeta = !!version || sessions > 0;
+  return (
+    <div layer-name="Public footer" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: phone ? 'column' : 'row', alignItems: phone ? 'stretch' : 'center', flexShrink: 0, width: '100%', minHeight: 56, padding: phone ? '16px 4px 16px' : desktop ? '0 ' + gutter + 'px' : '0 16px 0 ' + gutter + 'px', gap: phone ? 8 : 16, background: c.canvas, borderTop: '1px ' + c.rule + ' ' + c.line, ...style }}>
+      <div layer-name="Site" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: phone ? 8 : 12, ...inset }}>
+        <div layer-name="Copyright" style={txt}>Copyright 2026</div>
+        {!phone && sep}
+        <div layer-name="Site link" style={{ ...txt, color: c.text, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 4 }}>www.openalgo.in</div>
+        {/* No pipe before the tagline: Footer.tsx has only the gap there (gap-4), so the tagline sits 16 after the link. */}
+        {!phone && <div layer-name="Tagline" style={{ ...txt, paddingLeft: 4 }}>Open Source Algo Platform for Everyone</div>}
       </div>
-      {layout === 'split' ? (
-        <div layer-name="Body, split" style={{ flex: 1, display: 'flex', flexDirection: stacked ? 'column' : 'row', minHeight: 0 }}>
-          {stacked ? <>{headEl}{panelEl}{plateEl}</> : <>{plateEl}{panelEl}</>}
-        </div>
-      ) : (
-        <div layer-name="Body" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, background: c.surface }}>{children}</div>
-      )}
-      {dockEl}
-      {overlay && (
-        <div layer-name="Scrim" style={{ position: 'absolute', left: 0, right: 0, top: topInset, bottom: 0, display: 'flex', flexDirection: 'column', background: c.scrim }}>
-          <div layer-name="Dialog area" style={{ boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: '100%', height: h - topInset, padding: phone ? 16 : 32 }}>
-            {overlay}
+      {phone && <div layer-name="Tagline" style={{ ...txt, ...inset }}>Open Source Algo Platform for Everyone</div>}
+      {!phone && <div layer-name="Spacer" style={{ flex: 1, minWidth: 0 }} />}
+      <div layer-name="Meta and community" style={{ display: 'flex', flexDirection: phone ? 'column' : 'row', alignItems: phone ? 'flex-start' : 'center', flexWrap: phone ? 'nowrap' : 'wrap', gap: phone ? 4 : desktop ? 12 : 8 }}>
+        {!phone && versionTag}
+        {!phone && sessionsTag}
+        {!phone && hasMeta ? sep : null}
+        {phone && hasMeta ? (
+          <div layer-name="Meta" style={{ display: 'flex', alignItems: 'center', gap: 8, ...inset }}>
+            {versionTag}
+            {sessionsTag}
           </div>
+        ) : null}
+        <div layer-name="Community links" style={{ display: 'flex', alignItems: 'center', gap: desktop ? 16 : 0 }}>
+          <div style={hit}>GitHub</div>
+          <div style={hit}>Discord</div>
+          <div style={hit}>X</div>
+          <div style={hit}>YouTube</div>
         </div>
-      )}
-      {fold > 0 && !viewport && (
-        <div layer-name="Fold line" style={{ position: 'absolute', left: 0, top: fold - 1, width: w, height: 1, borderTop: '1px dashed ' + c.text3 }} />
-      )}
-      {fold > 0 && !viewport && (
-        <div layer-name="Fold label" style={foldLabelStyle}>{'Fold ' + fold}</div>
-      )}
+      </div>
     </div>
   );
 }
@@ -356,7 +321,7 @@ function Glyph({
   );
 }
 
-const T3 = {
+const T4 = {
   dark: { surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', line: 'var(--color-dark-line)', edge: 'var(--color-dark-edge)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', accent: 'var(--color-dark-accent)', loss: 'var(--color-dark-loss)' },
   light: { surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', line: 'var(--color-light-line)', edge: 'var(--color-light-edge)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', accent: 'var(--color-light-accent)', loss: 'var(--color-light-loss)' },
   analyzer: { surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', line: 'var(--color-analyzer-line)', edge: 'var(--color-analyzer-edge)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', accent: 'var(--color-analyzer-accent)', loss: 'var(--color-analyzer-loss)' },
@@ -399,7 +364,7 @@ function Input({
   /** Shown under the box in the error state. */
   message?: string;
 } & { style?: React.CSSProperties }) {
-  const c = T3[theme];
+  const c = T4[theme];
   const num = kind === 'number';
   const small = size === 28;
   const focus = state === 'focus';
@@ -458,7 +423,7 @@ function Input({
   );
 }
 
-const T4 = {
+const T5 = {
   dark: { text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', loss: 'var(--color-dark-loss)' },
   light: { text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', loss: 'var(--color-light-loss)' },
   analyzer: { text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', loss: 'var(--color-analyzer-loss)' },
@@ -489,7 +454,7 @@ function Field({
   /** Optional content at the right end of the label row, e.g. a small toggle. */
   aside?: JSX.Element;
 } & { style?: React.CSSProperties }) {
-  const c = T4[theme];
+  const c = T5[theme];
   const micro = labelStyle === 'micro';
   const note = error !== '' ? error : hint;
   return (
@@ -793,7 +758,7 @@ function Icon({
   );
 }
 
-const T5 = {
+const T6 = {
   dark: { surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', pressed: 'var(--color-dark-pressed)', line: 'var(--color-dark-line)', lineStrong: 'var(--color-dark-line-strong)', edge: 'var(--color-dark-edge)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', ink: 'var(--color-dark-ink)', onInk: 'var(--color-dark-on-ink)', accent: 'var(--color-dark-accent)', loss: 'var(--color-dark-loss)', buy: 'var(--color-dark-buy)', sell: 'var(--color-dark-sell)', onFill: 'var(--color-dark-on-fill)', lossSoft: 'var(--color-dark-loss-soft)' },
   light: { surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', pressed: 'var(--color-light-pressed)', line: 'var(--color-light-line)', lineStrong: 'var(--color-light-line-strong)', edge: 'var(--color-light-edge)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', ink: 'var(--color-light-ink)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', loss: 'var(--color-light-loss)', buy: 'var(--color-light-buy)', sell: 'var(--color-light-sell)', onFill: 'var(--color-light-on-fill)', lossSoft: 'var(--color-light-loss-soft)' },
   analyzer: { surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', pressed: 'var(--color-analyzer-pressed)', line: 'var(--color-analyzer-line)', lineStrong: 'var(--color-analyzer-line-strong)', edge: 'var(--color-analyzer-edge)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', ink: 'var(--color-analyzer-ink)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', loss: 'var(--color-analyzer-loss)', buy: 'var(--color-analyzer-buy)', sell: 'var(--color-analyzer-sell)', onFill: 'var(--color-analyzer-on-fill)', lossSoft: 'var(--color-analyzer-loss-soft)' },
@@ -834,7 +799,7 @@ function Button({
   /** Fill the parent's width. Stretched buttons in one row share it equally (a stretched dialog footer). */
   stretch?: boolean;
 } & { style?: React.CSSProperties }) {
-  const c = T5[theme];
+  const c = T6[theme];
   const hov = state === 'hover';
   const act = state === 'pressed';
   const solid = (fill, on) => ({ bg: act ? fade(fill, 76) : hov ? fade(fill, 88) : fill, fg: on, bd: 'transparent' });
@@ -878,12 +843,12 @@ function Button({
   );
 }
 
-const T6 = {
+const T7 = {
   dark: { raised: 'var(--color-dark-raised)', line: 'var(--color-dark-line)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', profit: 'var(--color-dark-profit)', loss: 'var(--color-dark-loss)', warning: 'var(--color-dark-warning)', info: 'var(--color-dark-info)', profitSoft: 'var(--color-dark-profit-soft)', lossSoft: 'var(--color-dark-loss-soft)', warningSoft: 'var(--color-dark-warning-soft)' },
   light: { raised: 'var(--color-light-raised)', line: 'var(--color-light-line)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', profit: 'var(--color-light-profit)', loss: 'var(--color-light-loss)', warning: 'var(--color-light-warning)', info: 'var(--color-light-info)', profitSoft: 'var(--color-light-profit-soft)', lossSoft: 'var(--color-light-loss-soft)', warningSoft: 'var(--color-light-warning-soft)' },
   analyzer: { raised: 'var(--color-analyzer-raised)', line: 'var(--color-analyzer-line)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', profit: 'var(--color-analyzer-profit)', loss: 'var(--color-analyzer-loss)', warning: 'var(--color-analyzer-warning)', info: 'var(--color-analyzer-info)', profitSoft: 'var(--color-analyzer-profit-soft)', lossSoft: 'var(--color-analyzer-loss-soft)', warningSoft: 'var(--color-analyzer-warning-soft)' },
 };
-const mix = (v, p) => 'color-mix(' + v + ' ' + p + '%, transparent)';
+const mix2 = (v, p) => 'color-mix(' + v + ' ' + p + '%, transparent)';
 const GLYPH = { neutral: 'info', info: 'info', profit: 'circle-check', warning: 'triangle-alert', loss: 'circle-alert' };
 
 function InlineAlert({
@@ -902,11 +867,11 @@ function InlineAlert({
   /** Rich message in place of text, e.g. a sentence that holds a link (underlined, text colour, weight 500). Style it yourself: 14 / 20, text colour. */
   children?: JSX.Element;
 } & { style?: React.CSSProperties }) {
-  const c = T6[theme];
+  const c = T7[theme];
   const strong = { neutral: c.text2, info: c.info, profit: c.profit, warning: c.warning, loss: c.loss }[tone];
-  const ground = { neutral: c.raised, info: mix(c.info, 16), profit: c.profitSoft, warning: c.warningSoft, loss: c.lossSoft }[tone];
+  const ground = { neutral: c.raised, info: mix2(c.info, 16), profit: c.profitSoft, warning: c.warningSoft, loss: c.lossSoft }[tone];
   return (
-    <div layer-name="Inline alert" style={{ display: 'flex', alignItems: 'flex-start', gap: 8, boxSizing: 'border-box', width: '100%', padding: 12, borderRadius: 6, background: ground, border: '1px solid ' + (tone === 'neutral' ? c.line : mix(strong, 40)), fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text, ...style }}>
+    <div layer-name="Inline alert" style={{ display: 'flex', alignItems: 'flex-start', gap: 8, boxSizing: 'border-box', width: '100%', padding: 12, borderRadius: 6, background: ground, border: '1px solid ' + (tone === 'neutral' ? c.line : mix2(strong, 40)), fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: '20px', color: c.text, ...style }}>
       <div layer-name="Tone icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 20, flexShrink: 0 }}>
         <Icon name={GLYPH[tone]} size={16} color={strong} />
       </div>
@@ -918,7 +883,7 @@ function InlineAlert({
   );
 }
 
-const T7 = {
+const T8 = {
   dark: { surface: 'var(--color-dark-surface)', raised: 'var(--color-dark-raised)', edge: 'var(--color-dark-edge)', text: 'var(--color-dark-text)', text3: 'var(--color-dark-text-3)', accent: 'var(--color-dark-accent)', loss: 'var(--color-dark-loss)' },
   light: { surface: 'var(--color-light-surface)', raised: 'var(--color-light-raised)', edge: 'var(--color-light-edge)', text: 'var(--color-light-text)', text3: 'var(--color-light-text-3)', accent: 'var(--color-light-accent)', loss: 'var(--color-light-loss)' },
   analyzer: { surface: 'var(--color-analyzer-surface)', raised: 'var(--color-analyzer-raised)', edge: 'var(--color-analyzer-edge)', text: 'var(--color-analyzer-text)', text3: 'var(--color-analyzer-text-3)', accent: 'var(--color-analyzer-accent)', loss: 'var(--color-analyzer-loss)' },
@@ -952,7 +917,7 @@ function CodeEntry({
   /** Set on a raised ground: boxes fill with surface. */
   onRaised?: boolean;
 } & { style?: React.CSSProperties }) {
-  const c = T7[theme];
+  const c = T8[theme];
   const fill = onRaised ? c.surface : c.raised;
   const active = focused ? Math.min(value.length, length - 1) : -1;
   if (kind === 'field') {
@@ -1006,11 +971,14 @@ function Spinner({
   );
 }
 
-const T8 = {
-  dark: { text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', onInk: 'var(--color-dark-on-ink)' },
-  light: { text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', onInk: 'var(--color-light-on-ink)' },
-  analyzer: { text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', onInk: 'var(--color-analyzer-on-ink)' },
+const T9 = {
+  dark: { canvas: 'var(--color-dark-canvas)', surface: 'var(--color-dark-surface)', line: 'var(--color-dark-line)', text: 'var(--color-dark-text)', text2: 'var(--color-dark-text-2)', text3: 'var(--color-dark-text-3)', onInk: 'var(--color-dark-on-ink)', accent: 'var(--color-dark-accent)', rule: 'solid' },
+  light: { canvas: 'var(--color-light-canvas)', surface: 'var(--color-light-surface)', line: 'var(--color-light-line)', text: 'var(--color-light-text)', text2: 'var(--color-light-text-2)', text3: 'var(--color-light-text-3)', onInk: 'var(--color-light-on-ink)', accent: 'var(--color-light-accent)', rule: 'solid' },
+  analyzer: { canvas: 'var(--color-analyzer-canvas)', surface: 'var(--color-analyzer-surface)', line: 'var(--color-analyzer-line)', text: 'var(--color-analyzer-text)', text2: 'var(--color-analyzer-text-2)', text3: 'var(--color-analyzer-text-3)', onInk: 'var(--color-analyzer-on-ink)', accent: 'var(--color-analyzer-accent)', rule: 'dashed' },
 };
+
+// The app's own mark (frontend/public/logo.png), from the public repository.
+const LOGO = 'https://raw.githubusercontent.com/marketcalls/openalgo/main/frontend/public/logo.png';
 
 // Lucide glyphs the curated Icon set lacks (icons/lucide-all-icon-nodes.json), drawn at the Icon weight: 1.3 CSS px at 16 on the 24 grid.
 const LOG_IN = ['m10 17 5-5-5-5', 'M15 12H3', 'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'];
@@ -1025,6 +993,12 @@ function glyph(name, paths, color) {
   );
 }
 
+function hatch(w) {
+  let s = '';
+  for (let x = -6; x < w + 6; x += 6) s += 'M' + x + ' 5L' + (x + 6) + ' -1';
+  return s;
+}
+
 export default function PageLogin({
   theme = 'dark',
   device = 'desktop',
@@ -1032,41 +1006,39 @@ export default function PageLogin({
   fold = 900, style,
 }: {
   theme?: 'dark' | 'light' | 'analyzer';
-  /** desktop 1440 split and tablet 1024 split, both top aligned on one line (the welcome heading's top is the form title's top), 36 controls; phone 390: the form first (it carries its own title), the welcome plate after it, 44 controls. */
+  /** The sign-in page as it was before v3, by the owner's choice (owner decision 106): the welcome and the form card side by side in the middle of the screen, the form at the right, from 1024 (desktop 1440, tablet 1024, 36 controls); phone 390: the form card first, the welcome under it, centred, 44 controls, both the full width inside the 16 page padding. No top band; the footer every page before the app opens ends with sits at the foot (owner decision 109). */
   device?: 'desktop' | 'tablet' | 'phone';
   /** password: the sign-in form. totp: the second step when two-factor is on. error: the form with the refusal. signing: the password shown (eye-off, Hide password) and the button busy, Signing in... expired: the two-factor window timed out, back on the password step with the server's message. checking: the session check before the page shows. */
   state?: 'password' | 'totp' | 'error' | 'signing' | 'expired' | 'checking';
   /** Where the viewport ends; null hides the line. */
   fold?: number | null;
 } & { style?: React.CSSProperties }) {
-  const c = T8[theme];
+  const c = T9[theme];
+  const draft = theme === 'analyzer';
   const phone = device === 'phone';
   const desk = device === 'desktop';
+  const W = phone ? 390 : desk ? 1440 : 1024;
+  const H = phone ? 844 : desk ? 900 : 768;
   const ctl = phone ? 44 : 36;
-  const f = fold === null ? 0 : fold;
   const sans = 'var(--font-sans)';
   const signing = state === 'signing';
+  const hair = '1px ' + c.rule + ' ' + c.line;
+  // max-w-6xl inside px-6 from 768; on the phone the whole width inside px-4.
+  const row = phone ? W - 32 : Math.min(1152, W - 48);
 
-  if (state === 'checking') {
-    return (
-      <SignInFrame style={style} theme={theme} device={device} layout="page" fold={f}>
-        <div layer-name="Checking session" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Spinner size={32} color={c.text2} />
+  const plateTitle = phone ? { fontSize: 24, lineHeight: '32px' } : desk ? { fontSize: 48, lineHeight: '52px' } : { fontSize: 30, lineHeight: '36px' };
+  const welcome = (
+    <div layer-name="Welcome" style={{ flex: phone ? 'none' : 1, minWidth: 0, maxWidth: 576, display: 'flex', flexDirection: 'column', alignItems: phone ? 'center' : 'flex-start', gap: 24, textAlign: phone ? 'center' : 'left' }}>
+      <div layer-name="Heading and lead" style={{ display: 'flex', flexDirection: 'column', alignItems: phone ? 'center' : 'flex-start', gap: phone ? 12 : 16 }}>
+        <div layer-name="Heading" style={{ fontFamily: sans, ...plateTitle, fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text2 }}>
+          Welcome to <span style={{ color: c.text }}>OpenAlgo</span>
         </div>
-      </SignInFrame>
-    );
-  }
-
-  const plate = (
-    <div layer-name="Welcome" style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', gap: phone ? 16 : 24, maxWidth: 600 }}>
-      <div layer-name="Heading" style={{ fontFamily: sans, fontSize: desk ? 48 : phone ? 24 : 30, lineHeight: desk ? '52px' : phone ? '32px' : '36px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text2 }}>
-        Welcome to <span style={{ color: c.text }}>OpenAlgo</span>
+        <div layer-name="Lead" style={{ fontFamily: sans, fontSize: 16, lineHeight: '24px', color: c.text2 }}>Your complete trading ecosystem. Chart, analyze, trade and automate, all in one place.</div>
       </div>
-      <div layer-name="Lead" style={{ maxWidth: 520, fontFamily: sans, fontSize: phone ? 14 : 16, lineHeight: phone ? '20px' : '24px', color: c.text2 }}>Sign in to your account to access your trading dashboard and manage your algorithmic trading strategies.</div>
-      <div layer-name="First time note" style={{ display: 'flex', maxWidth: 480 }}>
+      <div layer-name="First time note" style={{ display: 'flex', width: '100%', textAlign: 'left' }}>
         <InlineAlert theme={theme} tone="neutral" title="First Time User?" text="Contact your administrator to set up your account." />
       </div>
-      <div layer-name="Community links" style={{ display: 'flex', gap: 8 }}>
+      <div layer-name="Community links" style={{ display: 'flex', gap: 8, width: phone ? '100%' : 'auto' }}>
         <div style={{ display: 'flex', flex: phone ? 1 : 'none' }}>
           <Button theme={theme} variant="outline" size={ctl} stretch={phone} label="GitHub" icon={glyph('GitHub glyph', GITHUB, c.text)} />
         </div>
@@ -1078,7 +1050,8 @@ export default function PageLogin({
   );
 
   const header = (
-    <div layer-name="Form header" style={{ display: 'flex', flexDirection: 'column', gap: phone ? 4 : 8 }}>
+    <div layer-name="Form header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, textAlign: 'center' }}>
+      <img layer-name="OpenAlgo logo" src={LOGO} alt="OpenAlgo" style={{ width: 64, height: 64, marginBottom: 12, display: 'block' }} />
       <div layer-name="Title" style={{ fontFamily: sans, fontSize: 24, lineHeight: '32px', fontWeight: 600, fontStretch: '112.5%', letterSpacing: '-0.02em', color: c.text }}>Welcome Back</div>
       <div layer-name="Description" style={{ fontFamily: sans, fontSize: 14, lineHeight: '20px', color: c.text2 }}>Sign in to your OpenAlgo account</div>
     </div>
@@ -1088,12 +1061,12 @@ export default function PageLogin({
   const refusal = state === 'error' ? 'Login failed. Please try again.' : state === 'expired' ? 'Login session expired. Please sign in again.' : '';
 
   const passwordForm = (
-    <div layer-name="Password step" style={{ display: 'flex', flexDirection: 'column', gap: desk ? 20 : 16 }}>
+    <div layer-name="Password step" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <Field theme={theme} label="Username" labelStyle="calm">
         <Input theme={theme} size={ctl} value="trader" placeholder="Enter your username" />
       </Field>
-      <div layer-name="Password and reset" style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-        <Field theme={theme} label="Password" labelStyle="calm" aside={desk ? forgot : undefined}>
+      <div layer-name="Password and reset" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <Field theme={theme} label="Password" labelStyle="calm">
           <div layer-name="Password input" style={{ position: 'relative', display: 'flex', width: '100%' }}>
             <Input theme={theme} size={ctl} value={signing ? 'Tr4der-desk-26' : '••••••••••••'} placeholder="Enter your password" />
             <div layer-name={signing ? 'Hide password' : 'Show password'} style={{ position: 'absolute', right: 0, top: 0, width: ctl, height: ctl, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -1101,26 +1074,24 @@ export default function PageLogin({
             </div>
           </div>
         </Field>
-        {!desk && (
-          <div layer-name="Forgot password row" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', height: ctl }}>
-            {forgot}
-          </div>
-        )}
+        <div layer-name="Forgot password row" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', height: phone ? 44 : 20 }}>
+          {forgot}
+        </div>
       </div>
       {refusal !== '' && <InlineAlert theme={theme} tone="loss" text={refusal} />}
-      <div layer-name="Submit" style={{ display: 'flex', paddingTop: desk ? 4 : 0 }}>
+      <div layer-name="Submit" style={{ display: 'flex' }}>
         <Button theme={theme} variant="primary" size={ctl} stretch state={signing ? 'loading' : 'default'} label={signing ? 'Signing in...' : 'Sign in'} icon={signing ? undefined : glyph('Log in glyph', LOG_IN, c.onInk)} />
       </div>
     </div>
   );
 
   const totpForm = (
-    <div layer-name="Two-factor step" style={{ display: 'flex', flexDirection: 'column', gap: desk ? 20 : 16 }}>
+    <div layer-name="Two-factor step" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <InlineAlert theme={theme} tone="neutral" title="Two-factor authentication" text="Enter the 6-digit code from your authenticator app to complete sign-in." />
       <Field theme={theme} label="Authentication code" labelStyle="calm">
         <CodeEntry theme={theme} kind="field" length={6} value="482193" placeholder="123456" focused />
       </Field>
-      <div layer-name="Actions" style={{ display: 'flex', gap: 8, paddingTop: 4 }}>
+      <div layer-name="Actions" style={{ display: 'flex', gap: 8 }}>
         <Button theme={theme} variant="outline" size={ctl} iconName="arrow-left" label="Back" />
         <div style={{ flex: 1, display: 'flex' }}>
           <Button theme={theme} variant="primary" size={ctl} stretch label="Verify code" />
@@ -1129,12 +1100,40 @@ export default function PageLogin({
     </div>
   );
 
+  const formCard = (
+    <div layer-name="Sign-in card" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20, flexShrink: 0, width: phone ? '100%' : 448, padding: phone ? '24px 16px' : 32, background: c.surface, border: hair }}>
+      {header}
+      {state === 'totp' ? totpForm : passwordForm}
+    </div>
+  );
+
   return (
-    <SignInFrame style={style} theme={theme} device={device} layout="split" fold={f} plate={plate}>
-      <div layer-name="Sign-in form" style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', gap: phone ? 24 : 32 }}>
-        {header}
-        {state === 'totp' ? totpForm : passwordForm}
+    <div layer-name={'Sign in, ' + device} style={{ position: 'relative', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', width: W, minHeight: H, background: c.canvas, overflow: 'hidden', ...style }}>
+      {phone && <PhoneStatusBar theme={theme} />}
+      {draft && (
+        <svg layer-name="Draft tape" width={W} height="4" viewBox={'0 0 ' + W + ' 4'} style={{ flexShrink: 0, display: 'block', background: c.canvas }}>
+          <path d={hatch(W)} stroke={c.accent} strokeWidth="1.5" fill="none" />
+        </svg>
+      )}
+      <div layer-name="Main" style={{ boxSizing: 'border-box', flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: phone ? '32px 16px' : '48px 24px' }}>
+        {state === 'checking' ? (
+          <div layer-name="Checking session" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Spinner size={32} color={c.text2} />
+          </div>
+        ) : (
+          <div layer-name="Welcome and form" style={{ display: 'flex', flexDirection: phone ? 'column' : 'row', alignItems: 'center', justifyContent: 'space-between', gap: phone ? 32 : 64, width: row }}>
+            {phone ? formCard : welcome}
+            {phone ? welcome : formCard}
+          </div>
+        )}
       </div>
-    </SignInFrame>
+      <PublicFooter theme={theme} version="2.0.4.3" device={device} />
+      {fold ? (
+        <div layer-name="Fold line" style={{ position: 'absolute', left: 0, top: fold - 1, width: W, height: 1, borderTop: '1px dashed ' + c.text3 }} />
+      ) : null}
+      {fold ? (
+        <div layer-name="Fold label" style={{ position: 'absolute', left: 0, top: fold - 1, boxSizing: 'border-box', width: 96, height: 12, padding: '0 6px', fontFamily: 'var(--font-mono)', fontSize: 11, lineHeight: '12px', color: c.text3, opacity: 0.6, whiteSpace: 'nowrap', transform: 'rotate(-90deg)', transformOrigin: '0 0' }}>{'Fold ' + fold}</div>
+      ) : null}
+    </div>
   );
 }
